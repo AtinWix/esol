@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-26T10:01:47Z",
+ "updatedAt": "2026-11-29T07:41:35Z",
  "upcoming": {
   "2026-11-02_e3": {
    "afternoon": "PC room: Too Cold to Learn – complaint emails",
@@ -146,7 +146,7 @@
    "prep": "Arrange four tables (A–D) before 9:30. Log PCs in before 12:30 and post the Find the error link in Teams. No cutting out. Learners need phones for the Vote card (QR on the voting slides). Last amended 6 Nov 2026 – replaces the earlier pronouns/ordering plan (moved to Wed 11 and Mon 16 Nov).",
    "print": "Print one file once, double-sided (43 sheets): your teacher script, then expert texts in group piles (A ×6, B ×5, C ×5, D ×5, each on its own sheet), then 21 question sheets (all four places, both sides). Nothing for the afternoon.",
    "title": "As taught: Hackney Places – adjectives, adverbs and jigsaw reading (observed lesson)",
-   "amended": "2026-11-14T19:34:46Z"
+   "amended": "2026-11-26T13:18:22Z"
   },
   "2026-11-10_e1": {
    "afternoon": "REPLANNED, learners on their own PCs for most of the lesson: one community-centre timetable, present simple only – timetable tasks and partner questions on the PC; Task 4 Scripts A–F answered on the PC as you play them; Partner A/B information gap; find the mistake; Hangman Paragraphs; Sara's talk gap-fill, then each learner's 'My week' talk on screen and given to a partner; Kahoot. Projector only for instructions and checking.",
@@ -1916,7 +1916,7 @@
     "wc": "2026-11-30"
    },
    "title": "Task 4 short texts, Task 1 questions and Tasks 3, 2, 1 and 4 final practice",
-   "amended": "2026-11-22T21:36:55Z"
+   "amended": "2026-11-26T10:01:47Z"
   }
  },
  "status": {
@@ -1928,45 +1928,41 @@
   }
  },
  "health": {
-  "checkedAt": "2026-11-26T07:55:00Z",
+  "checkedAt": "2026-11-29T07:50:00Z",
   "items": [
    {
     "ok": true,
-    "text": "Next 7 days: Mon 30 Nov E3 is built and approved (no flags). Tue 1 Dec E1 is waiting for your review again (Review E1 Tue 1 Dec). Wed 2 Dec E3 and Thu 3 Dec E2 are correctly waiting for the Lesson Log."
+    "text": "Next 7 days: Mon 30 Nov E3 and Tue 1 Dec E1 are built and filed. Thu 3 Dec E2 is waiting for your review (Review E2 Thu 3 Dec). Wed 2 Dec E3 is correctly waiting for the Lesson Log."
    },
    {
     "ok": true,
-    "text": "Mon 30 Nov uses the same AM practice-paper page as Wed 25 Nov. The checker's 'reuse' note is expected: Wed 25 was not taught (Atin ill), so nothing is repeated."
+    "text": "Mon 30 Nov uses the same AM practice-paper page as Wed 25 Nov. The checker's 'reuse' note is expected: Wed 25 was not taught, so nothing is repeated. Tue 1 Dec has no flags."
    },
    {
     "ok": true,
-    "text": "Last 7 days: 19, 23, 24 and 25 Nov all have ROW snippets and Covered/Next. Thu 26 E2 is logged as skipped in advance; its ROW snippet still holds the planned text and the 4pm build run will correct it. --past check on the last four weeks: no faults."
+    "text": "Last 7 days: 23, 24, 25 and 26 Nov are all logged (skipped or as taught) and have ROW snippets and Covered/Next. --past check on the last four weeks: no faults."
    },
    {
     "ok": true,
-    "text": "Filing Inbox: nothing pending."
+    "text": "Filing Inbox: could not be read this run (its page has no database), so nothing was filed from it. Last time it held nothing pending."
    },
    {
     "ok": true,
-    "text": "Kahoots: Mon 30 Nov E3 is 'not yet in Kahoot' - import the file on the card. E3's Mon 23 and Wed 25 Kahoots were never played. Thu 26 E2 Kahoot is live."
+    "text": "Kahoots: Mon 30 Nov E3 is 'not yet in Kahoot' - import the file on the card. Tue 1 Dec E1 is live. Thu 26 Nov E2 Kahoot is live but was never played."
+   },
+   {
+    "ok": false,
+    "text": "Public material also a Claude artifact: 'ESOL All Levels - Who Wants to Be a Millionaire - Projector Quiz Game' (artifact updated 26 Nov) matches the library page games/millionaire-quiz.html. Check which copy is current and retire the artifact (CLAUDE.md rule 6). No id/claude fields in esol.json or docs.json."
    },
    {
     "ok": true,
-    "text": "Lesson Log: one fix still 'proposed' (23 Nov E3, Handout 3A/3B Task A). It waits for you to approve it in the Lesson Log."
-   },
-   {
-    "ok": true,
-    "text": "No public material is also a Claude artifact; no id/claude fields in esol.json or docs.json. Review drafts only otherwise."
-   },
-   {
-    "ok": true,
-    "text": "ESOL tasks last run fine: file and sync 25 Nov 3:20pm, build next lesson 25 Nov 11pm. The Thu-night build task shows a usage-limit failure on 12 Nov but it is retired. File and sync runs once a day (3:20pm), not 8:20/12:20/3:20 as the runbook says."
+    "text": "ESOL tasks: file and sync and build next lesson both FAILED on 26 Nov (usage limit), so Thu 26 E2's skipped log may not have been processed by the build task. The 25 Nov runs were fine. Retired tasks ignored."
    },
    {
     "ok": true,
     "text": "Project doc 'ESOL Lesson Runbook' matches the master core."
    }
   ],
-  "ok": true
+  "ok": false
  }
 }
