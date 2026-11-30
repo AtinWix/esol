@@ -105,6 +105,31 @@ textarea{min-height:150px;resize:vertical;font-family:ui-monospace,Consolas,mono
   .qr{margin:auto}
 }
 @media (prefers-reduced-motion:reduce){.ans.right{animation:none}.col .bx{transition:none}}
+
+/* ---- landing setup ---- */
+.su-card{width:min(760px,100%);gap:18px}
+.su-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.su-step{display:grid;grid-template-columns:auto 6.5em 1fr;align-items:center;gap:12px}
+.su-n{width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--gold-ink);display:grid;place-items:center;font-weight:800}
+.su-lab{font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-size:.85rem}
+.su-pills{display:flex;gap:8px;flex-wrap:wrap}
+.su-pills button{flex:1;min-width:90px;background:transparent;border:2px solid var(--line);color:var(--ink);border-radius:999px;padding:10px 12px;font-weight:700;font-size:1rem}
+.su-pills button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+.su-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.su-tiles button{background:rgba(255,255,255,.03);border:2px solid var(--line);color:var(--ink);border-radius:14px;padding:12px 14px;text-align:left;display:flex;flex-direction:column;gap:2px}
+.su-tiles button b{font-size:1.05rem}.su-tiles button small{color:var(--muted);font-size:.85rem}
+.su-tiles button[aria-pressed=true]{border-color:var(--gold);background:rgba(245,197,66,.12)}
+.su-tiles button[aria-pressed=true] small{color:var(--ink)}
+.su-ai{display:flex;flex-direction:column;gap:10px;border-left:3px solid var(--gold);padding-left:14px;margin-left:15px}
+.su-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.su-row input{flex:1;min-width:200px;width:auto}.su-row select{width:auto}
+.su-ai textarea#bank{min-height:80px}
+.su-more summary{cursor:pointer;color:var(--muted);font-weight:700}
+.su-more[open]{display:flex;flex-direction:column;gap:8px}
+.su-start{align-self:center;font-size:1.3rem;padding:14px 48px}
+#genOff{display:none}
+.su-ai .status:empty{display:none}
+@media (max-width:820px){.su-step{grid-template-columns:auto 1fr}.su-step>div{grid-column:1/-1}.su-tiles{grid-template-columns:1fr}.su-ai{margin-left:0}}
 </style>
 
 <div class="app" id="app">
@@ -140,51 +165,59 @@ textarea{min-height:150px;resize:vertical;font-family:ui-monospace,Consolas,mono
   <aside class="ladder" aria-label="Money ladder"><ol id="ladder"></ol></aside>
 </div>
 
-<!-- Setup -->
-<div class="ov" id="setup">
-  <div class="card">
-    <h2>Who Wants to Be a Millionaire? – Set up</h2>
-    <div class="cols">
-      <div style="display:flex;flex-direction:column;gap:10px">
-        <label>Question set</label>
-        <div class="sets" id="sets">
-          <button data-s="E1">Entry 1</button><button data-s="E2">Entry 2</button><button data-s="E3">Entry 3</button><button data-s="MY">My questions</button>
-        </div>
-        <label for="bank">Questions (one per line: question | A | B | C | D | correct letter)</label>
-        <textarea id="bank" spellcheck="false"></textarea>
-        <p class="hint" id="bankInfo"></p>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:10px">
-        <div id="gen" style="display:flex;flex-direction:column;gap:8px">
-          <label>Make new questions with Claude</label>
-          <div class="row">
-            <select id="genLevel" style="width:auto"><option>Pre-Entry</option><option>Entry 1</option><option selected>Entry 2</option><option>Entry 3</option><option>Level 1</option><option>Level 2</option></select>
-            <input type="text" id="genTopic" placeholder="Topic, e.g. past simple, health, Hackney" style="flex:1;width:auto;min-width:160px">
-          </div>
-          <div class="row"><button class="btn" id="genGo">Make 15 questions</button><button class="btn ghost" id="genStop" hidden>Stop</button></div>
-          <p class="status" id="genStatus"></p>
-        </div>
-        <p class="hint" id="genOff" hidden>Automatic questions only work from your Claude link. Use the prompt below with any AI instead.</p>
-        <div id="ai" style="display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:12px;padding:12px">
-          <label>New questions from any AI – copy this prompt</label>
-          <div class="row">
-            <select id="aiLevel" style="width:auto" aria-label="Level"><option>Pre-Entry</option><option>Entry 1</option><option selected>Entry 2</option><option>Entry 3</option><option>Level 1</option><option>Level 2</option></select>
-            <select id="aiSets" style="width:auto" aria-label="How many players"><option value="1">1 player</option><option value="2">2 players</option><option value="3">3 players</option><option value="4">4 players</option><option value="5" selected>5 players</option><option value="6">6 players</option><option value="8">8 players</option></select>
-            <input type="text" id="aiTopic" placeholder="Topic (optional), e.g. food, past simple" style="flex:1;width:auto;min-width:140px">
-          </div>
-          <textarea id="aiPrompt" readonly spellcheck="false" style="min-height:90px;font-size:.8rem" aria-label="Prompt to copy"></textarea>
-          <div class="row"><button class="btn" id="aiCopy">Copy prompt</button><span class="status" id="aiStatus"></span></div>
-          <p class="hint">1. Copy the prompt. 2. Paste it into any AI (Claude, ChatGPT, Copilot, Gemini) and confirm the level and topic when it asks. 3. Copy the AI's whole answer and paste it into <b>My questions</b> – each player gets a new set.</p>
-        </div>
-        <label for="names">Class names for Ask a Friend (optional, one per line or commas)</label>
-        <textarea id="names" style="min-height:90px" placeholder="Amina, Yusuf, Maria…"></textarea>
-        <p class="hint">Questions go from very easy to very hard. 15 questions = £1 million. Safe amounts: £1,000 and £32,000.</p>
+<!-- Setup: one simple landing page – level, questions, start. Everything else is under "More options". -->
+<div class="ov su" id="setup">
+  <div class="card su-card">
+    <div class="su-head">
+      <h2>Who Wants to Be a Millionaire?</h2>
+      <div class="atin-logo" aria-label="Made by Atin"><svg viewBox="104 28 172 134" aria-hidden="true"><text x="139" y="112" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="72" fill="currentColor">A</text><rect x="177" y="83" width="24" height="6" rx="1" fill="currentColor"/><path d="M216 66 L216 106 A25 7 0 0 0 266 106 L266 66" fill="none" stroke="currentColor" stroke-width="3"/><ellipse cx="241" cy="66" rx="25" ry="7" fill="none" stroke="currentColor" stroke-width="3"/><ellipse cx="241" cy="47" rx="23" ry="5" fill="none" stroke="currentColor" stroke-width="3"/><line x1="114" y1="128" x2="266" y2="128" stroke="currentColor" stroke-width="1"/><text x="190" y="152" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" letter-spacing="2" fill="currentColor">made by Atin</text></svg></div>
+    </div>
+
+    <div class="su-step"><span class="su-n">1</span><span class="su-lab">Level</span>
+      <div class="su-pills" id="suLv"><button data-l="E1">Entry 1</button><button data-l="E2">Entry 2</button><button data-l="E3">Entry 3</button><button data-l="L1">Level 1</button></div>
+    </div>
+
+    <div class="su-step"><span class="su-n">2</span><span class="su-lab">Questions</span>
+      <div class="su-tiles" id="suSrc">
+        <button data-src="ready"><b>Ready-made</b><small id="suReadyNote">15 questions</small></button>
+        <button data-src="ai"><b>New from AI</b><small>Any topic you like</small></button>
       </div>
     </div>
-    <div class="row" style="justify-content:flex-end"><button class="btn" id="startBtn">Start game</button></div>
+
+    <div class="su-ai" id="suAi" hidden>
+      <div class="su-row">
+        <input type="text" id="aiTopic" placeholder="Topic (optional) – e.g. food, past simple, health" aria-label="Topic">
+        <select id="aiSets" aria-label="How many players"><option value="1">1 player</option><option value="2">2 players</option><option value="3">3 players</option><option value="4">4 players</option><option value="5" selected>5 players</option><option value="6">6 players</option><option value="8">8 players</option></select>
+      </div>
+      <div class="su-row" id="gen">
+        <button class="btn" id="genGo">✨ Make with Claude</button><button class="btn ghost" id="genStop" hidden>Stop</button>
+        <span class="status" id="genStatus"></span>
+      </div>
+      <div class="su-row su-copy">
+        <button class="btn" id="aiCopy">Copy AI prompt</button>
+        <span class="hint">Paste it into any AI (ChatGPT, Copilot, Gemini…). Then paste the AI's answer below.</span>
+      </div>
+      <span class="status" id="aiStatus"></span>
+      <textarea id="bank" spellcheck="false" placeholder="Paste the AI's answer here" aria-label="Questions"></textarea>
+      <p class="hint" id="bankInfo"></p>
+    </div>
+
+    <details class="su-more">
+      <summary>More options</summary>
+      <label for="names">Class names for Ask a Friend (optional)</label>
+      <textarea id="names" style="min-height:70px" placeholder="Amina, Yusuf, Maria…"></textarea>
+      <p class="hint">15 questions = £1 million, from very easy to very hard. Safe amounts: £1,000 and £32,000.</p>
+      <div hidden>
+        <div class="sets" id="sets"><button data-s="E1"></button><button data-s="E2"></button><button data-s="E3"></button><button data-s="MY"></button></div>
+        <select id="genLevel"><option>Pre-Entry</option><option>Entry 1</option><option selected>Entry 2</option><option>Entry 3</option><option>Level 1</option><option>Level 2</option></select>
+        <select id="aiLevel"><option>Pre-Entry</option><option>Entry 1</option><option selected>Entry 2</option><option>Entry 3</option><option>Level 1</option><option>Level 2</option></select>
+        <input type="text" id="genTopic"><textarea id="aiPrompt" readonly></textarea><p id="genOff"></p>
+      </div>
+    </details>
+
+    <button class="btn su-start" id="startBtn">Start game ▶</button>
   </div>
 </div>
-
 <!-- Ask the audience -->
 <div class="ov" id="audOv" hidden>
   <div class="card">
@@ -602,6 +635,7 @@ function fillSetup(){
   $("bank").readOnly = S.set !== "MY";
   $("names").value = S.names;
   info();
+  if (typeof suPaint === "function" && $("suLv")) try{ suPaint(); }catch(e){}
 }
 function info(){
   const G = groups($("bank").value), n = G.reduce((a, g) => a + g.q.length, 0);
@@ -616,7 +650,6 @@ function readSetup(){ if (S.set === "MY") S.my = $("bank").value; S.names = $("n
 $("sets").addEventListener("click", e => {
   const b = e.target.closest("[data-s]"); if (!b) return;
   if (S.set === "MY") S.my = $("bank").value;
-  if (b.dataset.s === "MY" && !S.my.trim() && S.set !== "MY") S.my = SETS[S.set];
   S.set = b.dataset.s; save(); fillSetup();
 });
 $("bank").addEventListener("input", () => { if (S.set === "MY"){ S.my = $("bank").value; S.round = 0; save(); } info(); });
@@ -737,6 +770,36 @@ $("aiCopy").onclick = async () => {
   }
 };
 aiRefresh();
+
+/* ---------- landing setup glue ---------- */
+const LVN = {E1:"Entry 1", E2:"Entry 2", E3:"Entry 3", L1:"Level 1"};
+let suLv = S.lv || (["E1","E2","E3"].includes(S.set) ? S.set : "E2");
+const lessonSet = () => !["E1","E2","E3","MY"].includes(S.set);
+function clickSet(k){ const b = document.querySelector(`#sets [data-s="${k}"]`); if (b) b.click(); }
+function suPaint(){
+  const ai = S.set === "MY";
+  document.querySelectorAll("#suLv button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === suLv));
+  document.querySelectorAll("#suSrc button").forEach(b => b.setAttribute("aria-pressed", (b.dataset.src === "ai") === ai));
+  $("suAi").hidden = !ai;
+  const t = SETS[S.set] ? (SETS[S.set].split("\n")[0].replace(/^#\s*/, "")) : "";
+  $("suReadyNote").textContent = lessonSet() ? "Lesson set: " + t.split("(")[0].trim()
+    : (SETS[suLv] ? `15 ${LVN[suLv]} questions` : `None for ${LVN[suLv]} – use AI`);
+  $("genLevel").value = $("aiLevel").value = LVN[suLv];
+  aiRefresh();
+}
+$("suLv").addEventListener("click", e => {
+  const b = e.target.closest("[data-l]"); if (!b) return;
+  suLv = b.dataset.l; S.lv = suLv; save();
+  if (S.set !== "MY") clickSet(SETS[suLv] ? suLv : "MY");
+  suPaint();
+});
+$("suSrc").addEventListener("click", e => {
+  const b = e.target.closest("[data-src]"); if (!b) return;
+  if (b.dataset.src === "ai"){ if (S.set !== "MY") clickSet("MY"); }
+  else if (SETS[suLv]) clickSet(suLv);
+  suPaint();
+});
+$("aiTopic").addEventListener("input", () => { $("genTopic").value = $("aiTopic").value; });
 
 fillSetup(); ladder();
 })();

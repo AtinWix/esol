@@ -181,6 +181,35 @@ textarea{flex:1;min-height:0;resize:none;box-sizing:border-box;padding:16px;bord
 .btn.gold{background:var(--gold);color:#1a1200;border-color:#fff;font-weight:900}
 .btn.gold:hover{background:#ffd75e}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---- landing setup (stage is 1920×1080) ---- */
+#setup{position:absolute;inset:0;z-index:40;display:none;place-items:center;background:radial-gradient(ellipse at 50% 40%,#1b2a8a,#07102f 75%)}
+#setup.show{display:grid}
+#setup [hidden]{display:none!important}
+.su-row input{min-width:0;width:0}
+.su-card{width:1300px;background:rgba(7,16,47,.85);border:3px solid var(--line);border-radius:36px;padding:50px 60px;display:flex;flex-direction:column;gap:34px;box-sizing:border-box}
+.su-head{display:flex;align-items:center;justify-content:space-between}
+.su-head h2{margin:0;font:900 72px var(--f-display);color:var(--gold);text-transform:uppercase}
+.su-logo svg{width:290px;height:60px}
+.su-step{display:grid;grid-template-columns:56px 220px 1fr;align-items:center;gap:20px}
+.su-n{width:56px;height:56px;border-radius:50%;background:var(--gold);color:#1a1200;display:grid;place-items:center;font:900 30px var(--f-display)}
+.su-lab{font:900 28px var(--f-display);color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.su-pills{display:flex;gap:14px}
+.su-pills button{flex:1;background:transparent;border:3px solid var(--line);color:var(--text);border-radius:999px;padding:18px 10px;font:900 28px var(--f-display);cursor:pointer}
+.su-pills button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1a1200}
+.su-tiles{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.su-tiles button{background:rgba(255,255,255,.04);border:3px solid var(--line);color:var(--text);border-radius:24px;padding:20px 26px;text-align:left;display:flex;flex-direction:column;gap:6px;cursor:pointer}
+.su-tiles button b{font:900 32px var(--f-display)}.su-tiles button small{font:24px var(--f-body);color:var(--muted)}
+.su-tiles button[aria-pressed=true]{border-color:var(--gold);background:rgba(255,199,44,.14)}
+.su-tiles button[aria-pressed=true] small{color:var(--text)}
+.su-ai{display:flex;flex-direction:column;gap:14px;border-left:6px solid var(--gold);padding-left:26px;margin-left:24px}
+.su-row{display:flex;gap:16px;align-items:center}
+.su-row input,#suReply{flex:1;background:var(--dark);color:var(--text);border:3px solid var(--line);border-radius:16px;padding:16px 20px;font:26px var(--f-body);box-sizing:border-box}
+#suReply{height:170px;resize:none;font-size:22px}
+.su-row .btn{flex:none;padding:16px 34px;font-size:26px}
+.su-hint{margin:0;font:22px var(--f-body);color:var(--muted)}
+.su-team.l{border-left:16px solid #e2332c!important}.su-team.r{border-left:16px solid #1d6ff2!important}
+.su-start{align-self:center;font-size:40px;padding:22px 90px;border-radius:999px}
 </style>
 
 <div id="stage">
@@ -217,7 +246,7 @@ textarea{flex:1;min-height:0;resize:none;box-sizing:border-box;padding:16px;bord
         <button class="btn" id="revealAll" type="button">Reveal all</button>
         <button class="btn" id="reset" type="button">Reset</button>
         <button class="btn" id="topics" type="button">Topics</button>
-        <button class="btn gold" id="aiMain" type="button">AI&nbsp;Qs</button>
+        <button class="btn gold" id="aiMain" type="button">Setup</button>
         <button class="btn" id="sound" type="button">Sound: On</button>
         <button class="btn" id="full" type="button">Full&nbsp;screen</button>
       </div>
@@ -271,6 +300,25 @@ textarea{flex:1;min-height:0;resize:none;box-sizing:border-box;padding:16px;bord
         <button class="btn" id="aiOnly" type="button">Play only these</button>
         <button class="btn" id="aiClose" type="button" style="background:#d9142a;border-color:#ff8d98">Close</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Landing setup: level, questions, teams, start -->
+  <div id="setup" class="show" role="dialog" aria-label="Game setup">
+    <div class="su-card">
+      <div class="su-head"><h2>Family Fortunes</h2><span class="su-logo" id="suLogo"></span></div>
+      <div class="su-step"><span class="su-n">1</span><span class="su-lab">Level</span>
+        <div class="su-pills" id="suLv"><button type="button" data-l="E1">Entry 1</button><button type="button" data-l="E2">Entry 2</button><button type="button" data-l="E3">Entry 3</button><button type="button" data-l="L1">Level 1</button></div></div>
+      <div class="su-step"><span class="su-n">2</span><span class="su-lab">Questions</span>
+        <div class="su-tiles" id="suSrc"><button type="button" data-src="ready"><b>Ready-made</b><small id="suReadyNote"></small></button><button type="button" data-src="ai"><b>New from AI</b><small>Any topic you like</small></button></div></div>
+      <div class="su-ai" id="suAi" hidden>
+        <div class="su-row"><input id="suTopic" type="text" placeholder="Topic (optional) – e.g. health, work, shopping" spellcheck="false" autocomplete="off"><button class="btn gold" id="suCopy" type="button">Copy AI prompt</button></div>
+        <p class="su-hint" id="suAiMsg">Paste the prompt into any AI (ChatGPT, Copilot, Gemini…). Then paste its answer below.</p>
+        <textarea id="suReply" spellcheck="false" placeholder="Paste the AI's answer here"></textarea>
+      </div>
+      <div class="su-step"><span class="su-n">3</span><span class="su-lab">Teams</span>
+        <div class="su-row"><input id="suNameL" class="su-team l" maxlength="20" spellcheck="false" aria-label="Left team name"><input id="suNameR" class="su-team r" maxlength="20" spellcheck="false" aria-label="Right team name"></div></div>
+      <button class="btn gold su-start" id="suStart" type="button">Start game &#9654;</button>
     </div>
   </div>
 
@@ -702,7 +750,7 @@ function copyText(t,done){
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done(true)},fallback)} else fallback();
 }
 $('#aiPrompt').addEventListener('click',openAI);
-$('#aiMain').addEventListener('click',openAI);
+
 $('#aiClose').addEventListener('click',closeAI);
 $('#aiLv').addEventListener('click',function(e){var b=e.target.closest('.lv');if(b){aiL=b.dataset.l;aiRender()}});
 $('#aiTopic').addEventListener('input',function(){$('#aiText').value=aiPrompt()});
@@ -727,7 +775,7 @@ $('#custom').addEventListener('keydown',function(e){e.stopPropagation();if(e.key
 document.addEventListener('keydown',function(e){
   if(e.target&&(e.target.isContentEditable||e.target.tagName==='INPUT')) return;
   if(e.key==='Escape'){closeMenu();closeAI();return}
-  if($('#menu').classList.contains('show')||$('#aibox').classList.contains('show')||e.ctrlKey||e.metaKey||e.altKey) return;
+  if($('#setup').classList.contains('show')||$('#menu').classList.contains('show')||$('#aibox').classList.contains('show')||e.ctrlKey||e.metaKey||e.altKey) return;
   var k=e.key.toLowerCase();
   if(k==='l'){nextLevel()} else if(k==='z'){buzz(0)} else if(k==='m'){buzz(1)} else if(k==='x'){strike()}
   else if(k==='arrowright'){go(idx+1)} else if(k==='arrowleft'){go(idx-1)}
@@ -737,5 +785,39 @@ document.addEventListener('keydown',function(e){
 try{var d=localStorage.getItem('ff_custom');$('#custom').value=d!==null&&d!==''?d:EXAMPLE}catch(e){$('#custom').value=EXAMPLE}
 renderLevels();
 renderQ();
+
+/* ---------- landing setup ---------- */
+var LVN={E1:'Entry 1',E2:'Entry 2',E3:'Entry 3',L1:'Level 1'}, su={lv:'E2',src:'ready'};
+try{var sv=JSON.parse(localStorage.getItem('ff_setup')||'null'); if(sv) su=Object.assign(su,sv)}catch(e){}
+function suSave(){try{localStorage.setItem('ff_setup',JSON.stringify(su))}catch(e){}}
+function suCount(l){return DECK0.filter(function(d){return d.lvl===l}).length}
+function suPaint(){
+  [].forEach.call($('#suLv').children,function(b){b.setAttribute('aria-pressed',b.dataset.l===su.lv)});
+  [].forEach.call($('#suSrc').children,function(b){b.setAttribute('aria-pressed',b.dataset.src===su.src)});
+  $('#suAi').hidden=su.src!=='ai';
+  var n=suCount(su.lv); $('#suReadyNote').textContent=n?n+' '+LVN[su.lv]+' surveys':'None for '+LVN[su.lv]+' – use AI';
+}
+function suMsg(t,err){var m=$('#suAiMsg');m.textContent=t;m.style.color=err?'#ff9aa5':''}
+function openSetup(){$('#suNameL').value=name(0);$('#suNameR').value=name(1);suPaint();$('#setup').classList.add('show')}
+$('#suLogo').innerHTML=$('.foot .logo').outerHTML;
+$('#suLv').addEventListener('click',function(e){var b=e.target.closest('[data-l]');if(!b)return;su.lv=b.dataset.l;if(su.src==='ready'&&!suCount(su.lv))su.src='ai';suSave();suPaint()});
+$('#suSrc').addEventListener('click',function(e){var b=e.target.closest('[data-src]');if(!b)return;if(b.dataset.src==='ready'&&!suCount(su.lv)){$('#suReadyNote').textContent='None for '+LVN[su.lv]+' – choose another level or use AI';return}su.src=b.dataset.src;suSave();suPaint()});
+$('#suCopy').addEventListener('click',function(){
+  aiL=su.lv; $('#aiTopic').value=$('#suTopic').value; aiRender();
+  copyText(aiPrompt(),function(ok){suMsg(ok?'Copied! Paste it into any AI, then paste its answer below.':'Copy is blocked here – open AI Qs and copy the prompt there.',!ok)});
+});
+['#suTopic','#suReply','#suNameL','#suNameR'].forEach(function(id){$(id).addEventListener('keydown',function(e){e.stopPropagation()})});
+$('#suStart').addEventListener('click',function(){
+  if(su.src==='ai'){
+    var t=$('#suReply').value;
+    if(!parseSurveys(t).length){suMsg('Paste the AI\'s answer in the box first (or choose Ready-made).',true);$('#suReply').focus();return}
+    $('#custom').value=t; saveDraft(); useCustom(true); $('#suReply').value='';
+  } else { pool=DECK0.slice(); setLevel(su.lv); }
+  $('#nameL').textContent=($('#suNameL').value.trim()||'TEAM LEFT').toUpperCase();
+  $('#nameR').textContent=($('#suNameR').value.trim()||'TEAM RIGHT').toUpperCase();
+  scores=[0,0]; hud(); $('#setup').classList.remove('show');
+});
+$('#aiMain').addEventListener('click',openSetup);
+openSetup();
 })();
 </script>

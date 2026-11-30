@@ -162,6 +162,33 @@ code{background:var(--stage);border:1px solid var(--line);border-radius:5px;padd
 }
 @media (max-width:460px){.teams{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---- landing setup ---- */
+.su-card{max-width:820px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.6vw,30px);display:flex;flex-direction:column;gap:18px}
+.su-card .setup-head{margin:0}
+.su-step{display:grid;grid-template-columns:auto 6.5em 1fr;align-items:center;gap:12px}
+.su-n{width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--gold-ink);display:grid;place-items:center;font-family:var(--display)}
+.su-lab{font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+.su-pills{display:flex;gap:8px;flex-wrap:wrap}
+.su-pills button{flex:1;min-width:90px;background:transparent;border:2px solid var(--line);border-radius:999px;padding:10px 12px;font-weight:700;font-size:16px}
+.su-pills button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+.su-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.su-tiles button{background:var(--stage);border:2px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;display:flex;flex-direction:column;gap:2px}
+.su-tiles button b{font-size:17px}.su-tiles button small{color:var(--muted);font-size:13px}
+.su-tiles button[aria-pressed=true]{border-color:var(--gold);background:#2a2410}
+.su-ai{display:flex;flex-direction:column;gap:10px;border-left:3px solid var(--gold);padding-left:14px;margin-left:15px}
+.su-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.su-row input,.su-row select{background:var(--stage);border:2px solid var(--line);border-radius:8px;padding:9px 10px}
+.su-row input{flex:1;min-width:180px}
+.su-team.r{border-left:8px solid var(--red)!important}.su-team.b{border-left:8px solid var(--blue)!important}
+.su-ai textarea#bank{min-height:110px}
+.su-ai .gen-status:empty{display:none}
+.su-more summary{cursor:pointer;color:var(--muted);font-weight:700}
+.su-more[open]{display:flex;flex-direction:column;gap:12px}
+.su-h3{margin:6px 0 0;font-size:16px}
+.su-card .go{margin:0;justify-content:center}
+#genOff{display:none}
+@media (max-width:760px){.su-step{grid-template-columns:auto 1fr}.su-step>div{grid-column:1/-1}.su-tiles{grid-template-columns:1fr}.su-ai{margin-left:0}.board-setup{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -182,92 +209,57 @@ code{background:var(--stage);border:1px solid var(--line);border-radius:5px;padd
 
 <!-- ============ SETUP SCREEN ============ -->
 <section id="setup" class="wrap">
-  <div class="setup-head">
-    <h1>Blockbusters<small>ABC quiz · game setup</small></h1>
-    <span class="logo"><svg viewBox="0 0 120 60"><use href="#atin"/></svg><span><b>made by Atin</b>A-tin</span></span>
-  </div>
+  <div class="su-card">
+    <div class="setup-head">
+      <h1>Blockbusters<small>ABC quiz</small></h1>
+      <span class="logo"><svg viewBox="0 0 120 60"><use href="#atin"/></svg><span><b>made by Atin</b>A-tin</span></span>
+    </div>
 
-  <div class="steps">
-    <div class="step">
-      <h2><i>1</i>Teams</h2>
-      <div class="teams">
-        <div class="field"><label for="redName">Red team (top ↕ bottom)</label><input id="redName" class="r" maxlength="20"></div>
-        <div class="field"><label for="blueName">Blue team (left ↔ right)</label><input id="blueName" class="b" maxlength="20"></div>
-      </div>
-      <div class="field"><label for="target">Match length</label>
-        <select id="target"><option value="1">One round</option><option value="2">Best of 3 (first to 2)</option><option value="3">Best of 5 (first to 3)</option></select>
+    <div class="su-step"><span class="su-n">1</span><span class="su-lab">Level</span>
+      <div class="su-pills" id="suLv"><button data-l="E1">Entry 1</button><button data-l="E2">Entry 2</button><button data-l="E3">Entry 3</button><button data-l="L1">Level 1</button></div>
+    </div>
+
+    <div class="su-step"><span class="su-n">2</span><span class="su-lab">Questions</span>
+      <div class="su-tiles" id="suSrc">
+        <button data-src="ready"><b>Ready-made</b><small id="suReadyNote">Everyday English</small></button>
+        <button data-src="ai"><b>New from AI</b><small>Any topic – or paste your own</small></button>
       </div>
     </div>
 
-    <div class="step">
-      <h2><i>2</i>Options</h2>
-      <label class="check"><input type="checkbox" id="showQ"><span><b>Show the question on screen</b><br><span class="hint">Untick for listening practice: you read it aloud, students only see the letter.</span></span></label>
-      <label class="check"><input type="checkbox" id="newLetters"><span><b>Shuffle letters each new round</b></span></label>
-      <div class="field"><label for="timer">Timer per question</label>
-        <select id="timer"><option value="0">No timer</option><option value="10">10 seconds</option><option value="15">15 seconds</option><option value="20">20 seconds</option><option value="30">30 seconds</option></select>
+    <div class="su-ai" id="suAi" hidden>
+      <div class="su-row"><input id="aiThemes" placeholder="Topic (optional) – e.g. food, shopping, health" maxlength="200" aria-label="Topic"></div>
+      <div class="chips" id="aiChips" hidden></div>
+      <div class="su-row" id="gen"><button class="btn primary" id="genGo">✨ Make with Claude</button><button class="btn small ghost" id="genStop" hidden>Stop</button><p class="gen-status" id="genStatus" aria-live="polite"></p></div>
+      <div class="su-row">
+        <button class="btn primary" id="aiCopy">Copy AI prompt</button>
+        <button class="btn" id="aiPaste">Paste AI answer</button>
+        <span class="hint">Paste the prompt into any AI (ChatGPT, Copilot, Gemini…), copy its answer, then press Paste.</span>
       </div>
-    </div>
-
-    <div class="step wide">
-      <h2><i>3</i>Questions</h2>
-      <p class="hint">One question per line: <code>letter | question | answer</code>. Add more than one line for a letter if you want spare questions (use <b>Next question</b> in the game). Example: <code>P | What P do you show at the airport? | passport</code></p>
-      <div class="gen" id="gen">
-        <h3>✨ Make questions automatically</h3>
-        <div class="gen-grid">
-          <div class="field"><label for="genLevel">Level</label>
-            <select id="genLevel"><option>Pre-Entry</option><option>Entry 1</option><option selected>Entry 2</option><option>Entry 3</option><option>Level 1</option><option>Level 2</option></select>
-          </div>
-          <div class="field"><label for="genThemes">Theme(s)</label>
-            <input id="genThemes" placeholder="e.g. food, shopping, health" maxlength="200">
-          </div>
-          <div class="field"><label for="genPer">Questions per letter</label>
-            <select id="genPer"><option value="1">1</option><option value="2" selected>2 (one spare)</option><option value="3">3</option></select>
-          </div>
-        </div>
-        <div class="chips" id="themeChips"></div>
-        <div class="row">
-          <button class="btn primary" id="genGo">Generate questions</button>
-          <button class="btn small ghost" id="genStop" hidden>Stop</button>
-          <label class="check" style="align-items:center"><input type="checkbox" id="genAdd"><span>Keep my other questions as spares (new ones are asked first)</span></label>
-        </div>
-        <p class="gen-status" id="genStatus" aria-live="polite"></p>
-      </div>
-      <p class="hint" id="genOff" hidden>Automatic questions only work when the game is opened from your Claude link. Use the AI prompt below instead.</p>
-      <div class="gen" id="ai">
-        <h3>📋 New questions from any AI – copy this prompt</h3>
-        <div class="gen-grid">
-          <div class="field"><label for="aiLevel">Level</label>
-            <select id="aiLevel"><option>Pre-Entry</option><option>Entry 1</option><option selected>Entry 2</option><option>Entry 3</option><option>Level 1</option><option>Level 2</option></select>
-          </div>
-          <div class="field"><label for="aiThemes">Theme(s) (optional)</label>
-            <input id="aiThemes" placeholder="e.g. food, shopping, health" maxlength="200">
-          </div>
-          <div class="field"><label for="aiPer">Questions per letter</label>
-            <select id="aiPer"><option value="1">1</option><option value="2" selected>2 (one spare)</option><option value="3">3</option></select>
-          </div>
-        </div>
-        <div class="chips" id="aiChips"></div>
-        <textarea id="aiPrompt" readonly spellcheck="false" aria-label="Prompt to copy" style="width:100%;min-height:90px;background:var(--stage);border:2px solid var(--line);border-radius:10px;padding:10px;font-size:13px;resize:vertical"></textarea>
-        <div class="row">
-          <button class="btn primary" id="aiCopy">Copy prompt</button>
-          <button class="btn" id="aiPaste">Paste AI answer</button>
-          <label class="check" style="align-items:center"><input type="checkbox" id="aiAdd"><span>Keep my other questions as spares</span></label>
-        </div>
-        <p class="gen-status" id="aiStatus" aria-live="polite"></p>
-        <p class="hint">1. Copy the prompt. 2. Paste it into any AI (Claude, ChatGPT, Copilot, Gemini) and confirm the level and theme when it asks. 3. Copy the AI's whole answer and press <b>Paste AI answer</b> (or paste it into the box below). Board letters with no questions are swapped automatically.</p>
-      </div>
-      <textarea id="bank" spellcheck="false" aria-label="Questions"></textarea>
+      <p class="gen-status" id="aiStatus" aria-live="polite"></p>
+      <textarea id="bank" spellcheck="false" aria-label="Questions" placeholder="Or paste the AI's answer here. One line each: letter | question | answer"></textarea>
       <div class="counts" id="counts"></div>
       <p class="warn" id="bankWarn" hidden></p>
-      <div class="row">
-        <button class="btn small" id="loadSample">Load sample: everyday English (E1–E2)</button>
-        <button class="btn small" id="loadSample2">Load sample: harder (E3)</button>
-        <button class="btn small ghost" id="clearBank">Clear questions</button>
+    </div>
+
+    <div class="su-step"><span class="su-n">3</span><span class="su-lab">Teams</span>
+      <div class="su-row">
+        <input id="redName" class="su-team r" maxlength="20" aria-label="Red team name">
+        <input id="blueName" class="su-team b" maxlength="20" aria-label="Blue team name">
+        <select id="target" aria-label="Match length"><option value="1">One round</option><option value="2">Best of 3</option><option value="3">Best of 5</option></select>
       </div>
     </div>
 
-    <div class="step wide">
-      <h2><i>4</i>Board letters</h2>
+    <details class="su-more">
+      <summary>More options</summary>
+      <label class="check"><input type="checkbox" id="showQ"><span><b>Show the question on screen</b><br><span class="hint">Untick for listening practice: you read it aloud, students only see the letter.</span></span></label>
+      <label class="check"><input type="checkbox" id="newLetters"><span><b>Shuffle letters each new round</b></span></label>
+      <div class="su-row">
+        <div class="field"><label for="timer">Timer per question</label>
+          <select id="timer"><option value="0">No timer</option><option value="10">10 seconds</option><option value="15">15 seconds</option><option value="20">20 seconds</option><option value="30">30 seconds</option></select></div>
+        <div class="field"><label for="aiPer">AI questions per letter</label>
+          <select id="aiPer"><option value="1">1</option><option value="2" selected>2 (one spare)</option><option value="3">3</option></select></div>
+      </div>
+      <h3 class="su-h3">Board letters</h3>
       <div class="board-setup">
         <svg id="previewBoard" class="preview" role="img" aria-label="Board preview"></svg>
         <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
@@ -280,12 +272,20 @@ code{background:var(--stage);border:1px solid var(--line);border-radius:5px;padd
           </div>
         </div>
       </div>
-    </div>
-  </div>
+      <div hidden>
+        <select id="genLevel"><option>Pre-Entry</option><option>Entry 1</option><option selected>Entry 2</option><option>Entry 3</option><option>Level 1</option><option>Level 2</option></select>
+        <select id="aiLevel"><option>Pre-Entry</option><option>Entry 1</option><option selected>Entry 2</option><option>Entry 3</option><option>Level 1</option><option>Level 2</option></select>
+        <input id="genThemes"><select id="genPer"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select>
+        <input type="checkbox" id="genAdd"><input type="checkbox" id="aiAdd"><div id="themeChips"></div>
+        <textarea id="aiPrompt" readonly></textarea><p id="genOff"></p>
+        <button id="loadSample"></button><button id="loadSample2"></button><button id="clearBank"></button>
+      </div>
+    </details>
 
-  <div class="go">
-    <button class="btn" id="resume" hidden>Back to game</button>
-    <button class="btn primary" id="start">Start new game ▶</button>
+    <div class="go">
+      <button class="btn" id="resume" hidden>Back to game</button>
+      <button class="btn primary" id="start">Start game ▶</button>
+    </div>
   </div>
 </section>
 
@@ -807,7 +807,34 @@ $("bank").addEventListener("paste", e => {
 });
 aiRefresh();
 
-fillSetup();
+/* ---------- landing setup glue ---------- */
+const LVN = {E1:"Entry 1", E2:"Entry 2", E3:"Entry 3", L1:"Level 1"};
+if (!S.lv) S.lv = "E2";
+if (!S.src) S.src = (S.bank === SAMPLE || S.bank === SAMPLE2) ? "ready" : "ai";
+if (S.src === "ai" && S.aiBank == null) S.aiBank = S.bank;
+const readyBank = () => (S.lv === "E1" || S.lv === "E2") ? SAMPLE : SAMPLE2;
+function suApply(){
+  S.bank = S.src === "ready" ? readyBank() : (S.aiBank || "");
+  $("bank").value = S.bank; fitLetters(); save(); refreshSetup(); suPaint();
+}
+function suPaint(){
+  document.querySelectorAll("#suLv button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === S.lv));
+  document.querySelectorAll("#suSrc button").forEach(b => b.setAttribute("aria-pressed", b.dataset.src === S.src));
+  $("suAi").hidden = S.src !== "ai";
+  $("suReadyNote").textContent = (S.lv === "E1" || S.lv === "E2") ? "Everyday English (E1–E2)" : "Harder questions (E3)";
+  $("genLevel").value = $("aiLevel").value = LVN[S.lv];
+  $("genThemes").value = $("aiThemes").value; $("genPer").value = $("aiPer").value;
+  aiRefresh();
+}
+$("suLv").addEventListener("click", e => { const b = e.target.closest("[data-l]"); if (!b) return; S.lv = b.dataset.l; if (S.src === "ready") suApply(); else { save(); suPaint(); } });
+$("suSrc").addEventListener("click", e => { const b = e.target.closest("[data-src]"); if (!b) return; S.src = b.dataset.src; suApply(); });
+$("aiThemes").addEventListener("input", () => { $("genThemes").value = $("aiThemes").value; });
+$("aiPer").addEventListener("change", () => { $("genPer").value = $("aiPer").value; });
+// keep AI/own questions separately, so trying the ready-made set doesn't lose them
+const _refresh = refreshSetup; refreshSetup = function(){ _refresh(); const e = !S.bank.trim(); $("counts").hidden = e; if (e) $("bankWarn").hidden = true; };
+const _save = save; save = function(){ if (S.src === "ai") S.aiBank = S.bank; _save(); };
+
+fillSetup(); suPaint();
 })();
 </script>
 </body>
