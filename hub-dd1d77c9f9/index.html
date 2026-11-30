@@ -161,11 +161,15 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:12p
       var kkey="kahootMade:"+kx.url;
       var kget=function(){try{return localStorage.getItem(kkey)==="1"}catch(_){return false}};
       var kset=function(v){try{if(v)localStorage.setItem(kkey,"1");else localStorage.removeItem(kkey)}catch(_){}};
+      var KLIB="https://create.kahoot.it/my-library/kahoots";
+      var klink=function(){var a=el("a",null,"Open my Kahoot library – check it's there");a.href=KLIB;a.target="_blank";a.rel="noopener";a.style.cssText="font-weight:700;align-self:flex-start";return a};
+      var kttl=function(){var t=el("div",null,"Kahoot title: "+(K.title||ktitle));t.style.cssText="font-weight:700;font-size:1.05rem;color:var(--ink)";return t};
       var kb=el("div","kbox"), kdone=el("div","prep");
       var kundo=el("label");kundo.style.cursor="pointer";
-      var kuc=el("input");kuc.type="checkbox";kuc.checked=true;kundo.append(kuc,document.createTextNode(" Kahoot made ✓"));kdone.append(kundo);kdone.append(el("div",null,"Saved on this computer. Other devices clear it at the next sync."));kdone.lastChild.style.cssText="font-weight:normal;font-size:.85rem";
+      var kuc=el("input");kuc.type="checkbox";kuc.checked=true;kundo.append(kuc,document.createTextNode(" Kahoot made ✓"));kdone.append(kundo);kdone.append(el("div",null,"Saved on this computer. Other devices clear it at the next sync."));kdone.lastChild.style.cssText="font-weight:normal;font-size:.85rem";kdone.append(kttl());kdone.append(klink());
       var kshow=function(){var m=kget();kb.style.display=m?"none":"";kdone.style.display=m?"":"none"};
       kb.append(el("b",null,"Kahoot: not yet in Kahoot."+(K.note?" ("+K.note+")":"")));
+      kb.append(kttl());kb.append(klink());
       kb.append(el("p",null,"To do it (1 minute): download the file below → Kahoot → Add question → Import → Import spreadsheet → pick the file."));
       var dl=el("a",null,"Download the Kahoot file");dl.href=kx.url;dl.target="_blank";dl.rel="noopener";kb.append(dl);
       kb.append(el("p",null,"Or open Claude in Chrome (signed in to Kahoot) and paste this message:"));
