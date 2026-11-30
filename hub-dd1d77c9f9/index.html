@@ -47,6 +47,13 @@ h2{font-size:1.05rem;margin:0 0 10px;color:var(--muted);letter-spacing:.04em;tex
 .links{display:flex;flex-wrap:wrap;gap:8px}
 .links a{font-size:.88rem;padding:5px 11px;border-radius:999px;background:var(--soft);color:var(--ink);text-decoration:none;border:1px solid transparent}
 .links a:hover{border-color:var(--accent)}
+.links details.pill{position:relative;background:none;border:0;padding:0}
+.links details.pill summary{list-style:none;cursor:pointer;font-size:.95rem;padding:8px 16px;border-radius:999px;background:var(--soft);color:var(--ink);font-weight:400;border:1px solid transparent}
+.links details.pill summary::-webkit-details-marker{display:none}
+.links details.pill summary:hover,.links details.pill[open] summary{border-color:var(--accent)}
+.links details.pill .menu{position:absolute;z-index:5;top:calc(100% + 6px);left:0;min-width:260px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;display:flex;flex-direction:column;gap:2px;box-shadow:0 6px 18px rgba(0,0,0,.15)}
+.links details.pill .menu a{background:none;border-radius:8px;padding:8px 12px}
+.links details.pill .menu a:hover{background:var(--soft)}
 .slot{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:12px 16px;display:flex;flex-direction:column;gap:2px}
 .slot .when{color:var(--muted)}
 .slot p{margin:0;font-size:.95rem}
@@ -94,6 +101,11 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:12p
       <a href="https://atinwix.github.io/esol/" target="_blank" rel="noopener noreferrer">ESOL Library</a>
       <a href="https://claude.ai/artifact/FsxDCiz3xH2yRJynJhP2qu" target="_blank" rel="noopener noreferrer">Lesson Ideas</a>
       <a href="https://atinwix.github.io/esol/games/phone-games-qr.html" target="_blank" rel="noopener noreferrer">Phone games QR</a>
+      <details class="pill"><summary>Whole-class games ▾</summary><div class="menu">
+        <a href="https://atinwix.github.io/esol/games/millionaire-quiz.html" target="_blank" rel="noopener noreferrer">Who Wants to Be a Millionaire</a>
+        <a href="https://atinwix.github.io/esol/games/family-fortunes.html" target="_blank" rel="noopener noreferrer">Family Fortunes</a>
+        <a href="https://atinwix.github.io/esol/games/blockbusters-abc-quiz.html" target="_blank" rel="noopener noreferrer">Blockbusters ABC Quiz</a>
+      </div></details>
       <a href="https://create.kahoot.it/" target="_blank" rel="noopener noreferrer">Kahoot</a>
     </div>
   </section>
@@ -272,4 +284,5 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:12p
 })();
 </script>
 
+<script>document.addEventListener("click",function(e){document.querySelectorAll("details.pill[open]").forEach(function(d){if(!d.contains(e.target))d.open=false})});</script>
 </body></html>
