@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The FIT Test – Reading Practice Exam (E1, E2, E3, L1) – Online</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:Calibri,Arial,Verdana,sans-serif;font-size:17px;color:#1d2733;background:#eef2f7;display:flex;flex-direction:column}
+header{background:#1f3a5f;color:#fff;display:flex;align-items:center;gap:14px;padding:6px 16px;flex-wrap:wrap}
+header h1{font-size:18px;margin:0;font-weight:700;flex:1;min-width:200px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{border:2px solid #9db6d6;background:transparent;color:#fff;padding:4px 12px;border-radius:8px;font:inherit;font-weight:700;cursor:pointer}
+.tab.on{background:#fff;color:#1f3a5f;border-color:#fff}
+.tab .d{font-weight:400;font-size:13px;display:block}
+#timer{font-variant-numeric:tabular-nums;font-weight:700;background:#14284a;padding:5px 10px;border-radius:8px}
+#start{flex:1;display:flex;align-items:center;justify-content:center;padding:20px}
+.card{background:#fff;border-radius:14px;box-shadow:0 2px 12px #0002;padding:24px 32px;max-width:680px;width:100%}
+.card h2{margin-top:0;color:#1f3a5f}
+.card label{display:block;font-weight:700;margin:14px 0 4px}
+.card input[type=text]{font:inherit;padding:8px 10px;width:100%;border:2px solid #b8c4d4;border-radius:8px}
+.lv{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.lv button{font:inherit;font-weight:800;font-size:20px;padding:12px 0;border:2px solid #9db6d6;border-radius:10px;background:#f4f7fb;color:#1f3a5f;cursor:pointer}
+.lv button.on{background:#1f3a5f;color:#fff;border-color:#1f3a5f}
+.lv button small{display:block;font-size:12px;font-weight:400}
+.big{background:#1f7a46;color:#fff;border:0;border-radius:10px;font:inherit;font-weight:700;font-size:19px;padding:12px 28px;cursor:pointer;margin-top:18px}
+.big:disabled{opacity:.4;cursor:default}
+#exam{flex:1;display:none;min-height:0}
+#exam.on{display:block}
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;padding:12px 14px;height:100%;min-height:0}
+.pane{background:#fff;border-radius:12px;box-shadow:0 1px 8px #0002;overflow:auto;padding:16px 22px;min-height:0}
+.pane h3{margin:0 0 4px;color:#1f3a5f}
+.instr{font-weight:700;color:#444;margin:0 0 10px}
+.q{border-bottom:1px solid #e1e7ef;padding:10px 0 12px}
+.q:last-child{border:0}
+.qn{font-weight:700;color:#1f3a5f}
+.opts{display:grid;gap:6px;margin-top:6px}
+.opts.row{grid-auto-flow:column;grid-auto-columns:1fr}
+.opt{display:flex;gap:10px;align-items:center;text-align:left;font:inherit;background:#f4f7fb;border:2px solid #c3cfdf;border-radius:9px;padding:7px 12px;cursor:pointer;width:100%}
+.opt b{background:#1f3a5f;color:#fff;border-radius:6px;min-width:26px;text-align:center;padding:1px 0}
+.opt:hover{border-color:#1f3a5f}
+.opt.sel{background:#dcebff;border-color:#1f6fd1}
+input.t,select{font:inherit;padding:6px 8px;border:2px solid #b8c4d4;border-radius:8px}
+input.t{width:100%;max-width:420px;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{font:inherit;font-weight:700;background:#fff3cf;border:2px solid #d9b640;border-radius:20px;padding:5px 16px;cursor:pointer}
+.chip.used{opacity:.3}
+.slots{display:grid;gap:6px;max-width:320px}
+.slot{border:2px dashed #8aa0bd;border-radius:8px;min-height:38px;padding:6px 10px;cursor:pointer;background:#fafcff}
+.slot.full{border-style:solid;background:#e9f2ff;font-weight:700}
+.ev{margin:4px 0 4px 6px}
+.ord{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.ord label{display:flex;flex-direction:column;align-items:center;font-size:14px;font-weight:700;color:#445}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.nav button{font:inherit;font-weight:700;border-radius:9px;border:2px solid #1f3a5f;background:#fff;color:#1f3a5f;padding:8px 18px;cursor:pointer}
+.nav .fin{background:#1f7a46;border-color:#1f7a46;color:#fff}
+.paper{border:2px solid #1f3a5f;padding:12px 18px;border-radius:4px;line-height:1.35}
+.paper h4{margin:0 0 6px;font-size:20px;text-align:center}
+.paper h5{margin:10px 0 2px;font-size:17px}
+.paper p{margin:3px 0 6px}
+.paper .li{margin:2px 0 2px 18px}
+.paper .src{font-size:12px;color:#667;font-style:italic;margin-top:8px}
+#result{display:none;flex:1;overflow:auto;padding:16px;align-items:flex-start;justify-content:center}
+.score{font-size:44px;font-weight:800;color:#1f3a5f}
+.rt{width:100%;border-collapse:collapse;margin-top:10px;font-size:16px}
+.rt td,.rt th{border:1px solid #c3cfdf;padding:5px 9px;text-align:left;vertical-align:top}
+.rt tr.ok td:first-child{background:#d7f2de}
+.rt tr.bad td:first-child{background:#fde0e0}
+.res{margin-top:6px;font-size:15px;font-weight:700}.res.g{color:#1f7a46}.res.r{color:#b02a2a}
+#warn{color:#b02a2a;font-weight:700;margin-top:8px}
+@media(max-width:850px){
+ body{height:auto;display:block}html{height:auto}header{position:sticky;top:0;z-index:9}
+ .split{grid-template-columns:1fr;height:auto;padding-top:0}
+ .pane{overflow:visible}
+ #textPane{position:sticky;top:var(--hh,60px);z-index:5;max-height:44vh;overflow:auto;box-shadow:0 4px 10px #0003}
+ .card{padding:18px}.lv{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<header>
+ <h1 id="htitle">The FIT Test – Reading Practice Exam</h1>
+ <div class="tabs" id="tabs" style="display:none"></div>
+ <div id="timer" style="display:none">00:00</div>
+</header>
+
+<div id="start"><div class="card">
+ <h2>The FIT Test – Reading Practice Exam</h2>
+ <p>Read a text about a health test you do at home. Then answer the questions. Tap an answer to choose it. You can change your answers before you finish.</p>
+ <label>Your level</label>
+ <div class="lv" id="lv"></div>
+ <p id="lvinfo" style="margin:8px 0 0;color:#445"></p>
+ <label for="nm">Your name</label>
+ <input type="text" id="nm" autocomplete="off">
+ <button class="big" id="go" disabled>Start</button>
+</div></div>
+
+<div id="limit" style="display:none;position:fixed;top:70px;left:50%;transform:translateX(-50%);z-index:20;background:#b02a2a;color:#fff;padding:12px 22px;border-radius:10px;font-weight:700;box-shadow:0 4px 14px #0006;text-align:center"></div>
+<div id="exam"><div class="split">
+ <div class="pane" id="textPane"></div>
+ <div class="pane" id="qPane"></div>
+</div></div>
+
+<div id="result"><div class="card" style="max-width:900px">
+ <h2 id="rname"></h2>
+ <div class="score" id="rscore"></div>
+ <p id="rmsg"></p>
+ <div style="background:#eef5ff;border:2px solid #9db6d6;border-radius:12px;padding:14px 18px;margin:14px 0">
+  <h3 style="margin:0 0 8px;color:#1f3a5f">Send your result to your teacher</h3>
+  <label for="tf">What is your teacher’s first name?</label>
+  <input type="text" id="tf" autocomplete="off" autocapitalize="off" spellcheck="false" style="max-width:360px">
+  <label for="ts">What is your teacher’s surname?</label>
+  <input type="text" id="ts" autocomplete="off" autocapitalize="off" spellcheck="false" style="max-width:360px">
+  <p style="margin:12px 0 4px">Email address: <b id="addr" style="font-size:18px;color:#1f3a5f"><span style="opacity:.55">firstname.surname</span>@ncclondon.ac.uk</b></p>
+  <a class="big" id="sendmail" href="#" style="display:inline-block;text-decoration:none;font-size:17px;padding:10px 22px;margin-top:6px">Email my result</a>
+  <button class="big" id="copyres" style="background:#1f3a5f;font-size:17px;padding:10px 22px;margin-left:8px">Copy my result</button>
+  <div id="mailnote" class="res"></div>
+ </div>
+ <table class="rt" id="rt"></table>
+ <button class="big" id="again">Try again</button>
+</div></div>
+
+<div class="atin-logo" aria-label="Made by Atin">
+<svg viewBox="104 28 172 134" width="64" height="50" role="img" aria-hidden="true">
+<text x="139" y="112" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="72" fill="currentColor">A</text>
+<rect x="177" y="83" width="24" height="6" rx="1" fill="currentColor"/>
+<path d="M216 66 L216 106 A25 7 0 0 0 266 106 L266 66" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="241" cy="66" rx="25" ry="7" fill="none" stroke="currentColor" stroke-width="3"/>
+<line x1="216" y1="80" x2="266" y2="80" stroke="currentColor" stroke-width="1.5"/>
+<line x1="216" y1="94" x2="266" y2="94" stroke="currentColor" stroke-width="1.5"/>
+<ellipse cx="241" cy="47" rx="23" ry="5" fill="none" stroke="currentColor" stroke-width="3"/>
+<line x1="114" y1="128" x2="266" y2="128" stroke="currentColor" stroke-width="1"/>
+<text x="190" y="152" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" letter-spacing="2" fill="currentColor">made by Atin</text>
+</svg>
+</div>
+<style>
+.atin-logo{position:fixed;left:calc(6px + env(safe-area-inset-left,0px));bottom:calc(6px + env(safe-area-inset-bottom,0px));z-index:2147483000;pointer-events:none;color:#1F3A5F;background:rgba(255,255,255,.92);border:1px solid #C9D3DF;border-radius:8px;padding:3px 5px;line-height:0}
+.atin-logo svg{display:block}
+@media print{.atin-logo{position:fixed;left:auto;right:6mm;bottom:5mm;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<script>
+var DATA={"e1": {"level": "Entry 1", "code": "E1", "minutes": 20, "text": {"title": "The FIT test", "blocks": [["p", "Your doctor wants you to do a FIT test. The test looks for blood in your poo. The blood is very small. You cannot see it."], ["p", "You get a kit. In the kit there is a small plastic tube with a stick in it."], ["h", "1. Write on the label"], ["p", "Use a black or blue pen. Write your first name, your surname and your date of birth. Write today’s date too."], ["h", "2. Catch your poo"], ["p", "Do not let your poo touch the water in the toilet. You can hold toilet paper in your hand. Or you can put a plastic bag on your hand."], ["h", "3. Take a little poo"], ["p", "Open the tube and take out the stick. Put a very small amount of poo on the end of the stick."], ["h", "4. Close the tube"], ["p", "Put the stick back in the tube. Close the tube. It goes ‘click’. Put the tube in the plastic bag with your form. Wash your hands."], ["h", "5. Take the tube to your GP surgery"], ["p", "Do this in 7 days or less."], ["h", "6. Results"], ["p", "You get your results in 10 days. No news after 2 weeks? Call 020 8519 3999."]], "source": "Adapted from an NHS patient leaflet."}, "tasks": [{"name": "Task 1", "instr": "Read the sentences. Are they true or false? Tick (✓) True or False.", "qs": [{"k": "tf", "p": "The blood is easy to see.", "a": "F"}, {"k": "tf", "p": "You can write on the label with a pencil.", "a": "F"}, {"k": "tf", "p": "Keep the poo out of the water.", "a": "T"}, {"k": "tf", "p": "You need a lot of poo on the stick.", "a": "F"}, {"k": "tf", "p": "You wash your hands at the end.", "a": "T"}, {"k": "tf", "p": "You can keep the tube at home for 2 weeks.", "a": "F"}]}, {"name": "Task 2", "instr": "Choose the correct answer. Circle A or B.", "qs": [{"k": "mc", "p": "What is the test for?", "o": ["To check your weight.", "To find blood in your poo."], "a": 1}, {"k": "mc", "p": "What colour pen can you use?", "o": ["blue", "red"], "a": 0}, {"k": "mc", "p": "When do the results come?", "o": ["in 2 days", "in 10 days"], "a": 1}, {"k": "mc", "p": "This text is …", "o": ["a story.", "instructions."], "a": 1}]}, {"name": "Task 3", "instr": "Write the answers.", "qs": [{"k": "alpha", "p": "Put these words in ABC order.", "words": ["tube", "hand", "pen", "stick"], "a": ["hand", "pen", "stick", "tube"]}, {"k": "two", "p": "Write 2 things you write on the label.", "a": ["name / first name / surname", "date of birth", "today’s date"], "need": 2, "pats": ["name|surname", "birth|dob", "today|date"]}]}]}, "e2": {"level": "Entry 2", "code": "E2", "minutes": 25, "text": {"title": "Patient instructions for collecting your sample", "blocks": [["h", "Before you begin"], ["p", "You have been asked to complete this test as soon as possible."], ["p", "Use a black or blue pen to write YOUR NAME, YOUR DATE OF BIRTH and NHS HOSPITAL NUMBER on the label."], ["p", "FIT (Faecal Immunochemical Test) is an investigation that looks for the presence of blood in the stools (poo) when it is too small an amount to be visible."], ["p", "Your clinician has ordered this test for you as part of the investigation of your symptoms to rule out cancer."], ["p", "The FIT kit includes a small plastic container. You should complete the test and return this to your GP practice or drop off location below as soon as possible. Please follow the step-by-step instructions below to collect your stool (poo)."], ["h", "1. Label your sample"], ["p", "Write your FIRST NAME and SURNAME (N), DATE OF BIRTH not age (A) and NHS HOSPITAL NUMBER along with the DATE (D) you collected your stool (poo) where indicated using a black or blue pen. If the label already has your details on it please check they are correct."], ["h", "2. Ideas about how to catch the stool (poo) sample"], ["p", "It is important that your stool (poo) sample does not touch the toilet water. There are different ways to collect your poo, try:"], ["li", "A. Hold folded lengths of toilet paper in your hand."], ["li", "B. Put a small, disposable plastic bag/glove over your hand."], ["li", "C. Poo into a clean, disposable container lined with a sheet of toilet paper so that you can easily slip the stool (poo) into the toilet after."], ["p", "You may find a way that is easier for you, but make sure you catch your stool (poo) sample before it touches the water."], ["h", "3. Take a sample of your stool (poo) with the extraction device"], ["p", "Unscrew the top of the sample tube anti-clockwise, remove the stick and scrape the end of the stick along the stool (poo). Only a very small amount of the stool (poo) is needed on the stick."], ["p", "NB: PLEASE WRITE THE DATE THE SAMPLE WAS TAKEN ON THE SAMPLE TUBE"], ["h", "4. Close and seal the container"], ["p", "Replace the sample stick back into the tube. Make sure that the tube clicks closed and place it in the plastic bag with your request form. Don’t forget to wash your hands!"], ["h", "5. Hand in your sample"], ["p", "Take your sample to your GP practice or drop off location below. Please submit the sample within 7 days."], ["h", "6. Results"], ["p", "The hospital will process the sample and communicate the results to the appropriate clinician or your GP and yourself within 10 days. Make a note on your calendar, if you have not heard from us in two weeks, please contact Fit.NEL@nhs.net or call 020 8519 3999."], ["p", "If blood is found in your poo this does not necessarily mean you have cancer, but you will need to be seen for further investigations."], ["p", "For further information about bowel cancer please contact: Bowel Cancer UK (bowelcanceruk.org.uk) · Macmillan Cancer Support 0808 808 0000 · Cancer Research UK 0808 800 4040"], ["h", "What to do with your sample"], ["p", "Please drop your sample at your GP surgery or at one of the following locations:"], ["li", "St Bartholomew's Hospital: Clinic 1, King George 5th Wing (KGV)"], ["li", "Mile End Hospital: Outpatient Phlebotomy"], ["li", "Newham Hospital: Ground Floor, Zone 6, Health Central"], ["li", "Royal London Hospital: Outpatient blood test service (Second floor, North Tower)"], ["li", "Wanstead Hospital: Heronwood and Galleon Unit"], ["li", "Whipps Cross Hospital: Area 1 outpatients"], ["li", "Newham: Shrewsbury Health Centre (E7 8QP), Appleby Health Centre (E16 1LQ), Vicarage Lane Health Centre (E15 4ES), The Centre Manor Park (E12 6AQ)"], ["li", "Waltham Forest: St James Health Centre (E17 7NH), Silverthorn Medical Centre (E4 6UN), Langthorne Health Centre (E11 4HX), Forest Medical Centre (IG10 4PE)"]], "source": "Text: NHS patient leaflet, September 2023."}, "tasks": [{"name": "Task 1", "instr": "Choose the correct answer. Circle A, B, C or D.", "qs": [{"k": "mc", "p": "What is the text mainly about?", "o": ["How to book a hospital appointment.", "How to do a test at home and send it back.", "How to stop stomach pain.", "How to find a new GP."], "a": 1}, {"k": "mc", "p": "What can you use to write on the label?", "o": ["a pencil", "a red pen", "a black pen", "a green pen"], "a": 2}, {"k": "mc", "p": "How long do you have to take your sample back?", "o": ["2 days", "10 days", "14 days", "7 days"], "a": 3}, {"k": "mc", "p": "“Only a very small amount of the stool (poo) is needed.” What does “a very small amount” mean?", "o": ["a lot", "a little", "nothing", "all of it"], "a": 1}, {"k": "mc", "p": "“You should complete the test and return this to your GP practice.” What is “this”?", "o": ["the small plastic container", "the pen", "the toilet paper", "the request form"], "a": 0}, {"k": "mc", "p": "What kind of text is this?", "o": ["a story", "an advert", "instructions", "a letter"], "a": 2}]}, {"name": "Task 2", "instr": "Read the sentences. Are they true or false? Tick (✓) True or False.", "qs": [{"k": "tf", "p": "The poo should stay dry until you take the sample.", "a": "T"}, {"k": "tf", "p": "Everyone has to wear a glove to catch the poo.", "a": "F"}, {"k": "tf", "p": "Only your doctor gets the results.", "a": "F"}]}, {"name": "Task 3", "instr": "Answer the questions.", "qs": [{"k": "order", "p": "Put these steps in the right order. Write the letters.", "o": ["Put the tube in the plastic bag.", "Take the sample to your GP.", "Write your details on the label.", "Take a little poo on the stick."], "a": "CDAB"}, {"k": "gap", "p": "The hospital should send your results in ____ days or less.", "a": ["10", "ten"]}, {"k": "gap", "p": "If you hear nothing after ____ weeks, send an email or phone.", "a": ["2", "two"]}, {"k": "mc", "p": "Which of these is a place where you can drop off your sample?", "o": ["Homerton Hospital", "Hackney Town Hall", "Mile End Hospital", "Bethnal Green Library"], "a": 2}, {"k": "mc", "p": "“Don’t forget to wash your hands!” What does this mean?", "o": ["Wash your hands later.", "Remember to wash your hands.", "You don’t need to wash your hands.", "Wash your hands before you start."], "a": 1}, {"k": "alpha", "p": "Put these words in alphabetical order.", "words": ["water", "label", "sample", "hands"], "a": ["hands", "label", "sample", "water"]}, {"k": "two", "p": "Write 2 things you must write on the label.", "a": ["your name (first name and surname)", "date of birth", "NHS hospital number", "the date you took the sample"], "need": 2, "pats": ["name|surname", "birth|dob", "nhs|number|hospital", "date (you|of|the) (took|collect|sample)|sample date|today"]}]}]}, "e3": {"level": "Entry 3", "code": "E3", "minutes": 30, "text": {"title": "Patient instructions for collecting your sample", "blocks": [["h", "Before you begin"], ["p", "You have been asked to complete this test as soon as possible."], ["p", "Use a black or blue pen to write YOUR NAME, YOUR DATE OF BIRTH and NHS HOSPITAL NUMBER on the label."], ["p", "FIT (Faecal Immunochemical Test) is an investigation that looks for the presence of blood in the stools (poo) when it is too small an amount to be visible."], ["p", "Your clinician has ordered this test for you as part of the investigation of your symptoms to rule out cancer."], ["p", "The FIT kit includes a small plastic container. You should complete the test and return this to your GP practice or drop off location below as soon as possible. Please follow the step-by-step instructions below to collect your stool (poo)."], ["h", "1. Label your sample"], ["p", "Write your FIRST NAME and SURNAME (N), DATE OF BIRTH not age (A) and NHS HOSPITAL NUMBER along with the DATE (D) you collected your stool (poo) where indicated using a black or blue pen. If the label already has your details on it please check they are correct."], ["h", "2. Ideas about how to catch the stool (poo) sample"], ["p", "It is important that your stool (poo) sample does not touch the toilet water. There are different ways to collect your poo, try:"], ["li", "A. Hold folded lengths of toilet paper in your hand."], ["li", "B. Put a small, disposable plastic bag/glove over your hand."], ["li", "C. Poo into a clean, disposable container lined with a sheet of toilet paper so that you can easily slip the stool (poo) into the toilet after."], ["p", "You may find a way that is easier for you, but make sure you catch your stool (poo) sample before it touches the water."], ["h", "3. Take a sample of your stool (poo) with the extraction device"], ["p", "Unscrew the top of the sample tube anti-clockwise, remove the stick and scrape the end of the stick along the stool (poo). Only a very small amount of the stool (poo) is needed on the stick."], ["p", "NB: PLEASE WRITE THE DATE THE SAMPLE WAS TAKEN ON THE SAMPLE TUBE"], ["h", "4. Close and seal the container"], ["p", "Replace the sample stick back into the tube. Make sure that the tube clicks closed and place it in the plastic bag with your request form. Don’t forget to wash your hands!"], ["h", "5. Hand in your sample"], ["p", "Take your sample to your GP practice or drop off location below. Please submit the sample within 7 days."], ["h", "6. Results"], ["p", "The hospital will process the sample and communicate the results to the appropriate clinician or your GP and yourself within 10 days. Make a note on your calendar, if you have not heard from us in two weeks, please contact Fit.NEL@nhs.net or call 020 8519 3999."], ["p", "If blood is found in your poo this does not necessarily mean you have cancer, but you will need to be seen for further investigations."], ["p", "For further information about bowel cancer please contact: Bowel Cancer UK (bowelcanceruk.org.uk) · Macmillan Cancer Support 0808 808 0000 · Cancer Research UK 0808 800 4040"], ["h", "What to do with your sample"], ["p", "Please drop your sample at your GP surgery or at one of the following locations:"], ["li", "St Bartholomew's Hospital: Clinic 1, King George 5th Wing (KGV)"], ["li", "Mile End Hospital: Outpatient Phlebotomy"], ["li", "Newham Hospital: Ground Floor, Zone 6, Health Central"], ["li", "Royal London Hospital: Outpatient blood test service (Second floor, North Tower)"], ["li", "Wanstead Hospital: Heronwood and Galleon Unit"], ["li", "Whipps Cross Hospital: Area 1 outpatients"], ["li", "Newham: Shrewsbury Health Centre (E7 8QP), Appleby Health Centre (E16 1LQ), Vicarage Lane Health Centre (E15 4ES), The Centre Manor Park (E12 6AQ)"], ["li", "Waltham Forest: St James Health Centre (E17 7NH), Silverthorn Medical Centre (E4 6UN), Langthorne Health Centre (E11 4HX), Forest Medical Centre (IG10 4PE)"]], "source": "Text: NHS patient leaflet, September 2023."}, "tasks": [{"name": "Task 1", "instr": "Choose the correct answer. Circle A, B, C or D.", "qs": [{"k": "mc", "p": "What does the FIT test check for?", "o": ["how much food you eat", "blood in your poo that you cannot see", "germs in the toilet water", "the size of your stomach"], "a": 1}, {"k": "mc", "p": "Why has your clinician asked you to do this test?", "o": ["because you already have cancer", "to help you get a new GP", "to check that your symptoms are not caused by cancer", "because everyone over 60 must do it"], "a": 2}, {"k": "mc", "p": "“… too small an amount to be visible.” What does “visible” mean?", "o": ["able to be seen", "able to be touched", "dangerous", "clean"], "a": 0}, {"k": "mc", "p": "“You should complete the test and return this to your GP practice.” What is “this”?", "o": ["the label", "the small plastic container", "the pen", "the clinician"], "a": 1}, {"k": "mc", "p": "Which of these must you write on the label?", "o": ["your age", "your address", "your phone number", "your date of birth"], "a": 3}, {"k": "mc", "p": "“Unscrew the top of the sample tube anti-clockwise.” This means you turn the top …", "o": ["very quickly.", "two times.", "the opposite way to a clock’s hands.", "the same way as a clock’s hands."], "a": 2}]}, {"name": "Task 2", "instr": "Read the sentences. Are they true or false? Tick (✓) True or False.", "qs": [{"k": "tf", "p": "If your details are already on the label, you should check them.", "a": "T"}, {"k": "tf", "p": "You can use any colour of pen.", "a": "F"}, {"k": "tf", "p": "There is only one way to catch the sample.", "a": "F"}, {"k": "tf", "p": "You should get your results in less than two weeks.", "a": "T"}]}, {"name": "Task 3", "instr": "Answer the questions.", "qs": [{"k": "order", "p": "Put these steps in the right order. Write the letters.", "o": ["Put the stick back in the tube.", "Take the sample to a drop-off point.", "Write your details on the label.", "Scrape the stick along the poo.", "Catch the poo so it stays out of the water."], "a": "CEDAB"}, {"k": "mc", "p": "What is the part “What to do with your sample” for?", "o": ["to list the places where you can take your sample", "to give the names of doctors", "to show opening times", "to explain the test results"], "a": 0}, {"k": "mc", "p": "Which of these places is in Newham?", "o": ["St James Health Centre", "Silverthorn Medical Centre", "Appleby Health Centre", "Langthorne Health Centre"], "a": 2}, {"k": "mc", "p": "You have heard nothing about your results for two weeks. What should you do?", "o": ["wait one more week", "send an email or make a phone call", "go to A&E", "do the test again"], "a": 1}, {"k": "mc", "p": "What does the text say about finding blood in your poo?", "o": ["It means you have cancer.", "You will need more tests.", "You must go to hospital the same day.", "You must do the test again."], "a": 1}, {"k": "alpha", "p": "Put these words in alphabetical order.", "words": ["stick", "label", "hands", "pen", "sample"], "a": ["hands", "label", "pen", "sample", "stick"]}, {"k": "two", "p": "Write 2 things you must do after you close the tube.", "a": ["put it in the plastic bag (with your request form)", "wash your hands"], "need": 2, "pats": ["bag|form", "wash"]}]}]}, "l1": {"level": "Level 1", "code": "L1", "minutes": 35, "text": {"title": "Patient instructions for collecting your sample", "blocks": [["h", "Before you begin"], ["p", "You have been asked to complete this test as soon as possible."], ["p", "Use a black or blue pen to write YOUR NAME, YOUR DATE OF BIRTH and NHS HOSPITAL NUMBER on the label."], ["p", "FIT (Faecal Immunochemical Test) is an investigation that looks for the presence of blood in the stools (poo) when it is too small an amount to be visible."], ["p", "Your clinician has ordered this test for you as part of the investigation of your symptoms to rule out cancer."], ["p", "The FIT kit includes a small plastic container. You should complete the test and return this to your GP practice or drop off location below as soon as possible. Please follow the step-by-step instructions below to collect your stool (poo)."], ["h", "1. Label your sample"], ["p", "Write your FIRST NAME and SURNAME (N), DATE OF BIRTH not age (A) and NHS HOSPITAL NUMBER along with the DATE (D) you collected your stool (poo) where indicated using a black or blue pen. If the label already has your details on it please check they are correct."], ["h", "2. Ideas about how to catch the stool (poo) sample"], ["p", "It is important that your stool (poo) sample does not touch the toilet water. There are different ways to collect your poo, try:"], ["li", "A. Hold folded lengths of toilet paper in your hand."], ["li", "B. Put a small, disposable plastic bag/glove over your hand."], ["li", "C. Poo into a clean, disposable container lined with a sheet of toilet paper so that you can easily slip the stool (poo) into the toilet after."], ["p", "You may find a way that is easier for you, but make sure you catch your stool (poo) sample before it touches the water."], ["h", "3. Take a sample of your stool (poo) with the extraction device"], ["p", "Unscrew the top of the sample tube anti-clockwise, remove the stick and scrape the end of the stick along the stool (poo). Only a very small amount of the stool (poo) is needed on the stick."], ["p", "NB: PLEASE WRITE THE DATE THE SAMPLE WAS TAKEN ON THE SAMPLE TUBE"], ["h", "4. Close and seal the container"], ["p", "Replace the sample stick back into the tube. Make sure that the tube clicks closed and place it in the plastic bag with your request form. Don’t forget to wash your hands!"], ["h", "5. Hand in your sample"], ["p", "Take your sample to your GP practice or drop off location below. Please submit the sample within 7 days."], ["h", "6. Results"], ["p", "The hospital will process the sample and communicate the results to the appropriate clinician or your GP and yourself within 10 days. Make a note on your calendar, if you have not heard from us in two weeks, please contact Fit.NEL@nhs.net or call 020 8519 3999."], ["p", "If blood is found in your poo this does not necessarily mean you have cancer, but you will need to be seen for further investigations."], ["p", "For further information about bowel cancer please contact: Bowel Cancer UK (bowelcanceruk.org.uk) · Macmillan Cancer Support 0808 808 0000 · Cancer Research UK 0808 800 4040"], ["h", "What to do with your sample"], ["p", "Please drop your sample at your GP surgery or at one of the following locations:"], ["li", "St Bartholomew's Hospital: Clinic 1, King George 5th Wing (KGV)"], ["li", "Mile End Hospital: Outpatient Phlebotomy"], ["li", "Newham Hospital: Ground Floor, Zone 6, Health Central"], ["li", "Royal London Hospital: Outpatient blood test service (Second floor, North Tower)"], ["li", "Wanstead Hospital: Heronwood and Galleon Unit"], ["li", "Whipps Cross Hospital: Area 1 outpatients"], ["li", "Newham: Shrewsbury Health Centre (E7 8QP), Appleby Health Centre (E16 1LQ), Vicarage Lane Health Centre (E15 4ES), The Centre Manor Park (E12 6AQ)"], ["li", "Waltham Forest: St James Health Centre (E17 7NH), Silverthorn Medical Centre (E4 6UN), Langthorne Health Centre (E11 4HX), Forest Medical Centre (IG10 4PE)"]], "source": "Text: NHS patient leaflet, September 2023."}, "tasks": [{"name": "Task 1", "instr": "Choose the correct answer. Circle A, B, C or D.", "qs": [{"k": "mc", "p": "What is the main purpose of the leaflet?", "o": ["to tell patients that they have cancer", "to explain how to collect and return a home test sample", "to advertise hospital services", "to explain the causes of bowel cancer"], "a": 1}, {"k": "mc", "p": "Who is the leaflet written for?", "o": ["hospital staff", "GPs", "patients whose clinician has asked them to take the test", "anyone who wants a free health check"], "a": 2}, {"k": "mc", "p": "Why does the label ask for your date of birth, not your age?", "o": ["Your age is private information.", "A date of birth identifies you more exactly than an age.", "The hospital cannot use numbers.", "Your age may be wrong on the form."], "a": 1}, {"k": "mc", "p": "“… to rule out cancer.” What does “rule out” mean here?", "o": ["show that something is not the cause", "make a new rule", "draw a line", "cancel an appointment"], "a": 0}, {"k": "mc", "p": "“… this does not necessarily mean you have cancer.” Which phrase is closest in meaning?", "o": ["never means", "usually means", "does not always mean", "will soon mean"], "a": 2}]}, {"name": "Task 2", "instr": "Read the sentences. Tick (✓) True, False or Not given.", "ng": true, "qs": [{"k": "tf", "p": "The test can find blood that people cannot see with their eyes.", "a": "T"}, {"k": "tf", "p": "The test is free of charge.", "a": "NG"}, {"k": "tf", "p": "Patients must post the sample to the hospital.", "a": "F"}, {"k": "tf", "p": "The results go to the patient as well as to the doctor.", "a": "T"}, {"k": "tf", "p": "The drop-off points are open at weekends.", "a": "NG"}]}, {"name": "Task 3", "instr": "Complete the sentences. Use no more than three words from the text.", "qs": [{"k": "gap", "p": "To keep the sample out of the water, you can line a clean container with ____.", "a": ["toilet paper", "a sheet of toilet paper"], "pats": ["toilet paper"]}, {"k": "gap", "p": "To open the tube, you turn the top ____.", "a": ["anti-clockwise"], "pats": ["anti[- ]?clockwise"]}, {"k": "gap", "p": "You must hand in the sample within ____.", "a": ["7 days", "seven days"], "pats": ["(7|seven) days"]}]}, {"name": "Task 4", "instr": "Answer the questions.", "qs": [{"k": "two", "p": "Give two ways to catch the stool sample.", "a": ["hold folded toilet paper in your hand", "put a plastic bag or glove over your hand", "use a clean disposable container lined with toilet paper"], "need": 2, "pats": ["hold|fold|hand.*paper|paper.*hand", "bag|glove", "container|box|lined"]}, {"k": "short", "p": "What should you do if you have not heard about your results after two weeks?", "a": ["email Fit.NEL@nhs.net or phone 020 8519 3999 (either)"], "pats": ["email|e-mail|call|phone|contact|ring"]}, {"k": "mc", "p": "Why does the leaflet tell you to make a note on your calendar?", "o": ["so you know when to contact the service if you hear nothing", "to book your next GP appointment", "to remember to do the test again", "to write down your results"], "a": 0}, {"k": "mc", "p": "Where can you drop off your sample at the Royal London Hospital?", "o": ["Clinic 1, King George 5th Wing", "Area 1 outpatients", "Ground Floor, Zone 6", "the outpatient blood test service on the second floor"], "a": 3}, {"k": "mc", "p": "Why does the leaflet give the names of Bowel Cancer UK, Macmillan and Cancer Research UK?", "o": ["They are drop-off points for samples.", "They are places to get more information about bowel cancer.", "They test the samples.", "They send you your results."], "a": 1}]}]}};
+var LV=null,P=null,QS=[],ans={},snap=null,cur=0,startT=0,tick=null,LIMIT=0;
+var L="ABCDE";
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function norm(s){return (s||"").toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9@. -]/g," ").replace(/\s+/g," ").trim()}
+
+/* level choice */
+(function(){
+ var h="";["e1","e2","e3","l1"].forEach(function(k){h+='<button data-k="'+k+'">'+DATA[k].code+'<small>'+DATA[k].level+'</small></button>'});
+ $("lv").innerHTML=h;
+ $("lv").onclick=function(e){var b=e.target.closest("button");if(!b)return;pick(b.dataset.k)};
+ var m=location.search.match(/level=(e1|e2|e3|l1)/i);if(m)pick(m[1].toLowerCase());
+})();
+function pick(k){LV=k;P=DATA[k];
+ Array.prototype.forEach.call(document.querySelectorAll("#lv button"),function(b){b.classList.toggle("on",b.dataset.k==k)});
+ QS=[];P.tasks.forEach(function(t,ti){t.qs.forEach(function(q){q.n=QS.length+1;q.t=ti;QS.push(q)})});
+ $("lvinfo").innerHTML="<b>"+P.tasks.length+" tasks, "+QS.length+" questions.</b> Time: "+P.minutes+" minutes.";
+ $("go").disabled=false}
+
+$("go").onclick=function(){
+ if(!P)return;
+ $("start").style.display="none";$("exam").classList.add("on");$("tabs").style.display="flex";$("timer").style.display="block";
+ $("htitle").textContent=P.level+" Reading – The FIT Test";
+ LIMIT=P.minutes*60;
+ $("textPane").innerHTML=textHTML(P.text);
+ startT=Date.now();tick=setInterval(time,1000);buildTabs();show(0)};
+
+function textHTML(t){var h='<div class="paper"><h4>'+esc(t.title)+'</h4>';
+ t.blocks.forEach(function(b){if(b[0]=="h")h+='<h5>'+esc(b[1])+'</h5>';else if(b[0]=="li")h+='<div class="li">'+esc(b[1])+'</div>';else h+='<p>'+esc(b[1])+'</p>'});
+ return h+'<div class="src">'+esc(t.source)+'</div></div>'}
+
+function time(){var s=Math.floor((Date.now()-startT)/1000),m=Math.floor(s/60);
+ $("timer").textContent=(m<10?"0":"")+m+":"+(s%60<10?"0":"")+(s%60);
+ if(s>=LIMIT&&!snap){snap=JSON.parse(JSON.stringify(ans));var w=$("limit");w.innerHTML=P.minutes+" minutes are up. Your score now is saved.<br>You can keep answering. You will see both scores at the end.";w.style.display="block";setTimeout(function(){w.style.display="none"},7000);$("timer").style.background="#b02a2a"}}
+
+function buildTabs(){var h="";P.tasks.forEach(function(t,i){var qs=t.qs;h+='<button class="tab'+(i==cur?' on':'')+'" data-i="'+i+'">'+t.name+'<span class="d">Q'+qs[0].n+(qs.length>1?'–'+qs[qs.length-1].n:'')+'</span></button>'});
+ $("tabs").innerHTML=h;$("tabs").onclick=function(e){var b=e.target.closest(".tab");if(b)show(+b.dataset.i)}}
+
+function qHTML(q){var n=q.n,h='<div class="q"><span class="qn">'+n+'.</span> ';
+ if(q.k=="tf"){var ng=P.tasks[q.t].ng,o=ng?["True","False","Not given"]:["True","False"],v=ng?["T","F","NG"]:["T","F"];
+  h+=esc(q.p)+'<div class="opts row">';o.forEach(function(x,i){h+='<button class="opt" data-q="'+n+'" data-v="'+v[i]+'">'+x+'</button>'});return h+'</div></div>'}
+ if(q.k=="gap"){var parts=q.p.split("____");return h+esc(parts[0])+'<input class="t" data-q="'+n+'" style="max-width:220px;width:auto;display:inline-block;margin:0 4px">'+esc(parts[1]||"")+'</div>'}
+ h+=esc(q.p);
+ if(q.k=="mc"){h+='<div class="opts">';q.o.forEach(function(o,i){h+='<button class="opt" data-q="'+n+'" data-v="'+i+'"><b>'+L[i]+'</b>'+esc(o)+'</button>'});return h+'</div></div>'}
+ if(q.k=="order"){q.o.forEach(function(o,i){h+='<div class="ev"><b>'+L[i]+'</b> '+esc(o)+'</div>'});
+  h+='<div class="ord">';var ords=["1st","2nd","3rd","4th","5th"];for(var j=0;j<q.o.length;j++){h+='<label>'+ords[j]+'<select data-q="'+n+'" data-j="'+j+'"><option value="">–</option>';for(var i=0;i<q.o.length;i++)h+='<option>'+L[i]+'</option>';h+='</select></label>'}return h+'</div></div>'}
+ if(q.k=="alpha"){h+='<div class="chips">';q.words.forEach(function(w){h+='<button class="chip" data-q="'+n+'" data-w="'+w+'">'+w+'</button>'});h+='</div><div class="slots">';
+  q.words.forEach(function(w,i){h+='<div class="slot" data-q="'+n+'" data-s="'+i+'"></div>'});return h+'</div><div style="font-size:13px;color:#667">Tap the words in order. Tap a box to remove a word.</div></div>'}
+ if(q.k=="two"){return h+'<input class="t" data-q="'+n+'" data-j="0" placeholder="1."><input class="t" data-q="'+n+'" data-j="1" placeholder="2."></div>'}
+ if(q.k=="short"){return h+'<input class="t" data-q="'+n+'"></div>'}
+ return h+'</div>'}
+
+function show(i){cur=i;document.documentElement.style.setProperty("--hh",document.querySelector("header").offsetHeight+"px");
+ var t=P.tasks[i],h='<h3>'+t.name+'</h3><p class="instr">'+esc(t.instr)+'</p>';
+ t.qs.forEach(function(q){h+=qHTML(q)});
+ h+='<div class="nav"><button id="prev"'+(i==0?' style="visibility:hidden"':'')+'>◀ Back</button>'+(i<P.tasks.length-1?'<button id="next">Next ▶</button>':'<button class="fin" id="fin">Finish and see my score</button>')+'</div><div id="warn"></div>';
+ $("qPane").innerHTML=h;$("qPane").scrollTop=0;buildTabs();restore();bind();
+ if($("prev"))$("prev").onclick=function(){show(cur-1)};
+ if($("next"))$("next").onclick=function(){show(cur+1)};
+ if($("fin"))$("fin").onclick=finish}
+
+function restore(){P.tasks[cur].qs.forEach(function(q){var n=q.n,a=ans[n];if(a==null)return;
+ if(q.k=="mc"||q.k=="tf"){var b=document.querySelector('.opt[data-q="'+n+'"][data-v="'+a+'"]');if(b)b.classList.add("sel")}
+ if(q.k=="gap"||q.k=="short"){var e=document.querySelector('input[data-q="'+n+'"]');if(e)e.value=a}
+ if(q.k=="two")a.forEach(function(v,j){var e=document.querySelector('input[data-q="'+n+'"][data-j="'+j+'"]');if(e)e.value=v||""});
+ if(q.k=="order")a.forEach(function(v,j){var e=document.querySelector('select[data-q="'+n+'"][data-j="'+j+'"]');if(e)e.value=v||""});
+ if(q.k=="alpha")drawAlpha(n)})}
+
+function drawAlpha(n){var a=ans[n]||[];
+ Array.prototype.forEach.call(document.querySelectorAll('.slot[data-q="'+n+'"]'),function(s,i){var w=a[i];s.textContent=(i+1)+". "+(w||"");s.classList.toggle("full",!!w)});
+ Array.prototype.forEach.call(document.querySelectorAll('.chip[data-q="'+n+'"]'),function(c){c.classList.toggle("used",a.indexOf(c.dataset.w)>=0)})}
+
+function bind(){var qp=$("qPane");
+ qp.onclick=function(e){var b=e.target.closest(".opt");
+  if(b){var n=+b.dataset.q,q=QS[n-1];ans[n]=q.k=="mc"?+b.dataset.v:b.dataset.v;
+   Array.prototype.forEach.call(document.querySelectorAll('.opt[data-q="'+n+'"]'),function(x){x.classList.toggle("sel",x==b)});return}
+  var c=e.target.closest(".chip");if(c){var n=+c.dataset.q;ans[n]=ans[n]||[];if(ans[n].indexOf(c.dataset.w)<0&&ans[n].length<QS[n-1].words.length)ans[n].push(c.dataset.w);drawAlpha(n);return}
+  var s=e.target.closest(".slot");if(s){var n=+s.dataset.q,i=+s.dataset.s;if(ans[n]&&ans[n][i]){ans[n].splice(i,1);drawAlpha(n)}}};
+ qp.oninput=qp.onchange=function(e){var x=e.target;if(!x.dataset||!x.dataset.q)return;var n=+x.dataset.q,q=QS[n-1];
+  if(q.k=="gap"||q.k=="short")ans[n]=x.value;
+  else{ans[n]=ans[n]||[];ans[n][+x.dataset.j]=x.value}}}
+
+function match(q,s){s=norm(s);if(!s)return false;
+ if(q.pats)return q.pats.some(function(p){return new RegExp(p,"i").test(s)});
+ return q.a.some(function(a){return norm(a)==s})}
+function correct(q,src){var a=(src||ans)[q.n];if(a==null)return false;
+ if(q.k=="mc")return a===q.a;
+ if(q.k=="tf")return a===q.a;
+ if(q.k=="gap"||q.k=="short")return match(q,a);
+ if(q.k=="order")return a.join("")===q.a;
+ if(q.k=="alpha")return a.join(",")===q.a.join(",");
+ if(q.k=="two"){var v=[norm(a[0]),norm(a[1])];if(!v[0]||!v[1])return false;
+  var used={},got=0;v.forEach(function(s){for(var i=0;i<q.pats.length;i++){if(!used[i]&&new RegExp(q.pats[i],"i").test(s)){used[i]=1;got++;break}}});return got>=2}
+ return false}
+function answerText(q){if(q.k=="mc")return L[q.a]+" – "+esc(q.o[q.a]);
+ if(q.k=="tf")return {T:"True",F:"False",NG:"Not given"}[q.a];
+ if(q.k=="order")return q.a.split("").join(", ");
+ if(q.k=="alpha")return q.a.join(", ");
+ if(q.k=="gap")return esc(q.a.join(" / "));
+ if(q.k=="two")return (q.a.length>2?"Any 2: ":"Both: ")+esc(q.a.join("; "));
+ return esc(q.a.join("; "))}
+function empty(a){return a==null||a===""||(Array.isArray(a)&&a.every(function(x){return !x}))}
+
+function finish(){var un=QS.filter(function(q){return empty(ans[q.n])}).map(function(q){return q.n});
+ if(un.length&&!finish.warned){finish.warned=1;$("warn").textContent="Not answered: "+un.join(", ")+". Tap again to finish anyway.";return}
+ clearInterval(tick);
+ var sc=0,s2=0,rows="<tr><th>Q</th><th>Final</th>"+(snap?"<th>At "+P.minutes+":00</th>":"")+"<th>Correct answer</th></tr>";
+ QS.forEach(function(q){var ok=correct(q),ok2=snap?correct(q,snap):false;if(ok)sc++;if(ok2)s2++;
+  rows+='<tr class="'+(ok?'ok':'bad')+'"><td>'+q.n+'</td><td>'+(ok?'✔':'✘')+'</td>'+(snap?'<td>'+(ok2?'✔':'✘')+'</td>':'')+'<td>'+answerText(q)+'</td></tr>'});
+ var tot=QS.length,nm=$("nm").value.trim()||"(no name)";
+ $("exam").classList.remove("on");$("tabs").style.display="none";$("result").style.display="flex";
+ $("rname").textContent=nm+" – "+P.level+" Reading";
+ $("rscore").textContent=snap?("At "+P.minutes+" minutes: "+s2+" / "+tot+"   ·   Final: "+sc+" / "+tot):(sc+" / "+tot);
+ $("rmsg").textContent="Time: "+$("timer").textContent+". Look at the table to see the correct answers.";
+ $("rt").innerHTML=rows;
+ var dt=new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
+ var body="Name: "+nm+"\nExam: "+P.level+" Reading practice exam – The FIT test\nDate: "+dt+"\n"+(snap?"Score at "+P.minutes+" minutes: "+s2+" / "+tot+"\nFinal score: "+sc+" / "+tot:"Score: "+sc+" / "+tot)+"\nTime: "+$("timer").textContent+"\n\nQuestions:\n";
+ QS.forEach(function(q){body+=q.n+". "+(correct(q)?"correct":"wrong")+(snap?" (at "+P.minutes+" minutes: "+(correct(q,snap)?"correct":"wrong")+")":"")+"\n"});
+ RES={subject:P.code+" Reading exam result "+dt,body:body};setupMail()}
+
+var RES=null;
+function slug(v){return v.toLowerCase().replace(/[^a-z\-]/g,"")}
+function teacherAddr(){var f=slug($("tf").value.trim()),l=slug($("ts").value.trim());return(f&&l)?f+"."+l+"@ncclondon.ac.uk":""}
+function setupMail(){var upd=function(){var a=teacherAddr();
+  $("addr").innerHTML=a?esc(a):'<span style="opacity:.55">firstname.surname</span>@ncclondon.ac.uk';
+  $("sendmail").href="mailto:"+a+"?subject="+encodeURIComponent(RES.subject)+"&body="+encodeURIComponent(RES.body)};
+ $("tf").oninput=$("ts").oninput=upd;upd();
+ $("sendmail").onclick=function(e){if(!teacherAddr()){e.preventDefault();$("mailnote").className="res r";$("mailnote").textContent="Write your teacher’s first name and surname first."}};
+ $("copyres").onclick=function(){var t="To: "+(teacherAddr()||"(your teacher)")+"\nSubject: "+RES.subject+"\n\n"+RES.body;
+  var done=function(){$("mailnote").className="res g";$("mailnote").textContent="Copied. Paste it into a new email."};
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,function(){fb(t,done)});else fb(t,done)};
+ function fb(t,done){var x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();try{document.execCommand("copy");done()}catch(e){$("mailnote").className="res r";$("mailnote").textContent="Could not copy. Take a photo of your score."}document.body.removeChild(x)}}
+$("again").onclick=function(){location.href=location.pathname+"?level="+LV};
+</script>
+</body>
+</html>
