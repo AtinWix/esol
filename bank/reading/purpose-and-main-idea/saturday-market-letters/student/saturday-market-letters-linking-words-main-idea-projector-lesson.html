@@ -78,7 +78,7 @@ ul.big{font-size:1.15em;line-height:1.55}
 .badge{display:inline-block;padding:.05em .5em;border-radius:8px;font-weight:700;font-size:.8em;color:#fff}
 .b-r{background:#1f5fbf}.b-s{background:#9a3fb5}.b-a{background:#c0551b}.b-h{background:#1a7f37}
 </style>
-<style id="pinp-css">#pinp{display:none;position:fixed;right:14px;bottom:44px;z-index:300;background:#14213d;color:#fff;border-radius:12px;padding:10px 16px;font:700 22px/1.3 Arial,Helvetica,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.35);text-align:center}#pinp.on{display:block}#pinp b{display:block;font-size:46px;letter-spacing:.12em;color:#ffd54a}#pinp small{display:block;font:400 12px Arial,Helvetica,sans-serif;opacity:.8}</style><script>window.PAGE_PINS={};</script>
+<style id="pinp-css">#pinp{display:none;position:fixed;right:14px;bottom:44px;z-index:300;background:#14213d;color:#fff;border-radius:12px;padding:10px 16px;font:700 22px/1.3 Arial,Helvetica,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.35);text-align:center}#pinp.on{display:block}#pinp b{display:block;font-size:46px;letter-spacing:.12em;color:#ffd54a}#pinp small{display:block;font:400 12px Arial,Helvetica,sans-serif;opacity:.8}#tmode{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:6px;z-index:299;background:#b3261e;color:#fff;font:700 13px/1 Arial,Helvetica,sans-serif;padding:5px 10px;border-radius:12px;pointer-events:none;letter-spacing:.03em}body.teacher #tmode{display:block}</style><script>window.PAGE_PINS={};</script>
 </head>
 <body class="student">
 <header>
@@ -199,6 +199,7 @@ window.__go=go;window.__pages=pages;
 (function(){
 /* P (teacher mode): show the PIN for the NEXT page, on this page. PINs are random per page and fixed in this file, so every screen uses the same ones. */
 var PINS=window.PAGE_PINS||{},D=document,box=D.createElement('div');box.id='pinp';D.body.appendChild(box);
+var tm=D.createElement('div');tm.id='tmode';tm.textContent='TEACHER MODE – pages open freely · T = learner view';D.body.appendChild(tm);
 function pages(){return [].slice.call(D.querySelectorAll('.page'))}
 function upd(){var ps=pages(),i=ps.findIndex(function(p){return p.classList.contains('on')}),n=i+2;
  if(i<0)return;
