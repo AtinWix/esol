@@ -46,6 +46,7 @@ button:focus-visible,[contenteditable]:focus-visible,textarea:focus-visible{outl
   font:900 60px/1 var(--f-display);letter-spacing:1px;
   background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.55),rgba(255,255,255,0) 42%),var(--c);
   box-shadow:0 16px 0 var(--cd),0 26px 50px rgba(0,0,0,.55);transition:transform .06s,box-shadow .06s}
+.buzz.wait{filter:grayscale(.6) brightness(.75);font-size:110px}
 .buzz:active,.buzz.hit{transform:translateY(14px);box-shadow:0 2px 0 var(--cd),0 8px 20px rgba(0,0,0,.55)}
 .add{border:0;border-radius:20px;padding:16px 10px;background:linear-gradient(var(--gold),var(--gold2));color:#1a1200;
   font:900 30px/1.1 var(--f-display);box-shadow:0 7px 0 #8a5a00}
@@ -285,7 +286,7 @@ textarea{flex:1;min-height:0;resize:none;box-sizing:border-box;padding:16px;bord
           <button class="btn" id="addDeck" type="button">Add &amp; play</button>
           <button class="btn" id="replaceDeck" type="button">Only mine</button>
         </div>
-        <p class="hint">Keys: Z and M buzz &middot; X strike &middot; 1&ndash;8 reveal &middot; arrows change question &middot; L change level</p>
+        <p class="hint">Keys: Z and M buzz &middot; X strike &middot; 1&ndash;8 reveal &middot; arrows change question &middot; L change level<br>After a buzz, both buzzers lock for 5 seconds. A wrong answer from the team that buzzed loses 50 points.</p>
         <button class="btn" id="close" type="button" style="flex:none;background:#d9142a;border-color:#ff8d98">Close</button>
       </div>
     </div>
@@ -365,8 +366,8 @@ var DECK0=[
 DECK0.sort(function(x,y){return ({E2:0,E3:1,L1:2}[x.lvl])-({E2:0,E3:1,L1:2}[y.lvl])});
 var EXAMPLE="[E2] Name something you take to the beach.\nSun cream / suncream / sunscreen, 30\nTowel, 24\nSwimming costume / swimsuit / bikini / trunks, 20\nSunglasses, 14\nWater / drink, 8\nHat / cap, 4";
 
-var pool=DECK0.slice(), curLvl='', deck=pool.slice(), idx=0, open=[], strikes=0, bank=0, scores=[0,0], turn=-1, last=null, locked=false, muted=false, log=[], phase='play', stealer=-1;
-var timers={};
+var pool=DECK0.slice(), curLvl='', deck=pool.slice(), idx=0, open=[], strikes=0, bank=0, scores=[0,0], turn=-1, last=null, locked=false, muted=false, log=[], phase='play', stealer=-1, pend=-1;
+var timers={}, LOCK=5, PEN=50;
 var stage=$('#stage');
 
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -399,7 +400,7 @@ addEventListener('pointerdown',function(){ctx()},{passive:true});
 function name(i){var t=$(i===0?'#nameL':'#nameR').textContent.trim();return t||(i===0?'TEAM LEFT':'TEAM RIGHT')}
 function renderQ(){
   var d=deck[idx], n=d.a.length, cols=n>4?2:1, rows=Math.ceil(n/cols), s=$('#slots');
-  open=d.a.map(function(){return false}); log=[]; phase='play'; stealer=-1; clearTimeout(timers.steal); $('#pick').classList.remove('show'); strikes=0; bank=0; turn=-1; last=null;
+  open=d.a.map(function(){return false}); log=[]; phase='play'; stealer=-1; pend=-1; clearTimeout(timers.steal); $('#pick').classList.remove('show'); strikes=0; bank=0; turn=-1; last=null;
   $('#q').textContent=d.q; $('#lvl').textContent=d.lvl;
   $('.qbar').style.fontSize=d.q.length>56?'36px':(d.q.length>42?'42px':'');
   s.style.gridTemplateColumns='repeat('+cols+',1fr)'; s.style.gridTemplateRows='repeat('+rows+',1fr)';
@@ -444,9 +445,16 @@ function flash(text,team,ms){
   var b=$('#banner'); b.textContent=text; b.style.background=team===0?'var(--left)':'var(--right)'; b.classList.add('show');
   clearTimeout(timers.flash); timers.flash=setTimeout(function(){b.classList.remove('show')},ms||2000);
 }
+function penalty(caption){
+  if(pend<0) return caption;
+  var t=pend; pend=-1; scores[t]-=PEN;
+  var s=$(t===0?'#scoreL':'#scoreR'); s.classList.remove('pop'); void s.offsetWidth; s.classList.add('pop');
+  return (caption?caption+' \u2013 ':'')+name(t)+' loses '+PEN;
+}
 function strike(caption){
   if(phase==='steal'){stealFail(caption);return}
   if(phase!=='play') return;
+  caption=penalty(caption);
   strikes=Math.min(3,strikes+1); hud(); showX(strikes,caption);
   if(strikes===3){clearTimeout(timers.steal); timers.steal=setTimeout(startSteal,caption?2300:1400)}
 }
@@ -470,18 +478,27 @@ function stealFail(caption){
   timers.steal=setTimeout(function(){if(bank>0)award(keep);else hud(); timers.steal=setTimeout(revealAll,1500)},2200);
 }
 function pickSlot(i){
+  if(phase==='play') pend=-1;
   if(phase==='steal'){if(!open[i]){log.unshift({t:deck[idx].a[i][0],c:'ok',i:i}); stealWin(i)} return}
   reveal(i,true);
 }
+function unlockBuzz(){
+  clearInterval(timers.cd); locked=false;
+  ['#buzzL','#buzzR'].forEach(function(id){var x=$(id);x.classList.remove('wait','hit');x.textContent='BUZZ!'});
+}
 function buzz(side){
-  if(phase!=='play'||locked||$('#menu').classList.contains('show')) return;
-  locked=true; turn=side; buzzSound(side);
+  if(phase!=='play'||locked||$('#menu').classList.contains('show')||$('#aibox').classList.contains('show')) return;
+  locked=true; turn=side; pend=side; buzzSound(side);
   var b=$('#banner'); b.textContent=name(side)+' BUZZED IN!';
   b.style.background=side===0?'var(--left)':'var(--right)'; b.classList.add('show');
   var btn=$(side===0?'#buzzL':'#buzzR'); btn.classList.add('hit');
   hud();
-  clearTimeout(timers.buzz);
-  timers.buzz=setTimeout(function(){b.classList.remove('show');btn.classList.remove('hit');locked=false},2000);
+  clearTimeout(timers.buzz); clearInterval(timers.cd);
+  timers.buzz=setTimeout(function(){b.classList.remove('show');btn.classList.remove('hit')},2000);
+  var left=LOCK;
+  function tick(){['#buzzL','#buzzR'].forEach(function(id){var x=$(id);x.classList.add('wait');x.textContent=left})}
+  tick();
+  timers.cd=setInterval(function(){left--; if(left<=0) unlockBuzz(); else tick()},1000);
 }
 function award(team){
   var btn=$(team===0?'#addL':'#addR');
@@ -496,8 +513,8 @@ function undo(team){
 function go(n){
   if(!deck.length) return;
   idx=(n+deck.length)%deck.length;
-  clearTimeout(timers.buzz); clearTimeout(timers.steal); locked=false;
-  $('#banner').classList.remove('show'); $('#buzzL').classList.remove('hit'); $('#buzzR').classList.remove('hit');
+  clearTimeout(timers.buzz); clearTimeout(timers.steal); unlockBuzz();
+  $('#banner').classList.remove('show');
   renderQ();
 }
 
@@ -555,7 +572,7 @@ function submitGuess(){
   }
   if(i<0){log.unshift({t:t,c:'x',i:-1}); strike('\u201C'+t+'\u201D is not on the board')}
   else if(open[i]){log.unshift({t:t+' (already)',c:'ok',i:i}); hud(); var el=$('#slots').children[i]; el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse')}
-  else {log.unshift({t:t,c:'ok',i:i}); reveal(i,true)}
+  else {pend=-1; log.unshift({t:t,c:'ok',i:i}); reveal(i,true)}
 }
 
 /* ---------- Menu & custom surveys ---------- */
