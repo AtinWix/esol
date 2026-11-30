@@ -146,7 +146,7 @@ body .tt,body #ef{display:none}
 body .txt::after{content:"▼  Scroll down to read more  ▼";position:sticky;bottom:0;display:block;margin:0 -12px;padding:1.4em 0 .35em;text-align:center;font-weight:700;font-size:.8em;color:#1f5fbf;background:linear-gradient(rgba(244,246,250,0),#f4f6fa 55%)}
 body .txt.end::after{content:"✓ End of the text";color:#1a7f37}
 }</style>
-<style id="pinp-css">#pinp{display:none;position:fixed;right:14px;bottom:44px;z-index:300;background:#14213d;color:#fff;border-radius:12px;padding:10px 16px;font:700 22px/1.3 Arial,Helvetica,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.35);text-align:center}#pinp.on{display:block}#pinp b{display:block;font-size:46px;letter-spacing:.12em;color:#ffd54a}#pinp small{display:block;font:400 12px Arial,Helvetica,sans-serif;opacity:.8}#tmode{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:6px;z-index:299;background:#b3261e;color:#fff;font:700 13px/1 Arial,Helvetica,sans-serif;padding:5px 10px;border-radius:12px;pointer-events:none;letter-spacing:.03em}body.teacher #tmode{display:block}</style><script>window.PAGE_PINS={"2": "7020", "3": "0774", "4": "3085", "5": "8503", "6": "0890"};</script>
+<style id="pinp-css">#pinp{display:none;position:fixed;right:14px;bottom:44px;z-index:300;background:#14213d;color:#fff;border-radius:12px;padding:10px 16px;font:700 22px/1.3 Arial,Helvetica,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.35);text-align:center}#pinp.on{display:block}#pinp b{display:block;font-size:46px;letter-spacing:.12em;color:#ffd54a}#pinp small{display:block;font:400 12px Arial,Helvetica,sans-serif;opacity:.8}#tmode{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:6px;z-index:299;background:#b3261e;color:#fff;font:700 13px/1 Arial,Helvetica,sans-serif;padding:5px 10px;border-radius:12px;pointer-events:none;letter-spacing:.03em}body.teacher #tmode{display:block}</style><script>window.MASTER_PIN="9969";window.PAGE_PINS={"2": "7020", "3": "0774", "4": "3085", "5": "8503", "6": "0890"};</script>
 </head>
 <body data-default="student">
 <header>
@@ -283,7 +283,7 @@ try{opened=Math.max(1,parseInt(localStorage.getItem(LK)||'1',10)||1)}catch(x){}
 if(phone)opened=99;
 function allow(i){return teacher||i<opened}
 function ask(){var b=D.getElementById('lockbox');b.classList.add('on');D.getElementById('lockfb').textContent='';b.querySelector('h2').textContent='Ask your teacher for the code for page '+(want+1);var inp=D.getElementById('lockin');inp.value='';inp.focus()}
-D.getElementById('lockgo').onclick=function(){var v=D.getElementById('lockin').value.trim(),hit=0;for(var k in CODES)if(CODES[k]===v&&parseInt(k,10)===want+1)hit=parseInt(k,10);
+D.getElementById('lockgo').onclick=function(){var v=D.getElementById('lockin').value.trim(),hit=0;if(v===window.MASTER_PIN){opened=pages.length;try{localStorage.setItem(LK,opened)}catch(x){}D.getElementById('lockbox').classList.remove('on');go(want);return}for(var k in CODES)if(CODES[k]===v&&parseInt(k,10)===want+1)hit=parseInt(k,10);
   if(hit){opened=Math.max(opened,hit);try{localStorage.setItem(LK,opened)}catch(x){}D.getElementById('lockbox').classList.remove('on');go(hit-1)}
   else D.getElementById('lockfb').textContent='That code is not right. Ask your teacher.'};
 D.getElementById('lockin').onkeydown=function(e){if(e.key==='Enter')D.getElementById('lockgo').click()};
