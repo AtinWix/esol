@@ -173,7 +173,10 @@ textarea{flex:1;min-height:0;resize:none;box-sizing:border-box;padding:16px;bord
 #aibox .opts span{font:900 28px var(--f-display);color:var(--gold)}
 #aibox .opts .btn{flex:none;min-width:110px}
 #aiTopic{flex:1;height:64px;box-sizing:border-box;padding:0 18px;border:3px solid var(--gold);border-radius:14px;background:#fff;color:#0a1150;font:700 28px var(--f-body);-webkit-user-select:text;user-select:text}
-#aiText{font-size:22px}
+#aiText{font-size:20px;flex:1.1}
+#aiReply{flex:1;border-color:var(--gold);background:#0d1760}
+#aibox h3{margin:0;font:900 30px var(--f-display);color:var(--gold)}
+#aibox .panel{gap:12px}
 #aiMsg{min-height:30px;margin:0;font:700 26px var(--f-body);color:#7dffb0}
 .btn.gold{background:var(--gold);color:#1a1200;border-color:#fff;font-weight:900}
 .btn.gold:hover{background:#ffd75e}
@@ -252,15 +255,20 @@ textarea{flex:1;min-height:0;resize:none;box-sizing:border-box;padding:16px;bord
       <ol>
         <li>Choose the level and type a topic (or leave it blank).</li>
         <li>Press <b>Copy prompt</b> and paste it into any AI: Claude, ChatGPT, Copilot, Gemini.</li>
-        <li>Copy the AI&rsquo;s reply. Press <b>Paste reply</b> (or open Topics and paste it in the Custom survey box), then <b>Add &amp; play</b>.</li>
+        <li>Copy the AI&rsquo;s reply, paste it in the box at the bottom, then press <b>Add &amp; play</b>.</li>
       </ol>
       <div class="opts"><span>Level</span><span id="aiLv" style="display:flex;gap:12px"></span>
         <span>Topic</span><input id="aiTopic" type="text" placeholder="e.g. health, work, shopping" spellcheck="false" autocomplete="off"></div>
       <textarea id="aiText" readonly spellcheck="false" aria-label="AI prompt text"></textarea>
-      <p id="aiMsg"></p>
+      <div class="row" style="flex:none;align-items:center">
+        <button class="btn gold" id="aiCopy" type="button" style="flex:none;padding:14px 40px">Copy prompt</button>
+        <p id="aiMsg" style="flex:1"></p>
+      </div>
+      <h3>Paste the AI&rsquo;s reply here</h3>
+      <textarea id="aiReply" spellcheck="false" aria-label="Paste the AI reply here" placeholder="Click here and press Ctrl+V"></textarea>
       <div class="row" style="flex:none">
-        <button class="btn gold" id="aiCopy" type="button">Copy prompt</button>
-        <button class="btn" id="aiPaste" type="button">Paste reply</button>
+        <button class="btn gold" id="aiAdd" type="button">Add &amp; play</button>
+        <button class="btn" id="aiOnly" type="button">Play only these</button>
         <button class="btn" id="aiClose" type="button" style="background:#d9142a;border-color:#ff8d98">Close</button>
       </div>
     </div>
@@ -703,11 +711,14 @@ $('#aiText').addEventListener('keydown',function(e){e.stopPropagation();if(e.key
 $('#aiCopy').addEventListener('click',function(){
   copyText(aiPrompt(),function(ok){aiMsg(ok?'Copied. Now paste it into any AI.':'Copy is blocked here – the prompt is selected: press Ctrl+C.',!ok)});
 });
-$('#aiPaste').addEventListener('click',function(){
-  function use(t){if(t&&t.trim()){$('#custom').value=t;saveDraft();closeAI();openMenu();msg('AI reply pasted. Press Add & play.')}else aiMsg('Nothing to paste – copy the AI reply first.',true)}
-  if(navigator.clipboard&&navigator.clipboard.readText){navigator.clipboard.readText().then(use,function(){closeAI();openMenu();$('#custom').value='';$('#custom').focus();msg('Paste the AI reply here (Ctrl+V), then press Add & play.')})}
-  else{closeAI();openMenu();$('#custom').value='';$('#custom').focus();msg('Paste the AI reply here (Ctrl+V), then press Add & play.')}
-});
+function aiUse(replace){
+  var t=$('#aiReply').value;
+  if(!parseSurveys(t).length){aiMsg('Paste the AI reply in the box at the bottom first.',true);$('#aiReply').focus();return}
+  $('#custom').value=t; saveDraft(); closeAI(); useCustom(replace); $('#aiReply').value='';
+}
+$('#aiAdd').addEventListener('click',function(){aiUse(false)});
+$('#aiOnly').addEventListener('click',function(){aiUse(true)});
+$('#aiReply').addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Escape')closeAI()});
 $('#example').addEventListener('click',function(){$('#custom').value=EXAMPLE;msg('');saveDraft()});
 $('#addDeck').addEventListener('click',function(){useCustom(false)});
 $('#replaceDeck').addEventListener('click',function(){useCustom(true)});
