@@ -120,13 +120,15 @@ button:focus-visible,[contenteditable]:focus-visible,textarea:focus-visible{outl
 /* Controls */
 .ctl{display:grid;gap:12px}
 .row{display:flex;gap:12px}
-.row1{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch}
+.row1{display:grid;grid-template-columns:1fr auto auto 1fr;gap:12px;align-items:stretch}
 .btn{flex:1;border:3px solid var(--line);border-radius:16px;padding:14px 12px;background:var(--royal);color:#fff;
   font:700 26px/1.1 var(--f-body)}
 .row .btn{white-space:nowrap}
 .btn:hover{background:#2c42d0}.btn:active{transform:translateY(3px)}
 .btn.strike{background:#d9142a;border-color:#ff8d98;font:900 28px/1.1 var(--f-display);white-space:nowrap}
 .btn.strike:hover{background:#ef2238}
+.btn.lvbtn{flex:none;padding:14px 30px;background:var(--gold);color:#1a1200;border-color:#fff;font:900 28px/1.1 var(--f-display);white-space:nowrap}
+.btn.lvbtn:hover{background:#ffd75e}
 .chip{display:grid;place-items:center;padding:0 26px;font:700 26px var(--f-body);color:var(--muted);white-space:nowrap}
 .foot{display:flex;justify-content:center;height:54px}
 .logo{height:54px;width:auto;overflow:visible}
@@ -189,6 +191,7 @@ textarea{flex:1;min-height:0;resize:none;box-sizing:border-box;padding:16px;bord
       </form>
       <div class="row1">
         <button class="btn" id="prev" type="button">&#9664; Previous</button>
+        <button class="btn lvbtn" id="lvlBtn" type="button" title="Change level (L key)">Level: All</button>
         <div class="chip" id="chip"></div>
         <button class="btn" id="next" type="button">Next &#9654;</button>
       </div>
@@ -232,22 +235,23 @@ textarea{flex:1;min-height:0;resize:none;box-sizing:border-box;padding:16px;bord
     <div class="panel">
       <div class="pane">
         <h2>Topics</h2>
-        <div class="row lvls" style="flex:none"><button class="btn lv on" type="button" data-l="">All</button><button class="btn lv" type="button" data-l="E2">E2</button><button class="btn lv" type="button" data-l="E3">E3</button><button class="btn lv" type="button" data-l="L1">L1</button></div>
+        <div class="row lvls" id="lvls" style="flex:none"></div>
         <div class="list" id="list"></div>
         <button class="btn" id="restore" type="button" style="flex:none">Restore built-in topics</button>
         <p class="hint">Surveys marked * are adapted from ProtoQA (Boratko et al., 2020), CC BY 4.0.</p>
       </div>
       <div class="pane">
         <h2>Custom survey</h2>
-        <p class="hint">First line: the question. Then one answer per line with its points, like <b>Towel, 24</b>. Add other accepted words with slashes: <b>Clothes / T-shirt / Jeans, 34</b>. Leave a blank line between surveys. No points? They are given by order. Up to 8 answers.</p>
+        <p class="hint">First line: the question, with its level if you like: <b>[E2] Name something…</b> Then one answer per line with its points, like <b>Towel, 24</b>. Add other accepted words with slashes: <b>Clothes / T-shirt / Jeans, 34</b>. Leave a blank line between surveys. Up to 8 answers.<br><b>New questions from AI:</b> pick a level, press <b>Copy AI prompt</b>, paste it into any AI (Claude, ChatGPT, Copilot, Gemini), then paste its reply here and press <b>Add &amp; play</b>.</p>
         <textarea id="custom" spellcheck="false" aria-label="Custom survey text"></textarea>
         <p id="msg"></p>
         <div class="row" style="flex:none">
+          <button class="btn" id="aiPrompt" type="button">Copy AI prompt</button>
           <button class="btn" id="example" type="button">Example</button>
           <button class="btn" id="addDeck" type="button">Add &amp; play</button>
           <button class="btn" id="replaceDeck" type="button">Only mine</button>
         </div>
-        <p class="hint">Keys: Z and M buzz &middot; X strike &middot; 1&ndash;8 reveal &middot; arrows change question</p>
+        <p class="hint">Keys: Z and M buzz &middot; X strike &middot; 1&ndash;8 reveal &middot; arrows change question &middot; L change level</p>
         <button class="btn" id="close" type="button" style="flex:none;background:#d9142a;border-color:#ff8d98">Close</button>
       </div>
     </div>
@@ -325,9 +329,9 @@ var DECK0=[
  {"q":"Name something many people can't afford these days.","lvl":"L1","a":[["A house",28,["house","home"]],["A car",25,["car"]],["A holiday",15,["holiday"]],["Private healthcare",8,["healthcare","dentist"]],["Petrol",6,["fuel"]],["University",5,["education","college"]]],"src":1}
 ];
 DECK0.sort(function(x,y){return ({E2:0,E3:1,L1:2}[x.lvl])-({E2:0,E3:1,L1:2}[y.lvl])});
-var EXAMPLE="Name something you take to the beach.\nSun cream / suncream / sunscreen, 30\nTowel, 24\nSwimming costume / swimsuit / bikini / trunks, 20\nSunglasses, 14\nWater / drink, 8\nHat / cap, 4";
+var EXAMPLE="[E2] Name something you take to the beach.\nSun cream / suncream / sunscreen, 30\nTowel, 24\nSwimming costume / swimsuit / bikini / trunks, 20\nSunglasses, 14\nWater / drink, 8\nHat / cap, 4";
 
-var deck=DECK0.slice(), idx=0, open=[], strikes=0, bank=0, scores=[0,0], turn=-1, last=null, locked=false, muted=false, log=[], phase='play', stealer=-1;
+var pool=DECK0.slice(), curLvl='', deck=pool.slice(), idx=0, open=[], strikes=0, bank=0, scores=[0,0], turn=-1, last=null, locked=false, muted=false, log=[], phase='play', stealer=-1;
 var timers={};
 var stage=$('#stage');
 
@@ -529,9 +533,11 @@ function renderList(){
 function parseSurveys(text){
   var blocks=text.replace(/\r/g,'').split(/\n\s*\n/).map(function(b){return b.trim()}).filter(Boolean), out=[], trimmed=false;
   blocks.forEach(function(b){
-    var lines=b.split('\n').map(function(l){return l.trim()}).filter(Boolean);
+    var lines=b.split('\n').map(function(l){return l.replace(/\*\*|__|`/g,'').replace(/^\s*(?:[-*\u2022]\s+|#+\s*)/,'').trim()}).filter(function(l){return l&&!/^```/.test(l)});
     if(lines.length<3) return;
-    var q=lines[0].replace(/^(question|q)\s*[:\-]\s*/i,''), ans=[];
+    var q=lines[0].replace(/^(question|q)\s*\d*\s*[:\-.)]\s*/i,''), lv=null, m0=q.match(/^\[?\s*(?:level\s*)?(E1|E2|E3|L1|L2)\s*\]?\s*[:\-\u2013.]?\s+/i);
+    if(m0){lv=m0[1].toUpperCase();q=q.slice(m0[0].length)}
+    var ans=[];
     lines.slice(1).forEach(function(l){
       l=l.replace(/^\d+[\.\)]\s+/,'');
       var m=l.match(/^(.*?)(?:\s*[|,;\t]\s*|\s+[-–—:]\s+|\s+)(\d{1,3})\s*(?:pts?|points?|%)?$/i);
@@ -542,7 +548,8 @@ function parseSurveys(text){
     ans=ans.map(function(a,i){var parts=a[0].split('/').map(function(x){return x.trim()}).filter(Boolean);
       return [parts[0]||a[0], a[1]===null?Math.max(1,Math.round(100*(n-i)/sum)):a[1], parts.slice(1)]});
     ans=ans.map(function(a,i){return {t:a[0],p:a[1],al:a[2],i:i}}).sort(function(x,y){return y.p-x.p||x.i-y.i}).map(function(o){return [o.t,o.p,o.al]});
-    out.push({q:q,lvl:'Class',a:ans});
+    if(ans.length<2) return;
+    out.push({q:q,lvl:lv||curLvl||'Class',a:ans});
   });
   out.trimmed=trimmed; return out;
 }
@@ -552,8 +559,9 @@ function useCustom(replace){
   var list=parseSurveys($('#custom').value);
   if(!list.length){msg('Need a question line and at least 2 answer lines.',true);return}
   saveDraft();
-  var start;
-  if(replace){deck=list;start=0}else{start=deck.length;deck=deck.concat(list)}
+  pool=replace?list.slice():pool.concat(list);
+  var l=curLvl; if(l&&list.some(function(d){return d.lvl!==l})) l='';
+  applyLevel(l); var start=Math.max(0,deck.indexOf(list[0]));
   msg(list.length+(list.length===1?' survey':' surveys')+' ready.'+(list.trimmed?' Only the first 8 answers were used.':''));
   scores=[0,0]; go(start); closeMenu();
 }
@@ -591,13 +599,50 @@ $('#full').addEventListener('click',function(){
   }catch(e){}
 });
 $('#list').addEventListener('click',function(e){var b=e.target.closest('.item');if(b){go(+b.dataset.i);closeMenu()}});
-function setLevel(l){
-  deck=DECK0.filter(function(d){return !l||d.lvl===l});
-  [].forEach.call(document.querySelectorAll('.lv'),function(b){b.classList.toggle('on',b.dataset.l===l)});
-  go(0); renderList();
+var ORDER=['E1','E2','E3','L1','L2','Class'];
+function levels(){var h={};pool.forEach(function(d){h[d.lvl]=1});
+  return Object.keys(h).sort(function(a,b){var x=ORDER.indexOf(a),y=ORDER.indexOf(b);return (x<0?99:x)-(y<0?99:y)||(a<b?-1:1)})}
+function renderLevels(){
+  $('#lvls').innerHTML=[''].concat(levels()).map(function(l){return '<button class="btn lv'+(l===curLvl?' on':'')+'" type="button" data-l="'+esc(l)+'">'+(l?esc(l):'All')+'</button>'}).join('');
+  $('#lvlBtn').textContent='Level: '+(curLvl||'All');
 }
-[].forEach.call(document.querySelectorAll('.lv'),function(b){b.addEventListener('click',function(){setLevel(b.dataset.l)})});
-$('#restore').addEventListener('click',function(){setLevel('');scores=[0,0];hud();closeMenu()});
+function applyLevel(l){
+  curLvl=l; deck=pool.filter(function(d){return !l||d.lvl===l});
+  if(!deck.length){curLvl='';deck=pool.slice()}
+  renderLevels();
+}
+function setLevel(l){applyLevel(l); go(0)}
+function nextLevel(){var ls=[''].concat(levels()); setLevel(ls[(ls.indexOf(curLvl)+1)%ls.length])}
+$('#lvls').addEventListener('click',function(e){var b=e.target.closest('.lv');if(b)setLevel(b.dataset.l)});
+$('#lvlBtn').addEventListener('click',nextLevel);
+$('#restore').addEventListener('click',function(){pool=DECK0.slice();setLevel('');scores=[0,0];hud();closeMenu()});
+var LDESC={E1:'Entry 1 (CEFR A1, very simple words)',E2:'Entry 2 (CEFR A2)',E3:'Entry 3 (CEFR B1)',L1:'Level 1 (CEFR B2)',L2:'Level 2 (CEFR C1)'};
+function aiPrompt(){
+  var l=(curLvl&&LDESC[curLvl])?curLvl:'E2';
+  return 'Write 6 new "Family Fortunes" (Family Feud) survey questions for adult ESOL learners in London at level '+LDESC[l]+'.\n'+
+   'Topic: everyday life (change this to any topic you want).\n\n'+
+   'Rules:\n'+
+   '- Each question has lots of possible answers, e.g. "Name something you...", "Give a reason why...".\n'+
+   '- Use only words an '+l+' learner knows, in the questions and the answers.\n'+
+   '- 5 to 8 answers per question: the most common things UK adults would say.\n'+
+   '- Points are a pretend survey of 100 people: highest first, total 100 or less.\n'+
+   '- After each main answer add other words students might type for the same idea, separated by " / ". Never use "/" for anything else.\n'+
+   '- Each answer line ends with a comma and the points.\n\n'+
+   'Reply with ONLY the surveys in exactly this plain-text format. No title, no numbering, no bullet points, no bold, no code box, no notes before or after. One blank line between surveys. Start each question with ['+l+'].\n\n'+
+   '['+l+'] Name something you take to the beach.\nSun cream / suncream / sunscreen, 30\nTowel, 24\nSwimming costume / swimsuit / bikini, 20\nSunglasses, 14\nWater / drink, 8\nHat / cap, 4';
+}
+function copyText(t,done){
+  function fallback(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+    var ok=false;try{ok=document.execCommand('copy')}catch(e){} document.body.removeChild(ta); done(ok)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done(true)},fallback)} else fallback();
+}
+$('#aiPrompt').addEventListener('click',function(){
+  var t=aiPrompt();
+  copyText(t,function(ok){
+    if(ok){msg('Prompt copied ('+((curLvl&&LDESC[curLvl])?curLvl:'E2')+'). Paste it into any AI, then paste the reply in this box.')}
+    else{$('#custom').value=t;$('#custom').select();msg('Copy didn\u2019t work here \u2013 the prompt is in the box: press Ctrl+C, then clear the box.',true)}
+  });
+});
 $('#example').addEventListener('click',function(){$('#custom').value=EXAMPLE;msg('');saveDraft()});
 $('#addDeck').addEventListener('click',function(){useCustom(false)});
 $('#replaceDeck').addEventListener('click',function(){useCustom(true)});
@@ -608,12 +653,13 @@ document.addEventListener('keydown',function(e){
   if(e.key==='Escape'){closeMenu();return}
   if($('#menu').classList.contains('show')||e.ctrlKey||e.metaKey||e.altKey) return;
   var k=e.key.toLowerCase();
-  if(k==='z'){buzz(0)} else if(k==='m'){buzz(1)} else if(k==='x'){strike()}
+  if(k==='l'){nextLevel()} else if(k==='z'){buzz(0)} else if(k==='m'){buzz(1)} else if(k==='x'){strike()}
   else if(k==='arrowright'){go(idx+1)} else if(k==='arrowleft'){go(idx-1)}
   else if(/^[1-8]$/.test(k)){pickSlot(+k-1)}
 });
 
 try{var d=localStorage.getItem('ff_custom');$('#custom').value=d!==null&&d!==''?d:EXAMPLE}catch(e){$('#custom').value=EXAMPLE}
+renderLevels();
 renderQ();
 })();
 </script>
