@@ -163,6 +163,19 @@ textarea{flex:1;min-height:0;resize:none;box-sizing:border-box;padding:16px;bord
 .hint{margin:0;font:22px/1.35 var(--f-body);color:var(--muted)}
 #msg{min-height:30px;margin:0;font:700 24px var(--f-body);color:#7dffb0}
 #msg.err{color:#ff9aa5}
+#aibox{position:absolute;inset:0;z-index:35;display:none;place-items:center;background:rgba(3,6,24,.92)}
+#aibox.show{display:grid}
+#aibox .panel{display:flex;flex-direction:column;gap:16px;width:1500px;height:960px}
+#aibox h2{margin:0;font:900 44px var(--f-display);color:var(--gold)}
+#aibox ol{margin:0;padding-left:36px;font:26px/1.4 var(--f-body);color:var(--text)}
+#aibox .opts{display:flex;gap:14px;align-items:center;flex:none}
+#aibox .opts span{font:900 28px var(--f-display);color:var(--gold)}
+#aibox .opts .btn{flex:none;min-width:110px}
+#aiTopic{flex:1;height:64px;box-sizing:border-box;padding:0 18px;border:3px solid var(--gold);border-radius:14px;background:#fff;color:#0a1150;font:700 28px var(--f-body);-webkit-user-select:text;user-select:text}
+#aiText{font-size:22px}
+#aiMsg{min-height:30px;margin:0;font:700 26px var(--f-body);color:#7dffb0}
+.btn.gold{background:var(--gold);color:#1a1200;border-color:#fff;font-weight:900}
+.btn.gold:hover{background:#ffd75e}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
@@ -200,6 +213,7 @@ textarea{flex:1;min-height:0;resize:none;box-sizing:border-box;padding:16px;bord
         <button class="btn" id="revealAll" type="button">Reveal all</button>
         <button class="btn" id="reset" type="button">Reset</button>
         <button class="btn" id="topics" type="button">Topics</button>
+        <button class="btn gold" id="aiMain" type="button">AI&nbsp;Qs</button>
         <button class="btn" id="sound" type="button">Sound: On</button>
         <button class="btn" id="full" type="button">Full&nbsp;screen</button>
       </div>
@@ -231,6 +245,26 @@ textarea{flex:1;min-height:0;resize:none;box-sizing:border-box;padding:16px;bord
   <div id="pick" role="dialog" aria-label="Who is stealing?"><p>Who is stealing?</p><div class="row"><button class="pk" id="pick0" type="button">TEAM LEFT</button><button class="pk r" id="pick1" type="button">TEAM RIGHT</button></div></div>
   <div id="strikeov" aria-hidden="true"><div class="xs" id="xs"></div><p id="xmsg"></p></div>
 
+  <div id="aibox" role="dialog" aria-label="AI prompt">
+    <div class="panel">
+      <h2>Make new questions with AI</h2>
+      <ol>
+        <li>Choose the level and type a topic (or leave it blank).</li>
+        <li>Press <b>Copy prompt</b> and paste it into any AI: Claude, ChatGPT, Copilot, Gemini.</li>
+        <li>Copy the AI&rsquo;s reply. Press <b>Paste reply</b> (or open Topics and paste it in the Custom survey box), then <b>Add &amp; play</b>.</li>
+      </ol>
+      <div class="opts"><span>Level</span><span id="aiLv" style="display:flex;gap:12px"></span>
+        <span>Topic</span><input id="aiTopic" type="text" placeholder="e.g. health, work, shopping" spellcheck="false" autocomplete="off"></div>
+      <textarea id="aiText" readonly spellcheck="false" aria-label="AI prompt text"></textarea>
+      <p id="aiMsg"></p>
+      <div class="row" style="flex:none">
+        <button class="btn gold" id="aiCopy" type="button">Copy prompt</button>
+        <button class="btn" id="aiPaste" type="button">Paste reply</button>
+        <button class="btn" id="aiClose" type="button" style="background:#d9142a;border-color:#ff8d98">Close</button>
+      </div>
+    </div>
+  </div>
+
   <div id="menu">
     <div class="panel">
       <div class="pane">
@@ -242,11 +276,11 @@ textarea{flex:1;min-height:0;resize:none;box-sizing:border-box;padding:16px;bord
       </div>
       <div class="pane">
         <h2>Custom survey</h2>
-        <p class="hint">First line: the question, with its level if you like: <b>[E2] Name something…</b> Then one answer per line with its points, like <b>Towel, 24</b>. Add other accepted words with slashes: <b>Clothes / T-shirt / Jeans, 34</b>. Leave a blank line between surveys. Up to 8 answers.<br><b>New questions from AI:</b> pick a level, press <b>Copy AI prompt</b>, paste it into any AI (Claude, ChatGPT, Copilot, Gemini), then paste its reply here and press <b>Add &amp; play</b>.</p>
+        <p class="hint">First line: the question, with its level if you like: <b>[E2] Name something…</b> Then one answer per line with its points, like <b>Towel, 24</b>. Add other accepted words with slashes: <b>Clothes / T-shirt / Jeans, 34</b>. Leave a blank line between surveys. Up to 8 answers.<br><b>New questions from AI:</b> pick a level, press <b>AI prompt</b>, copy it into any AI (Claude, ChatGPT, Copilot, Gemini), then paste its reply here and press <b>Add &amp; play</b>.</p>
         <textarea id="custom" spellcheck="false" aria-label="Custom survey text"></textarea>
         <p id="msg"></p>
         <div class="row" style="flex:none">
-          <button class="btn" id="aiPrompt" type="button">Copy AI prompt</button>
+          <button class="btn gold" id="aiPrompt" type="button">AI prompt</button>
           <button class="btn" id="example" type="button">Example</button>
           <button class="btn" id="addDeck" type="button">Add &amp; play</button>
           <button class="btn" id="replaceDeck" type="button">Only mine</button>
@@ -616,11 +650,11 @@ function nextLevel(){var ls=[''].concat(levels()); setLevel(ls[(ls.indexOf(curLv
 $('#lvls').addEventListener('click',function(e){var b=e.target.closest('.lv');if(b)setLevel(b.dataset.l)});
 $('#lvlBtn').addEventListener('click',nextLevel);
 $('#restore').addEventListener('click',function(){pool=DECK0.slice();setLevel('');scores=[0,0];hud();closeMenu()});
-var LDESC={E1:'Entry 1 (CEFR A1, very simple words)',E2:'Entry 2 (CEFR A2)',E3:'Entry 3 (CEFR B1)',L1:'Level 1 (CEFR B2)',L2:'Level 2 (CEFR C1)'};
+var LDESC={E1:'Entry 1 (CEFR A1, very simple words)',E2:'Entry 2 (CEFR A2)',E3:'Entry 3 (CEFR B1)',L1:'Level 1 (CEFR B2)'}, aiL='E2';
 function aiPrompt(){
-  var l=(curLvl&&LDESC[curLvl])?curLvl:'E2';
+  var l=aiL, tp=$('#aiTopic').value.trim();
   return 'Write 6 new "Family Fortunes" (Family Feud) survey questions for adult ESOL learners in London at level '+LDESC[l]+'.\n'+
-   'Topic: everyday life (change this to any topic you want).\n\n'+
+   'Topic: '+(tp||'everyday life in the UK, a mix of topics')+'.\n\n'+
    'Rules:\n'+
    '- Each question has lots of possible answers, e.g. "Name something you...", "Give a reason why...".\n'+
    '- Use only words an '+l+' learner knows, in the questions and the answers.\n'+
@@ -631,17 +665,31 @@ function aiPrompt(){
    'Reply with ONLY the surveys in exactly this plain-text format. No title, no numbering, no bullet points, no bold, no code box, no notes before or after. One blank line between surveys. Start each question with ['+l+'].\n\n'+
    '['+l+'] Name something you take to the beach.\nSun cream / suncream / sunscreen, 30\nTowel, 24\nSwimming costume / swimsuit / bikini, 20\nSunglasses, 14\nWater / drink, 8\nHat / cap, 4';
 }
+function aiRender(){
+  $('#aiLv').innerHTML=['E1','E2','E3','L1'].map(function(l){return '<button class="btn lv'+(l===aiL?' on':'')+'" type="button" data-l="'+l+'">'+l+'</button>'}).join('');
+  $('#aiText').value=aiPrompt();
+}
+function aiMsg(t,err){var m=$('#aiMsg');m.textContent=t;m.style.color=err?'#ff9aa5':''}
+function openAI(){if(curLvl&&LDESC[curLvl])aiL=curLvl; aiRender(); aiMsg(''); closeMenu(); $('#aibox').classList.add('show')}
+function closeAI(){$('#aibox').classList.remove('show')}
 function copyText(t,done){
-  function fallback(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
-    var ok=false;try{ok=document.execCommand('copy')}catch(e){} document.body.removeChild(ta); done(ok)}
+  function fallback(){var ta=$('#aiText');ta.focus();ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){} done(ok)}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done(true)},fallback)} else fallback();
 }
-$('#aiPrompt').addEventListener('click',function(){
-  var t=aiPrompt();
-  copyText(t,function(ok){
-    if(ok){msg('Prompt copied ('+((curLvl&&LDESC[curLvl])?curLvl:'E2')+'). Paste it into any AI, then paste the reply in this box.')}
-    else{$('#custom').value=t;$('#custom').select();msg('Copy didn\u2019t work here \u2013 the prompt is in the box: press Ctrl+C, then clear the box.',true)}
-  });
+$('#aiPrompt').addEventListener('click',openAI);
+$('#aiMain').addEventListener('click',openAI);
+$('#aiClose').addEventListener('click',closeAI);
+$('#aiLv').addEventListener('click',function(e){var b=e.target.closest('.lv');if(b){aiL=b.dataset.l;aiRender()}});
+$('#aiTopic').addEventListener('input',function(){$('#aiText').value=aiPrompt()});
+$('#aiTopic').addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Escape')closeAI()});
+$('#aiText').addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Escape')closeAI()});
+$('#aiCopy').addEventListener('click',function(){
+  copyText(aiPrompt(),function(ok){aiMsg(ok?'Copied. Now paste it into any AI.':'Copy is blocked here – the prompt is selected: press Ctrl+C.',!ok)});
+});
+$('#aiPaste').addEventListener('click',function(){
+  function use(t){if(t&&t.trim()){$('#custom').value=t;saveDraft();closeAI();openMenu();msg('AI reply pasted. Press Add & play.')}else aiMsg('Nothing to paste – copy the AI reply first.',true)}
+  if(navigator.clipboard&&navigator.clipboard.readText){navigator.clipboard.readText().then(use,function(){closeAI();openMenu();$('#custom').value='';$('#custom').focus();msg('Paste the AI reply here (Ctrl+V), then press Add & play.')})}
+  else{closeAI();openMenu();$('#custom').value='';$('#custom').focus();msg('Paste the AI reply here (Ctrl+V), then press Add & play.')}
 });
 $('#example').addEventListener('click',function(){$('#custom').value=EXAMPLE;msg('');saveDraft()});
 $('#addDeck').addEventListener('click',function(){useCustom(false)});
@@ -650,8 +698,8 @@ $('#custom').addEventListener('input',saveDraft);
 $('#custom').addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Escape')closeMenu()});
 document.addEventListener('keydown',function(e){
   if(e.target&&(e.target.isContentEditable||e.target.tagName==='INPUT')) return;
-  if(e.key==='Escape'){closeMenu();return}
-  if($('#menu').classList.contains('show')||e.ctrlKey||e.metaKey||e.altKey) return;
+  if(e.key==='Escape'){closeMenu();closeAI();return}
+  if($('#menu').classList.contains('show')||$('#aibox').classList.contains('show')||e.ctrlKey||e.metaKey||e.altKey) return;
   var k=e.key.toLowerCase();
   if(k==='l'){nextLevel()} else if(k==='z'){buzz(0)} else if(k==='m'){buzz(1)} else if(k==='x'){strike()}
   else if(k==='arrowright'){go(idx+1)} else if(k==='arrowleft'){go(idx-1)}
