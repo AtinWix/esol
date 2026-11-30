@@ -1,0 +1,27 @@
+{
+ "title": "E2 Task 4 Listening – Ana's Weekend – Lesson Audio",
+ "plan": "../../teacher/future-plans-task-4-and-online-practice-day-plan-and-answers.pdf",
+ "voices": {
+  "Reader": "Kore"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – Ana's weekend (six A/B/C questions)",
+   "questions": [
+    "1. Why is Ana going to clean her flat? A She has a new job / B Her sister is coming to visit / C She is moving house (Answer: B)",
+    "2. Where are they going on Saturday afternoon? A To a market / B To a museum / C To a park (Answer: A)",
+    "3. Why do they plan to arrive early? A There will be a lot of people / B The shops close early / C They want breakfast (Answer: A)",
+    "4. Who is going to cook on Saturday evening? A Ana / B Her sister / C A restaurant (Answer: B)",
+    "5. What are they going to do on Sunday? A Walk in a park / B Go shopping / C Watch a film (Answer: A)",
+    "6. What time does her sister's train leave? A Six o'clock / B Seven o'clock / C Eight o'clock (Answer: B)"
+   ],
+   "lines": [
+    [
+     "Reader",
+     "Hi, this is Ana. Let me tell you about my weekend. On Saturday morning I'm going to clean my flat because my sister is coming to stay. In the afternoon we are going to the market on Ridley Road. I think it will be busy, so we will go early. In the evening my sister is cooking dinner for me. On Sunday we are going to walk in Victoria Park. I hope the weather will be good. On Sunday evening I will take my sister to the station. Her train leaves at seven o'clock."
+    ]
+   ]
+  }
+ ]
+}

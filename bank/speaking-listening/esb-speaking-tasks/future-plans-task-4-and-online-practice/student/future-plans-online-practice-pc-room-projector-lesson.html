@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E2 Speaking and Listening – Future Plans and Online Practice – PC Room Projector Lesson</title>
+<style>
+:root{--bg:#fff;--ink:#1d2433;--muted:#5b6474;--board:#e6f5e6;--boardline:#7cc47c;--accent:#1f5fbf;--good:#1a7f37;--bad:#cf222e;--card:#f4f6fa;--hl:#fff3b0}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Verdana,Arial,Helvetica,sans-serif;font-size:clamp(15px,1.5vw,26px);line-height:1.35}
+header{display:flex;align-items:center;gap:12px;padding:6px 16px;border-bottom:2px solid #dde3ec}
+header .t{font-weight:700;flex:1;font-size:.72em;min-width:0}
+@media(max-width:700px){header .t{display:none}}
+nav{display:flex;align-items:center;gap:8px}
+button{font:inherit;font-size:.8em;padding:.4em .9em;border-radius:10px;border:2px solid var(--accent);background:#fff;color:var(--accent);cursor:pointer}
+button.p{background:var(--accent);color:#fff}
+button:disabled{opacity:.4;cursor:default}
+#pn{font-weight:700;min-width:6.5em;text-align:center;font-size:.8em}
+main{padding:8px 16px 40px;max-width:1700px;margin:0 auto}
+.page{display:none;border-radius:16px;padding:12px 20px 14px;position:relative}
+.page.on{display:block}
+.page.board{background:var(--board);border:3px solid var(--boardline)}
+.label{float:right;margin:.35em 0 0 .6em;display:inline-block;background:#2f7d32;color:#fff;font-weight:700;font-size:.62em;padding:.2em .7em;border-radius:8px}
+h1{font-size:1.45em;margin:.1em 0 .3em}
+h2{font-size:1.1em;margin:.3em 0}
+p{margin:.35em 0}
+.look{display:none;font-size:9px;color:#555;margin-top:8px}
+body.teacher .look{display:block}
+.tnb{display:none;font-size:11px;padding:.15em .6em;margin-top:2px}
+body.teacher .tnb{display:inline-block}
+.tn{display:none;font-size:11px;line-height:1.4;color:#333;background:#fffbe6;border:1px dashed #c9a400;padding:6px 9px;margin-top:6px;border-radius:6px}
+.tn.open{display:block}
+body:not(.teacher) .tn{display:none!important}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:900px){.grid2,.grid3{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:12px;padding:10px 14px;border:1px solid #cfe3cf}
+.ans{visibility:hidden;color:var(--good);font-weight:700}
+.ans.show{visibility:visible}
+.row{padding:.25em 0;border-bottom:1px solid #e3e7ee;display:flex;gap:.5em;align-items:baseline}
+.row .n{font-weight:700;min-width:1.7em}
+.row .q{flex:1}
+.timer{font-size:5.4em;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.05;text-align:center}
+.timer.low{color:var(--bad)}
+.banner{min-height:1.6em;text-align:center;font-weight:700;font-size:1.1em;color:var(--accent)}
+.rules{font-size:1.2em;line-height:1.5;padding-left:1.3em;margin:.2em 0}
+.lookboard{display:none;text-align:center;padding:14vh 0}
+.lookboard .big{font-size:2.2em}
+body.student .page.board .content{display:none}
+body.student .page.board .lookboard{display:block}
+.tally{display:none;gap:3px;align-items:center;font-size:.7em}
+body.teacher .tally{display:inline-flex}
+.tally button{padding:0 .5em;font-size:1em}
+.tally b{min-width:1.2em;text-align:center}
+.top{background:#fff3b0;border-radius:6px}
+.foot{position:fixed;right:10px;bottom:6px;font-size:10px}
+.foot a{color:var(--muted)}
+.ef{background:#fff;color:var(--accent)}
+#efo{display:none;position:fixed;inset:0;background:rgba(20,30,50,.6);z-index:100;overflow:auto;padding:12px}
+#efo.on{display:block}
+#efo .box{background:#fff;border-radius:16px;max-width:760px;margin:0 auto;padding:12px 18px 16px}
+table.ws{border-collapse:collapse;margin:.3em auto;user-select:none}
+table.ws td{width:2.1em;height:2.1em;text-align:center;font-weight:700;font-size:.85em;border:1px solid #9ab;cursor:pointer;padding:0}
+table.ws td.sel{background:#ffd966}
+table.ws td.found{background:#b9e6c1}
+.wl{display:flex;flex-wrap:wrap;gap:.3em .9em;justify-content:center;font-weight:700;margin:.5em 0}
+.wl .f{text-decoration:line-through;color:var(--good)}
+#pinm{display:none;position:fixed;inset:0;background:rgba(20,30,50,.6);z-index:200;align-items:center;justify-content:center}
+#pinm.on{display:flex}
+#pinm .box{background:#fff;border-radius:16px;padding:20px 26px;text-align:center}
+#pinm input{font:inherit;font-size:1.4em;width:4.5em;text-align:center;padding:.2em;border:2px solid #9ab;border-radius:8px}
+#pinm .bad{color:var(--bad);min-height:1.4em;font-weight:700}
+.small{font-size:.72em;color:var(--muted)}
+ul.big{font-size:1.15em;line-height:1.55}
+.kw{background:var(--hl);font-weight:700;padding:0 .15em;border-radius:4px}
+.badge{display:inline-block;padding:.05em .5em;border-radius:8px;font-weight:700;font-size:.8em;color:#fff}
+.b-r{background:#1f5fbf}.b-s{background:#9a3fb5}.b-a{background:#c0551b}.b-h{background:#1a7f37}
+
+.tonly{display:none}body.teacher .tonly{display:inline-block}
+.clk{display:none;font-size:2.2em;font-weight:700;font-variant-numeric:tabular-nums;text-align:center}
+body.teacher .clk{display:block}
+.clk.low{color:var(--bad)}
+.pic{border:2px solid #cfd8e3;border-radius:10px;overflow:hidden;background:#fff}
+.pic svg{display:block;width:100%;height:auto}
+.cap{text-align:center;font-weight:700}
+.big{font-size:1.1em}
+a.go{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:.5em 1em;border-radius:10px}
+.ans.inl{visibility:hidden}
+.ans.show{visibility:visible}
+.col3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.col3 .box{border:2px dashed #9ab;border-radius:10px;padding:6px 10px;min-height:5em}
+.page.learn{background:#fff;border:3px solid #dde3ec}
+.dealer{background:#eef4ff;border:2px solid #9ab;border-radius:12px;padding:8px 12px;margin:.3em 0}
+.dealer .name{font-size:1.4em;font-weight:700;color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:.3em .5em;margin:.3em 0}.chips span{background:#fff;border:1px solid #9ab;border-radius:8px;padding:.1em .6em;font-weight:700}
+.inl{display:grid;gap:.35em}.inl label{display:flex;gap:.5em;align-items:center}.inl label b{min-width:1.4em}
+.inl input{flex:1;font:inherit;font-size:1em;padding:.25em .5em;border:2px solid #9ab;border-radius:8px;min-width:0}
+.qd{counter-reset:q;display:grid;gap:.3em;margin:.3em 0;padding:0}.qd li{list-style:none;background:#fff;border:2px solid #9ab;border-radius:10px;padding:.25em .7em;font-weight:700;counter-increment:q}.qd li::before{content:counter(q) ". ";color:var(--accent)}
+.sub{font-size:.8em;color:var(--muted)}ol.steps2{padding-left:1.3em;line-height:1.5;margin:.2em 0}
+.tf{display:grid;gap:.3em}.tf .row .q{font-weight:700}
+.ws td{cursor:pointer}
+.pstat{color:#4F5B69;font-size:.75em;margin-left:.5em}
+.qclue li{display:flex;align-items:center;gap:.6em;flex-wrap:wrap}.qclue .qw{font-weight:700;font-size:1.1em}.qclue .clue{font:inherit;font-size:.8em;padding:.15em .7em;border-radius:999px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}.qclue .clue[disabled]{opacity:.4;cursor:default}.qclue .qrow{display:flex;gap:.4em;align-items:center;flex-basis:100%}.qclue .qin{flex:1;font:inherit;font-size:1em;padding:.2em .4em;border:2px solid #9ab;border-radius:8px;min-width:0}.qclue .qck{font:inherit;font-size:.85em;padding:.2em .8em;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}.qclue .qres{font-weight:700;min-width:5.5em}.qclue .qres.ok{color:var(--good)}.qclue .qres.no{color:var(--bad)}#qList .kwt{display:flex;gap:.6em;align-items:center;flex-wrap:wrap}#qList .kw1{font-weight:700;font-size:1.15em}#qList .kwc{color:var(--accent);font-weight:700;min-height:1.3em;margin-top:.15em}#qList .clue{font:inherit;font-size:.8em;padding:.15em .7em;border-radius:999px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}#qList .clue[disabled]{opacity:.4;cursor:default}.kwchips span{cursor:pointer;font-size:1.05em}.kwchips span:hover{border-color:var(--accent)}.kwchips span.used{opacity:.35;text-decoration:line-through}.sclue{list-style:none;padding:0;margin:0;display:grid;gap:.45em}.sclue li{display:flex;flex-wrap:wrap;align-items:center;gap:.5em}.sclue .sn{min-width:1.2em}.sclue .sw{font-weight:700;font-size:1.1em}.sclue .clue{font:inherit;font-size:.8em;padding:.15em .7em;border-radius:999px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}.sclue .clue[disabled]{opacity:.4;cursor:default}.sclue .sin{flex-basis:100%;font:inherit;font-size:1em;padding:.25em .5em;border:2px solid #9ab;border-radius:8px;min-width:0;box-sizing:border-box}.chips span.used{background:#dff3e5;border-color:#1C7F46}.kwin{display:block;width:100%;box-sizing:border-box;margin:.3em 0;font:inherit;font-size:1em;padding:.25em .5em;border:2px solid #9ab;border-radius:8px}.tfr{flex-wrap:wrap}.tfb button{font-size:.8em;padding:.15em .6em}.tfm{font-weight:700;min-width:10em}.tffind .tw{cursor:pointer;border-bottom:2px dashed #9ab}.tw.tfbad{background:#ffd7d2;border-radius:4px;color:#B3261E;font-weight:700}.tw.tfno{background:#fff0b3}.fw{font-weight:700;color:#1F5FA8}
+.mi{padding:.35em 0;border-bottom:1px solid #e3e7ee}.mi .mq{font-weight:700}.mi .mq b{color:var(--accent);margin-right:.4em}
+.mo{display:flex;flex-wrap:wrap;gap:.4em;margin:.3em 0 0 1.6em}.mo button{font-weight:700}.mo button.ok{background:#dff3e5;border-color:#1a7f37;color:#0f5a27}.mo button.no{background:#fdeceb;border-color:#cf222e;color:#8f1a21}
+.mr{margin:.2em 0 0 1.6em;font-size:.85em;font-weight:700;min-height:1.2em}.mr.ok{color:var(--good)}.mr.no{color:var(--bad)}
+.score{font-weight:700;margin:.5em 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px}@media(max-width:900px){.two{grid-template-columns:1fr}}
+.bq li{list-style:none;background:#fff;border:2px solid #9ab;border-radius:10px;padding:.3em .7em}.bq{padding:0;margin:.3em 0;display:grid;gap:.4em}
+.bq .kw1{font-weight:700;color:var(--accent)}.bq .kwc{font-weight:700;min-height:1.3em}.bq .row2{display:flex;gap:.4em;align-items:center;margin-top:.2em}.bq .qin{flex:1;font:inherit;font-size:1em;padding:.25em .5em;border:2px solid #9ab;border-radius:8px;min-width:0}
+.bq .clue,.bq .qck{font:inherit;font-size:.8em;padding:.15em .8em;border-radius:999px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}.bq .qck{background:var(--accent);color:#fff}.bq .clue[disabled]{opacity:.4}.bq .res{font-weight:700;min-width:5em}.bq .res.ok{color:var(--good)}.bq .res.no{color:var(--bad)}
+.lq .opts{margin:.1em 0 .1em 2.2em}
+</style><style id="pinp-css">#pinp{display:none;position:fixed;right:14px;bottom:44px;z-index:300;background:#14213d;color:#fff;border-radius:12px;padding:10px 16px;font:700 22px/1.3 Arial,Helvetica,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.35);text-align:center}#pinp.on{display:block}#pinp b{display:block;font-size:46px;letter-spacing:.12em;color:#ffd54a}#pinp small{display:block;font:400 12px Arial,Helvetica,sans-serif;opacity:.8}#tmode{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:6px;z-index:299;background:#b3261e;color:#fff;font:700 13px/1 Arial,Helvetica,sans-serif;padding:5px 10px;border-radius:12px;pointer-events:none;letter-spacing:.03em}body.teacher #tmode{display:block}</style><script>window.MASTER_PIN="9969";window.PAGE_PINS={"2": "4700", "3": "1471", "4": "6195", "5": "3654"};</script>
+</head>
+<body class="student">
+<header>
+<div class="atin-logo" aria-label="Made by Atin">
+<svg viewBox="104 28 172 134" width="64" height="50" role="img" aria-hidden="true">
+<text x="139" y="112" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="72" fill="currentColor">A</text>
+<rect x="177" y="83" width="24" height="6" rx="1" fill="currentColor"/>
+<path d="M216 66 L216 106 A25 7 0 0 0 266 106 L266 66" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="241" cy="66" rx="25" ry="7" fill="none" stroke="currentColor" stroke-width="3"/>
+<line x1="216" y1="80" x2="266" y2="80" stroke="currentColor" stroke-width="1.5"/>
+<line x1="216" y1="94" x2="266" y2="94" stroke="currentColor" stroke-width="1.5"/>
+<ellipse cx="241" cy="47" rx="23" ry="5" fill="none" stroke="currentColor" stroke-width="3"/>
+<line x1="114" y1="128" x2="266" y2="128" stroke="currentColor" stroke-width="1"/>
+<text x="190" y="152" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" letter-spacing="2" fill="currentColor">made by Atin</text>
+</svg>
+</div>
+<style>
+.atin-logo{position:fixed;left:calc(6px + env(safe-area-inset-left,0px));bottom:calc(6px + env(safe-area-inset-bottom,0px));z-index:2147483000;pointer-events:none;color:#1F3A5F;background:rgba(255,255,255,.92);border:1px solid #C9D3DF;border-radius:8px;padding:3px 5px;line-height:0}
+.atin-logo svg{display:block}
+@media print{.atin-logo{position:fixed;left:auto;right:6mm;bottom:5mm;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+  <div class="t">E2 Speaking &amp; Listening – Future plans and online practice (PC room)</div>
+  <button type="button" class="ef" id="efb">★ Early finishers</button>
+  <nav><button id="prev" type="button" aria-label="Previous page">◀</button><span id="pn"></span><button id="next" class="p" type="button" aria-label="Next page">▶</button></nav>
+</header>
+<main><section class="page learn"><div class="content"><h1>This afternoon: practise the future</h1><div class="grid3"><div class="card"><h2>A</h2><p>Choose the right form: going to, will or the present continuous.</p></div><div class="card"><h2>B</h2><p>Build eight questions about plans.</p></div><div class="card"><h2>C</h2><p>Find the correct sentence.</p></div><div class="card"><h2>D</h2><p>Write five sentences about you.</p></div><div class="card"><h2>E</h2><p>Listen to Ana's weekend plans.</p></div><div class="card"><h2>Kahoot</h2><p>A quiz on your phone.</p></div></div><p class="big">Log in. Open the lesson page from Teams. Wait for your teacher before you open the next page.</p></div><div class="look">Learners: own screens. Teacher: projector.</div><button type="button" class="tnb">Teacher note</button><div class="tn">Open the lesson page in teacher mode (press T). Learners cannot open the next page without its PIN. Fast finishers can use the ★ button (word search); the lesson does not depend on it. Check the sound for page 6 before the lesson.<br><b>PIN for page 2: hold P on this page to see it</b> <i>Each learner page has its own random PIN: hold P on the page before it to see it (PINs are not in the notes, so opening a note never shows one). Board pages (WHOLE CLASS) need no PIN.</i></div></section><section class="page learn"><div class="content"><h1>Task A – Choose the right form</h1><div class="card"><p class="sub">Click the best answer for each sentence. You see a short reason after each click.</p><div class="mcq" id="ch"></div><p class="score" id="ch_s"></p><p><button type="button" id="ch_r">Start again</button></p></div></div><div class="look">Learners: own screens. Teacher walks round.</div><div class="clk" data-t="720">12:00</div><button type="button" class="tonly tm">Start timer</button><button type="button" class="tnb">Teacher note</button><div class="tn">Start the 12-minute timer. Walk round. Learners who finish take the ★ word search. Three uses: going to (plan, evidence), will (decide now, offer, promise, opinion), present continuous (arrangement).<br><b>PIN for page 2: hold P on this page to see it</b></div></section><section class="page learn"><div class="content"><h1>Task B – Build the question</h1><div class="card"><p class="sub">Read the key words. Type the whole question, then press <b>Check</b>. Need help? Press <b>Another clue</b>.</p><div class="model" style="border:2px solid #1F3A5F;border-radius:10px;padding:8px 14px;margin:0 0 12px;background:#eef3fa"><p style="margin:0 0 4px"><b>Model questions</b> – add small words (are, going to, you, the):</p><p style="margin:2px 0"><span style="color:#555">what · study · next year</span> &nbsp;→&nbsp; <b>What are you going to study next year?</b></p><p style="margin:2px 0"><span style="color:#555">who · invite · birthday</span> &nbsp;→&nbsp; <b>Who are you going to invite to your birthday?</b></p></div><ul class="bq two" id="bq"><li data-i="0"><div class="kw1">1. what · do · Sunday</div><div class="kwc"></div><div class="row2"><button type="button" class="clue">Another clue</button><input class="qin" autocomplete="off" spellcheck="false" aria-label="Type question 1"><button type="button" class="qck">Check</button><span class="res"></span></div></li><li data-i="1"><div class="kw1">2. who · meet · tomorrow</div><div class="kwc"></div><div class="row2"><button type="button" class="clue">Another clue</button><input class="qin" autocomplete="off" spellcheck="false" aria-label="Type question 2"><button type="button" class="qck">Check</button><span class="res"></span></div></li><li data-i="2"><div class="kw1">3. where · go · holiday</div><div class="kwc"></div><div class="row2"><button type="button" class="clue">Another clue</button><input class="qin" autocomplete="off" spellcheck="false" aria-label="Type question 3"><button type="button" class="qck">Check</button><span class="res"></span></div></li><li data-i="3"><div class="kw1">4. what · cook · tonight</div><div class="kwc"></div><div class="row2"><button type="button" class="clue">Another clue</button><input class="qin" autocomplete="off" spellcheck="false" aria-label="Type question 4"><button type="button" class="qck">Check</button><span class="res"></span></div></li><li data-i="4"><div class="kw1">5. weather · tomorrow</div><div class="kwc"></div><div class="row2"><button type="button" class="clue">Another clue</button><input class="qin" autocomplete="off" spellcheck="false" aria-label="Type question 5"><button type="button" class="qck">Check</button><span class="res"></span></div></li><li data-i="5"><div class="kw1">6. come · party</div><div class="kwc"></div><div class="row2"><button type="button" class="clue">Another clue</button><input class="qin" autocomplete="off" spellcheck="false" aria-label="Type question 6"><button type="button" class="qck">Check</button><span class="res"></span></div></li><li data-i="6"><div class="kw1">7. when · start · course</div><div class="kwc"></div><div class="row2"><button type="button" class="clue">Another clue</button><input class="qin" autocomplete="off" spellcheck="false" aria-label="Type question 7"><button type="button" class="qck">Check</button><span class="res"></span></div></li><li data-i="7"><div class="kw1">8. how · get · college</div><div class="kwc"></div><div class="row2"><button type="button" class="clue">Another clue</button><input class="qin" autocomplete="off" spellcheck="false" aria-label="Type question 8"><button type="button" class="qck">Check</button><span class="res"></span></div></li></ul></div></div><div class="look">Learners: own screens, then read questions to a friend.</div><div class="clk" data-t="1080">18:00</div><button type="button" class="tonly tm">Start timer</button><button type="button" class="tnb">Teacher note</button><div class="tn">Start the 18-minute timer. Two model questions sit above the activity: read them aloud first and show how small words are added to the key words. Check accepts every correct form (going to, will and present continuous both work for most items). Capitals are ignored; the question mark is needed. At the end learners ask each other three of their questions and answer with a full sentence.<br><b>PIN for page 3: hold P on this page to see it</b></div></section><section class="page learn"><div class="content"><h1>Task C – Find the correct sentence</h1><div class="card"><p class="sub">Click the correct sentence in each set.</p><div class="mcq" id="fd"></div><p class="score" id="fd_s"></p><p><button type="button" id="fd_r">Start again</button></p></div></div><div class="look">Learners: own screens.</div><div class="clk" data-t="600">10:00</div><button type="button" class="tonly tm">Start timer</button><button type="button" class="tnb">Teacher note</button><div class="tn">Start the 10-minute timer. Each set has one correct sentence. Collect two or three mistakes you hear and ask the class to correct them (no names).<br><b>PIN for page 4: hold P on this page to see it</b></div></section><section class="page learn"><div class="content"><h1>Task D – Five sentences about you</h1><div class="card"><p class="sub">Write a true sentence for each question. Press <b>Check</b>. Then read your five sentences to a friend.</p><ul class="sclue" id="sl"><li data-i="0"><b class="sn">1</b><span class="sp">What did you do yesterday?</span><br><span class="sw"></span> <button type="button" class="clue">Another clue</button><input class="sin" autocomplete="off" aria-label="Write sentence 1"><button type="button" class="sck">Check</button> <span class="sres"></span></li><li data-i="1"><b class="sn">2</b><span class="sp">What are you doing now?</span><br><span class="sw"></span> <button type="button" class="clue">Another clue</button><input class="sin" autocomplete="off" aria-label="Write sentence 2"><button type="button" class="sck">Check</button> <span class="sres"></span></li><li data-i="2"><b class="sn">3</b><span class="sp">What is your plan for tomorrow?</span><br><span class="sw"></span> <button type="button" class="clue">Another clue</button><input class="sin" autocomplete="off" aria-label="Write sentence 3"><button type="button" class="sck">Check</button> <span class="sres"></span></li><li data-i="3"><b class="sn">4</b><span class="sp">What do you think about the weather this weekend?</span><br><span class="sw"></span> <button type="button" class="clue">Another clue</button><input class="sin" autocomplete="off" aria-label="Write sentence 4"><button type="button" class="sck">Check</button> <span class="sres"></span></li><li data-i="4"><b class="sn">5</b><span class="sp">Your friend has heavy bags. Offer to help.</span><br><span class="sw"></span> <button type="button" class="clue">Another clue</button><input class="sin" autocomplete="off" aria-label="Write sentence 5"><button type="button" class="sck">Check</button> <span class="sres"></span></li></ul></div></div><div class="look">Learners: own screens, then read to a friend.</div><div class="clk" data-t="840">14:00</div><button type="button" class="tonly tm">Start timer</button><button type="button" class="tnb">Teacher note</button><div class="tn">Start the 14-minute timer. Check looks for the right structure only (a soft message, not a mark). Walk round and read two or three sentences. Learners read their five sentences to a friend; the friend says “me too” or asks one question.<br><b>PIN for page 5: hold P on this page to see it</b></div></section><section class="page board"><span class="label">WHOLE CLASS – eyes on the board</span><div class="content"><h1>Task E – Listening: Ana's weekend</h1><p>Listen twice. Show A, B or C with your fingers or say the letter. Then check.</p><div class="card"><p><button type="button" class="p" data-play="script-a">▶ Play twice</button><span class="pstat"></span> <b>Ana's weekend</b></p><div class="row lq"><span class="n">1</span><span class="q">Why is Ana going to clean her flat?<div class="opts"><b>A</b> She has a new job. &nbsp; <b>B</b> Her sister is coming to visit. &nbsp; <b>C</b> She is moving house.</div><span class="ans">→ B: Her sister is coming to stay.</span></span></div><div class="row lq"><span class="n">2</span><span class="q">Where are they going on Saturday afternoon?<div class="opts"><b>A</b> To a market &nbsp; <b>B</b> To a museum &nbsp; <b>C</b> To a park</div><span class="ans">→ A: They are going to the market on Ridley Road.</span></span></div><div class="row lq"><span class="n">3</span><span class="q">Why do they plan to arrive early?<div class="opts"><b>A</b> There will be a lot of people. &nbsp; <b>B</b> The shops close early. &nbsp; <b>C</b> They want breakfast.</div><span class="ans">→ A: Ana thinks the market will be busy.</span></span></div><div class="row lq"><span class="n">4</span><span class="q">Who is going to cook on Saturday evening?<div class="opts"><b>A</b> Ana &nbsp; <b>B</b> Her sister &nbsp; <b>C</b> A restaurant</div><span class="ans">→ B: Her sister is cooking dinner.</span></span></div><div class="row lq"><span class="n">5</span><span class="q">What are they going to do on Sunday?<div class="opts"><b>A</b> Walk in a park &nbsp; <b>B</b> Go shopping &nbsp; <b>C</b> Watch a film</div><span class="ans">→ A: They are going to walk in Victoria Park.</span></span></div><div class="row lq"><span class="n">6</span><span class="q">What time does her sister&#x27;s train leave?<div class="opts"><b>A</b> Six o&#x27;clock &nbsp; <b>B</b> Seven o&#x27;clock &nbsp; <b>C</b> Eight o&#x27;clock</div><span class="ans">→ B: Her train leaves at seven o&#x27;clock.</span></span></div></div><p><button type="button" class="tonly" data-next-ans>Show next answer</button> <button type="button" class="tonly" data-hide-ans>Hide answers</button></p></div><div class="lookboard"><div class="big" style="font-size:2.2em">Look at the board</div></div><div class="look">Learners: projector. Listen, then say the letter.</div><button type="button" class="tnb">Teacher note</button><div class="tn">Press Play (it plays twice). After each listening let pairs compare. Press Show next answer six times. Ask for the reason in a full sentence: “Her sister is coming to stay.”<br><b>No PIN for page 6: it is a board page.</b></div></section><section class="page board"><span class="label">WHOLE CLASS – eyes on the board</span><div class="content"><h1>Kahoot</h1><div class="card"><ul class="big"><li>Take out your phone.</li><li>Go to <b>kahoot.it</b>.</li><li>Type the game PIN on the board.</li><li>Choose a nickname (first name only).</li></ul></div></div><div class="lookboard"><div class="big" style="font-size:2.2em">Look at the board</div></div><div class="look">Learners: projector and phone.</div><button type="button" class="tnb">Teacher note</button><div class="tn">Open the Kahoot from your Kahoot library and start Classic: <a href="https://create.kahoot.it/details/e2-speaking-listening-finish-task-4-4a-and-4b-then-future-plans-going-to-and-will/a0d14941-b878-4321-aed9-6518156542ed" target="_blank" rel="noopener">E2 Kahoot (20 questions)</a>. After each question ask one learner why the answer is right.<br><b>No PIN for page 7: it is a board page.</b></div></section></main>
+<div id="efo"><div class="box"><div style="display:flex;justify-content:space-between;align-items:center"><h1 style="margin:0">★ Word search</h1><button type="button" id="efx">Close</button></div><p class="sub">Optional – for fast finishers (about 10 minutes). The lesson does not depend on it. Click the letters of a word in order (across or down). Found words turn green.</p><table class="ws" id="wsT"><tr><td>H</td><td>F</td><td>H</td><td>S</td><td>C</td><td>W</td><td>T</td><td>K</td><td>W</td><td>T</td></tr><tr><td>S</td><td>L</td><td>R</td><td>T</td><td>K</td><td>Y</td><td>O</td><td>C</td><td>E</td><td>D</td></tr><tr><td>T</td><td>O</td><td>F</td><td>A</td><td>P</td><td>L</td><td>M</td><td>O</td><td>E</td><td>E</td></tr><tr><td>S</td><td>P</td><td>M</td><td>T</td><td>L</td><td>O</td><td>O</td><td>F</td><td>K</td><td>B</td></tr><tr><td>C</td><td>R</td><td>A</td><td>I</td><td>A</td><td>U</td><td>R</td><td>F</td><td>E</td><td>W</td></tr><tr><td>L</td><td>O</td><td>R</td><td>O</td><td>N</td><td>L</td><td>R</td><td>E</td><td>N</td><td>M</td></tr><tr><td>Y</td><td>M</td><td>K</td><td>N</td><td>S</td><td>W</td><td>O</td><td>R</td><td>D</td><td>R</td></tr><tr><td>C</td><td>I</td><td>E</td><td>C</td><td>I</td><td>S</td><td>W</td><td>C</td><td>B</td><td>K</td></tr><tr><td>W</td><td>S</td><td>T</td><td>R</td><td>K</td><td>N</td><td>M</td><td>A</td><td>R</td><td>M</td></tr><tr><td>W</td><td>E</td><td>A</td><td>T</td><td>H</td><td>E</td><td>R</td><td>F</td><td>Y</td><td>D</td></tr></table><div class="wl" id="wsL"><span data-w="WEEKEND">weekend</span><span data-w="TOMORROW">tomorrow</span><span data-w="PLAN">plan</span><span data-w="PROMISE">promise</span><span data-w="OFFER">offer</span><span data-w="WEATHER">weather</span><span data-w="MARKET">market</span><span data-w="STATION">station</span></div><p style="text-align:center"><button type="button" id="wsC">Clear my letters</button></p></div></div>
+<div id="pinm"><div class="box"><h2>Ask your teacher for the PIN</h2><input id="pini" inputmode="numeric" maxlength="4" autocomplete="off"><p class="bad" id="pinb"></p><button type="button" class="p" id="pinok">Open</button> <button type="button" id="pinx">Cancel</button></div></div><div class="foot"><a href="https://atinwix.github.io/esol/r.html?f=E2%20Future%20Plans%20PC%20Room%20Lesson" target="_blank" rel="noopener">Report a problem</a></div>
+<script>
+(function(){
+var pages=[].slice.call(document.querySelectorAll('.page')),cur=0,unlocked=0,PINS=window.PAGE_PINS||{};
+var qs=new URLSearchParams(location.search);
+function teacher(){return document.body.classList.contains('teacher')}
+function setMode(t){document.body.classList.toggle('teacher',t);document.body.classList.toggle('student',!t);show(cur)}
+if(qs.has('teacher'))setMode(true);
+document.addEventListener('keydown',function(e){
+ if(e.target.tagName==='INPUT')return;
+ if(e.key==='t'||e.key==='T')setMode(!teacher());
+ if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);
+});
+function show(i){cur=i;pages.forEach(function(p,k){p.classList.toggle('on',k===i)});
+ document.getElementById('pn').textContent='Page '+(i+1)+' of '+pages.length;
+ document.getElementById('prev').disabled=i===0;document.getElementById('next').disabled=i===pages.length-1;}
+function go(i){
+ if(i<0||i>=pages.length)return;
+ if(teacher()||i<=unlocked||!/github\.io$/.test(location.hostname)){show(i);return}
+ for(var k=unlocked+1;k<=i;k++){if(PINS[k+1]){askpin(k);return}}
+ unlocked=i;show(i);
+}
+function askpin(i){var m=document.getElementById('pinm'),inp=document.getElementById('pini');inp.value='';document.getElementById('pinb').textContent='';m.querySelector('h2').textContent='Ask your teacher for the PIN for page '+(i+1);m.classList.add('on');inp.focus();m._t=i}
+document.getElementById('pinok').onclick=function(){var m=document.getElementById('pinm');
+ if(document.getElementById('pini').value===window.MASTER_PIN){unlocked=pages.length-1;m.classList.remove('on');show(m._t);return}
+ if(document.getElementById('pini').value===PINS[m._t+1]){unlocked=Math.max(unlocked,m._t);m.classList.remove('on');show(m._t)}else document.getElementById('pinb').textContent='Not the PIN'};
+document.getElementById('pinx').onclick=function(){document.getElementById('pinm').classList.remove('on')};
+document.getElementById('pini').addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('pinok').click()});
+document.getElementById('prev').onclick=function(){go(cur-1)};
+document.getElementById('next').onclick=function(){go(cur+1)};
+[].forEach.call(document.querySelectorAll('.tnb'),function(b){b.onclick=function(){b.nextElementSibling.classList.toggle('open')}});
+[].forEach.call(document.querySelectorAll('[data-next-ans]'),function(b){b.onclick=function(){
+ var pg=b.closest('.page'),a=pg.querySelector('.ans:not(.show)');if(a)a.classList.add('show')}});
+[].forEach.call(document.querySelectorAll('[data-all-ans]'),function(b){b.onclick=function(){
+ [].forEach.call(b.closest('.page').querySelectorAll('.ans'),function(a){a.classList.add('show')})}});
+[].forEach.call(document.querySelectorAll('[data-hide-ans]'),function(b){b.onclick=function(){
+ [].forEach.call(b.closest('.page').querySelectorAll('.ans'),function(a){a.classList.remove('show')})}});
+// timers
+[].forEach.call(document.querySelectorAll('.page'),function(pg){var c=pg.querySelector('.clk'),b=pg.querySelector('.tm');if(!c||!b)return;
+ var total=parseInt(c.getAttribute('data-t'),10),left=total,iv=null;
+ function f(){c.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');c.classList.toggle('low',left<=60)}
+ b.onclick=function(){if(iv){clearInterval(iv);iv=null;b.textContent='Start timer';return}if(left<=0)left=total;b.textContent='Pause';
+  iv=setInterval(function(){left--;f();if(left<=0){clearInterval(iv);iv=null;b.textContent='Start timer'}},1000)};f()});
+// audio: MP3 from the lesson audio folder, or the browser voice if the MP3 isn't made yet
+var AUD={"script-a": "Hi, this is Ana. Let me tell you about my weekend. On Saturday morning I'm going to clean my flat because my sister is coming to stay. In the afternoon we are going to the market on Ridley Road. I think it will be busy, so we will go early. In the evening my sister is cooking dinner for me. On Sunday we are going to walk in Victoria Park. I hope the weather will be good. On Sunday evening I will take my sister to the station. Her train leaves at seven o'clock."},AUDL={"script-a": [["Ann", "Hi, this is Ana. Let me tell you about my weekend."], ["Ann", "On Saturday morning I'm going to clean my flat because my sister is coming to stay."], ["Ann", "In the afternoon we are going to the market on Ridley Road. I think it will be busy, so we will go early."], ["Ann", "In the evening my sister is cooking dinner for me."], ["Ann", "On Sunday we are going to walk in Victoria Park. I hope the weather will be good."], ["Ann", "On Sunday evening I will take my sister to the station. Her train leaves at seven o'clock."]]},curAud=null;
+function voices(){var v=speechSynthesis.getVoices().filter(function(x){return /^en(-|_)GB/i.test(x.lang)});var all=v.length?v:speechSynthesis.getVoices().filter(function(x){return /^en/i.test(x.lang)});
+ var f=all.find(function(x){return /female|libby|sonia|maisie|hazel|kate|serena|susan/i.test(x.name)})||all[0];var m=all.find(function(x){return /male|ryan|thomas|george|daniel|oliver/i.test(x.name)&&x!==f})||all[1]||all[0];return{Ann:f,Ben:m}}
+function stopAudio(){if(curAud){curAud.stop();curAud=null}}
+function makePlayer(id,btn,stat){var a=new Audio('https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/future-plans-task-4-and-online-practice/audio/weekend-listening/'+id+'.mp3');var useTTS=false,round=0,paused=false,active=false,gapT=null,q=[],qi=0;
+ a.addEventListener('error',function(){useTTS=true});
+ function setBtn(){btn.textContent=active?(paused?'▶ Carry on':'⏸ Pause'):'▶ Play twice'}
+ function done(){if(round===1){round=2;stat.textContent='Again in 3 seconds…';gapT=setTimeout(function(){stat.textContent='Second time';playOnce()},3000)}else{active=false;round=0;stat.textContent='Finished';setBtn()}}
+ function speakNext(){if(qi>=q.length){done();return}var w=q[qi][0],t=q[qi][1];qi++;var u=new SpeechSynthesisUtterance(t);var v=voices();if(v[w])u.voice=v[w];u.lang='en-GB';u.rate=0.9;u.onend=function(){if(active&&!paused)setTimeout(speakNext,350)};speechSynthesis.speak(u)}
+ function playOnce(){if(useTTS||!a.src){q=AUDL[id];qi=0;speechSynthesis.cancel();speakNext()}else{a.currentTime=0;a.play().catch(function(){useTTS=true;playOnce()})}}
+ a.addEventListener('ended',function(){if(active)done()});
+ return{toggle:function(){if(!active){stopAudio();curAud=this;active=true;paused=false;round=1;stat.textContent='First time';playOnce();setBtn();return}
+  if(paused){paused=false;if(useTTS){speechSynthesis.resume();if(!speechSynthesis.speaking)speakNext()}else a.play()}else{paused=true;clearTimeout(gapT);if(useTTS)speechSynthesis.pause();else a.pause()}setBtn()},
+  stop:function(){active=false;paused=false;round=0;clearTimeout(gapT);a.pause();speechSynthesis.cancel();stat.textContent='';setBtn()}}}
+[].forEach.call(document.querySelectorAll('[data-play]'),function(b){var pl=makePlayer(b.getAttribute('data-play'),b,b.parentElement.querySelector('.pstat'));b.onclick=function(){pl.toggle()}});
+if('speechSynthesis' in window)speechSynthesis.getVoices();
+var CH=[{"q": "Look at the traffic! We ___ late for class.", "o": ["are going to be", "will be", "are being"], "a": 0, "w": "You can see the evidence now: going to."}, {"q": "A: I haven't got a pen. B: Don't worry. I ___ you one.", "o": ["am lending", "'ll lend", "lent"], "a": 1, "w": "A decision and an offer at the moment of speaking: will."}, {"q": "I ___ Ali at the station at six. We arranged it yesterday.", "o": ["am meeting", "will meet", "met"], "a": 0, "w": "An arrangement with a time and a place: present continuous."}, {"q": "I decided last month. I ___ English classes next year.", "o": ["will take", "am going to take", "took"], "a": 1, "w": "A plan made before now: going to."}, {"q": "I think the test next week ___ easy.", "o": ["will be", "was", "is being"], "a": 0, "w": "An opinion about the future: I think … will."}, {"q": "Wait! I ___ the door for you.", "o": ["am opening", "opened", "'ll open"], "a": 2, "w": "An offer at the moment of speaking: will."}, {"q": "What ___ you going to do on Sunday?", "o": ["are", "do", "will"], "a": 0, "w": "The question form: be + you + going to."}, {"q": "I don't know, but I think it ___ snow tonight.", "o": ["will", "is", "was"], "a": 0, "w": "I think + will + verb: an opinion about the future."}],FD=[{"q": "Which sentence is correct?", "o": ["I'm going to meeting my friend.", "I'm going to meet my friend.", "I going to meet my friend."], "a": 1, "w": "going to + the base verb: meet."}, {"q": "Which sentence is correct?", "o": ["She will to call you.", "She will calls you.", "She will call you."], "a": 2, "w": "will + the base verb, no to and no -s."}, {"q": "Which sentence is correct?", "o": ["He isn't going to come.", "He doesn't going to come.", "He not going to come."], "a": 0, "w": "The negative: is not (isn't) going to."}, {"q": "Which question is correct?", "o": ["Do you going to cook tonight?", "You are going to cook tonight?", "Are you going to cook tonight?"], "a": 2, "w": "The question: Are + you + going to."}, {"q": "Which question is correct?", "o": ["What will you do tomorrow?", "What you will do tomorrow?", "What will do you tomorrow?"], "a": 0, "w": "Question word + will + subject + verb."}, {"q": "Which sentence is correct?", "o": ["We meeting at six.", "We are meet at six.", "We are meeting at six."], "a": 2, "w": "present continuous: are + -ing."}, {"q": "Which sentence is correct?", "o": ["I think it will to be hot.", "I think it will be hot.", "I think it be will hot."], "a": 1, "w": "will + be."}, {"q": "Which sentence is correct?", "o": ["They will not going to the party.", "They not going to the party.", "They are not going to the party."], "a": 2, "w": "are not + going."}],BQ=[{"kw": "what · do · Sunday", "ok": ["What are you going to do on Sunday?", "What are you doing on Sunday?"]}, {"kw": "who · meet · tomorrow", "ok": ["Who are you going to meet tomorrow?", "Who are you meeting tomorrow?"]}, {"kw": "where · go · holiday", "ok": ["Where are you going to go on holiday?", "Where are you going on holiday?"]}, {"kw": "what · cook · tonight", "ok": ["What are you going to cook tonight?", "What are you cooking tonight?"]}, {"kw": "weather · tomorrow", "ok": ["What will the weather be like tomorrow?", "What is the weather going to be like tomorrow?"]}, {"kw": "come · party", "ok": ["Will you come to the party?", "Are you coming to the party?", "Are you going to come to the party?"]}, {"kw": "when · start · course", "ok": ["When are you going to start the course?", "When are you starting the course?", "When will you start the course?"]}, {"kw": "how · get · college", "ok": ["How are you going to get to college?", "How will you get to college?", "How are you getting to college?"]}],SENT=[{"p": "What did you do yesterday?", "m": "Yesterday I went to the market.", "re": "\\b(went|was|were|had|did|ate|saw|met|took|got|made|came|bought|\\w+ed)\\b", "hint": "Use the past simple."}, {"p": "What are you doing now?", "m": "Now I am sitting in the PC room.", "re": "('m|\\bam|\\bis|\\bare|'s|'re)\\s+\\w+ing\\b", "hint": "Use am / is / are + -ing."}, {"p": "What is your plan for tomorrow?", "m": "Tomorrow I am going to visit my friend.", "re": "going to \\w+", "hint": "Use going to + a verb."}, {"p": "What do you think about the weather this weekend?", "m": "I think it will rain on Saturday.", "re": "\\b(will|'ll)\\s+\\w+", "hint": "Use I think + will + a verb."}, {"p": "Your friend has heavy bags. Offer to help.", "m": "I will help you with your bags.", "re": "\\b(will|'ll)\\s+\\w+", "hint": "Use I will / I'll + a verb."}];
+function norm(x){return x.toLowerCase().replace(/[’']/g,"'").replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ').trim()}
+function mcq(id,items){var root=document.getElementById(id),sc=document.getElementById(id+'_s'),score=0,done=0;
+ function paint(){sc.textContent=done<items.length?('Answered '+done+' of '+items.length):('Score: '+score+' out of '+items.length)}
+ function build(){root.innerHTML='';score=0;done=0;items.forEach(function(it,k){var d=document.createElement('div');d.className='mi';var q=document.createElement('div');q.className='mq';q.innerHTML='<b>'+(k+1)+'</b>';q.appendChild(document.createTextNode(it.q));var o=document.createElement('div');o.className='mo';var r=document.createElement('div');r.className='mr';var got=false,missed=false;
+  it.o.forEach(function(t,x){var b=document.createElement('button');b.type='button';b.textContent=String.fromCharCode(65+x)+'  '+t;b.onclick=function(){if(got)return;if(x===it.a){got=true;done++;if(!missed)score++;b.classList.add('ok');r.className='mr ok';r.textContent='✓ '+it.w;[].forEach.call(o.children,function(z){z.disabled=true});paint()}else{b.classList.add('no');missed=true;r.className='mr no';r.textContent='Not this one. Try again.'}
+   };o.appendChild(b)});
+  d.append(q,o,r);root.appendChild(d)});paint()}
+ document.getElementById(id+'_r').onclick=build;build()}
+mcq('ch',CH);mcq('fd',FD);
+// build the question
+[].forEach.call(document.querySelectorAll('#bq li'),function(li){var q=BQ[+li.dataset.i],w=q.ok[0].split(' '),n=1,c=li.querySelector('.kwc'),b=li.querySelector('.clue'),inp=li.querySelector('.qin'),r=li.querySelector('.res');
+ function draw(){c.textContent=w.slice(0,n).join(' ')+(n<w.length?' …':'');b.disabled=n>=w.length}
+ b.onclick=function(){if(n<w.length){n++;draw()}};draw();
+ function chk(){var v=inp.value,ok=q.ok.some(function(a){return norm(a)===norm(v)}),hasq=/\?\s*$/.test(v);r.className='res '+(ok&&hasq?'ok':'no');r.textContent=ok&&hasq?'✓ Good':(ok?'Add ?':'Try again')}
+ li.querySelector('.qck').onclick=chk;inp.addEventListener('keydown',function(e){if(e.key==='Enter')chk()})});
+// five sentences
+[].forEach.call(document.querySelectorAll('#sl li'),function(li){var s=SENT[+li.dataset.i],w=s.m.split(' '),n=1,sw=li.querySelector('.sw'),b=li.querySelector('.clue'),inp=li.querySelector('.sin'),r=li.querySelector('.sres');
+ function draw(){sw.textContent=w.slice(0,n).join(' ')+(n<w.length?' …':'');b.disabled=n>=w.length}
+ b.onclick=function(){if(n<w.length){n++;draw()}};draw();
+ li.querySelector('.sck').onclick=function(){var v=inp.value.trim();if(!v){r.className='sres no';r.textContent='Write a sentence first.';return}
+  var cap=/^[A-Z]/.test(v),fs=/[.!?]$/.test(v),form=new RegExp(s.re,'i').test(v);r.className='sres '+(cap&&fs&&form?'ok':'no');
+  r.textContent=!form?s.hint:(!cap?'Start with a capital letter.':(!fs?'Add a full stop.':'✓ Good'))};});
+
+// word search
+(function(){var cells=[].slice.call(document.querySelectorAll('#wsT td')),sel=[],found={};var W=[].map.call(document.querySelectorAll('#wsL span'),function(s){return s.getAttribute('data-w')});
+ cells.forEach(function(td){td.onclick=function(){if(td.classList.contains('found'))return;td.classList.toggle('sel');var k=sel.indexOf(td);if(k>=0)sel.splice(k,1);else sel.push(td);var s=sel.map(function(x){return x.textContent}).join('');var r=s.split('').reverse().join('');
+  W.forEach(function(w){if(!found[w]&&(s===w||r===w)){found[w]=1;sel.forEach(function(x){x.classList.remove('sel');x.classList.add('found')});sel=[];document.querySelector('#wsL span[data-w="'+w+'"]').classList.add('f')}})}});
+ document.getElementById('wsC').onclick=function(){sel.forEach(function(x){x.classList.remove('sel')});sel=[]}})();
+// early finishers
+document.getElementById('efb').onclick=function(){document.getElementById('efo').classList.add('on')};
+document.getElementById('efx').onclick=function(){document.getElementById('efo').classList.remove('on')};
+
+document.getElementById('efb').onclick=function(){document.getElementById('efo').classList.add('on')};document.getElementById('efx').onclick=function(){document.getElementById('efo').classList.remove('on')};
+show(0);
+})();
+</script></body></html>
