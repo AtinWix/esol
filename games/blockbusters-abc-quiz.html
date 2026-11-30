@@ -232,7 +232,30 @@ code{background:var(--stage);border:1px solid var(--line);border-radius:5px;padd
         </div>
         <p class="gen-status" id="genStatus" aria-live="polite"></p>
       </div>
-      <p class="hint" id="genOff" hidden>Automatic questions only work when the game is opened from your Claude link. Here you can still paste or type questions.</p>
+      <p class="hint" id="genOff" hidden>Automatic questions only work when the game is opened from your Claude link. Use the AI prompt below instead.</p>
+      <div class="gen" id="ai">
+        <h3>📋 New questions from any AI – copy this prompt</h3>
+        <div class="gen-grid">
+          <div class="field"><label for="aiLevel">Level</label>
+            <select id="aiLevel"><option>Pre-Entry</option><option>Entry 1</option><option selected>Entry 2</option><option>Entry 3</option><option>Level 1</option><option>Level 2</option></select>
+          </div>
+          <div class="field"><label for="aiThemes">Theme(s) (optional)</label>
+            <input id="aiThemes" placeholder="e.g. food, shopping, health" maxlength="200">
+          </div>
+          <div class="field"><label for="aiPer">Questions per letter</label>
+            <select id="aiPer"><option value="1">1</option><option value="2" selected>2 (one spare)</option><option value="3">3</option></select>
+          </div>
+        </div>
+        <div class="chips" id="aiChips"></div>
+        <textarea id="aiPrompt" readonly spellcheck="false" aria-label="Prompt to copy" style="width:100%;min-height:90px;background:var(--stage);border:2px solid var(--line);border-radius:10px;padding:10px;font-size:13px;resize:vertical"></textarea>
+        <div class="row">
+          <button class="btn primary" id="aiCopy">Copy prompt</button>
+          <button class="btn" id="aiPaste">Paste AI answer</button>
+          <label class="check" style="align-items:center"><input type="checkbox" id="aiAdd"><span>Keep my other questions as spares</span></label>
+        </div>
+        <p class="gen-status" id="aiStatus" aria-live="polite"></p>
+        <p class="hint">1. Copy the prompt. 2. Paste it into any AI (Claude, ChatGPT, Copilot, Gemini) and confirm the level and theme when it asks. 3. Copy the AI's whole answer and press <b>Paste AI answer</b> (or paste it into the box below). Board letters with no questions are swapped automatically.</p>
+      </div>
       <textarea id="bank" spellcheck="false" aria-label="Questions"></textarea>
       <div class="counts" id="counts"></div>
       <p class="warn" id="bankWarn" hidden></p>
@@ -692,6 +715,97 @@ Reply with only a JSON array of objects: [{"letter":"A","question":"What A ...?"
     $("genGo").disabled = false; $("genStop").hidden = true; genCtl = null;
   }
 };
+
+/* ---------- copyable prompt for any AI ---------- */
+$("aiChips").innerHTML = THEMES.map(t => `<button type="button" data-t="${t}">+ ${t}</button>`).join("");
+$("aiChips").addEventListener("click", e => {
+  const b = e.target.closest("[data-t]"); if (!b) return;
+  const cur = $("aiThemes").value.split(",").map(s => s.trim()).filter(Boolean);
+  if (!cur.includes(b.dataset.t)) cur.push(b.dataset.t);
+  $("aiThemes").value = cur.join(", "); aiRefresh();
+});
+function aiPrompt(){
+  const level = $("aiLevel").value, per = +$("aiPer").value, themes = $("aiThemes").value.trim();
+  const theme = themes || "mixed everyday life in the UK";
+  return `You are an experienced UK ESOL teacher. Write new questions for a classroom "Blockbusters" ABC quiz.
+
+FIRST – before you write any questions, ask me to confirm two things, then wait for my answer:
+1. The class level. Suggested: ${level}.
+2. The theme(s) for the quiz. Suggested: ${theme}.
+Use what I confirm (or change). Only write the questions after I reply.
+
+LEARNERS: adult ESOL learners in London. Level: ${LEVELS[level]}
+THEME(S): ${theme}
+
+Write ${per} question${per > 1 ? "s" : ""} for each letter of the alphabet. Skip any letter where no fair, on-theme answer exists at this level. Aim for at least 20 letters.
+
+RULES
+- Each question starts "What [LETTER] ..." (or "Which [LETTER] ..." / "Who [LETTER] ...") and the answer starts with that letter. Example: "What P do you show at the airport?" – answer "passport".
+- Exactly ONE clear correct answer. No trick questions. The answer word must not appear in the question.
+- Short questions (one line). Question language at or below the level.
+- Every question must be clearly about the theme(s). No generic questions that would fit any topic. If the theme is a place, ask about real, well-known things there and name the place.
+- British English spelling and UK life (GP, chemist, bus pass, pounds, Oyster card).
+- Only use facts you are sure are true. Check every answer.
+- If a letter has more than one question, the answers must be different words.
+- Suitable for adults from many cultures: no alcohol, pork, religion, politics or adult topics.
+- Never use the | character inside a question or an answer.
+- If I ask you again, write completely new questions – do not repeat any.
+
+FORMAT – reply with ONLY the lines below inside one code block. No numbers, no notes, no explanations.
+First line: # ${level} · ${theme}
+Then one question per line, in A–Z order, in this exact format:
+letter | question | answer
+
+Example line:
+P | What P do you show at the airport? | passport`;
+}
+function aiRefresh(){ $("aiPrompt").value = aiPrompt(); }
+["aiLevel","aiPer"].forEach(id => $(id).addEventListener("change", aiRefresh));
+$("aiThemes").addEventListener("input", aiRefresh);
+function aiMsg(m, c){ const el = $("aiStatus"); el.textContent = m; el.className = "gen-status " + (c || ""); }
+$("aiCopy").onclick = async () => {
+  const t = aiPrompt(); let ok = false;
+  try{ await navigator.clipboard.writeText(t); ok = true; }catch(e){}
+  if (!ok){ const a = $("aiPrompt"); a.focus(); a.select(); try{ ok = document.execCommand("copy"); }catch(e){} }
+  aiMsg(ok ? "Copied! Paste it into the AI, then confirm the level and theme." : "Select the prompt above and press Ctrl+C.", ok ? "ok" : "err");
+};
+// tidy an AI reply: drop code fences, numbering and bullets; keep # headings and question lines
+function cleanAI(t){
+  return t.split(/\r?\n/).map(l => l.replace(/^\s*(```\w*|[-*•]\s+|\d+[.)]\s+)/, "").trim())
+    .filter(l => l && (l.startsWith("#") || /^[A-Za-z]\s*\|/.test(l))).join("\n");
+}
+function fitLetters(){
+  bank = parseBank(S.bank);
+  const spare = Object.keys(bank).filter(L => !S.letters.includes(L)).sort(() => Math.random() - .5);
+  let n = 0;
+  S.letters = S.letters.map(L => bank[L] ? L : (spare.length ? (n++, spare.pop()) : L));
+  return n;
+}
+function useAI(raw){
+  const text = cleanAI(raw);
+  const rows = text.split("\n").filter(l => !l.startsWith("#")).length;
+  if (!rows){ aiMsg("No questions found. Copy the AI's whole answer and try again.", "err"); return; }
+  S.bank = $("aiAdd").checked && S.bank.trim() ? text + "\n" + S.bank.trim() : text;
+  $("bank").value = S.bank;
+  const swapped = fitLetters(); save(); refreshSetup();
+  aiMsg(`Added ${rows} questions for ${new Set(text.split("\n").filter(l => !l.startsWith("#")).map(l => l.charAt(0).toUpperCase())).size} letters.${swapped ? ` ${swapped} board letter${swapped > 1 ? "s" : ""} changed to match.` : ""} Check them below, then press Start.`, "ok");
+}
+$("aiPaste").onclick = async () => {
+  let t = "";
+  try{ t = await navigator.clipboard.readText(); }catch(e){}
+  if (!t){ aiMsg("Paste is blocked here. Click in the question box below, press Ctrl+A then Ctrl+V.", "err"); $("bank").focus(); return; }
+  useAI(t);
+};
+// pasting straight into the box also tidies and fits letters
+$("bank").addEventListener("paste", e => {
+  const t = (e.clipboardData || window.clipboardData).getData("text");
+  if (!t || !/\|/.test(t)) return;
+  e.preventDefault();
+  const ta = $("bank"), whole = ta.selectionStart === 0 && ta.selectionEnd === ta.value.length;
+  if (whole || !ta.value.trim()){ const keep = $("aiAdd").checked; $("aiAdd").checked = false; useAI(t); $("aiAdd").checked = keep; }
+  else { ta.setRangeText(cleanAI(t), ta.selectionStart, ta.selectionEnd, "end"); S.bank = ta.value; fitLetters(); save(); refreshSetup(); }
+});
+aiRefresh();
 
 fillSetup();
 })();
