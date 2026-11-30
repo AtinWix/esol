@@ -197,18 +197,21 @@ build();show(0);
 window.__go=go;window.__pages=pages;
 })();</script><script id="pinp-js">
 (function(){
-/* P (teacher mode): show the PIN for the NEXT page, on this page. PINs are random per page and fixed in this file, so every screen uses the same ones. */
+/* Hold P (teacher mode): show the PIN for the NEXT page, on this page. PINs are random per page and fixed in this file, so every screen uses the same ones. */
 var PINS=window.PAGE_PINS||{},D=document,box=D.createElement('div');box.id='pinp';D.body.appendChild(box);
 var tm=D.createElement('div');tm.id='tmode';tm.textContent='TEACHER MODE – pages open freely · T = learner view';D.body.appendChild(tm);
 function pages(){return [].slice.call(D.querySelectorAll('.page'))}
 function upd(){var ps=pages(),i=ps.findIndex(function(p){return p.classList.contains('on')}),n=i+2;
  if(i<0)return;
- if(n>ps.length)box.innerHTML='Last page<small>No next page. Press P to hide.</small>';
- else if(PINS[n])box.innerHTML='PIN for page '+n+'<b>'+PINS[n]+'</b><small>Tell learners when you move on. Press P to hide.</small>';
- else box.innerHTML='Page '+n+': no PIN<small>Board page – learners see “Look at the board”. Press P to hide.</small>'}
+ if(n>ps.length)box.innerHTML='Last page<small>No next page.</small>';
+ else if(PINS[n])box.innerHTML='PIN for page '+n+'<b>'+PINS[n]+'</b><small>Let go of P to hide it.</small>';
+ else box.innerHTML='Page '+n+': no PIN<small>Board page – learners see “Look at the board”.</small>'}
 D.addEventListener('keydown',function(e){var t=e.target.tagName;if(t==='INPUT'||t==='TEXTAREA'||e.ctrlKey||e.metaKey||e.altKey)return;
- if(e.key==='p'||e.key==='P'){if(!D.body.classList.contains('teacher')){box.classList.remove('on');return}upd();box.classList.toggle('on')}});
-new MutationObserver(function(){if(!D.body.classList.contains('teacher'))box.classList.remove('on');else if(box.classList.contains('on'))upd()}).observe(D.body,{subtree:true,attributes:true,attributeFilter:['class']});
+ if(e.key==='p'||e.key==='P'){if(e.repeat)return;if(!D.body.classList.contains('teacher')){box.classList.remove('on');return}upd();box.classList.add('on')}});
+/* Hold P to see it: the box goes the moment P is let go, the window loses focus, or the page changes. */
+D.addEventListener('keyup',function(e){if(e.key==='p'||e.key==='P')box.classList.remove('on')});
+window.addEventListener('blur',function(){box.classList.remove('on')});
+new MutationObserver(function(ms){if(ms.some(function(m){return m.target!==box}))box.classList.remove('on')}).observe(D.body,{subtree:true,attributes:true,attributeFilter:['class']});
 })();
 </script>
 </body></html>
