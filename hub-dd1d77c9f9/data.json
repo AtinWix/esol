@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-30T13:48:03Z",
+ "updatedAt": "2026-11-30T13:53:23Z",
  "upcoming": {
   "2026-11-02_e3": {
    "afternoon": "PC room: Too Cold to Learn – complaint emails",
@@ -1918,6 +1918,120 @@
    },
    "title": "Task 4 short texts, Task 1 questions and Tasks 3, 2, 1 and 4 final practice",
    "amended": "2026-11-30T13:33:01Z"
+  },
+  "2026-12-03_e2": {
+   "afternoon": "PC room: choose going to, will or the present continuous; build questions from key words; find the correct sentence; five sentences about you; weekend listening with six questions; Kahoot (20 questions)",
+   "cls": "E2 Speaking & Listening",
+   "created": "2026-11-26",
+   "date": "2026-12-03",
+   "flags": [],
+   "items": [
+    {
+     "id": "am1",
+     "lesson": 1,
+     "text": "AM page 2 – Task A – Listening: library activities (Task 4a), heard twice, six questions",
+     "url": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/future-plans-task-4-and-online-practice/student/future-plans-task-4-and-speaking-projector-lesson.html"
+    },
+    {
+     "id": "am2",
+     "lesson": 1,
+     "text": "AM page 3 – Task B – Group discussion in threes (Task 4b)",
+     "url": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/future-plans-task-4-and-online-practice/student/future-plans-task-4-and-speaking-projector-lesson.html"
+    },
+    {
+     "id": "am3",
+     "lesson": 1,
+     "text": "AM page 4 – Task C – One-minute talk: my plans for next year",
+     "url": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/future-plans-task-4-and-online-practice/student/future-plans-task-4-and-speaking-projector-lesson.html"
+    },
+    {
+     "id": "am4",
+     "lesson": 1,
+     "text": "AM page 5 – Task D – What do you say? Plans, offers and promises (eight situations)",
+     "url": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/future-plans-task-4-and-online-practice/student/future-plans-task-4-and-speaking-projector-lesson.html"
+    },
+    {
+     "id": "pm1",
+     "lesson": 2,
+     "text": "PM page 2 – Task A – Choose the right form (8 items)",
+     "url": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/future-plans-task-4-and-online-practice/student/future-plans-online-practice-pc-room-projector-lesson.html"
+    },
+    {
+     "id": "pm2",
+     "lesson": 2,
+     "text": "PM page 3 – Task B – Build the question from key words (8 items)",
+     "url": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/future-plans-task-4-and-online-practice/student/future-plans-online-practice-pc-room-projector-lesson.html"
+    },
+    {
+     "id": "pm3",
+     "lesson": 2,
+     "text": "PM page 4 – Task C – Find the correct sentence (8 sets)",
+     "url": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/future-plans-task-4-and-online-practice/student/future-plans-online-practice-pc-room-projector-lesson.html"
+    },
+    {
+     "id": "pm4",
+     "lesson": 2,
+     "text": "PM page 5 – Task D – Five sentences about you",
+     "url": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/future-plans-task-4-and-online-practice/student/future-plans-online-practice-pc-room-projector-lesson.html"
+    },
+    {
+     "id": "pm5",
+     "lesson": 2,
+     "text": "PM page 6 – Task E – Listening: Ana's weekend (six questions)",
+     "url": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/future-plans-task-4-and-online-practice/student/future-plans-online-practice-pc-room-projector-lesson.html"
+    },
+    {
+     "id": "pm6",
+     "lesson": 2,
+     "text": "PM page 7 – Kahoot, 20 questions",
+     "url": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/future-plans-task-4-and-online-practice/student/future-plans-online-practice-pc-room-projector-lesson.html"
+    }
+   ],
+   "kahoot": {
+    "details": "https://create.kahoot.it/details/e2-speaking-listening-finish-task-4-4a-and-4b-then-future-plans-going-to-and-will/a0d14941-b878-4321-aed9-6518156542ed",
+    "note": "Title in Kahoot is long: shorten to 'E2 Speaking & Listening – Going to and Will + Task 4'",
+    "status": "ready",
+    "xlsx": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/mock-exam-tasks-1-4/student/going-to-will-and-exam-skills-kahoot.xlsx"
+   },
+   "lastAmended": "2026-11-30",
+   "lastAmendedNote": "Reviewed and approved 30 Nov: AM Task D now shows one situation at a time with its example answer; two model questions above PM Task B.",
+   "links": [
+    {
+     "label": "Day Plan and Answers · last amended 30 Nov 2026",
+     "url": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/future-plans-task-4-and-online-practice/teacher/future-plans-task-4-and-online-practice-day-plan-and-answers.pdf"
+    },
+    {
+     "label": "AM projector lesson page (5 pages; T for teacher mode)",
+     "url": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/future-plans-task-4-and-online-practice/student/future-plans-task-4-and-speaking-projector-lesson.html"
+    },
+    {
+     "label": "PM lesson page – PC room, projector and learners' PCs (7 pages; learners' codes in the day plan)",
+     "url": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/future-plans-task-4-and-online-practice/student/future-plans-online-practice-pc-room-projector-lesson.html"
+    },
+    {
+     "label": "Kahoot – ready to play (20 Qs)",
+     "url": "https://create.kahoot.it/details/e2-speaking-listening-finish-task-4-4a-and-4b-then-future-plans-going-to-and-will/a0d14941-b878-4321-aed9-6518156542ed"
+    },
+    {
+     "label": "Kahoot import file (20 Qs)",
+     "url": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/mock-exam-tasks-1-4/student/going-to-will-and-exam-skills-kahoot.xlsx"
+    }
+   ],
+   "morning": "Classroom, projector only, nothing to print: library announcement listened to twice (Task 4a); group discussion in threes (Task 4b); one-minute talk about plans for next year; eight situations for plans, offers and promises with example answers",
+   "plan": {
+    "am": "AM: Learners listened twice to a library announcement and answered questions about it (Task 4a), then discussed in threes how to get more people to use free places in Hackney (Task 4b). They gave a one-minute talk to a friend about their plans for next year and said what they would say in eight situations, using going to, will and the present continuous for plans, offers and promises.",
+    "pm": "PM, PC room: Learners chose the correct future form, built eight questions from key words and found the correct sentence in each of eight sets online. They wrote five sentences about themselves, listened to a weekend plan and answered six questions, and finished with a 20-question Kahoot on going to and will."
+   },
+   "prep": "None. Check the projector sound (AM page 2 and PM page 6). Before 12:30 post the PM lesson page link in Teams General and open the live Kahoot from your library. Open both pages in teacher mode with T. Page codes for learners are in the day plan (master PIN 9969 opens every page).",
+   "print": "Nothing to print",
+   "replaced": [],
+   "scheme": {
+    "focus": "Speaking & Listening exam Tasks 4a, 4b and 2; going to, will and the present continuous for plans, offers and predictions",
+    "note": "after the exam: the 19 Nov and 26 Nov Thursdays were not taught, so their going to / will, Task 4 and talk content comes first; exam preparation",
+    "wc": "2026-11-30"
+   },
+   "title": "Future plans (going to, will, present continuous), Task 4 listening and discussion, then online practice",
+   "amended": "2026-11-30T13:53:11Z"
   }
  },
  "status": {
@@ -1926,12 +2040,6 @@
    "link": "https://claude.ai/artifact/UhmvqtvvHyWDKuF88MNTZ9",
    "note": "awaiting Atin's review",
    "state": "review"
-  },
-  "2026-12-03_e2": {
-   "at": "2026-11-30T10:30:00Z",
-   "link": "https://claude.ai/artifact/7xUw4qgCtURMztxHbfGpYq",
-   "note": "Being revised by Atin",
-   "state": "revising"
   }
  },
  "health": {
