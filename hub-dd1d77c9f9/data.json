@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-01T15:02:32Z",
+ "updatedAt": "2026-12-01T15:04:31Z",
  "upcoming": {
   "2026-11-02_e3": {
    "afternoon": "PC room: Too Cold to Learn – complaint emails",
@@ -965,7 +965,7 @@
   },
   "2026-11-23_e3": {
    "afternoon": "PC room, one page on projector and PCs: a what-will-happen-if chain; join with if and rewrite with unless; read an advice page and a library notice and answer questions on results; condition or result; advice in Teams; find the mistake; Kahoot (20 questions)",
-   "amended": "2026-12-01T15:02:29Z",
+   "amended": "2026-12-01T15:04:28Z",
    "asTaught": "As taught: AM all six activities ticked (opinion letters 3A/3B and 4, Cross Road and the rule, Tasks E and F on phones, Handout 5 sentences). PM, PC room: skipped, nothing ticked; the whole PM plan moves to Wed 25 Nov, rebuilt as a classroom lesson (Wednesday is not a PC day).",
    "cls": "E3 Reading",
    "created": "2026-11-20",
@@ -1438,7 +1438,7 @@
     "wc": "2026-11-23"
    },
    "title": "Practice exam (A Good Ear), then if / unless advice texts and results",
-   "amended": "2026-12-01T15:02:29Z"
+   "amended": "2026-12-01T15:04:28Z"
   },
   "2026-11-26_e2": {
    "afternoon": "PC room: online practice A–C; time words and five sentences in Teams; Task 4a-style listening (weekend plan); mock exam round two with swapped roles (Set B); Kahoot (20 Qs); feedback and exam-day tips",
@@ -1946,7 +1946,7 @@
    "amended": "2026-12-01T14:20:45Z"
   },
   "2026-12-02_e3": {
-   "afternoon": "Classroom, learners on phones via the QR: quick recap and what-will-happen-if chain; join with if / rewrite with unless; advice page and library notice (results); condition or result; write advice in notebooks; find the mistake; new 20-question Kahoot (if / unless, linking words, reading skills)",
+   "afternoon": "Classroom, learners on phones via the QR – revision of if and unless (quick route about 70 minutes): chain; join with if / rewrite with unless; advice page; condition or result; find the mistake; Kahoot (20 new questions); library notice and write advice if there is time",
    "cls": "E3 Reading",
    "created": "2026-11-30",
    "date": "2026-12-02",
@@ -1955,43 +1955,49 @@
     {
      "id": "am1",
      "lesson": 1,
-     "text": "Handout 1 – FIT test practice paper: sit the whole paper (30 minutes, 17 marks)",
+     "text": "AM page 1 – Warm-up: your exam routine",
      "url": "https://atinwix.github.io/esol/bank/reading/exam-practice-and-papers/fit-test-home-kit/student/fit-test-practice-exam-timer-rules-answers-and-second-look-projector-page.html"
     },
     {
      "id": "am2",
      "lesson": 1,
-     "text": "AM pages 3–5 – Mark the paper: answers one per click; total out of 17",
+     "text": "Handout 1 – FIT test practice paper: sit the whole paper (30 minutes, 17 marks)",
      "url": "https://atinwix.github.io/esol/bank/reading/exam-practice-and-papers/fit-test-home-kit/student/fit-test-practice-exam-timer-rules-answers-and-second-look-projector-page.html"
     },
     {
      "id": "am3",
      "lesson": 1,
-     "text": "AM page 6 – Feedback – find the proof for the questions most got wrong",
+     "text": "AM pages 3–5 – Mark the paper: answers one per click; total out of 17",
      "url": "https://atinwix.github.io/esol/bank/reading/exam-practice-and-papers/fit-test-home-kit/student/fit-test-practice-exam-timer-rules-answers-and-second-look-projector-page.html"
     },
     {
      "id": "am4",
      "lesson": 1,
-     "text": "AM page 7 – Second look – 8 new questions on the same leaflet",
+     "text": "AM page 6 – Feedback: find the proof for the questions most missed",
      "url": "https://atinwix.github.io/esol/bank/reading/exam-practice-and-papers/fit-test-home-kit/student/fit-test-practice-exam-timer-rules-answers-and-second-look-projector-page.html"
     },
     {
      "id": "am5",
      "lesson": 1,
-     "text": "AM page 8 – Your turn – write two questions and swap",
+     "text": "AM page 7 – Second look: eight new questions on the same leaflet",
+     "url": "https://atinwix.github.io/esol/bank/reading/exam-practice-and-papers/fit-test-home-kit/student/fit-test-practice-exam-timer-rules-answers-and-second-look-projector-page.html"
+    },
+    {
+     "id": "am6",
+     "lesson": 1,
+     "text": "AM page 8 – Your turn: write two questions and swap",
      "url": "https://atinwix.github.io/esol/bank/reading/exam-practice-and-papers/fit-test-home-kit/student/fit-test-practice-exam-timer-rules-answers-and-second-look-projector-page.html"
     },
     {
      "id": "pm1",
      "lesson": 2,
-     "text": "PM page 1 – Warm-up – chain: what will happen if …? with a quick recap (learners scan the QR)",
+     "text": "PM page 1 – Warm-up – quick revision and chain: what will happen if …?",
      "url": "https://atinwix.github.io/esol/bank/reading/conditionals/first-conditional-if-unless/student/first-conditional-if-unless-advice-texts-classroom-phone-lesson.html"
     },
     {
      "id": "pm2",
      "lesson": 2,
-     "text": "PM page 2 – Task A – join with if, rewrite with unless (phones, quick revision)",
+     "text": "PM page 2 – Task A – join with if, rewrite with unless (phones)",
      "url": "https://atinwix.github.io/esol/bank/reading/conditionals/first-conditional-if-unless/student/first-conditional-if-unless-advice-texts-classroom-phone-lesson.html"
     },
     {
@@ -2009,13 +2015,13 @@
     {
      "id": "pm5",
      "lesson": 2,
-     "text": "PM page 5 – Task D – read the library notice and answer eight questions (phones)",
+     "text": "PM page 5 – Task D – read the library notice and answer eight questions (phones) (if time)",
      "url": "https://atinwix.github.io/esol/bank/reading/conditionals/first-conditional-if-unless/student/first-conditional-if-unless-advice-texts-classroom-phone-lesson.html"
     },
     {
      "id": "pm6",
      "lesson": 2,
-     "text": "PM page 6 – Task E – give advice: four sentences in notebooks, then swap",
+     "text": "PM page 6 – Task E – give advice: four sentences in notebooks, then swap (if time)",
      "url": "https://atinwix.github.io/esol/bank/reading/conditionals/first-conditional-if-unless/student/first-conditional-if-unless-advice-texts-classroom-phone-lesson.html"
     },
     {
@@ -2033,58 +2039,58 @@
    ],
    "kahoot": {
     "details": "",
-    "note": "New questions (1 Dec): if you imported the older file for this lesson, import this one instead. Title in Kahoot: 'E3 Reading – First Conditional + Advice Texts'.",
+    "note": "Rewritten 1 Dec with all-new sentences (Atin: Kahoots must not rehash the lesson). Import by hand: Kahoot → Add question → Import → Import spreadsheet. Any older version in his account is out of date.",
     "status": "not yet in Kahoot",
     "xlsx": "https://atinwix.github.io/esol/bank/reading/conditionals/first-conditional-if-unless/student/first-conditional-if-unless-and-cause-and-result-kahoot.xlsx"
    },
    "lastAmended": "2026-12-01",
-   "lastAmendedNote": "Built 30 Nov; reviewed 1 Dec: Kahoot rewritten with new sentences, PM made a quick revision (recap on page 1, faster timings, more time for Task E and the Kahoot), plan updated.",
+   "lastAmendedNote": "Approved 2 Dec. PM now a revision lesson (Quick revision box on page 1, quick route in the day plan); Kahoot rewritten with new sentences.",
    "links": [
     {
      "label": "Print pack – print once, double-sided (88 pages) · last amended 1 Dec 2026",
      "url": "https://atinwix.github.io/esol/_class/print-pack-2026-12-02.pdf"
     },
     {
-     "label": "Handout 1 – FIT test practice paper – one copy · last amended 30 Nov 2026",
+     "label": "Handout 1 – FIT test practice paper (E3) – one copy",
      "url": "https://atinwix.github.io/esol/bank/reading/exam-practice-and-papers/fit-test-home-kit/student/e3-fit-test-reading-practice-exam-student-paper.pdf"
     },
     {
      "label": "Day Plan and Answers · last amended 1 Dec 2026",
-     "url": "https://atinwix.github.io/esol/bank/reading/exam-practice-and-papers/fit-test-home-kit/teacher/fit-test-practice-exam-and-if-unless-revision-day-plan-and-answers.pdf"
+     "url": "https://atinwix.github.io/esol/bank/reading/exam-practice-and-papers/fit-test-home-kit/teacher/fit-test-practice-exam-and-if-unless-day-plan-and-answers.pdf"
     },
     {
-     "label": "AM projector page – rules, timer, answers, second look",
+     "label": "AM projector page – FIT test: rules, timer, answers, second look",
      "url": "https://atinwix.github.io/esol/bank/reading/exam-practice-and-papers/fit-test-home-kit/student/fit-test-practice-exam-timer-rules-answers-and-second-look-projector-page.html"
     },
     {
-     "label": "PM lesson page – advice texts, quick revision (learners scan the QR on page 1)",
+     "label": "PM lesson page – if and unless: advice texts (learners scan the QR on page 1; quick route in the day plan)",
      "url": "https://atinwix.github.io/esol/bank/reading/conditionals/first-conditional-if-unless/student/first-conditional-if-unless-advice-texts-classroom-phone-lesson.html"
     },
     {
-     "label": "Kahoot import file (20 Qs)",
+     "label": "Kahoot import file (20 Qs, new sentences) – import by hand",
      "url": "https://atinwix.github.io/esol/bank/reading/conditionals/first-conditional-if-unless/student/first-conditional-if-unless-and-cause-and-result-kahoot.xlsx"
     }
    ],
-   "morning": "Full practice paper on the FIT test leaflet (30 minutes, 17 marks, Handout 1), marking with the answer pages, feedback on the most-missed questions, a second look at the same leaflet (8 new questions) and pairs writing two questions",
+   "morning": "Full practice paper on the FIT test (Handout 1: 30 minutes, 17 marks), marking with the answer pages, feedback on the most-missed questions, a second look at the same leaflet (8 new questions) and writing two questions",
    "pack": {
     "issued": "2026-12-01",
     "pages": 88,
     "url": "https://atinwix.github.io/esol/_class/print-pack-2026-12-02.pdf"
    },
    "plan": {
-    "am": "AM: Learners sat a full Entry 3 reading practice paper on a leaflet about a home health test (17 questions, 30 minutes). They marked a partner's paper with the answers on the projector and added up their marks, then found the proof in the text for the questions most of the class got wrong. They answered eight new questions on the same leaflet and wrote two questions of their own for another pair.",
-    "pm": "PM: Learners revised if, will and unless with a quick recap and a what-will-happen-if chain, then worked on their phones: they joined ideas with if and rewrote sentences with unless, read an advice page and a library notice and answered questions about results, and sorted sentence halves into condition and result. They wrote four sentences of advice in their notebooks and checked a partner's, corrected typical mistakes and finished with a 20-question Kahoot."
+    "am": "AM: Learners sat a full Entry 3 reading practice paper on the FIT test, a health test done at home (three tasks, 17 questions, 30 minutes). They marked a partner's paper with the answers on the projector, then found the proof in the text for the questions most of the class got wrong. They used the same leaflet again for eight new questions and wrote two questions of their own for another pair to answer.",
+    "pm": "PM: Learners revised if and unless. They made a chain of what-will-happen-if sentences, joined sentences with if and rewrote them with unless, and read an advice page and a library notice, answering questions on their phones. They sorted sentence halves into condition and result, corrected typical mistakes and finished with a 20-question Kahoot."
    },
-   "prep": "None beyond printing. Open both projector pages with ?teacher (or press T). PM: put page 1 up as learners arrive so they scan the QR. Nothing to cut out.",
-   "print": "Print the pack once, double-sided (88 pages): the day plan and 21 × Handout 1 (FIT test practice paper, 3 sides).",
+   "prep": "None beyond printing. Open both projector pages with ?teacher (or press T). PM: leave page 1 up as learners arrive – its QR opens the lesson on their phones (pages 2–5). Nothing to cut out.",
+   "print": "Print the pack once, double-sided (88 pages): the day plan and 21 × Handout 1 (the FIT test practice paper, 3 sides).",
    "replaced": [],
    "scheme": {
-    "focus": "full practice paper with feedback; first conditional (if / unless) as revision; advice texts; linking words",
-    "note": "AM: the week's full practice paper (FIT test, new text; exam Mon 7 Dec). PM: scheme week 12, the if / unless advice-texts lesson built for 25 Nov and never taught, now a quick revision because the first conditional was taught on Mon 23 Nov; new Kahoot (Atin, 1 Dec: the old one repeated the lesson's materials).",
+    "focus": "reading exam practice on a health leaflet; first conditional (if / unless) revision; advice and notice texts",
+    "note": "Exam preparation (exam Mon 7 Dec). AM: the week's full practice paper (FIT test). PM: the if / unless advice-texts lesson, built 25 Nov and never taught, now a revision lesson (Atin 2 Dec review: if and unless were taught before, so a quick route is added).",
     "wc": "2026-11-30"
    },
-   "title": "Practice exam (FIT test), then if and unless revision",
-   "amended": "2026-12-01T15:02:29Z"
+   "title": "FIT test practice exam, then if and unless: advice texts",
+   "amended": "2026-12-01T15:04:28Z"
   },
   "2026-12-03_e2": {
    "afternoon": "PC room: choose going to, will or the present continuous; build questions from key words; find the correct sentence; five sentences about you; weekend listening with six questions; Kahoot (20 questions)",
