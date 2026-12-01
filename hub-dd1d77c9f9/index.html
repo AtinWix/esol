@@ -172,7 +172,7 @@ body.maint .lsn{display:none!important}body:not(.maint) #maintPage{display:none}
   var ERRS=[];
   function errId(scope,text){var s=(scope||"")+"|"+(text||""),h=5381;for(var i=0;i<s.length;i++){h=((h<<5)+h+s.charCodeAt(i))>>>0}return h.toString(36)}
   function fixLinks(it){var out=[],seen={};function push(l,u){if(u&&/^https:\/\//.test(u)&&!seen[u]){seen[u]=1;out.push([l,u])}}
-    (it.text.match(/https:\/\/[^\s)]+/g)||[]).forEach(function(u){u=u.replace(/[.,;:]+$/,"");push(/claude\.ai\/artifact/.test(u)?"Open it":"Open link",u)});
+    (it.text.match(/https:\/\/[^\s)]+/g)||[]).forEach(function(u){u=u.replace(/[.,;:]+$/,"");push(/claude\.ai\/artifact/.test(u)?(isReview(it)?"Review it":"Open it"):"Open link",u)});
     var x=it.card;if(!x)return out;var L=x.links||[];
     function link(re){var k=L.filter(function(k){return k&&re.test(k.label||"")})[0];return k&&k.url}
     if(it.code==="kahoot"||/kahoot/i.test(it.text)){var K=x.kahoot||{};push("Kahoot library","https://create.kahoot.it/my-library/kahoots");push("Kahoot file",K.xlsx||link(/kahoot import/i))}
@@ -182,8 +182,10 @@ body.maint .lsn{display:none!important}body:not(.maint) #maintPage{display:none}
     return out}
   function goCard(id){if(document.body.classList.contains("maint")){history.replaceState(null,"",location.pathname+location.search);setView()}var c=document.getElementById("card-"+id);if(!c)return;var pb=document.getElementById("pastBox");if(pb&&pb.contains(c))pb.open=true;c.scrollIntoView({behavior:"smooth",block:"start"});c.style.outline="3px solid var(--bad)";setTimeout(function(){c.style.outline=""},2500)}
   function say(m){var t=document.getElementById("toast");if(!t){t=document.createElement("div");t.id="toast";t.setAttribute("role","status");document.body.append(t)}t.textContent=m;t.hidden=false;clearTimeout(say.t);say.t=setTimeout(function(){t.hidden=true},8000)}
-  function askClaude(it){var m="Teacher Hub error – "+it.when+(it.card?" ("+(it.card.cls||"")+", "+it.card.date+")":"")+":\n"+it.text+"\n\nWhat does this mean and what do I need to do? If you can fix it, fix it and clear it from the Hub.";
-    try{navigator.clipboard.writeText(m).then(function(){say("Copied. Paste it into a chat in your ESOL project.")},function(){say("Couldn't copy. Ask in the ESOL project: "+m)})}catch(_){say("Couldn't copy. Ask in the ESOL project: "+m)}}
+  var CHUB="https://claude.ai/artifact/Ko1Xu9t4cmaH4Hc9kYWa4q";
+  function isReview(it){return /waiting for (your )?review|awaiting your review|ready for review/i.test(it.text||"")}
+  function openHub(hash){var u=CHUB+hash;try{var w=window.open(u,"_blank","noopener");if(!w)location.href=u}catch(_){location.href=u}}
+  function sendToClaude(it,ans){try{localStorage.setItem("maintDone:"+it.h,"1")}catch(_){}openHub("#fix-"+it.h+(ans?"~"+encodeURIComponent(ans):""));say("Sent to your Claude Hub – Claude starts on it straight away.");rerender()}
   function localFixed(h){try{return localStorage.getItem("errFixed:"+h)==="1"}catch(_){return false}}
   function markFixed(it){try{localStorage.setItem("errFixed:"+it.h,"1")}catch(_){}
     var u="https://claude.ai/artifact/Ko1Xu9t4cmaH4Hc9kYWa4q#fixed-"+it.h;
@@ -250,7 +252,7 @@ body.maint .lsn{display:none!important}body:not(.maint) #maintPage{display:none}
     var c=el("div","slot"), p=el("p");
     c.append(el("div","when",(date===today?"Today · ":"")+fmt(date)+" · "+clsName(k,date)));
     var prev=prevLesson(date,k);
-    if(st&&st.state==="failed"){c.classList.add("bad");p.textContent="Not built – "+(st.note||"the build failed")+". Ask Claude in the ESOL project: \"build "+short(date)+"\"."}
+    if(st&&st.state==="failed"){c.classList.add("bad");p.textContent="Not built – "+(st.note||"the build failed")+". ";var bb=el("button",null,"Get Claude to build it");bb.type="button";bb.onclick=function(){openHub("#build-"+date+"-"+k)};p.append(bb)}
     else if(st&&st.state==="building"){p.textContent="Being built now…"}
     else if(st&&st.state==="review"){c.classList.add("wait");p.textContent="Built – waiting for your review. Pin comments on anything to change, then say \"approved\". ";if(st.link&&/^https:\/\/claude\.ai\//.test(st.link)){var a=el("a",null,"Open the review page");a.href=st.link;a.target="_blank";a.rel="noopener";p.append(a)}}
     else{c.classList.add("wait");p.textContent=prev?"Not built yet. It's built automatically after you fill in the Lesson Log for "+short(prev)+" – the build runs at about 4pm and 7pm that day (or at 7am the next morning).":"Not built yet."}
@@ -271,21 +273,15 @@ body.maint .lsn{display:none!important}body:not(.maint) #maintPage{display:none}
       if(it.ask&&it.ask.question){ask.append(el("b",null,it.ask.question));
         if(Array.isArray(it.ask.options)&&it.ask.options.length){opts=el("div","opts");it.ask.options.forEach(function(o,i){var l=el("label"),r=el("input");r.type="radio";r.name="o"+it.h;r.value=o;l.append(r,document.createTextNode(o));opts.append(l)});ask.append(opts)}
         ta.placeholder="Anything else Claude should know (optional)"}
-      else ta.placeholder="Ask Claude about this, or tell it what to do (optional)";
+      else ta.placeholder="Anything Claude should know (optional)";
       ask.append(ta);b.append(ask);
-      if(R&&R.answer)b.append(el("div","sent","Your answer ("+new Date(R.at).toLocaleDateString("en-GB",{day:"numeric",month:"short"})+"): "+R.answer+" – Claude acts on it at the next daily check."));
+      if(R&&R.answer)b.append(el("div","sent","Your answer ("+new Date(R.at).toLocaleDateString("en-GB",{day:"numeric",month:"short"})+"): "+R.answer+" – sent to Claude."));
       var act=el("div","mact");
       var L=fixLinks(it);(Array.isArray(it.links)?it.links:[]).forEach(function(k){if(k&&/^https:\/\//.test(k.url||""))L.push([k.label||"Open",k.url])});
       L.forEach(function(p){var a=el("a",null,p[0]);a.href=p[1];a.target="_blank";a.rel="noopener noreferrer";act.append(a)});
       if(it.card&&document.getElementById("card-"+it.card.id)){var g=el("button",null,"Go to the lesson");g.type="button";g.onclick=function(){goCard(it.card.id)};act.append(g)}
-      var send=el("button","pri",it.ask?"Send answer to Claude":"Ask Claude");send.type="button";
-      send.onclick=function(){var pick=opts&&opts.querySelector("input:checked");var ans=[pick?pick.value:"",ta.value.trim()].filter(Boolean).join(" – ");
-        var m="Teacher Hub maintenance – "+it.when+(it.card?" ("+(it.card.cls||"")+", "+it.card.date+")":"")+":\n"+it.text+(it.fix?"\nSuggested fix: "+it.fix:"")+(it.ask?"\n\nQuestion: "+it.ask.question+"\nMy answer: "+(ans||"(none)"):(ans?"\n\n"+ans:"\n\nWhat does this mean? If you can fix it, fix it and clear it from the Hub."));
-        try{localStorage.setItem("maintDone:"+it.h,"1")}catch(_){}
-        sendReply(it,ans||"(asked)").then(function(saved){
-          var cp=function(t){try{return navigator.clipboard.writeText(t)}catch(_){return Promise.reject()}};
-          cp(m).then(function(){say(saved?"Saved for the next daily check, and copied – paste it into the ESOL project to act on it now.":"Copied. Paste it into a chat in your ESOL project.")},function(){say(saved?"Saved – Claude acts on it at the next daily check.":"Couldn't copy. Ask in the ESOL project: "+m)});
-          rerender()})};
+      var send=el("button","pri",it.ask?"Send answer to Claude":"Get Claude to fix it");send.type="button";send.title="Claude starts on it straight away – nothing to copy or paste";
+      send.onclick=function(){var pick=opts&&opts.querySelector("input:checked");var ans=[pick?pick.value:"",ta.value.trim()].filter(Boolean).join(" – ");sendToClaude(it,ans)};
       act.append(send);
       var lb=el("label"),cb=el("input");cb.type="checkbox";lb.append(cb,document.createTextNode(" Fixed"));
       cb.onchange=function(){if(cb.checked){cb.disabled=true;markFixed(it).then(function(ok){if(!ok){cb.checked=false;cb.disabled=false}})}};
@@ -339,7 +335,7 @@ body.maint .lsn{display:none!important}body:not(.maint) #maintPage{display:none}
         var act=el("div","eact");
         fixLinks(it).forEach(function(p){var a=el("a",null,p[0]);a.href=p[1];a.target="_blank";a.rel="noopener noreferrer";act.append(a)});
         if(it.card&&document.getElementById("card-"+it.card.id)){var g=el("button",null,"Go to the lesson");g.type="button";g.onclick=function(){goCard(it.card.id)};act.append(g)}
-        var q=el("button",null,"Ask Claude");q.type="button";q.title="Copies a message to paste into a chat in your ESOL project";q.onclick=function(){askClaude(it)};act.append(q);
+        if(!isReview(it)){var q=el("button",null,"Get Claude to fix it");q.type="button";q.title="Claude starts on it straight away – nothing to copy or paste";q.onclick=function(){sendToClaude(it,"")};act.append(q)}
         var lb=el("label","efix"),cb=el("input");cb.type="checkbox";lb.append(cb,document.createTextNode(" Fixed"));
         cb.onchange=function(){if(cb.checked){cb.disabled=true;markFixed(it).then(function(ok){if(!ok){cb.checked=false;cb.disabled=false}})}};
         act.append(lb);li.append(act);ul.append(li)});
