@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-01T14:20:45Z",
+ "updatedAt": "2026-12-01T14:58:14Z",
  "upcoming": {
   "2026-11-02_e3": {
    "afternoon": "PC room: Too Cold to Learn – complaint emails",
@@ -1759,6 +1759,7 @@
   },
   "2026-12-01_e1": {
    "afternoon": "PC room: Task 3 describe a place; spot the difference in two Hackney pictures (memory and describe challenges); right or wrong sentences; plan a one-minute Task 2 talk; Task 1 dealt questions; Task 4 four short texts; exam tips",
+   "asTaught": "As logged: AM all items ticked (Task 4 short texts, Hackney pictures listening, Task 1 questions, Kahoot – Atin: some Kahoot questions referred to things learners couldn't know; import file already corrected). PM, PC room: Right or wrong?, Task 2 talk, Task 1 dealt questions, Task 4 short texts and Exam tips taught; NOT taught: log-in page, Task 3 describe a place, Hackney pictures spot the difference. Atin: Right or wrong? could have gone to all learners first; dislikes the style of the Exam tips end slides. Atin's last lesson before the E1 exam (Fri 4 Dec).",
    "cls": "E1 Speaking & Listening",
    "created": "2026-11-25",
    "date": "2026-12-01",
@@ -2067,6 +2068,12 @@
   "2026-12-02_e3": {
    "at": "2026-11-30T13:55:00Z",
    "link": "https://claude.ai/artifact/UhmvqtvvHyWDKuF88MNTZ9",
+   "note": "awaiting Atin's review",
+   "state": "review"
+  },
+  "2026-12-08_e1": {
+   "at": "2026-12-01T15:05:00Z",
+   "link": "https://claude.ai/artifact/1H1Fr3qZbGQTN5Zjojqtc6",
    "note": "awaiting Atin's review",
    "state": "review"
   }
