@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-30T14:19:30Z",
+ "updatedAt": "2026-12-01T10:43:55Z",
  "upcoming": {
   "2026-11-02_e3": {
    "afternoon": "PC room: Too Cold to Learn – complaint emails",
@@ -150,6 +150,7 @@
   },
   "2026-11-10_e1": {
    "afternoon": "REPLANNED, learners on their own PCs for most of the lesson: one community-centre timetable, present simple only – timetable tasks and partner questions on the PC; Task 4 Scripts A–F answered on the PC as you play them; Partner A/B information gap; find the mistake; Hangman Paragraphs; Sara's talk gap-fill, then each learner's 'My week' talk on screen and given to a partner; Kahoot. Projector only for instructions and checking.",
+   "amended": "2026-11-22T21:36:55Z",
    "asTaught": "As taught: AM Task 4 days, times and prices with a gapfill added; PM (PC room) replanned community-centre timetable tasks, Scripts, information gap and present simple corrections. The Kahoot and the paired talk preparation were not finished and are carried to Tue 17 Nov.",
    "cls": "E1 Speaking & Listening",
    "date": "2026-11-10",
@@ -210,11 +211,11 @@
    "morning": "My week warm-up (present simple); Exam Prep Lesson 11 – days, prices, times; Task 4 texts 1–2 with Yes/No on phones (vote card); handout sections A–D; copy-and-complete dialogue from the board (AM slide 13, Script G)",
    "prep": "Post the PM learners' page link in Teams General. Check the projector sound for the scripts.",
    "print": "AM: Lesson 11 Handout E1-11A (1 side, one each). PM: nothing to print – all on the PCs. Nothing to cut out.",
-   "title": "As taught: Days, times and prices for Task 4 – community centre (PM replanned)",
-   "amended": "2026-11-22T21:36:55Z"
+   "title": "As taught: Days, times and prices for Task 4 – community centre (PM replanned)"
   },
   "2026-11-11_e3": {
    "afternoon": "Classroom, paper: time order with Hawa's Morning (3A); alphabetical order on the projector – learners come up and tap the words in order (slides 7–9), then 3B; then ESB Set L Tasks 1 and 2 (14 questions) under timed conditions, swap-and-mark with proof from the text",
+   "amended": "2026-11-22T21:36:55Z",
    "asTaught": "As taught: AM Exam Prep Lesson 2 as planned. PM time order (3A) and alphabetical order (3B) on the projector – the projector lesson was covered (slides 1–10). Only the ESB Set L paper (Tasks 1–2) was not sat; it moves to Mon 16 Nov.",
    "cls": "E3 Reading",
    "date": "2026-11-11",
@@ -273,11 +274,11 @@
    "morning": "Exam Prep Lesson 2: Hangman Paragraphs settle-in; who is 'he'? what is 'it'? (2A); read Two Wheels and a New Start and track pronouns (2B, 2C A); guess words from context (2C B); find details (2C C); 20-question Kahoot; be the examiner – learners write two exam questions each pair",
    "prep": "Print the Set L handout (Tasks 1 and 2, link below). Have the Kahoot ready and the timer slide open before 12:30. No cutting out.",
    "print": "Print pack only (94 pages, double-sided) – day plan, What to say script, Lesson 2 handouts ×21, Lesson 3 page 1 ×21. Plus Set L handout – Tasks 1 and 2 (link below, 2 pages double-sided, one each).",
-   "title": "Pronouns, word meaning, ordering tasks and an ESB paper (Set L Tasks 1–2)",
-   "amended": "2026-11-22T21:36:55Z"
+   "title": "Pronouns, word meaning, ordering tasks and an ESB paper (Set L Tasks 1–2)"
   },
   "2026-11-12_e2": {
    "afternoon": "PC room, students on own PCs throughout: Hangman Paragraphs in pairs (p10); A going to or will? (p11); B build the question + ask a neighbour (p12); C find and correct the mistake (p13); D 4 sentences posted in Teams (p14); E Task 4b answers posted in Teams (p16); Kahoot on PCs (p15)",
+   "amended": "2026-11-22T21:36:55Z",
    "asTaught": "As taught: AM ESB Exam Practice worksheet Tasks 1–4 with new Task 3 images and a new Task 4a audio page, done up to section D (Task 3). PM (PC room) the Future Plans (going to and will) lesson page up to slide 8. Task 4a and 4b (worksheet sections E and F) and the remaining PC activities carry to Thu 19 Nov.",
    "cls": "E2 Speaking & Listening",
    "date": "2026-11-12",
@@ -317,11 +318,11 @@
    "morning": "Weekend-plans warmer; Amina's busy week (reading, find going to); going to form drill; will for decide-now and offers with Vote Card; handout Tasks 1–2; Task 2 talk 'My plans for next weekend'; Task 4a-style listening (you read the script – in the day plan); find-the-mistake at the board; Task 4b discussion in threes",
    "prep": "Filed in the library on 13 Nov (this was the lesson taught on 12 Nov). The Kahoot is an import file only.",
    "print": "Student handout (2 sides, one each). Nothing for the afternoon.",
-   "title": "Future plans – going to and will – Speaking Tasks 2 and 4 (replaces superlatives)",
-   "amended": "2026-11-22T21:36:55Z"
+   "title": "Future plans – going to and will – Speaking Tasks 2 and 4 (replaces superlatives)"
   },
   "2026-11-16_e3": {
    "afternoon": "PC room, one lesson page on projector and PCs: which do you prefer and why?; four linking words (because, so, although, however); Task A choose the word; Task B read an opinion text and answer; Task C main idea or detail; Task D join the sentences; Task E online dictionary; Task F opinion in Teams; find the mistake",
+   "amended": "2026-11-30T13:33:01Z",
    "asTaught": "As taught: AM the purpose, text type and audience handout only; the Set L paper, Prove it, fix-two and target were not taught (the Set L paper moves to Wed 18 Nov, as paper only). PM, PC room: all nine pages taught (linking words, Tasks A–F, find the mistake); the Task E dictionary words were too easy and need harder words.",
    "cls": "E3 Reading",
    "created": "2026-11-11",
@@ -466,8 +467,7 @@
     "note": "AM: the ESB Set L paper owed from Wed 11 Nov, now the whole paper (3 tasks, 60 minutes, as the real exam)",
     "wc": "2026-11-16"
    },
-   "title": "ESB Set L full paper, then linking words and main idea (because, so, although, however)",
-   "amended": "2026-11-30T13:33:01Z"
+   "title": "ESB Set L full paper, then linking words and main idea (because, so, although, however)"
   },
   "2026-11-17_e1": {
    "afternoon": "PC room: Kahoot (days, times, prices); Task 3 recap on the PC; Task 1 and Task 4 practice on the PC; the whole exam in pairs (Tasks 1–4, candidate and assessor, two rounds); True/False feedback on what is still difficult",
@@ -656,6 +656,7 @@
   },
   "2026-11-18_e3": {
    "afternoon": "Two opinion letters (for and against a Saturday market) in a jigsaw: finishing sentences with because, so, although, however; read one letter and answer six questions; share and compare the two writers' reasons; Kahoot (20 questions)",
+   "amended": "2026-11-30T13:33:01Z",
    "asTaught": "As logged: no lesson took place (AM and PM skipped). The Set L paper had already been sat on Mon 16 Nov. The opinion-letters jigsaw moves to Mon 23 Nov.",
    "cls": "E3 Reading",
    "created": "2026-11-16",
@@ -783,11 +784,11 @@
     "note": "AM: the ESB Set L paper still owed from Mon 16 Nov (not sat), as the week's full practice paper with feedback. PM: scheme week 11 continued; the online dictionary task is not repeated.",
     "wc": "2026-11-16"
    },
-   "title": "ESB Set L practice paper with feedback, then opinion letters: main idea, reasons and because, so, although, however",
-   "amended": "2026-11-30T13:33:01Z"
+   "title": "ESB Set L practice paper with feedback, then opinion letters: main idea, reasons and because, so, although, however"
   },
   "2026-11-19_e2": {
    "afternoon": "PC room: online practice A–C (going to or will, build the question, find the correct sentence); handout Task 3 + five sentences in Teams (yesterday, now, tomorrow, opinion, offer); Task 4a-style listening (weekend plan, audio page); Referee Interviews wheels; Kahoot (20 Qs)",
+   "amended": "2026-11-23T07:56:40Z",
    "asTaught": "As taught: nothing – the Lesson Log has the day skipped and no activity ticked. The whole plan (going to and will, Task 4a and 4b, Handout 1, the online practice, Teams writing, the weekend-plan listening and the Kahoot) moves to Thu 26 Nov, rebuilt as a new day with the full mock exam.",
    "cls": "E2 Speaking & Listening",
    "created": "2026-11-12",
@@ -960,11 +961,11 @@
     "note": "exam preparation (backfilled 13 Nov, not checked against the class scheme)",
     "wc": "2026-11-16"
    },
-   "title": "Finish Task 4 (4a and 4b), then Future plans – going to and will",
-   "amended": "2026-11-23T07:56:40Z"
+   "title": "Finish Task 4 (4a and 4b), then Future plans – going to and will"
   },
   "2026-11-23_e3": {
    "afternoon": "PC room, one page on projector and PCs: a what-will-happen-if chain; join with if and rewrite with unless; read an advice page and a library notice and answer questions on results; condition or result; advice in Teams; find the mistake; Kahoot (20 questions)",
+   "amended": "2026-11-30T13:33:01Z",
    "asTaught": "As taught: AM all six activities ticked (opinion letters 3A/3B and 4, Cross Road and the rule, Tasks E and F on phones, Handout 5 sentences). PM, PC room: skipped, nothing ticked; the whole PM plan moves to Wed 25 Nov, rebuilt as a classroom lesson (Wednesday is not a PC day).",
    "cls": "E3 Reading",
    "created": "2026-11-20",
@@ -1137,8 +1138,7 @@
     "note": "Carry-over from Wed 18 Nov, which was logged as not taught: the Saturday market letters jigsaw (Handouts 3A, 3B and 4) opens the AM lesson. The Set L paper was already sat on Mon 16 Nov and the linking-words sentence task repeats Mon 16 PM, so neither is repeated. This week's full practice paper is planned for Wed 25 Nov. The Kahoot is new, on this week's content.",
     "wc": "2026-11-23"
    },
-   "title": "First conditional (if / unless) with opinion letters, then advice texts and results",
-   "amended": "2026-11-30T13:33:01Z"
+   "title": "First conditional (if / unless) with opinion letters, then advice texts and results"
   },
   "2026-11-24_e1": {
    "afternoon": "PC room: Task 3 recap; plan a Task 2 talk; the whole exam in pairs (Tasks 1–4, candidate and assessor, two rounds); True/False feedback on what is still difficult",
@@ -2071,31 +2071,27 @@
   }
  },
  "health": {
-  "checkedAt": "2026-11-30T07:50:00Z",
+  "checkedAt": "2026-12-01T07:45:00Z",
   "items": [
    {
     "ok": false,
-    "text": "Monday check could not reach GitHub (no repo attach tool in this run, token invalid). Repos not read, day.py check not run, Hub sync and push NOT done. The public Hub page is as of the last sync."
+    "text": "Tuesday check could not reach GitHub again (no add_repo tool in this run, token invalid). Repos not read, day.py check not run, Hub sync and push NOT done. The public Hub page is as of the last sync."
    },
    {
     "ok": true,
-    "text": "Mon 30 Nov E3 and Tue 1 Dec E1 cards are built, no flags. Thu 3 Dec E2 is waiting for your review: https://claude.ai/artifact/7xUw4qgCtURMztxHbfGpYq. Wed 2 Dec E3 has no card yet (waits for today's Lesson Log)."
+    "text": "Tue 1 Dec E1 card built (flags: none; Kahoot ready). Thu 3 Dec E2 card built (flags: none)."
+   },
+   {
+    "ok": false,
+    "text": "Wed 2 Dec E3 is still waiting for your review: https://claude.ai/artifact/UhmvqtvvHyWDKuF88MNTZ9 . No card yet, so approve it before the lesson."
    },
    {
     "ok": true,
-    "text": "Tue 1 Dec 'Lessons' calendar event created."
+    "text": "Task runs: file-and-sync last run 30 Nov 15:20 OK; build task last run 30 Nov 19:08 OK; Sunday check OK."
    },
    {
     "ok": false,
-    "text": "Mon 30 Nov E3 Kahoot is not yet in Kahoot - import the file on the card."
-   },
-   {
-    "ok": false,
-    "text": "Still open: the Millionaire quiz artifact matches the library page games/millionaire-quiz.html (CLAUDE.md rule 6). Not rechecked this run (repos unreachable)."
-   },
-   {
-    "ok": false,
-    "text": "Task runs: the daily check task has not yet recorded a finished run; file-and-sync and build tasks were recreated 29 Nov and have not run yet. Not rechecked: Lesson Log, Filing Inbox."
+    "text": "Not rechecked (repos unreachable): Millionaire quiz artifact vs library page, Kahoot for E3, Lesson Log ROW snippets, Filing Inbox."
    }
   ],
   "ok": false
