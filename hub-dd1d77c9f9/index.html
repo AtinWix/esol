@@ -82,7 +82,8 @@ details .cards{margin-top:10px}
 .logo{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.8rem}
 header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:min(92vw,560px);background:var(--ink);color:var(--bg);border-radius:10px;padding:10px 14px;font-size:.9rem;box-shadow:0 4px 16px rgba(0,0,0,.25);overflow-wrap:anywhere}
-.tabs{display:flex;gap:8px;margin:6px 0 4px}.tabs a{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:700;font-size:.95rem}.tabs a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.tabs .n{display:inline-block;min-width:1.3em;padding:0 6px;margin-left:4px;border-radius:999px;background:var(--warn-soft);color:var(--warn);font-size:.8rem;text-align:center}
+.tabs{display:flex;gap:8px;margin:6px 0 4px}.tabs a{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:700;font-size:.95rem}.tabs a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}[hidden]{display:none!important}
+.tabs .n{display:inline-block;min-width:1.3em;padding:0 6px;margin-left:4px;border-radius:999px;background:var(--warn-soft);color:var(--warn);font-size:.8rem;text-align:center}
 body.maint .lsn{display:none!important}body:not(.maint) #maintPage{display:none}
 #maintPage .mi{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:12px;padding:12px 14px;margin:10px 0}
 #maintPage .mi .when{color:var(--muted);font-weight:600;font-size:.85rem}#maintPage .mi p{margin:4px 0;line-height:1.45}
@@ -240,7 +241,7 @@ body.maint .lsn{display:none!important}body:not(.maint) #maintPage{display:none}
       kuc.onchange=function(){if(!kuc.checked){kset(false);kc.checked=false;kshow()}};
       c.append(kb);c.append(kdone);kshow()}
     var LK=(x.links||[]).slice();
-    if(K.details&&!LK.some(function(k){return k&&k.url===K.details}))LK.push({label:"Kahoot – ready to play",url:K.details});
+    [K.details,K.link].forEach(function(u){if(u&&/^https:\/\//.test(u)&&!LK.some(function(k){return k&&k.url===u}))LK.push({label:"Kahoot – ready to play",url:u})});
     if(LK.length){var l=el("div","links");LK.forEach(function(k){if(!k||!/^https:\/\//.test(k.url||""))return;var a=el("a",null,k.label||"Link");a.href=k.url;a.target="_blank";a.rel="noopener";l.append(a)});c.append(l)}
     var la=x.lastAmended&&/^\d{4}-\d\d-\d\d/.test(x.lastAmended)?new Date(x.lastAmended.slice(0,10)+"T12:00:00"):null;
     var am=x.amended?new Date(x.amended):null, txt;
@@ -253,7 +254,8 @@ body.maint .lsn{display:none!important}body:not(.maint) #maintPage{display:none}
     c.append(el("div","when",(date===today?"Today · ":"")+fmt(date)+" · "+clsName(k,date)));
     var prev=prevLesson(date,k);
     if(st&&st.state==="failed"){c.classList.add("bad");p.textContent="Not built – "+(st.note||"the build failed")+". ";var bb=el("button",null,"Get Claude to build it");bb.type="button";bb.onclick=function(){openHub("#build-"+date+"-"+k)};p.append(bb)}
-    else if(st&&st.state==="building"){p.textContent="Being built now…"}
+    else if(st&&st.state==="building"){p.textContent=st.note?st.note+" – Claude is making the card…":"Being built now…"}
+    else if(st&&(st.state==="later"||st.state==="revising")){c.classList.add("off");p.textContent="Built – review when you're ready. ";if(st.link&&/^https:\/\/claude\.ai\//.test(st.link)){var ol=el("a",null,"Open the review page");ol.href=st.link;ol.target="_blank";ol.rel="noopener";p.append(ol)}}
     else if(st&&st.state==="review"){c.classList.add("wait");p.textContent="Built – waiting for your review. Pin comments on anything to change, then say \"approved\". ";if(st.link&&/^https:\/\/claude\.ai\//.test(st.link)){var a=el("a",null,"Open the review page");a.href=st.link;a.target="_blank";a.rel="noopener";p.append(a)}}
     else{c.classList.add("wait");p.textContent=prev?"Not built yet. It's built automatically after you fill in the Lesson Log for "+short(prev)+" – the build runs at about 4pm and 7pm that day (or at 7am the next morning).":"Not built yet."}
     c.append(p);return c}
@@ -293,11 +295,14 @@ body.maint .lsn{display:none!important}body:not(.maint) #maintPage{display:none}
     var keyOf=function(x){var m=/^E([123])/i.exec(x.cls||"");return x.date+"_"+(m?"e"+m[1]:"")};
     var byId={};cards.forEach(function(x){if(x&&x.date){byId[keyOf(x)]=x;if(x.id)byId[x.id]=x}});
     var stById={};status.forEach(function(x){stById[x.id]=x});
+    // Same rule as the Claude Hub: today's lesson drops off once it's been logged or the PM lesson has ended (2:30pm).
+    var nd=new Date(),nowH=(nd.getHours()*60+nd.getMinutes())>=870?16:0;
+    days=days.filter(function(p){if(p[0]!==today)return true;var tc=byId[p[0]+"_"+p[1]];return !((tc&&tc.asTaught)||nowH>=16)});
     var rv=status.filter(function(x){return x&&x.state==="review"}).sort(function(a,b){return (a.id||"").localeCompare(b.id||"")});
     var rb=document.getElementById("reviewBox"),rl=document.getElementById("review");rl.replaceChildren();rb.hidden=!rv.length;
     rv.forEach(function(x){var m=/^(\d{4}-\d{2}-\d{2})_(e[1-3])/.exec(x.id||"");var c=el("article","lesson rev");
       c.append(el("div","when",m?fmt(m[1])+" · "+clsName(m[2],m[1]):(x.id||"Lesson")));
-      c.append(el("h3",null,"Built – waiting for your review"));
+      c.append(el("h3",null,(m?short(m[1])+" "+m[2].toUpperCase()+" – new lesson, ":"")+"built – waiting for your review"));
       if(x.at){c.append(el("div","upd","Built "+new Date(x.at).toLocaleString("en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})))}
       if(/^https:\/\/claude\.ai\//.test(x.link||"")){var a=el("a","go","Open to review");a.href=x.link;a.target="_blank";a.rel="noopener noreferrer";c.append(a)}
       rl.append(c)});
@@ -310,7 +315,7 @@ body.maint .lsn{display:none!important}body:not(.maint) #maintPage{display:none}
       target.append(x?card(x,i===0):slot(p[0],p[1],stById[id],i===0));
     });
     if(days.length<2)wk.append(note("Nothing else this week."));
-    var past=cards.filter(function(x){return x.date<today}).sort(function(a,b){return b.date.localeCompare(a.date)}).slice(0,6);
+    var past=cards.filter(function(x){return x.date<today||(x.date===today&&(x.asTaught||nowH>=16))}).sort(function(a,b){return b.date.localeCompare(a.date)}).slice(0,6);
     var pb=document.getElementById("pastBox");pb.hidden=!past.length;document.getElementById("past").replaceChildren.apply(document.getElementById("past"),past.map(function(x){return card(x)}));
     var eb=document.getElementById("errors"),items=[];
     function when(d){if(d===today)return "Today";var dd=new Date(d+"T00:00:00");return dd.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}
@@ -322,7 +327,7 @@ body.maint .lsn{display:none!important}body:not(.maint) #maintPage{display:none}
       (Array.isArray(x.todo)?x.todo:[]).forEach(function(t){if(t)add({when:when(x.date),text:t,scope:x.id,card:x,lvl:lv},done)});
     });
     var RVL=status.filter(function(x){return x&&x.state==="review"&&x.link}).map(function(x){return x.link});
-    if(health)(health.items||[]).forEach(function(it){if(it&&it.ok===false&&it.text&&!(it.level==="lesson"&&RVL.some(function(u){return it.text.indexOf(u)>=0})))add({when:it.level==="lesson"?"Daily check":"Maintenance",text:it.text,scope:"health",lvl:it.level==="lesson"?"lesson":"maint",fix:it.fix,links:it.links,ask:it.ask},health.fixed)});
+    if(health)(health.items||[]).forEach(function(it){if(it&&it.ok===false&&it.text&&!(it.level==="lesson"&&(isReview(it)||RVL.some(function(u){return it.text.indexOf(u)>=0}))))add({when:it.level==="lesson"?"Daily check":"Maintenance",text:it.text,scope:"health",lvl:it.level==="lesson"?"lesson":"maint",fix:it.fix,links:it.links,ask:it.ask},health.fixed)});
     ERRS=items;var MAINT=items.filter(function(i){return i.lvl==="maint"});items=items.filter(function(i){return i.lvl==="lesson"});
     var REP=(health&&health.replies)||{};renderMaint(MAINT,REP);MAINT=MAINT.filter(function(i){return !mdone(i,REP)});
     eb.replaceChildren();

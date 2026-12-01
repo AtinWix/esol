@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-01T15:22:06Z",
+ "updatedAt": "2026-12-01T15:43:49Z",
  "upcoming": {
   "2026-11-02_e3": {
    "afternoon": "PC room: Too Cold to Learn – complaint emails",
@@ -1896,7 +1896,7 @@
    ],
    "kahoot": {
     "details": "https://create.kahoot.it/details/e1-speaking-listening-task-4-short-conversations-task-1-questions-tasks-14-run-through/aed3db51-8866-43b6-a82d-3933a6414c7d",
-    "note": "Import file corrected 1 Dec (Q1–9, Q20); live Kahoot not yet re-imported.",
+    "note": "Import file corrected 1 Dec (Q1–9, Q20). Live Kahoot still has the old Q1–9 and Q20 – re-import via Claude in Chrome only if this Kahoot is reused.",
     "status": "ready",
     "xlsx": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/task4-task1-exam-mock/student/task4-and-task1-skills-kahoot.xlsx"
    },
@@ -2219,7 +2219,7 @@
    "at": "2026-12-01T15:05:00Z",
    "link": "https://claude.ai/artifact/1H1Fr3qZbGQTN5Zjojqtc6",
    "note": "awaiting Atin's review",
-   "state": "review"
+   "state": "later"
   }
  },
  "health": {
@@ -2234,9 +2234,8 @@
     "text": "Tue 1 Dec E1 and Thu 3 Dec E2 built, no flags, Kahoots ready."
    },
    {
-    "level": "lesson",
-    "ok": false,
-    "text": "Wed 2 Dec E3 is waiting for your review: https://claude.ai/artifact/UhmvqtvvHyWDKuF88MNTZ9 . No card yet, so approve it before the lesson."
+    "ok": true,
+    "text": "Wed 2 Dec E3 reviewed and approved by you on 1 Dec – card built, Kahoot ready."
    },
    {
     "ok": true,
