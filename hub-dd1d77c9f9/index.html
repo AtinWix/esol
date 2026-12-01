@@ -257,13 +257,14 @@ body.maint .lsn{display:none!important}body:not(.maint) #maintPage{display:none}
     c.append(p);return c}
   function sendReply(it,ans){
     return Promise.resolve(false)}
+  function mdone(it,replies){try{if(localStorage.getItem("maintDone:"+it.h)==="1")return true}catch(_){}return !!(replies&&replies[it.h]&&replies[it.h].answer)}
   function renderMaint(list,replies){
     var ml=document.getElementById("mlist"),mc=document.getElementById("mcount");if(!ml)return;
-    if(mc){mc.hidden=!list.length;mc.textContent=list.length}
+    var open=list.filter(function(i){return !mdone(i,replies)}).length;if(mc){mc.hidden=!open;mc.textContent=open}
     ml.replaceChildren();
     if(!list.length){ml.append(el("p",null,"Nothing to maintain. All clear."));return}
     list.forEach(function(it){
-      var b=el("div","mi");b.append(el("div","when",it.when+(it.card?" · "+(it.card.cls||""):"")));b.append(el("p",null,it.text));
+      var b=el("div","mi");if(mdone(it,replies))b.style.borderLeftColor="var(--ok)";b.append(el("div","when",it.when+(mdone(it,replies)?" · answered":"")+(it.card?" · "+(it.card.cls||""):"")));b.append(el("p",null,it.text));
       if(it.fix)b.append(el("div","sug","Suggested fix: "+it.fix));
       var R=replies[it.h];
       var ask=el("div","ask"),opts=null,ta=el("textarea");ta.rows=2;
@@ -280,10 +281,11 @@ body.maint .lsn{display:none!important}body:not(.maint) #maintPage{display:none}
       var send=el("button","pri",it.ask?"Send answer to Claude":"Ask Claude");send.type="button";
       send.onclick=function(){var pick=opts&&opts.querySelector("input:checked");var ans=[pick?pick.value:"",ta.value.trim()].filter(Boolean).join(" – ");
         var m="Teacher Hub maintenance – "+it.when+(it.card?" ("+(it.card.cls||"")+", "+it.card.date+")":"")+":\n"+it.text+(it.fix?"\nSuggested fix: "+it.fix:"")+(it.ask?"\n\nQuestion: "+it.ask.question+"\nMy answer: "+(ans||"(none)"):(ans?"\n\n"+ans:"\n\nWhat does this mean? If you can fix it, fix it and clear it from the Hub."));
+        try{localStorage.setItem("maintDone:"+it.h,"1")}catch(_){}
         sendReply(it,ans||"(asked)").then(function(saved){
           var cp=function(t){try{return navigator.clipboard.writeText(t)}catch(_){return Promise.reject()}};
           cp(m).then(function(){say(saved?"Saved for the next daily check, and copied – paste it into the ESOL project to act on it now.":"Copied. Paste it into a chat in your ESOL project.")},function(){say(saved?"Saved – Claude acts on it at the next daily check.":"Couldn't copy. Ask in the ESOL project: "+m)});
-          if(saved)rerender()})};
+          rerender()})};
       act.append(send);
       var lb=el("label"),cb=el("input");cb.type="checkbox";lb.append(cb,document.createTextNode(" Fixed"));
       cb.onchange=function(){if(cb.checked){cb.disabled=true;markFixed(it).then(function(ok){if(!ok){cb.checked=false;cb.disabled=false}})}};
@@ -326,7 +328,7 @@ body.maint .lsn{display:none!important}body:not(.maint) #maintPage{display:none}
     var RVL=status.filter(function(x){return x&&x.state==="review"&&x.link}).map(function(x){return x.link});
     if(health)(health.items||[]).forEach(function(it){if(it&&it.ok===false&&it.text&&!(it.level==="lesson"&&RVL.some(function(u){return it.text.indexOf(u)>=0})))add({when:it.level==="lesson"?"Daily check":"Maintenance",text:it.text,scope:"health",lvl:it.level==="lesson"?"lesson":"maint",fix:it.fix,links:it.links,ask:it.ask},health.fixed)});
     ERRS=items;var MAINT=items.filter(function(i){return i.lvl==="maint"});items=items.filter(function(i){return i.lvl==="lesson"});
-    renderMaint(MAINT,(health&&health.replies)||{});
+    var REP=(health&&health.replies)||{};renderMaint(MAINT,REP);MAINT=MAINT.filter(function(i){return !mdone(i,REP)});
     eb.replaceChildren();
     if(items.length){
       eb.hidden=false;
