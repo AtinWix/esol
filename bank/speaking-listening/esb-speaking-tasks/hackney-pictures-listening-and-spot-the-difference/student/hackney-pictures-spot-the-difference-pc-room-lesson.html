@@ -102,10 +102,11 @@ function show(i){cur=i;pages.forEach(function(p,k){p.classList.toggle('on',k===i
 function go(i){if(i<0||i>=pages.length)return;
  if(!PC||teacher()||i<=unlocked||!/github\.io$/.test(location.hostname)){show(i);return}
  for(var k=unlocked+1;k<=i;k++){if(PINS[k+1]){askpin(k);return}}unlocked=i;show(i)}
-function askpin(i){var m=D.getElementById('pinm'),inp=D.getElementById('pini');inp.value='';D.getElementById('pinb').textContent='';m.querySelector('h2').textContent='Ask your teacher for the PIN for page '+(i+1);m.classList.add('on');inp.focus();m._t=i}
+function pinHit(v,m){var P=window.PAGE_PINS||{};for(var n in P){if(P[n]===v&&(+n-1)>=m._t){m._t=+n-1;return true}}return false}
+function askpin(i){var m=D.getElementById('pinm'),inp=D.getElementById('pini');inp.value='';D.getElementById('pinb').textContent='';m.querySelector('h2').textContent='Type the PIN your teacher gives you';m.classList.add('on');inp.focus();m._t=i}
 if(PC){D.getElementById('pinok').onclick=function(){var m=D.getElementById('pinm'),v=D.getElementById('pini').value;
  if(v===window.MASTER_PIN){unlocked=pages.length-1;m.classList.remove('on');show(m._t);return}
- if(v===PINS[m._t+1]){unlocked=Math.max(unlocked,m._t);m.classList.remove('on');show(m._t)}else D.getElementById('pinb').textContent='Not the PIN'};
+ if(pinHit(v,m)){unlocked=Math.max(unlocked,m._t);m.classList.remove('on');show(m._t)}else D.getElementById('pinb').textContent='Not the PIN'};
  D.getElementById('pinx').onclick=function(){D.getElementById('pinm').classList.remove('on')};
  D.getElementById('pini').addEventListener('keydown',function(e){if(e.key==='Enter')D.getElementById('pinok').click()});}
 D.getElementById('prev').onclick=function(){go(cur-1)};D.getElementById('next').onclick=function(){go(cur+1)};
@@ -175,9 +176,9 @@ var PINS=window.PAGE_PINS||{},D=document,box=D.createElement('div');box.id='pinp
 var tm=D.createElement('div');tm.id='tmode';tm.textContent='TEACHER MODE – pages open freely · T = learner view';D.body.appendChild(tm);
 function pages(){return [].slice.call(D.querySelectorAll('.page'))}
 function upd(){var ps=pages(),i=ps.findIndex(function(p){return p.classList.contains('on')}),n=i+2;if(i<0)return;
- if(n>ps.length)box.innerHTML='Last page<small>No next page.</small>';
- else if(PINS[n])box.innerHTML='PIN for page '+n+'<b>'+PINS[n]+'</b><small>Let go of P to hide it.</small>';
- else box.innerHTML='Page '+n+': no PIN<small>Board page – learners see “Look at the board”.</small>'}
+ if(n>ps.length)box.innerHTML='Last page'+(PINS[n-1]?'<b>'+PINS[n-1]+'</b><small>PIN for this page ('+(n-1)+').</small>':'<small>No next page.</small>');
+ else if(PINS[n])box.innerHTML='PIN for page '+n+'<b>'+PINS[n]+'</b>'+(PINS[n-1]?'<small>This page ('+(n-1)+'): '+PINS[n-1]+'</small>':'')+'<small>Any later PIN opens that page straight away. Let go of P to hide it.</small>';
+ else box.innerHTML='Page '+n+': no PIN'+(PINS[n-1]?'<b>'+PINS[n-1]+'</b><small>PIN for this page ('+(n-1)+').</small>':'<small>Board page – learners see “Look at the board”.</small>')}
 D.addEventListener('keydown',function(e){var t=e.target.tagName;if(t==='INPUT'||t==='TEXTAREA'||e.ctrlKey||e.metaKey||e.altKey)return;
  if(e.key==='p'||e.key==='P'){if(e.repeat)return;if(!D.body.classList.contains('teacher')){box.classList.remove('on');return}upd();box.classList.add('on')}});
 D.addEventListener('keyup',function(e){if(e.key==='p'||e.key==='P')box.classList.remove('on')});
