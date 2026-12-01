@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-01T14:06:52Z",
+ "updatedAt": "2026-12-01T14:20:45Z",
  "upcoming": {
   "2026-11-02_e3": {
    "afternoon": "PC room: Too Cold to Learn – complaint emails",
@@ -1901,7 +1901,7 @@
     "xlsx": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/task4-task1-exam-mock/student/task4-and-task1-skills-kahoot.xlsx"
    },
    "lastAmended": "2026-12-01",
-   "lastAmendedNote": "Kahoot import file corrected 1 Dec: questions 1–9 and 20 now give the words learners need in the question, so each has one answer from the lesson (Atin's feedback)",
+   "lastAmendedNote": "1 Dec: PM page now has numbered page buttons that jump to any page (only a PIN page asks for its own PIN); Kahoot import file corrected (Q1–9, Q20)",
    "links": [
     {
      "label": "Day plan and answers (teach from this)",
@@ -1946,7 +1946,7 @@
     "wc": "2026-11-30"
    },
    "title": "Task 4 short texts, Task 1 questions and Tasks 3, 2, 1 and 4 final practice",
-   "amended": "2026-12-01T14:06:38Z"
+   "amended": "2026-12-01T14:20:45Z"
   },
   "2026-12-03_e2": {
    "afternoon": "PC room: choose going to, will or the present continuous; build questions from key words; find the correct sentence; five sentences about you; weekend listening with six questions; Kahoot (20 questions)",
