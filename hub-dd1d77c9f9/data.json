@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-01T11:35:00Z",
+ "updatedAt": "2026-12-01T14:06:52Z",
  "upcoming": {
   "2026-11-02_e3": {
    "afternoon": "PC room: Too Cold to Learn – complaint emails",
@@ -656,7 +656,7 @@
   },
   "2026-11-18_e3": {
    "afternoon": "Two opinion letters (for and against a Saturday market) in a jigsaw: finishing sentences with because, so, although, however; read one letter and answer six questions; share and compare the two writers' reasons; Kahoot (20 questions)",
-   "amended": "2026-11-30T13:33:01Z",
+   "amended": "2026-12-01T13:57:23Z",
    "asTaught": "As logged: no lesson took place (AM and PM skipped). The Set L paper had already been sat on Mon 16 Nov. The opinion-letters jigsaw moves to Mon 23 Nov.",
    "cls": "E3 Reading",
    "created": "2026-11-16",
@@ -970,6 +970,10 @@
    "cls": "E3 Reading",
    "created": "2026-11-20",
    "date": "2026-11-23",
+   "fixed": [
+    "rfuj67",
+    "1a5n3gz"
+   ],
    "flags": [],
    "items": [
     {
@@ -1129,11 +1133,7 @@
     "note": "Carry-over from Wed 18 Nov, which was logged as not taught: the Saturday market letters jigsaw (Handouts 3A, 3B and 4) opens the AM lesson. The Set L paper was already sat on Mon 16 Nov and the linking-words sentence task repeats Mon 16 PM, so neither is repeated. This week's full practice paper is planned for Wed 25 Nov. The Kahoot is new, on this week's content.",
     "wc": "2026-11-23"
    },
-   "title": "First conditional (if / unless) with opinion letters, then advice texts and results",
-   "fixed": [
-    "rfuj67",
-    "1a5n3gz"
-   ]
+   "title": "First conditional (if / unless) with opinion letters, then advice texts and results"
   },
   "2026-11-24_e1": {
    "afternoon": "PC room: Task 3 recap; plan a Task 2 talk; the whole exam in pairs (Tasks 1–4, candidate and assessor, two rounds); True/False feedback on what is still difficult",
@@ -1312,7 +1312,7 @@
     "wc": "2026-11-23"
    },
    "title": "Task 4 short conversations, Task 1 questions and a Tasks 1–4 exam mock",
-   "amended": "2026-11-23T07:56:40Z"
+   "amended": "2026-12-01T14:06:38Z"
   },
   "2026-11-25_e3": {
    "afternoon": "Classroom, learners on phones via the QR: what-will-happen-if chain; join with if / rewrite with unless; advice page and library notice (results); condition or result; write advice in notebooks; find the mistake; Kahoot (20 questions)",
@@ -1625,7 +1625,7 @@
     "wc": "2026-11-23"
    },
    "title": "Going to and will, Task 4, then a full mock exam of Tasks 1–4 (two rounds)",
-   "amended": "2026-11-30T13:33:01Z"
+   "amended": "2026-12-01T13:57:23Z"
   },
   "2026-11-30_e3": {
    "afternoon": "PC room, learners on the PCs (one page, projector and learners): passive voice warm-up (how tea is made); choose the correct form; bakery process text with eight questions; active or passive; library instructions with eight questions; describe a process in Teams; find the mistake; Kahoot (20 questions)",
@@ -1762,7 +1762,12 @@
    "cls": "E1 Speaking & Listening",
    "created": "2026-11-25",
    "date": "2026-12-01",
-   "flags": [],
+   "flags": [
+    {
+     "code": "atin",
+     "text": "Kahoot import file corrected 1 Dec – the live Kahoot still has the old questions 1–9 and 20. Before reusing it, re-import the corrected file (Kahoot → Add question → Import → spreadsheet) and delete the old questions."
+    }
+   ],
    "items": [
     {
      "id": "amp",
@@ -1891,11 +1896,12 @@
    ],
    "kahoot": {
     "details": "https://create.kahoot.it/details/e1-speaking-listening-task-4-short-conversations-task-1-questions-tasks-14-run-through/aed3db51-8866-43b6-a82d-3933a6414c7d",
+    "note": "Import file corrected 1 Dec (Q1–9, Q20); live Kahoot not yet re-imported.",
     "status": "ready",
     "xlsx": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/task4-task1-exam-mock/student/task4-and-task1-skills-kahoot.xlsx"
    },
-   "lastAmended": "2026-11-30",
-   "lastAmendedNote": "Hackney pictures added 30 Nov: AM listening page from slide 3, PM spot the difference from page 2; day plan retimed",
+   "lastAmended": "2026-12-01",
+   "lastAmendedNote": "Kahoot import file corrected 1 Dec: questions 1–9 and 20 now give the words learners need in the question, so each has one answer from the lesson (Atin's feedback)",
    "links": [
     {
      "label": "Day plan and answers (teach from this)",
@@ -1940,7 +1946,7 @@
     "wc": "2026-11-30"
    },
    "title": "Task 4 short texts, Task 1 questions and Tasks 3, 2, 1 and 4 final practice",
-   "amended": "2026-11-30T14:19:25Z"
+   "amended": "2026-12-01T14:06:38Z"
   },
   "2026-12-03_e2": {
    "afternoon": "PC room: choose going to, will or the present continuous; build questions from key words; find the correct sentence; five sentences about you; weekend listening with six questions; Kahoot (20 questions)",
@@ -2054,7 +2060,7 @@
     "wc": "2026-11-30"
    },
    "title": "Future plans (going to, will, present continuous), Task 4 listening and discussion, then online practice",
-   "amended": "2026-11-30T13:53:11Z"
+   "amended": "2026-12-01T13:57:23Z"
   }
  },
  "status": {
@@ -2067,7 +2073,6 @@
  },
  "health": {
   "checkedAt": "2026-12-01T11:28:00Z",
-  "ok": false,
   "items": [
    {
     "ok": true,
@@ -2078,8 +2083,8 @@
     "text": "Tue 1 Dec E1 and Thu 3 Dec E2 built, no flags, Kahoots ready."
    },
    {
-    "ok": false,
     "level": "lesson",
+    "ok": false,
     "text": "Wed 2 Dec E3 is waiting for your review: https://claude.ai/artifact/UhmvqtvvHyWDKuF88MNTZ9 . No card yet, so approve it before the lesson."
    },
    {
@@ -2087,31 +2092,46 @@
     "text": "Lesson Log: every logged day to 30 Nov has its Record of Work snippet. Filing Inbox: nothing pending. No public page is also a Claude artifact (Millionaire kept as a Claude-live tool, your choice)."
    },
    {
-    "ok": false,
-    "level": "maintenance",
-    "text": "E3 hasn't played a Kahoot since 11 Nov. The passive voice Kahoot (30 Nov) is in your Kahoot library but wasn't reached.",
-    "fix": "Play it at the end of Wed 2 Dec's afternoon.",
     "ask": {
-     "question": "Add the passive voice Kahoot to Wednesday's E3 lesson?",
      "options": [
       "Yes, add it",
       "No, leave it"
-     ]
-    }
+     ],
+     "question": "Add the passive voice Kahoot to Wednesday's E3 lesson?"
+    },
+    "fix": "Play it at the end of Wed 2 Dec's afternoon.",
+    "level": "maintenance",
+    "ok": false,
+    "text": "E3 hasn't played a Kahoot since 11 Nov. The passive voice Kahoot (30 Nov) is in your Kahoot library but wasn't reached."
    },
    {
-    "ok": false,
-    "level": "maintenance",
-    "text": "This morning's 7:39 daily check couldn't connect to GitHub, so it may fail again tomorrow. The file-and-sync task has connected fine since it was set up again this morning.",
-    "fix": "Set the daily check task up again the same way (you approve one permission prompt).",
     "ask": {
-     "question": "Shall Claude set up the daily check task again?",
      "options": [
       "Yes – I'll approve it",
       "No, wait and see"
-     ]
-    }
+     ],
+     "question": "Shall Claude set up the daily check task again?"
+    },
+    "fix": "Set the daily check task up again the same way (you approve one permission prompt).",
+    "level": "maintenance",
+    "ok": false,
+    "text": "This morning's 7:39 daily check couldn't connect to GitHub, so it may fail again tomorrow. The file-and-sync task has connected fine since it was set up again this morning."
    }
-  ]
+  ],
+  "ok": false,
+  "replies": {
+   "1qvjyo0": {
+    "answer": "yes but do it at 8am",
+    "at": "2026-12-01T11:38:27.251Z",
+    "item": "This morning's 7:39 daily check couldn't connect to GitHub, so it may fail again tomorrow. The file-and-sync task has connected fine since it was set up again this morning.",
+    "question": "Shall Claude set up the daily check task again?"
+   },
+   "30kht0": {
+    "answer": "we did it on monday",
+    "at": "2026-12-01T11:38:06.558Z",
+    "item": "E3 hasn't played a Kahoot since 11 Nov. The passive voice Kahoot (30 Nov) is in your Kahoot library but wasn't reached.",
+    "question": "Add the passive voice Kahoot to Wednesday's E3 lesson?"
+   }
+  }
  }
 }
