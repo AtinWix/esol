@@ -82,6 +82,16 @@ details .cards{margin-top:10px}
 .logo{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.8rem}
 header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:min(92vw,560px);background:var(--ink);color:var(--bg);border-radius:10px;padding:10px 14px;font-size:.9rem;box-shadow:0 4px 16px rgba(0,0,0,.25);overflow-wrap:anywhere}
+.tabs{display:flex;gap:8px;margin:6px 0 4px}.tabs a{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:700;font-size:.95rem}.tabs a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.tabs .n{display:inline-block;min-width:1.3em;padding:0 6px;margin-left:4px;border-radius:999px;background:var(--warn-soft);color:var(--warn);font-size:.8rem;text-align:center}
+body.maint .lsn{display:none!important}body:not(.maint) #maintPage{display:none}
+#maintPage .mi{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:12px;padding:12px 14px;margin:10px 0}
+#maintPage .mi .when{color:var(--muted);font-weight:600;font-size:.85rem}#maintPage .mi p{margin:4px 0;line-height:1.45}
+#maintPage .sug{background:var(--ok-soft);border-radius:8px;padding:6px 10px;margin:6px 0;font-size:.92rem}
+#maintPage .ask{margin:8px 0;padding:8px 10px;border:1px dashed var(--line);border-radius:8px}#maintPage .ask b{display:block;margin-bottom:6px}
+#maintPage .opts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}#maintPage .opts label{border:1px solid var(--line);border-radius:999px;padding:5px 11px;cursor:pointer;font-size:.9rem}#maintPage .opts input{margin-right:5px}
+#maintPage textarea{width:100%;box-sizing:border-box;font:inherit;font-size:.9rem;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--bg);color:var(--ink)}
+#maintPage .mact{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}#maintPage .mact a,#maintPage .mact button,#maintPage .mact label{font:inherit;font-size:.84rem;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;gap:5px}#maintPage .mact button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#maintPage .sent{color:var(--ok);font-weight:600;font-size:.88rem;margin-top:4px}
 </style>
 
 <div class="wrap">
@@ -90,12 +100,15 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:12p
     <div class="logo" aria-label="made by Atin"><svg viewBox="104 28 172 134" width="54" height="42" aria-hidden="true"><text x="139" y="112" text-anchor="middle" font-family="Arial" font-weight="700" font-size="72" fill="currentColor">A</text><rect x="177" y="83" width="24" height="6" fill="currentColor"/><path d="M216 66 L216 106 A25 7 0 0 0 266 106 L266 66" fill="none" stroke="currentColor" stroke-width="3"/><ellipse cx="241" cy="66" rx="25" ry="7" fill="none" stroke="currentColor" stroke-width="3"/><ellipse cx="241" cy="47" rx="23" ry="5" fill="none" stroke="currentColor" stroke-width="3"/><text x="190" y="152" text-anchor="middle" font-family="Arial" font-size="18" letter-spacing="2" fill="currentColor">made by Atin</text></svg></div>
   </header>
 
-  <section id="reviewBox" hidden>
+  <nav class="tabs"><a href="#" id="tabL" class="on">Lessons</a><a href="#maintenance" id="tabM">Maintenance<span class="n" id="mcount" hidden></span></a></nav>
+  <section id="maintPage"><h2>Maintenance</h2><p class="sub">Nothing here stops a lesson. Fix when you have time, answer Claude's questions, or tick Fixed.</p><div id="mlist"><p>Loading…</p></div></section>
+
+  <section class="lsn" id="reviewBox" hidden>
     <h2>Awaiting your review</h2>
     <div class="cards" id="review"></div>
   </section>
 
-  <section>
+  <section class="lsn">
     <h2>Quick links</h2>
     <div class="links">
       <a href="https://claude.ai/artifact/9hm8WZXWiu3U16Cxxq32NK" target="_blank" rel="noopener noreferrer">Lesson Log</a>
@@ -111,27 +124,27 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:12p
     </div>
   </section>
 
-  <div class="errs" id="errors" hidden></div>
+  <div class="errs lsn" id="errors" hidden></div>
 
-  <div class="fresh" id="fresh"></div>
+  <div class="fresh lsn" id="fresh"></div>
 
-  <section>
+  <section class="lsn">
     <h2>Next lesson</h2>
     <div class="cards" id="next"><div class="slot"><p>Loading…</p></div></div>
   </section>
 
-  <section>
+  <section class="lsn">
     <h2>Rest of the next 7 days</h2>
     <div class="cards" id="week"></div>
   </section>
 
-  <section>
+  <section class="lsn">
     <h2>Background checks</h2>
     <div class="checks" id="checks"><div class="c"><span class="dot wait"></span><span>Waiting for the first daily check.</span></div></div>
   </section>
 
 
-  <details id="pastBox" hidden><summary>Recent lessons (as taught)</summary><div class="cards" id="past"></div></details>
+  <details id="pastBox" class="lsn" hidden><summary>Recent lessons (as taught)</summary><div class="cards" id="past"></div></details>
 </div>
 
 <script>
@@ -153,6 +166,9 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:12p
   var short=function(d){return new Date(d+"T12:00:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})};
   var today=iso(new Date());
 
+  function setView(){var m=location.hash==="#maintenance";document.body.classList.toggle("maint",m);var a=document.getElementById("tabL"),b=document.getElementById("tabM");if(a){a.classList.toggle("on",!m);b.classList.toggle("on",m)}}
+  window.addEventListener("hashchange",setView);setView();
+  document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#tabL");if(t){e.preventDefault();history.replaceState(null,"",location.pathname+location.search);setView()}});
   var ERRS=[];
   function errId(scope,text){var s=(scope||"")+"|"+(text||""),h=5381;for(var i=0;i<s.length;i++){h=((h<<5)+h+s.charCodeAt(i))>>>0}return h.toString(36)}
   function fixLinks(it){var out=[],seen={};function push(l,u){if(u&&/^https:\/\//.test(u)&&!seen[u]){seen[u]=1;out.push([l,u])}}
@@ -164,7 +180,7 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:12p
     if(/day plan/i.test(it.text))push("Day plan",link(/day plan/i));
     if(it.code==="link"||/broken link|link to a claude page/i.test(it.text))(it.text.match(/[a-z0-9-]+\.(?:html|pdf|xlsx)/gi)||[]).forEach(function(f){var k=L.filter(function(k){return k&&(k.url||"").indexOf(f)>=0})[0];if(k)push("Open "+f,k.url)});
     return out}
-  function goCard(id){var c=document.getElementById("card-"+id);if(!c)return;var pb=document.getElementById("pastBox");if(pb&&pb.contains(c))pb.open=true;c.scrollIntoView({behavior:"smooth",block:"start"});c.style.outline="3px solid var(--bad)";setTimeout(function(){c.style.outline=""},2500)}
+  function goCard(id){if(document.body.classList.contains("maint")){history.replaceState(null,"",location.pathname+location.search);setView()}var c=document.getElementById("card-"+id);if(!c)return;var pb=document.getElementById("pastBox");if(pb&&pb.contains(c))pb.open=true;c.scrollIntoView({behavior:"smooth",block:"start"});c.style.outline="3px solid var(--bad)";setTimeout(function(){c.style.outline=""},2500)}
   function say(m){var t=document.getElementById("toast");if(!t){t=document.createElement("div");t.id="toast";t.setAttribute("role","status");document.body.append(t)}t.textContent=m;t.hidden=false;clearTimeout(say.t);say.t=setTimeout(function(){t.hidden=true},8000)}
   function askClaude(it){var m="Teacher Hub error – "+it.when+(it.card?" ("+(it.card.cls||"")+", "+it.card.date+")":"")+":\n"+it.text+"\n\nWhat does this mean and what do I need to do? If you can fix it, fix it and clear it from the Hub.";
     try{navigator.clipboard.writeText(m).then(function(){say("Copied. Paste it into a chat in your ESOL project.")},function(){say("Couldn't copy. Ask in the ESOL project: "+m)})}catch(_){say("Couldn't copy. Ask in the ESOL project: "+m)}}
@@ -239,6 +255,39 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:12p
     else if(st&&st.state==="review"){c.classList.add("wait");p.textContent="Built – waiting for your review. Pin comments on anything to change, then say \"approved\". ";if(st.link&&/^https:\/\/claude\.ai\//.test(st.link)){var a=el("a",null,"Open the review page");a.href=st.link;a.target="_blank";a.rel="noopener";p.append(a)}}
     else{c.classList.add("wait");p.textContent=prev?"Not built yet. It's built automatically after you fill in the Lesson Log for "+short(prev)+" – the build runs at about 4pm and 7pm that day (or at 7am the next morning).":"Not built yet."}
     c.append(p);return c}
+  function sendReply(it,ans){
+    return Promise.resolve(false)}
+  function renderMaint(list,replies){
+    var ml=document.getElementById("mlist"),mc=document.getElementById("mcount");if(!ml)return;
+    if(mc){mc.hidden=!list.length;mc.textContent=list.length}
+    ml.replaceChildren();
+    if(!list.length){ml.append(el("p",null,"Nothing to maintain. All clear."));return}
+    list.forEach(function(it){
+      var b=el("div","mi");b.append(el("div","when",it.when+(it.card?" · "+(it.card.cls||""):"")));b.append(el("p",null,it.text));
+      if(it.fix)b.append(el("div","sug","Suggested fix: "+it.fix));
+      var R=replies[it.h];
+      var ask=el("div","ask"),opts=null,ta=el("textarea");ta.rows=2;
+      if(it.ask&&it.ask.question){ask.append(el("b",null,it.ask.question));
+        if(Array.isArray(it.ask.options)&&it.ask.options.length){opts=el("div","opts");it.ask.options.forEach(function(o,i){var l=el("label"),r=el("input");r.type="radio";r.name="o"+it.h;r.value=o;l.append(r,document.createTextNode(o));opts.append(l)});ask.append(opts)}
+        ta.placeholder="Anything else Claude should know (optional)"}
+      else ta.placeholder="Ask Claude about this, or tell it what to do (optional)";
+      ask.append(ta);b.append(ask);
+      if(R&&R.answer)b.append(el("div","sent","Your answer ("+new Date(R.at).toLocaleDateString("en-GB",{day:"numeric",month:"short"})+"): "+R.answer+" – Claude acts on it at the next daily check."));
+      var act=el("div","mact");
+      var L=fixLinks(it);(Array.isArray(it.links)?it.links:[]).forEach(function(k){if(k&&/^https:\/\//.test(k.url||""))L.push([k.label||"Open",k.url])});
+      L.forEach(function(p){var a=el("a",null,p[0]);a.href=p[1];a.target="_blank";a.rel="noopener noreferrer";act.append(a)});
+      if(it.card&&document.getElementById("card-"+it.card.id)){var g=el("button",null,"Go to the lesson");g.type="button";g.onclick=function(){goCard(it.card.id)};act.append(g)}
+      var send=el("button","pri",it.ask?"Send answer to Claude":"Ask Claude");send.type="button";
+      send.onclick=function(){var pick=opts&&opts.querySelector("input:checked");var ans=[pick?pick.value:"",ta.value.trim()].filter(Boolean).join(" – ");
+        var m="Teacher Hub maintenance – "+it.when+(it.card?" ("+(it.card.cls||"")+", "+it.card.date+")":"")+":\n"+it.text+(it.fix?"\nSuggested fix: "+it.fix:"")+(it.ask?"\n\nQuestion: "+it.ask.question+"\nMy answer: "+(ans||"(none)"):(ans?"\n\n"+ans:"\n\nWhat does this mean? If you can fix it, fix it and clear it from the Hub."));
+        sendReply(it,ans||"(asked)").then(function(saved){
+          var cp=function(t){try{return navigator.clipboard.writeText(t)}catch(_){return Promise.reject()}};
+          cp(m).then(function(){say(saved?"Saved for the next daily check, and copied – paste it into the ESOL project to act on it now.":"Copied. Paste it into a chat in your ESOL project.")},function(){say(saved?"Saved – Claude acts on it at the next daily check.":"Couldn't copy. Ask in the ESOL project: "+m)});
+          if(saved)rerender()})};
+      act.append(send);
+      var lb=el("label"),cb=el("input");cb.type="checkbox";lb.append(cb,document.createTextNode(" Fixed"));
+      cb.onchange=function(){if(cb.checked){cb.disabled=true;markFixed(it).then(function(ok){if(!ok){cb.checked=false;cb.disabled=false}})}};
+      act.append(lb);b.append(act);ml.append(b)})}
   var LAST=null;function rerender(){if(LAST)render.apply(null,LAST)}
   function render(cards,status,health){
     LAST=[cards,status,health];
@@ -270,15 +319,18 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:12p
     function add(it,done){it.h=errId(it.scope,it.text);if((done||[]).indexOf(it.h)<0&&!localFixed(it.h))items.push(it)}
     cards.slice().sort(function(a,b){return a.date.localeCompare(b.date)}).forEach(function(x){
       var done=Array.isArray(x.fixed)?x.fixed:[];
-      (Array.isArray(x.flags)?x.flags:[]).forEach(function(f){if(f&&f.text&&f.code!=="kahoot-wait")add({when:when(x.date),text:f.text,code:f.code,scope:x.id,card:x},done)});
-      (Array.isArray(x.todo)?x.todo:[]).forEach(function(t){if(t)add({when:when(x.date),text:t,scope:x.id,card:x},done)});
+      var lv=x.date>=today?"lesson":"maint";
+      (Array.isArray(x.flags)?x.flags:[]).forEach(function(f){if(f&&f.text&&f.code!=="kahoot-wait")add({when:when(x.date),text:f.text,code:f.code,scope:x.id,card:x,lvl:lv},done)});
+      (Array.isArray(x.todo)?x.todo:[]).forEach(function(t){if(t)add({when:when(x.date),text:t,scope:x.id,card:x,lvl:lv},done)});
     });
-    if(health&&health.ok===false)(health.items||[]).forEach(function(it){if(it&&it.ok===false&&it.text)add({when:"Daily check",text:it.text,scope:"health"},health.fixed)});
-    ERRS=items;
+    var RVL=status.filter(function(x){return x&&x.state==="review"&&x.link}).map(function(x){return x.link});
+    if(health)(health.items||[]).forEach(function(it){if(it&&it.ok===false&&it.text&&!(it.level==="lesson"&&RVL.some(function(u){return it.text.indexOf(u)>=0})))add({when:it.level==="lesson"?"Daily check":"Maintenance",text:it.text,scope:"health",lvl:it.level==="lesson"?"lesson":"maint",fix:it.fix,links:it.links,ask:it.ask},health.fixed)});
+    ERRS=items;var MAINT=items.filter(function(i){return i.lvl==="maint"});items=items.filter(function(i){return i.lvl==="lesson"});
+    renderMaint(MAINT,(health&&health.replies)||{});
     eb.replaceChildren();
     if(items.length){
       eb.hidden=false;
-      eb.append(el("h3",null,items.length===1?"1 error to fix":items.length+" errors to fix"));
+      eb.append(el("h3",null,items.length===1?"1 thing to do before the next lesson":items.length+" things to do before the next lesson"));
       var ul=document.createElement("ul");
       items.forEach(function(it){
         var li=document.createElement("li");li.append(el("span","when",it.when+": "));li.append(document.createTextNode(it.text));
@@ -293,8 +345,10 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:12p
     } else { eb.hidden=true; }
     var ch=document.getElementById("checks");
     if(health){ch.replaceChildren();
-      var head=el("div","c");head.append(el("span","dot "+(health.ok?"ok":"bad")));head.append(el("span",null,(health.ok?"All fine":"Needs attention")+" – last checked "+(health.checkedAt?new Date(health.checkedAt).toLocaleString("en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"?")));ch.append(head);
-      (health.items||[]).forEach(function(it){var r=el("div","c");r.append(el("span","dot "+(it.ok?"ok":"bad")));r.append(el("span",null,it.text||""));ch.append(r)});
+      var hbad=(health.items||[]).some(function(i){return i&&i.ok===false&&i.level==="lesson"});
+      var head=el("div","c");head.append(el("span","dot "+(hbad?"bad":"ok")));head.append(el("span",null,(hbad?"Needs attention before the next lesson":"All fine for your lessons")+" – last checked "+(health.checkedAt?new Date(health.checkedAt).toLocaleString("en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"?")));ch.append(head);
+      (health.items||[]).forEach(function(it){if(!it||(it.ok===false&&it.level!=="lesson"))return;var r=el("div","c");r.append(el("span","dot "+(it.ok?"ok":"bad")));r.append(el("span",null,it.text||""));ch.append(r)});
+      var nm=MAINT.length;if(nm){var r=el("div","c");r.append(el("span","dot wait"));var a=el("a",null,nm+" maintenance item"+(nm>1?"s":"")+" – nothing urgent");a.href="#maintenance";r.append(a);ch.append(r)}
       if(health.checkedAt&&(Date.now()-new Date(health.checkedAt).getTime())>36*3600e3){var r=el("div","c");r.append(el("span","dot bad"));r.append(el("span",null,"The daily check hasn't run for over a day – it may have hit the usage limit."));ch.append(r)}
     }
   }

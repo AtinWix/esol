@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-01T11:28:40Z",
+ "updatedAt": "2026-12-01T11:35:00Z",
  "upcoming": {
   "2026-11-02_e3": {
    "afternoon": "PC room: Too Cold to Learn – complaint emails",
@@ -2071,7 +2071,7 @@
   "items": [
    {
     "ok": true,
-    "text": "Rechecked 1 Dec midday from the ESOL project chat: both repos reached, day.py check run on all cards (upcoming and last four weeks) – no flags. Hub synced and pushed."
+    "text": "Rechecked 1 Dec midday: both repos reached, all lesson cards checked – no flags. Hub synced."
    },
    {
     "ok": true,
@@ -2079,23 +2079,38 @@
    },
    {
     "ok": false,
-    "text": "Wed 2 Dec E3 is still waiting for your review: https://claude.ai/artifact/UhmvqtvvHyWDKuF88MNTZ9 . No card yet, so approve it before the lesson."
+    "level": "lesson",
+    "text": "Wed 2 Dec E3 is waiting for your review: https://claude.ai/artifact/UhmvqtvvHyWDKuF88MNTZ9 . No card yet, so approve it before the lesson."
    },
    {
     "ok": true,
-    "text": "Millionaire quiz artifact: kept as a Claude-live tool (your choice, 1 Dec); runbook updated. No other public page is also an artifact."
+    "text": "Lesson Log: every logged day to 30 Nov has its Record of Work snippet. Filing Inbox: nothing pending. No public page is also a Claude artifact (Millionaire kept as a Claude-live tool, your choice)."
    },
    {
-    "ok": true,
-    "text": "Lesson Log: every logged day to 30 Nov has its ROW snippet. Filing Inbox: nothing pending."
+    "ok": false,
+    "level": "maintenance",
+    "text": "E3 hasn't played a Kahoot since 11 Nov. The passive voice Kahoot (30 Nov) is in your Kahoot library but wasn't reached.",
+    "fix": "Play it at the end of Wed 2 Dec's afternoon.",
+    "ask": {
+     "question": "Add the passive voice Kahoot to Wednesday's E3 lesson?",
+     "options": [
+      "Yes, add it",
+      "No, leave it"
+     ]
+    }
    },
    {
-    "ok": true,
-    "text": "E3 Kahoot: the passive voice Kahoot (30 Nov) wasn't reached in class, so E3 hasn't played one since 11 Nov. Use it on Wed 2 Dec if the plan has room."
-   },
-   {
-    "ok": true,
-    "text": "Task runs: file-and-sync ran OK at 10:42 and reached GitHub."
+    "ok": false,
+    "level": "maintenance",
+    "text": "This morning's 7:39 daily check couldn't connect to GitHub, so it may fail again tomorrow. The file-and-sync task has connected fine since it was set up again this morning.",
+    "fix": "Set the daily check task up again the same way (you approve one permission prompt).",
+    "ask": {
+     "question": "Shall Claude set up the daily check task again?",
+     "options": [
+      "Yes – I'll approve it",
+      "No, wait and see"
+     ]
+    }
    }
   ]
  }
