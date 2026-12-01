@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-01T15:04:31Z",
+ "updatedAt": "2026-12-01T15:13:48Z",
  "upcoming": {
   "2026-11-02_e3": {
    "afternoon": "PC room: Too Cold to Learn – complaint emails",
@@ -1396,7 +1396,7 @@
     "xlsx": "https://atinwix.github.io/esol/bank/reading/conditionals/first-conditional-if-unless/student/first-conditional-if-unless-and-cause-and-result-kahoot.xlsx"
    },
    "lastAmended": "2026-11-23",
-   "lastAmendedNote": "Built 23 Nov after Monday's log; reviewed and approved by Atin. PM page not used on 25 Nov: the if / unless advice-texts lesson moved to Wed 2 Dec (filed 1 Dec).",
+   "lastAmendedNote": "Built 23 Nov after Monday's log; reviewed and approved by Atin. PM page not used on 25 Nov: the if / unless advice-texts lesson moved to Wed 2 Dec (filed 1 Dec). PM (if / unless advice texts) was never taught and moved to Wed 2 Dec 2026; its page link is on that day.",
    "links": [
     {
      "label": "Print pack – print once, double-sided (88 pages) · last amended 23 Nov 2026",
@@ -2038,9 +2038,9 @@
     }
    ],
    "kahoot": {
-    "details": "",
-    "note": "Rewritten 1 Dec with all-new sentences (Atin: Kahoots must not rehash the lesson). Import by hand: Kahoot → Add question → Import → Import spreadsheet. Any older version in his account is out of date.",
-    "status": "not yet in Kahoot",
+    "details": "https://create.kahoot.it/details/e3-reading-fit-test-practice-exam-then-if-and-unless-advice-texts/8ab77ed9-0f53-4ee6-83d1-b9735d4adbb3",
+    "note": "Imported by Atin 1 Dec.",
+    "status": "ready",
     "xlsx": "https://atinwix.github.io/esol/bank/reading/conditionals/first-conditional-if-unless/student/first-conditional-if-unless-and-cause-and-result-kahoot.xlsx"
    },
    "lastAmended": "2026-12-01",
@@ -2065,6 +2065,10 @@
     {
      "label": "PM lesson page – if and unless: advice texts (learners scan the QR on page 1; quick route in the day plan)",
      "url": "https://atinwix.github.io/esol/bank/reading/conditionals/first-conditional-if-unless/student/first-conditional-if-unless-advice-texts-classroom-phone-lesson.html"
+    },
+    {
+     "label": "Kahoot – ready to play",
+     "url": "https://create.kahoot.it/details/e3-reading-fit-test-practice-exam-then-if-and-unless-advice-texts/8ab77ed9-0f53-4ee6-83d1-b9735d4adbb3"
     },
     {
      "label": "Kahoot import file (20 Qs, new sentences) – import by hand",
