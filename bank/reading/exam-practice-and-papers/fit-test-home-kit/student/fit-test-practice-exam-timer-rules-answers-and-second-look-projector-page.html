@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E3 Reading – FIT Test Practice Exam – Timer, Rules, Answers and Second Look – Projector Page</title>
+<style>
+:root{--bg:#fff;--ink:#1d2433;--muted:#5b6474;--board:#e6f5e6;--boardline:#7cc47c;--accent:#1f5fbf;--good:#1a7f37;--bad:#cf222e;--card:#f4f6fa;--hl:#fff3b0}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Verdana,Arial,Helvetica,sans-serif;font-size:clamp(15px,1.45vw,25px);line-height:1.35}
+header{display:flex;align-items:center;gap:12px;padding:6px 16px;border-bottom:2px solid #dde3ec}
+header .t{font-weight:700;flex:1;font-size:.72em;min-width:0}
+@media(max-width:700px){header .t{display:none}}
+nav{display:flex;align-items:center;gap:8px}
+button{font:inherit;font-size:.8em;padding:.4em .9em;border-radius:10px;border:2px solid var(--accent);background:#fff;color:var(--accent);cursor:pointer}
+button.p{background:var(--accent);color:#fff}
+button:disabled{opacity:.4;cursor:default}
+#pn{font-weight:700;min-width:6.5em;text-align:center;font-size:.8em}
+.tt{display:none;align-items:center;gap:6px;font-size:.7em;font-variant-numeric:tabular-nums}
+body.teacher .tt{display:flex}
+.tt b{min-width:3.2em;text-align:right}.tt.low b{color:var(--bad)}
+main{padding:8px 16px 30px;max-width:1700px;margin:0 auto}
+.page{display:none;border-radius:16px;padding:12px 20px 14px;position:relative}
+.page.on{display:block}
+.page.board{background:var(--board);border:3px solid var(--boardline)}
+.page>.label{float:right;margin:.35em 0 0 .6em}
+.label{display:inline-block;background:#2f7d32;color:#fff;font-weight:700;font-size:.62em;padding:.2em .7em;border-radius:8px;margin-bottom:4px}
+.label.stu{background:var(--accent)}
+h1{font-size:1.45em;margin:.1em 0 .3em}
+h2{font-size:1.1em;margin:.3em 0}
+p{margin:.35em 0}
+.look{display:none;position:absolute;right:14px;bottom:3px;font-size:9px;color:#555}
+body.teacher .look{display:block}
+.tnb{display:none;font-size:11px;padding:.15em .6em;margin-top:6px}
+body.teacher .tnb{display:inline-block}
+.tn{display:none;font-size:11px;line-height:1.4;color:#333;background:#fffbe6;border:1px dashed #c9a400;padding:6px 9px;margin-top:6px;border-radius:6px}
+.tn.open{display:block}
+body:not(.teacher) .tn{display:none!important}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.g46{display:grid;grid-template-columns:5fr 6fr;gap:16px}
+@media(max-width:900px){.grid2,.grid3,.g46{grid-template-columns:1fr}}
+.card{background:var(--card);border-radius:12px;padding:10px 14px}
+.board .card{background:#fff}
+table.w{border-collapse:collapse;width:100%;font-size:.9em;background:#fff}
+table.w td,table.w th{border:2px solid #9ab;padding:.3em .55em;text-align:left;vertical-align:top}
+table.w th{background:#dfe9f5}
+.ans{visibility:hidden;color:var(--good);font-weight:700}
+.ans.show{visibility:visible}
+ol.q{margin:.2em 0;padding-left:1.5em}
+ol.q li{margin:.28em 0}
+.timer{font-size:5.2em;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.05}
+.timer.low{color:var(--bad)}
+.lookboard{display:none;text-align:center;padding:14vh 0}
+.lookboard .big{font-size:2.2em}
+body.student .page.board .content{display:none}
+body.student .page.board .lookboard{display:block}
+.tonly{display:none}body.teacher .tonly{display:inline-block}
+.page:not(.board){font-size:.9em}
+.item{padding:.22em 0;border-bottom:1px solid #e3e7ee;display:flex;flex-wrap:wrap;align-items:center;gap:.15em .45em;break-inside:avoid}
+.task.cols{display:grid;grid-template-columns:1fr 1fr;column-gap:26px;align-items:start}
+.task.cols>p{grid-column:1/-1}
+.mcq .item{align-items:baseline;row-gap:.1em}
+.mcq .item .n{flex:0 0 auto}
+.mcq .item .s{flex:1 1 calc(100% - 2.4em)}
+.mcq .item>span:last-child{padding-left:1.95em}
+.mcq .opt{font-size:.8em;padding:.05em .5em}
+.mcq .item{padding:.12em 0}
+.txt.two{font-size:.86em;line-height:1.33;padding:6px 12px}
+.txt.two p{margin:.25em 0}
+.txt.two h2{margin:0 0 .2em;font-size:1.05em}
+header .atin-logo{position:static;border:0;padding:0;background:none;line-height:0}
+header .atin-logo svg{width:52px;height:40px}
+.txt.two{column-count:2;column-gap:26px}
+.txt.two h2{column-span:all}
+@media(max-width:900px){.task.cols{grid-template-columns:1fr}.txt.two{column-count:1}}
+.item .n{font-weight:700;min-width:1.6em}
+.item .s{flex:1 1 20em;min-width:0}
+.opt{display:inline-block;padding:.18em .7em;border:2px solid #9ab;border-radius:10px;background:#fff;cursor:pointer;user-select:none;font-size:.9em}
+.opt.ok{background:#dafbe1;border-color:var(--good);font-weight:700}
+.opt.no{background:#ffebe9;border-color:var(--bad)}
+.item.done .opt{pointer-events:none}
+.gap{display:inline-block;min-width:5em;border-bottom:3px solid var(--accent);text-align:center;font-weight:700;color:var(--good)}
+input[type=text],textarea{font:inherit;font-size:.9em;padding:.25em .5em;border:2px solid #9ab;border-radius:8px;width:100%}
+.fb{font-weight:700;font-size:.85em}.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.score{font-weight:700;color:var(--accent);font-size:.85em}
+.small{font-size:.72em;color:var(--muted)}
+a.btn{display:inline-block;text-decoration:none;font-weight:700;padding:.4em 1em;border-radius:10px;background:var(--accent);color:#fff;font-size:.85em}
+.txt{line-height:1.5;font-size:.95em}
+.txt p{margin:.4em 0}
+.kw{background:var(--hl);font-weight:700;padding:0 .15em;border-radius:4px}
+.steps{font-size:1.35em;line-height:1.5;margin:.2em 0;padding-left:1.3em}
+.mark{background:var(--hl);font-weight:700}
+.foot{position:fixed;right:10px;bottom:6px;font-size:10px}
+.foot a{color:var(--muted)}
+body.student .foot{display:none}
+
+.ef{border-color:#8a5a00;color:#8a5a00;font-size:.72em}
+.tn .pin{background:#ffe08a;padding:0 .3em;border-radius:3px}
+#lockbox,#efbox{position:fixed;inset:0;background:rgba(20,30,50,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+#lockbox.on,#efbox.on{display:flex}
+#lockbox .in{background:#fff;border-radius:16px;padding:18px 22px;max-width:30em;width:100%;text-align:center}
+#lockbox input{font-size:1.4em;text-align:center;letter-spacing:.3em;max-width:7em;margin:.3em 0}
+#efbox .in{background:#fff;border-radius:16px;padding:12px 16px;max-width:1100px;width:100%;max-height:96vh;overflow:auto}
+.ws{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.wsg{display:grid;grid-template-columns:repeat(13,1fr);gap:2px;width:min(92vw,60vh,560px);user-select:none;touch-action:manipulation}
+.wsg span{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:clamp(12px,2.6vmin,22px);background:#f4f6fa;border-radius:4px;cursor:pointer}
+.wsg span.sel{background:#ffe08a}.wsg span.got{background:#c8f0d0}
+.wsl{columns:2;font-size:.85em;min-width:14em}.wsl li{list-style:none;margin:.1em 0}.wsl li.got{text-decoration:line-through;color:var(--good)}
+.lw{background:var(--hl);font-weight:700;padding:0 .1em;border-radius:3px}
+</style>
+</head>
+<body data-default="student">
+<header>
+  <div class="atin-logo" aria-label="Made by Atin">
+<svg viewBox="104 28 172 134" width="64" height="50" role="img" aria-hidden="true">
+<text x="139" y="112" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="72" fill="currentColor">A</text>
+<rect x="177" y="83" width="24" height="6" rx="1" fill="currentColor"/>
+<path d="M216 66 L216 106 A25 7 0 0 0 266 106 L266 66" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="241" cy="66" rx="25" ry="7" fill="none" stroke="currentColor" stroke-width="3"/>
+<line x1="216" y1="80" x2="266" y2="80" stroke="currentColor" stroke-width="1.5"/>
+<line x1="216" y1="94" x2="266" y2="94" stroke="currentColor" stroke-width="1.5"/>
+<ellipse cx="241" cy="47" rx="23" ry="5" fill="none" stroke="currentColor" stroke-width="3"/>
+<line x1="114" y1="128" x2="266" y2="128" stroke="currentColor" stroke-width="1"/>
+<text x="190" y="152" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" letter-spacing="2" fill="currentColor">made by Atin</text>
+</svg>
+</div>
+<style>
+.atin-logo{position:fixed;left:calc(6px + env(safe-area-inset-left,0px));bottom:calc(6px + env(safe-area-inset-bottom,0px));z-index:2147483000;pointer-events:none;color:#1F3A5F;background:rgba(255,255,255,.92);border:1px solid #C9D3DF;border-radius:8px;padding:3px 5px;line-height:0}
+.atin-logo svg{display:block}
+@media print{.atin-logo{position:fixed;left:auto;right:6mm;bottom:5mm;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+
+  <div class="t">E3 Reading · FIT test practice exam</div>
+  <div class="tt" id="tt"><span>⏱</span><b>0:00</b><button type="button">Start</button></div>
+  
+  <nav><button id="prev" type="button" aria-label="Previous page">◀</button><span id="pn"></span><button id="next" class="p" type="button" aria-label="Next page">▶</button></nav>
+</header>
+<main>
+<section class="page board" data-look="Learners: the projector, then their partner" data-min="5">
+ <span class="label">WHOLE CLASS – eyes on the board</span>
+ <div class="content">
+  <h1>Warm-up · Your exam routine</h1>
+  <div class="grid2">
+   <div class="card"><h2>Before you answer</h2><ol class="q"><li>Look at the <b>title</b> and the <b>headings</b>. What is the text for?</li><li>Read the <b>whole text once</b>, quickly.</li><li>Read <b>question 1</b>. Find the part of the text. Underline it.</li></ol></div>
+   <div class="card"><h2>Ask your partner</h2><p>1. What do you do if you do not know a word?</p><p>2. What do you do if two answers look right?</p><p>3. What do you check at the end?</p></div>
+  </div>
+  <button type="button" class="tnb">Teacher note</button><div class="tn">SAY: “The exam is on Monday week. Today is a full practice paper, the same kind of text you will see: a health leaflet. First, tell your partner: what is your routine for a reading paper?” DO: two minutes in pairs, then take two or three ideas. Praise: title and headings first, underline the proof in the text, check every question is answered. Do not give the topic of the leaflet yet. Learners look at: the projector, then each other. 5 minutes.</div>
+ </div>
+ <div class="lookboard"><p class="big">👀 Look at the board</p><p>Page <span class="num"></span></p></div>
+</section>
+<section class="page board" data-look="Learners: their paper, the clock" data-min="0">
+ <span class="label">WHOLE CLASS – eyes on the board</span>
+ <div class="content">
+  <h1>Entry 3 Reading · Practice Exam – The FIT test</h1>
+  <div class="grid2">
+   <div class="card"><h2>Rules</h2><ol class="q"><li>Write your name and the date.</li><li>Phones away. No dictionaries. No talking.</li><li>Read the text first, then answer the questions.</li><li>Answer every question.</li><li>If you finish early, read your answers again.</li></ol><p><b>30 minutes · 17 marks</b></p></div>
+   <div class="card bigtimer" data-min="30" style="text-align:center"><h2>Time left</h2><div class="timer">30:00</div><p><button class="p start" type="button">Start 30 minutes</button> <button class="reset" type="button">Reset</button></p></div>
+  </div>
+  <button type="button" class="tnb">Teacher note</button><div class="tn">BEFORE: give out Handout 1 face down (one each, in the print pack). SAY: “This is a full practice paper: 30 minutes, 17 marks. Phones away, no dictionaries, no talking. Read the text first, then the questions. Turn over and begin.” DO: click Start when everyone has begun. Walk round quietly; do not help. Say the time aloud at 5 minutes left. If everyone has finished early, move on to marking. Learners look at: their paper and the clock.</div>
+ </div>
+ <div class="lookboard"><p class="big">👀 Look at the board</p><p>Page <span class="num"></span></p></div>
+</section>
+<section class="page board" data-look="Learners: the projector, their own paper" data-min="0">
+ <span class="label">WHOLE CLASS – eyes on the board</span>
+ <div class="content">
+  <h1>Answers · Task 1 · Choose the correct answer <span class="small">– 6 marks</span></h1><p><b>Mark in pen.</b> Swap papers with your partner. Tick each correct answer and write the marks in the margin.</p>
+  <ul class="q" style="list-style:none;padding-left:0;font-size:1.05em"><li><b>Q1</b> &nbsp; <span class="ans">B – blood in your poo that you cannot see</span></li><li><b>Q2</b> &nbsp; <span class="ans">C – to check that your symptoms are not caused by cancer</span></li><li><b>Q3</b> &nbsp; <span class="ans">A – able to be seen</span></li><li><b>Q4</b> &nbsp; <span class="ans">B – the small plastic container</span></li><li><b>Q5</b> &nbsp; <span class="ans">D – your date of birth</span></li><li><b>Q6</b> &nbsp; <span class="ans">C – the opposite way to a clock’s hands</span></li></ul>
+  <p><button class="reveal p" data-sel=".ans" type="button">Show next answer</button></p>
+  <button type="button" class="tnb">Teacher note</button><div class="tn">SAY: “Now we mark. Swap papers with your partner. Use a pen. I will show each answer – tick it if it is right.” DO: one answer per click, say the question number first. Where learners disagree, let them point to the place in the text, then click. Do not give proof for every answer – only the ones a group disagrees about. Count the Task 1 marks (out of 6). Learners look at: the projector and their paper.</div>
+ </div>
+ <div class="lookboard"><p class="big">👀 Look at the board</p><p>Page <span class="num"></span></p></div>
+</section>
+<section class="page board" data-look="Learners: the projector, their own paper" data-min="0">
+ <span class="label">WHOLE CLASS – eyes on the board</span>
+ <div class="content">
+  <h1>Answers · Task 2 · True or false <span class="small">– 4 marks</span></h1>
+  <ul class="q" style="list-style:none;padding-left:0;font-size:1.05em"><li><b>Q7</b> &nbsp; <span class="ans">True</span></li><li><b>Q8</b> &nbsp; <span class="ans">False – black or blue pen</span></li><li><b>Q9</b> &nbsp; <span class="ans">False – there are three ideas (A, B, C)</span></li><li><b>Q10</b> &nbsp; <span class="ans">True – results within 10 days, so less than two weeks</span></li></ul>
+  <p><button class="reveal p" data-sel=".ans" type="button">Show next answer</button></p>
+  <button type="button" class="tnb">Teacher note</button><div class="tn">DO: same routine. Count the Task 2 marks (out of 4). Q10: the text says “within 10 days”; ten days is less than two weeks. Learners look at: the projector and their paper.</div>
+ </div>
+ <div class="lookboard"><p class="big">👀 Look at the board</p><p>Page <span class="num"></span></p></div>
+</section>
+<section class="page board" data-look="Learners: the projector, their own paper" data-min="0">
+ <span class="label">WHOLE CLASS – eyes on the board</span>
+ <div class="content">
+  <h1>Answers · Task 3 · Answer the questions <span class="small">– 7 marks</span></h1>
+  <ul class="q" style="list-style:none;padding-left:0;font-size:1em"><li><b>Q11</b> &nbsp; <span class="ans">C, E, D, A, B</span></li><li><b>Q12</b> &nbsp; <span class="ans">A – to list the places where you can take your sample</span></li><li><b>Q13</b> &nbsp; <span class="ans">C – Appleby Health Centre</span></li><li><b>Q14</b> &nbsp; <span class="ans">B – send an email or make a phone call</span></li><li><b>Q15</b> &nbsp; <span class="ans">B – You will need more tests.</span></li><li><b>Q16</b> &nbsp; <span class="ans">hands, label, pen, sample, stick</span></li><li><b>Q17</b> &nbsp; <span class="ans">Both needed: put it in the plastic bag (with your request form) · wash your hands</span></li></ul>
+  <p><button class="reveal p" data-sel=".ans" type="button">Show next answer</button></p>
+  <button type="button" class="tnb">Teacher note</button><div class="tn">DO: same routine. Q11: the letters must be in the right order for the mark. Q16: all five words in order. Q17: both parts for the mark. Then learners add the three scores: total out of 17. Ask: “Hands up – who got 14 or more? 11 or more?” Do not name individual scores. Learners look at: the projector and their paper.</div>
+ </div>
+ <div class="lookboard"><p class="big">👀 Look at the board</p><p>Page <span class="num"></span></p></div>
+</section>
+<section class="page board" data-look="Learners: the projector, their own paper" data-min="0">
+ <span class="label">WHOLE CLASS – eyes on the board</span>
+ <div class="content">
+  <h1>Feedback · Find the proof in the text</h1><p>Look at the questions most of the class got wrong. Find the place in the text first. Then the teacher shows it.</p>
+  <table style="width:100%;border-collapse:collapse;font-size:1.02em"><tr><th style="text-align:left">Question</th><th style="text-align:left">Where to look</th><th style="text-align:left">The proof (click the row)</th></tr><tr class="ev"><td><b>Q1</b></td><td>Before you begin, para 3</td><td><span class="ans">“looks for the presence of blood … too small an amount to be visible”</span></td></tr><tr class="ev"><td><b>Q2</b></td><td>Before you begin, para 4</td><td><span class="ans">“to rule out cancer” = to check it is not cancer</span></td></tr><tr class="ev"><td><b>Q5</b></td><td>Step 1</td><td><span class="ans">“DATE OF BIRTH not age”</span></td></tr><tr class="ev"><td><b>Q6</b></td><td>Step 3</td><td><span class="ans">“Unscrew the top … anti-clockwise”</span></td></tr><tr class="ev"><td><b>Q8</b></td><td>Before you begin; Step 1</td><td><span class="ans">“a black or blue pen”</span></td></tr><tr class="ev"><td><b>Q9</b></td><td>Step 2</td><td><span class="ans">“There are different ways …” A, B and C</span></td></tr><tr class="ev"><td><b>Q10</b></td><td>Step 6</td><td><span class="ans">“within 10 days”</span></td></tr><tr class="ev"><td><b>Q11</b></td><td>Steps 1–5</td><td><span class="ans">label → catch → scrape the stick → stick back in the tube → take it in</span></td></tr><tr class="ev"><td><b>Q13</b></td><td>Last list</td><td><span class="ans">Newham: … Appleby Health Centre (E16 1LQ)</span></td></tr><tr class="ev"><td><b>Q14</b></td><td>Step 6</td><td><span class="ans">“if you have not heard from us in two weeks, please contact …”</span></td></tr><tr class="ev"><td><b>Q15</b></td><td>Last line of Step 6</td><td><span class="ans">“you will need to be seen for further investigations”</span></td></tr><tr class="ev"><td><b>Q17</b></td><td>Step 4</td><td><span class="ans">“place it in the plastic bag … Don’t forget to wash your hands!”</span></td></tr></table>
+  <button type="button" class="tnb">Teacher note</button><div class="tn">SAY: “Hands up – which question did most people get wrong?” DO: take only the questions the class missed. For each: learners find the place in their text and underline it with a partner; then click that row to show the proof. Ask: “Which words in the question match the text?” Questions and answers use different words from the text on purpose. This page is a menu – use only the rows you need. Learners look at: the projector and their paper. About 20 minutes.</div>
+ </div>
+ <div class="lookboard"><p class="big">👀 Look at the board</p><p>Page <span class="num"></span></p></div>
+</section>
+<section class="page board" data-look="Learners: the projector and their Handout 1 text; answers in their notebooks" data-min="20">
+ <span class="label">WHOLE CLASS – eyes on the board</span>
+ <div class="content">
+  <h1>Second look · 8 more questions on the same leaflet</h1><p>Use your Handout 1 text. Write your answers in your notebook. Then we check.</p>
+  <ul class="q" style="list-style:none;padding-left:0;font-size:.82em;display:grid;grid-template-columns:1fr 1fr;gap:0 28px"><li style="margin:.2em 0"><b>1.</b> How many days do you have to hand in your sample?<br><span class="small" style="font-size:.85em">A 2  ·  B 7  ·  C 10  ·  D 14</span><br><span class="ans">B – within 7 days</span></li><li style="margin:.2em 0"><b>2.</b> A “disposable” plastic bag is a bag that you …<br><span class="small" style="font-size:.85em">A can wash and use again  ·  B can throw away after you use it  ·  C must give back to your GP  ·  D must keep for ten days</span><br><span class="ans">B – can throw away after you use it</span></li><li style="margin:.2em 0"><b>3.</b> True or false? You should write the date you took the sample on the tube.<br><span class="small" style="font-size:.85em">True / False</span><br><span class="ans">True – “PLEASE WRITE THE DATE THE SAMPLE WAS TAKEN ON THE SAMPLE TUBE”</span></li><li style="margin:.2em 0"><b>4.</b> True or false? You can only take your sample to a GP practice.<br><span class="small" style="font-size:.85em">True / False</span><br><span class="ans">False – a GP practice or one of the drop-off places</span></li><li style="margin:.2em 0"><b>5.</b> Which part of the leaflet tells you what to write on the label?<br><span class="small" style="font-size:.85em">A Step 1  ·  B Step 2  ·  C Step 4  ·  D Step 5</span><br><span class="ans">A – Step 1, Label your sample</span></li><li style="margin:.2em 0"><b>6.</b> Who will get your results?<br><span class="small" style="font-size:.85em">A only your GP  ·  B only the hospital  ·  C you, and your clinician or GP  ·  D your family</span><br><span class="ans">C – you, and your clinician or GP</span></li><li style="margin:.2em 0"><b>7.</b> How long does the hospital take to send the results?<br><span class="small" style="font-size:.85em">A 7 days  ·  B 10 days  ·  C two weeks  ·  D one month</span><br><span class="ans">B – within 10 days</span></li><li style="margin:.2em 0"><b>8.</b> Put these words in alphabetical order: container · results · calendar · bag<br><span class="small" style="font-size:.85em">1  2  3  4</span><br><span class="ans">bag · calendar · container · results</span></li></ul>
+  <p><button class="reveal p" data-sel=".ans" type="button">Show next answer</button></p>
+  <button type="button" class="tnb">Teacher note</button><div class="tn">SAY: “Same leaflet, new questions. Use your Handout 1. Write the answers in your notebook – letters for 1, 2, 5, 6 and 7, True or False for 3 and 4, four words for number 8. Twenty minutes. Find the proof in the text before you choose.” MODEL number 1: find “within 7 days” in Step 5. DO: walk round; learners compare with a partner before the answers. Show one answer per click and ask “Where is the proof?” Question 8: all four words must be in the right order (calendar and container both start with c – look at the second letter). Learners look at: the projector, their Handout 1 and their notebook. If short of time: drop questions 5 and 8.</div>
+ </div>
+ <div class="lookboard"><p class="big">👀 Look at the board</p><p>Page <span class="num"></span></p></div>
+</section>
+<section class="page board" data-look="Learners: the projector, then their notebook and a partner" data-min="10">
+ <span class="label">WHOLE CLASS – eyes on the board</span>
+ <div class="content">
+  <h1>Your turn · Write two questions</h1>
+  <div class="grid2">
+   <div class="card"><h2>With your partner</h2><ol class="q"><li>Choose two parts of the leaflet.</li><li>Write <b>one True / False</b> question and <b>one A / B / C</b> question.</li><li>Write the answer on a separate piece of paper.</li></ol></div>
+   <div class="card"><h2>Then</h2><p>Swap with another pair.</p><p>Answer their questions.</p><p>Show them <b>where in the text</b> the proof is.</p></div>
+  </div>
+  <button type="button" class="tnb">Teacher note</button><div class="tn">SAY: “Now you are the exam writer. Choose two parts of the leaflet. Write a True or False question and an A, B or C question. The answer must be in the text.” DO: pairs write for 6 minutes, then swap with another pair for 4. Check each question has only one right answer. Learners look at: their notebook and the other pair’s questions. This step can be cut if time is short. Closing line: “Monday week: title, headings, read once, underline the proof.”</div>
+ </div>
+ <div class="lookboard"><p class="big">👀 Look at the board</p><p>Page <span class="num"></span></p></div>
+</section>
+</main>
+<div id="lockbox" role="dialog" aria-modal="true" aria-label="Page code"><div class="in"><h2>Wait for your teacher</h2><p>The next page is not open yet. When your teacher gives you the code, type it here.</p><p><input id="lockin" type="text" inputmode="numeric" autocomplete="off" maxlength="4" aria-label="Code"></p><p class="fb no" id="lockfb"></p><p><button class="p" id="lockgo" type="button">Open</button> <button id="lockx" type="button">Close</button></p><p class="small">Finished early? Try the ★ Early finishers word search.</p></div></div>
+<div class="foot"><a href="https://atinwix.github.io/esol/r.html?f=E3%20Reading%20–%20FIT%20Test%20Practice%20Exam%20–%20Timer,%20Rules,%20Answers%20and%20Second%20Look%20–%20Projector%20Page" target="_blank" rel="noopener">⚠ Report a problem (teachers)</a></div>
+<script>
+(function(){
+var qs=new URLSearchParams(location.search), D=document, B=D.body;
+var teacher=qs.has('teacher')||(B.dataset.default==='teacher'&&!qs.has('student'));
+function mode(){B.classList.toggle('teacher',teacher);B.classList.toggle('student',!teacher)}
+mode();
+var pages=[].slice.call(D.querySelectorAll('.page')), cur=0;
+pages.forEach(function(p,i){
+  var lk=D.createElement('div');lk.className='look';lk.textContent='Page '+(i+1)+' · '+(p.dataset.look||'');p.appendChild(lk);
+  [].forEach.call(p.querySelectorAll('.num'),function(n){n.textContent=i+1});
+});
+var CODES={}, want=1, LK='cl-lock-'+location.pathname, opened=99;
+
+function allow(i){return teacher||i<opened}
+function ask(){var b=D.getElementById('lockbox');b.classList.add('on');D.getElementById('lockfb').textContent='';var inp=D.getElementById('lockin');inp.value='';inp.focus()}
+D.getElementById('lockgo').onclick=function(){var v=D.getElementById('lockin').value.trim(),hit=0;for(var k in CODES)if(CODES[k]===v&&parseInt(k,10)===want+1)hit=parseInt(k,10);
+  if(hit){opened=Math.max(opened,hit);try{localStorage.setItem(LK,opened)}catch(x){}D.getElementById('lockbox').classList.remove('on');go(hit-1)}
+  else D.getElementById('lockfb').textContent='That code is not right. Ask your teacher.'};
+D.getElementById('lockin').onkeydown=function(e){if(e.key==='Enter')D.getElementById('lockgo').click()};
+D.getElementById('lockx').onclick=function(){D.getElementById('lockbox').classList.remove('on')};
+function go(i){if(!allow(Math.max(0,Math.min(pages.length-1,i)))){want=Math.max(0,Math.min(pages.length-1,i));ask();return}cur=Math.max(0,Math.min(pages.length-1,i));pages.forEach(function(p,k){p.classList.toggle('on',k===cur)});
+  D.getElementById('pn').textContent='Page '+(cur+1)+' of '+pages.length;D.getElementById('prev').disabled=cur===0;D.getElementById('next').disabled=cur===pages.length-1;
+  history.replaceState(null,'',location.pathname+location.search);setMin(parseInt(pages[cur].dataset.min||'0',10));window.scrollTo(0,0)}
+D.getElementById('prev').onclick=function(){go(cur-1)};D.getElementById('next').onclick=function(){go(cur+1)};
+D.addEventListener('keydown',function(e){var t=e.target.tagName;if(t==='INPUT'||t==='TEXTAREA')return;
+  if(e.key==='ArrowRight'||e.key==='PageDown')go(cur+1);else if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1);
+  else if(e.key==='t'||e.key==='T'){if(teacher){teacher=false;mode();go(Math.min(cur,opened-1))}else{teacher=true;mode()}}});
+// small teacher timer in the header (minutes come from each page)
+var tt=D.getElementById('tt'), tl=0, tk=null;
+function fmt(s){return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+function show(){tt.querySelector('b').textContent=fmt(tl);tt.classList.toggle('low',tl<=60&&tl>0)}
+function setMin(m){clearInterval(tk);tk=null;tl=m*60;show();tt.style.visibility=m?'visible':'hidden';tt.querySelector('button').textContent='Start'}
+tt.querySelector('button').onclick=function(){if(tk){clearInterval(tk);tk=null;this.textContent='Start'}else{var b=this;b.textContent='Pause';tk=setInterval(function(){tl=Math.max(0,tl-1);show();if(!tl){clearInterval(tk);tk=null;b.textContent='Start'}},1000)}};
+// one answer per click
+[].forEach.call(D.querySelectorAll('button.reveal'),function(b){
+  var pg=b.closest('.page'), label=b.textContent;
+  function left(){return pg.querySelectorAll(b.dataset.sel+':not(.show)').length}
+  function total(){return pg.querySelectorAll(b.dataset.sel).length}
+  function upd(){var l=left();b.textContent=l?label+' ('+(total()-l+1)+' of '+total()+')':'All shown';b.disabled=!l}
+  b.onclick=function(){var n=pg.querySelector(b.dataset.sel+':not(.show)');if(n)n.classList.add('show');upd()};upd();
+});
+// big exam timer
+[].forEach.call(D.querySelectorAll('.bigtimer'),function(box){
+  var total=parseInt(box.dataset.min,10)*60, l=total, iv=null, out=box.querySelector('.timer'), st=box.querySelector('.start');
+  function sh(){out.textContent=fmt(l);out.classList.toggle('low',l<=300)}
+  st.onclick=function(){if(iv){clearInterval(iv);iv=null;st.textContent='Resume'}else{st.textContent='Pause';iv=setInterval(function(){l=Math.max(0,l-1);sh();if(!l){clearInterval(iv);iv=null;st.textContent='Time is up'}},1000)}};
+  box.querySelector('.reset').onclick=function(){clearInterval(iv);iv=null;l=total;sh();st.textContent='Start '+box.dataset.min+' minutes'};sh();
+});
+// ---- self-marking tasks ----
+function el(t,c,x){var e=D.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function norm(s){s=s.replace(/won['’]t/gi,'will not').replace(/['’]ll/gi,' will').replace(/can['’]t/gi,'cannot').replace(/don['’]t/gi,'do not').replace(/doesn['’]t/gi,'does not');return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim()}
+[].forEach.call(D.querySelectorAll('.task'),function(box){
+  var T=JSON.parse(box.querySelector('script').textContent), right=0, tried=0, rows=[];
+  var sc=el('div','score');
+  function upd(){sc.textContent='Score: '+right+' of '+T.items.length+(tried===T.items.length?(right===T.items.length?' – excellent!':' – finished. Check the red ones with your partner.'):'')}
+  T.items.forEach(function(it,i){
+    var row=el('div','item'), ok=false, fin=false;
+    row.appendChild(el('span','n',(i+1)+'.'));
+    var s=el('span','s'), gap=null;
+    if(T.type==='choose'){var parts=it.s.split('___');s.appendChild(D.createTextNode(parts[0]));gap=el('span','gap',' ');s.appendChild(gap);s.appendChild(D.createTextNode(parts[1]||''))}
+    else s.textContent=it.s||it.q;
+    row.appendChild(s);
+    function finish(good){if(fin)return;fin=true;tried++;if(good)right++;row.classList.add('done');upd()}
+    if(T.type==='join'){
+      var hint=el('span','small','Use: '+it.w);row.appendChild(hint);
+      var inp=el('input');inp.type='text';inp.setAttribute('aria-label','Your sentence for number '+(i+1));inp.autocomplete='off';inp.spellcheck=false;
+      var ck=el('button',null,'Check'), fb=el('span','fb'), n=0;
+      var wrap=el('div');wrap.style.cssText='flex:1 1 100%;display:flex;gap:.5em;align-items:center;flex-wrap:wrap';inp.style.flex='1 1 18em';
+      wrap.appendChild(inp);wrap.appendChild(ck);wrap.appendChild(fb);row.appendChild(wrap);
+      var acc=it.a.map(norm);
+      ck.onclick=function(){if(fin||!inp.value.trim())return;n++;
+        if(acc.indexOf(norm(inp.value))>=0){fb.textContent='✓ Correct';fb.className='fb ok';inp.disabled=ck.disabled=true;finish(true)}
+        else if(n>=2){fb.textContent='Answer: '+it.a[0];fb.className='fb no';inp.disabled=ck.disabled=true;finish(false)}
+        else{fb.textContent='Not yet – check the word order and the linking word. One more try.';fb.className='fb no'}};
+      inp.onkeydown=function(e){if(e.key==='Enter')ck.click()};
+      row.reveal=function(){if(fin)return false;fb.textContent='Answer: '+it.a[0];fb.className='fb ok';inp.disabled=ck.disabled=true;finish(false);return true};
+    } else {
+      var opts=T.opts||it.o, first=true;
+      var ow=el('span');ow.style.cssText='display:inline-flex;gap:.3em;flex-wrap:wrap';
+      opts.forEach(function(o,k){var b=el('span','opt',o);b.tabIndex=0;b.setAttribute('role','button');
+        function pick(){if(fin)return;var good=(k===it.c);
+          if(good){b.classList.add('ok');if(gap){gap.textContent=it.fill||o}finish(first)}
+          else{b.classList.add('no');first=false}}
+        b.onclick=pick;b.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}};ow.appendChild(b)});
+      row.appendChild(ow);
+      row.reveal=function(){if(fin)return false;ow.children[it.c].classList.add('ok');if(gap)gap.textContent=it.fill||opts[it.c];finish(false);return true};
+    }
+    rows.push(row);box.appendChild(row);
+  });
+  var bar=el('p');bar.appendChild(sc);
+  var sh=el('button','tonly','Show next answer');sh.style.marginLeft='1em';sh.onclick=function(){for(var i=0;i<rows.length;i++){if(rows[i].reveal())return}};bar.appendChild(sh);
+  box.appendChild(bar);upd();
+});
+[].forEach.call(D.querySelectorAll('[data-qr]'),function(e){try{new QRCode(e,{text:e.dataset.qr,width:150,height:150})}catch(x){e.textContent=e.dataset.qr}});
+[].forEach.call(D.querySelectorAll('.tnb'),function(b){b.onclick=function(){b.nextElementSibling.classList.toggle('open')}});
+[].forEach.call(D.querySelectorAll('tr.ev'),function(r){r.style.cursor='pointer';r.onclick=function(){var a=r.querySelector('.ans');if(a)a.classList.toggle('show')}});
+// always opens at page 1 (a #pN in the link is ignored)
+go(0);
+})();
+</script>
+</body>
+</html>
