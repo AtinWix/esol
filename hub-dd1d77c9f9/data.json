@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-01T10:43:55Z",
+ "updatedAt": "2026-12-01T11:28:40Z",
  "upcoming": {
   "2026-11-02_e3": {
    "afternoon": "PC room: Too Cold to Learn – complaint emails",
@@ -970,16 +970,7 @@
    "cls": "E3 Reading",
    "created": "2026-11-20",
    "date": "2026-11-23",
-   "flags": [
-    {
-     "code": "kahoot",
-     "text": "Kahoot marked ready but there is no create.kahoot.it link"
-    },
-    {
-     "code": "reprint",
-     "text": "Only the teacher's day plan changed in the print pack (new AM page 5; Tasks E and F now done on phones first). Handouts are unchanged – reprint the 5-page day plan only, if you need it."
-    }
-   ],
+   "flags": [],
    "items": [
     {
      "id": "am1",
@@ -1138,7 +1129,11 @@
     "note": "Carry-over from Wed 18 Nov, which was logged as not taught: the Saturday market letters jigsaw (Handouts 3A, 3B and 4) opens the AM lesson. The Set L paper was already sat on Mon 16 Nov and the linking-words sentence task repeats Mon 16 PM, so neither is repeated. This week's full practice paper is planned for Wed 25 Nov. The Kahoot is new, on this week's content.",
     "wc": "2026-11-23"
    },
-   "title": "First conditional (if / unless) with opinion letters, then advice texts and results"
+   "title": "First conditional (if / unless) with opinion letters, then advice texts and results",
+   "fixed": [
+    "rfuj67",
+    "1a5n3gz"
+   ]
   },
   "2026-11-24_e1": {
    "afternoon": "PC room: Task 3 recap; plan a Task 2 talk; the whole exam in pairs (Tasks 1–4, candidate and assessor, two rounds); True/False feedback on what is still difficult",
@@ -2071,15 +2066,16 @@
   }
  },
  "health": {
-  "checkedAt": "2026-12-01T07:45:00Z",
+  "checkedAt": "2026-12-01T11:28:00Z",
+  "ok": false,
   "items": [
    {
-    "ok": false,
-    "text": "Tuesday check could not reach GitHub again (no add_repo tool in this run, token invalid). Repos not read, day.py check not run, Hub sync and push NOT done. The public Hub page is as of the last sync."
+    "ok": true,
+    "text": "Rechecked 1 Dec midday from the ESOL project chat: both repos reached, day.py check run on all cards (upcoming and last four weeks) – no flags. Hub synced and pushed."
    },
    {
     "ok": true,
-    "text": "Tue 1 Dec E1 card built (flags: none; Kahoot ready). Thu 3 Dec E2 card built (flags: none)."
+    "text": "Tue 1 Dec E1 and Thu 3 Dec E2 built, no flags, Kahoots ready."
    },
    {
     "ok": false,
@@ -2087,13 +2083,20 @@
    },
    {
     "ok": true,
-    "text": "Task runs: file-and-sync last run 30 Nov 15:20 OK; build task last run 30 Nov 19:08 OK; Sunday check OK."
+    "text": "Millionaire quiz artifact: kept as a Claude-live tool (your choice, 1 Dec); runbook updated. No other public page is also an artifact."
    },
    {
-    "ok": false,
-    "text": "Not rechecked (repos unreachable): Millionaire quiz artifact vs library page, Kahoot for E3, Lesson Log ROW snippets, Filing Inbox."
+    "ok": true,
+    "text": "Lesson Log: every logged day to 30 Nov has its ROW snippet. Filing Inbox: nothing pending."
+   },
+   {
+    "ok": true,
+    "text": "E3 Kahoot: the passive voice Kahoot (30 Nov) wasn't reached in class, so E3 hasn't played one since 11 Nov. Use it on Wed 2 Dec if the plan has room."
+   },
+   {
+    "ok": true,
+    "text": "Task runs: file-and-sync ran OK at 10:42 and reached GitHub."
    }
-  ],
-  "ok": false
+  ]
  }
 }
