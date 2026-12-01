@@ -44,6 +44,7 @@ h2{font-size:1.05rem;margin:0 0 10px;color:var(--muted);letter-spacing:.04em;tex
 .errs ul{margin:0;padding-left:18px}
 .errs li{margin:4px 0;font-size:.92rem;line-height:1.4}
 .errs .when{color:var(--muted);font-weight:600}
+.eact{display:flex;flex-wrap:wrap;gap:6px;margin:5px 0 9px}.eact a,.eact button,.efix{font:inherit;font-size:.84rem;line-height:1.3;padding:5px 11px;border-radius:999px;border:1px solid var(--bad);background:var(--card);color:var(--bad);text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;gap:5px}.efix input{margin:0;width:16px;height:16px}
 .links{display:flex;flex-wrap:wrap;gap:8px}
 .links a{font-size:.88rem;padding:5px 11px;border-radius:999px;background:var(--soft);color:var(--ink);text-decoration:none;border:1px solid transparent}
 .links a:hover{border-color:var(--accent)}
@@ -152,9 +153,29 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:12p
   var short=function(d){return new Date(d+"T12:00:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})};
   var today=iso(new Date());
 
+  var ERRS=[];
+  function errId(scope,text){var s=(scope||"")+"|"+(text||""),h=5381;for(var i=0;i<s.length;i++){h=((h<<5)+h+s.charCodeAt(i))>>>0}return h.toString(36)}
+  function fixLinks(it){var out=[],seen={};function push(l,u){if(u&&/^https:\/\//.test(u)&&!seen[u]){seen[u]=1;out.push([l,u])}}
+    (it.text.match(/https:\/\/[^\s)]+/g)||[]).forEach(function(u){u=u.replace(/[.,;:]+$/,"");push(/claude\.ai\/artifact/.test(u)?"Open it":"Open link",u)});
+    var x=it.card;if(!x)return out;var L=x.links||[];
+    function link(re){var k=L.filter(function(k){return k&&re.test(k.label||"")})[0];return k&&k.url}
+    if(it.code==="kahoot"||/kahoot/i.test(it.text)){var K=x.kahoot||{};push("Kahoot library","https://create.kahoot.it/my-library/kahoots");push("Kahoot file",K.xlsx||link(/kahoot import/i))}
+    if(it.code==="reprint"||/reprint|print pack/i.test(it.text))push("Print pack",(x.pack&&x.pack.url)||link(/print pack/i));
+    if(/day plan/i.test(it.text))push("Day plan",link(/day plan/i));
+    if(it.code==="link"||/broken link|link to a claude page/i.test(it.text))(it.text.match(/[a-z0-9-]+\.(?:html|pdf|xlsx)/gi)||[]).forEach(function(f){var k=L.filter(function(k){return k&&(k.url||"").indexOf(f)>=0})[0];if(k)push("Open "+f,k.url)});
+    return out}
+  function goCard(id){var c=document.getElementById("card-"+id);if(!c)return;var pb=document.getElementById("pastBox");if(pb&&pb.contains(c))pb.open=true;c.scrollIntoView({behavior:"smooth",block:"start"});c.style.outline="3px solid var(--bad)";setTimeout(function(){c.style.outline=""},2500)}
+  function say(m){var t=document.getElementById("toast");if(!t){t=document.createElement("div");t.id="toast";t.setAttribute("role","status");document.body.append(t)}t.textContent=m;t.hidden=false;clearTimeout(say.t);say.t=setTimeout(function(){t.hidden=true},8000)}
+  function askClaude(it){var m="Teacher Hub error – "+it.when+(it.card?" ("+(it.card.cls||"")+", "+it.card.date+")":"")+":\n"+it.text+"\n\nWhat does this mean and what do I need to do? If you can fix it, fix it and clear it from the Hub.";
+    try{navigator.clipboard.writeText(m).then(function(){say("Copied. Paste it into a chat in your ESOL project.")},function(){say("Couldn't copy. Ask in the ESOL project: "+m)})}catch(_){say("Couldn't copy. Ask in the ESOL project: "+m)}}
+  function localFixed(h){try{return localStorage.getItem("errFixed:"+h)==="1"}catch(_){return false}}
+  function markFixed(it){try{localStorage.setItem("errFixed:"+it.h,"1")}catch(_){}
+    var u="https://claude.ai/artifact/Ko1Xu9t4cmaH4Hc9kYWa4q#fixed-"+it.h;
+    try{var w=window.open(u,"_blank","noopener");if(!w)location.href=u}catch(_){location.href=u}
+    rerender();return Promise.resolve(true)}
   function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
   function card(x,big){
-    var c=el("article","lesson"+(big?" next":""));
+    var c=el("article","lesson"+(big?" next":""));if(x.id)c.id="card-"+x.id;
     c.append(el("div","when",(x.date===today?"Today · ":"")+fmt(x.date)+" · "+(x.cls||"")));
     c.append(el("h3",null,x.title||"Lessons"));
     if(Array.isArray(x.replaced))x.replaced.forEach(function(r){if(!r||!r.title)return;var w=el("div","was");w.append(document.createTextNode("Replaced: "));w.append(el("s",null,r.title));var t=r.at?new Date(r.at):null;if(t&&!isNaN(t))w.append(document.createTextNode(" ("+t.toLocaleString("en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+")"));c.append(w)});
@@ -218,7 +239,9 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:12p
     else if(st&&st.state==="review"){c.classList.add("wait");p.textContent="Built – waiting for your review. Pin comments on anything to change, then say \"approved\". ";if(st.link&&/^https:\/\/claude\.ai\//.test(st.link)){var a=el("a",null,"Open the review page");a.href=st.link;a.target="_blank";a.rel="noopener";p.append(a)}}
     else{c.classList.add("wait");p.textContent=prev?"Not built yet. It's built automatically after you fill in the Lesson Log for "+short(prev)+" – the build runs at about 4pm and 7pm that day (or at 7am the next morning).":"Not built yet."}
     c.append(p);return c}
+  var LAST=null;function rerender(){if(LAST)render.apply(null,LAST)}
   function render(cards,status,health){
+    LAST=[cards,status,health];
     var days=[];for(var i=0;i<8;i++){var d=addDays(today,i);var k=classOn(d);if(k&&!closed(d))days.push([d,k])}
     var keyOf=function(x){var m=/^E([123])/i.exec(x.cls||"");return x.date+"_"+(m?"e"+m[1]:"")};
     var byId={};cards.forEach(function(x){if(x&&x.date){byId[keyOf(x)]=x;if(x.id)byId[x.id]=x}});
@@ -244,17 +267,28 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:12p
     var pb=document.getElementById("pastBox");pb.hidden=!past.length;document.getElementById("past").replaceChildren.apply(document.getElementById("past"),past.map(function(x){return card(x)}));
     var eb=document.getElementById("errors"),items=[];
     function when(d){if(d===today)return "Today";var dd=new Date(d+"T00:00:00");return dd.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}
+    function add(it,done){it.h=errId(it.scope,it.text);if((done||[]).indexOf(it.h)<0&&!localFixed(it.h))items.push(it)}
     cards.slice().sort(function(a,b){return a.date.localeCompare(b.date)}).forEach(function(x){
-      (Array.isArray(x.flags)?x.flags:[]).forEach(function(f){if(f&&f.text&&f.code!=="kahoot-wait")items.push([when(x.date),f.text])});
-      (Array.isArray(x.todo)?x.todo:[]).forEach(function(t){if(t)items.push([when(x.date),t])});
+      var done=Array.isArray(x.fixed)?x.fixed:[];
+      (Array.isArray(x.flags)?x.flags:[]).forEach(function(f){if(f&&f.text&&f.code!=="kahoot-wait")add({when:when(x.date),text:f.text,code:f.code,scope:x.id,card:x},done)});
+      (Array.isArray(x.todo)?x.todo:[]).forEach(function(t){if(t)add({when:when(x.date),text:t,scope:x.id,card:x},done)});
     });
-    if(health&&health.ok===false)(health.items||[]).forEach(function(it){if(it&&it.ok===false&&it.text)items.push(["Daily check",it.text])});
+    if(health&&health.ok===false)(health.items||[]).forEach(function(it){if(it&&it.ok===false&&it.text)add({when:"Daily check",text:it.text,scope:"health"},health.fixed)});
+    ERRS=items;
     eb.replaceChildren();
     if(items.length){
       eb.hidden=false;
       eb.append(el("h3",null,items.length===1?"1 error to fix":items.length+" errors to fix"));
       var ul=document.createElement("ul");
-      items.forEach(function(it){var li=document.createElement("li");li.append(el("span","when",it[0]+": "));li.append(document.createTextNode(it[1]));ul.append(li)});
+      items.forEach(function(it){
+        var li=document.createElement("li");li.append(el("span","when",it.when+": "));li.append(document.createTextNode(it.text));
+        var act=el("div","eact");
+        fixLinks(it).forEach(function(p){var a=el("a",null,p[0]);a.href=p[1];a.target="_blank";a.rel="noopener noreferrer";act.append(a)});
+        if(it.card&&document.getElementById("card-"+it.card.id)){var g=el("button",null,"Go to the lesson");g.type="button";g.onclick=function(){goCard(it.card.id)};act.append(g)}
+        var q=el("button",null,"Ask Claude");q.type="button";q.title="Copies a message to paste into a chat in your ESOL project";q.onclick=function(){askClaude(it)};act.append(q);
+        var lb=el("label","efix"),cb=el("input");cb.type="checkbox";lb.append(cb,document.createTextNode(" Fixed"));
+        cb.onchange=function(){if(cb.checked){cb.disabled=true;markFixed(it).then(function(ok){if(!ok){cb.checked=false;cb.disabled=false}})}};
+        act.append(lb);li.append(act);ul.append(li)});
       eb.append(ul);
     } else { eb.hidden=true; }
     var ch=document.getElementById("checks");
