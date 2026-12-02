@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-02T12:48:43Z",
+ "updatedAt": "2026-12-02T12:53:09Z",
  "upcoming": {
   "2026-11-02_e3": {
    "afternoon": "PC room: Too Cold to Learn – complaint emails",
@@ -1948,6 +1948,9 @@
    "cls": "E3 Reading",
    "created": "2026-11-30",
    "date": "2026-12-02",
+   "fixed": [
+    "l2fn5h"
+   ],
    "flags": [
     {
      "code": "reprint",
@@ -2256,6 +2259,14 @@
     "text": "The daily check could not run on Wed 2 Dec (no GitHub). You said yes to running it at 8am, but a scheduled run can't change its own schedule, so it is not done yet. GitHub worked for this file-and-sync run."
    }
   ],
-  "ok": true
+  "ok": true,
+  "replies": {
+   "12cxk92": {
+    "answer": "Fix this",
+    "at": "2026-12-02T12:52:17.169Z",
+    "item": "The daily check could not run on Wed 2 Dec (no GitHub). You said yes to running it at 8am, but a scheduled run can't change its own schedule, so it is not done yet. GitHub worked for this file-and-sync run.",
+    "question": ""
+   }
+  }
  }
 }
