@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hangman – Word Guessing – Whole-Class Game</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{font-family:Verdana,Arial,sans-serif;background:#f4f6f9;color:#1d2433;display:flex;flex-direction:column}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 22px;background:#1f4e79;color:#fff;flex-wrap:wrap}
+  header h1{font-size:clamp(18px,2vw,26px);margin:0}
+  header select,header button{font:inherit;font-size:16px;padding:6px 10px;border-radius:8px;border:2px solid #fff;background:#fff;color:#1f4e79;cursor:pointer;min-height:40px}
+  main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px;padding:18px 22px;min-height:0}
+  .card{background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.08);padding:18px 22px}
+  .left{display:flex;flex-direction:column;align-items:center;gap:10px}
+  svg.man{width:100%;max-width:300px;height:auto}
+  .lives{font-size:clamp(16px,1.6vw,22px)}
+  .teams{display:flex;gap:10px;width:100%}
+  .team{flex:1;text-align:center;border:3px solid #c9d1dd;border-radius:12px;padding:6px}
+  .team.on{border-color:#2e8b57;background:#eef8f1}
+  .team .n{font-size:clamp(28px,3vw,42px);font-weight:700}
+  .team button{font:inherit;min-width:44px;min-height:40px;border-radius:8px;border:none;background:#e8edf4;cursor:pointer;font-size:18px}
+  .right{display:flex;flex-direction:column;gap:16px}
+  .count{color:#5a6475;font-size:clamp(14px,1.3vw,17px)}
+  .word{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:90px;align-items:flex-end}
+  .slot{width:clamp(34px,4.2vw,60px);border-bottom:5px solid #1d2433;text-align:center;font-size:clamp(30px,4vw,58px);font-weight:700;line-height:1.2;text-transform:uppercase}
+  .slot.gap{border:none;width:20px}
+  .slot.miss{color:#c0392b}
+  .clue{font-size:clamp(17px,1.9vw,25px);text-align:center;min-height:1.5em;color:#1f4e79}
+  .keys{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:6px}
+  .keys button{font:inherit;font-size:clamp(16px,1.8vw,26px);font-weight:700;min-height:48px;border-radius:8px;border:2px solid #c9d1dd;background:#fff;cursor:pointer;text-transform:uppercase}
+  .keys button.hit{background:#2e8b57;border-color:#2e8b57;color:#fff}
+  .keys button.no{background:#e8edf4;color:#9aa3b2;text-decoration:line-through}
+  .msg{font-size:clamp(20px,2.2vw,30px);font-weight:700;text-align:center;min-height:1.4em}
+  .msg.win{color:#2e8b57}.msg.lose{color:#c0392b}
+  .controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  .controls button{font:inherit;font-size:clamp(15px,1.5vw,19px);padding:10px 16px;border-radius:10px;border:none;cursor:pointer;min-height:44px}
+  .b1{background:#1f4e79;color:#fff}.b2{background:#e8edf4}.b3{background:#2e8b57;color:#fff}
+  dialog{border:none;border-radius:14px;padding:22px;max-width:640px;width:92vw}
+  dialog textarea{width:100%;height:240px;font:16px Verdana,Arial,sans-serif;padding:10px}
+  dialog p{margin:0 0 10px}
+  footer{display:flex;justify-content:space-between;gap:10px;padding:4px 22px 8px 90px;font-size:12px;color:#5a6475;flex-wrap:wrap}
+  .look{background:#fff;border:1px solid #c9d1dd;border-radius:6px;padding:2px 8px}
+  footer a{color:#5a6475}
+  @media (max-width:800px){main{grid-template-columns:1fr}.keys{grid-template-columns:repeat(7,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Hangman – guess the word</h1>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <select id="set" aria-label="Word list"></select>
+    <button id="edit">Your own words</button>
+  </div>
+</header>
+
+<main>
+  <section class="card left">
+    <svg class="man" viewBox="0 0 200 220" aria-label="Hangman drawing">
+      <g stroke="#1d2433" stroke-width="6" stroke-linecap="round" fill="none">
+        <line class="p" x1="20" y1="210" x2="120" y2="210"/>
+        <line class="p" x1="50" y1="210" x2="50" y2="20"/>
+        <line class="p" x1="50" y1="20" x2="140" y2="20"/>
+        <line class="p" x1="140" y1="20" x2="140" y2="45"/>
+        <circle class="p" cx="140" cy="65" r="20"/>
+        <line class="p" x1="140" y1="85" x2="140" y2="140"/>
+        <line class="p" x1="140" y1="100" x2="115" y2="125"/>
+        <line class="p" x1="140" y1="100" x2="165" y2="125"/>
+        <line class="p" x1="140" y1="140" x2="118" y2="180"/>
+        <line class="p" x1="140" y1="140" x2="162" y2="180"/>
+      </g>
+    </svg>
+    <div class="lives" id="lives"></div>
+    <div class="teams">
+      <div class="team on" id="t0"><div>Team A</div><div class="n" id="s0">0</div><button onclick="score(0,-1)">−</button> <button onclick="score(0,1)">+</button></div>
+      <div class="team" id="t1"><div>Team B</div><div class="n" id="s1">0</div><button onclick="score(1,-1)">−</button> <button onclick="score(1,1)">+</button></div>
+    </div>
+    <div class="count">Teams take turns. Right word = +1.</div>
+  </section>
+
+  <section class="card right">
+    <div class="count" id="count"></div>
+    <div class="word" id="word"></div>
+    <div class="clue" id="clue"></div>
+    <div class="msg" id="msg"></div>
+    <div class="keys" id="keys"></div>
+    <div class="controls">
+      <button class="b2" onclick="showClue()">Clue</button>
+      <button class="b2" onclick="reveal()">Show word</button>
+      <button class="b2" onclick="swap()">Next team</button>
+      <button class="b3" onclick="next()">Next word →</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span class="look">👀 Students: eyes on the board – shout letters on your team's turn</span>
+  <span>Type a letter on the keyboard · Enter = next word</span>
+  <a href="../r.html?f=Hangman%20%E2%80%93%20Word%20Guessing%20%E2%80%93%20Whole-Class%20Game">Report a problem</a>
+</footer>
+
+<dialog id="dlg">
+  <p><b>Your own words</b> – one per line. Add a clue after a dash: <i>library – you borrow books here</i></p>
+  <textarea id="ta"></textarea>
+  <div class="controls" style="margin-top:12px">
+    <button class="b2" onclick="dlg.close()">Cancel</button>
+    <button class="b1" onclick="saveOwn()">Play these words</button>
+  </div>
+</dialog>
+
+<script>
+{
+const SETS = {
+  "ESOL courses (reading text words)": [
+    ["library","You can borrow books here."],["council","Hackney ___ offers ESOL courses."],["beginners","Students at the very first level."],
+    ["eligible","You meet the rules, so you can get it."],["benefits","Money from the government to help you."],["income","The money you get from work."],
+    ["transport","Buses, trains and the Tube."],["appointment","A time to see the doctor."],["culture","The way of life in a country."],
+    ["apply","To ask for a place on a course."],["listening","A skill: using your ears."],["limited","Not many – only a small number."],
+    ["website","You visit this on the internet."],["adults","People over 18."],["education","Learning at school or college."]
+  ],
+  "Everyday places": [
+    ["pharmacy","You buy medicine here."],["post office","You send letters and parcels here."],["supermarket","A big shop for food."],
+    ["bank","You keep your money here."],["hospital","Very ill people go here."],["station","You catch a train here."],
+    ["market","Stalls outside selling fruit and clothes."],["job centre","You go here to find work."],["park","Green space with trees and grass."]
+  ],
+  "Jobs": [
+    ["nurse","Helps the doctor and patients."],["teacher","Works in a school or college."],["chef","Cooks in a restaurant."],
+    ["cleaner","Keeps buildings clean."],["driver","Drives a bus, taxi or lorry."],["receptionist","Answers the phone at the front desk."],
+    ["builder","Makes houses and walls."],["shop assistant","Helps customers in a shop."]
+  ]
+};
+const MAXW = 10;
+let list=[], order=[], idx=0, word="", clue="", guessed=new Set(), wrong=0, over=false, team=0, scores=[0,0];
+const $=id=>document.getElementById(id);
+const dlg=$('dlg');
+
+function loadOwn(){try{return localStorage.getItem('hangman-own')||''}catch(e){return ''}}
+function parse(t){return t.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const m=l.split(/\s+[–-]\s+/);return [m[0].toLowerCase().replace(/[^a-z' -]/g,''),m.slice(1).join(' – ')]}).filter(x=>x[0])}
+
+function fillSets(){
+  const s=$('set');s.innerHTML='';
+  Object.keys(SETS).forEach(k=>{const o=document.createElement('option');o.textContent=k;s.appendChild(o)});
+  if(loadOwn()){const o=document.createElement('option');o.textContent='Your own words';s.appendChild(o)}
+}
+function useSet(name){
+  list = name==='Your own words' ? parse(loadOwn()) : SETS[name];
+  order = list.map((_,i)=>i).sort(()=>Math.random()-.5); idx=-1; next();
+}
+function next(){
+  if(!list.length)return;
+  idx=(idx+1)%order.length; [word,clue]=list[order[idx]];
+  guessed=new Set(); wrong=0; over=false; $('clue').textContent=''; $('msg').textContent=''; $('msg').className='msg';
+  render();
+}
+function render(){
+  $('count').textContent=`Word ${idx+1} of ${order.length} · ${word.replace(/[^a-z]/g,'').length} letters`;
+  $('word').innerHTML=[...word].map(ch=>{
+    if(!/[a-z]/.test(ch))return '<div class="slot gap">'+(ch===' '?'':ch)+'</div>';
+    const show=guessed.has(ch)||over;
+    return `<div class="slot ${over&&!guessed.has(ch)?'miss':''}">${show?ch:''}</div>`;
+  }).join('');
+  $('keys').innerHTML=[...'abcdefghijklmnopqrstuvwxyz'].map(l=>{
+    const c=guessed.has(l)?(word.includes(l)?'hit':'no'):'';
+    return `<button class="${c}" data-l="${l}" ${guessed.has(l)||over?'disabled':''}>${l}</button>`;}).join('');
+  document.querySelectorAll('.p').forEach((p,i)=>p.style.visibility=i<wrong?'visible':'hidden');
+  $('lives').textContent=over?'':`Wrong guesses left: ${MAXW-wrong}`;
+  [0,1].forEach(i=>{$('s'+i).textContent=scores[i];$('t'+i).classList.toggle('on',i===team)});
+}
+function guess(l){
+  if(over||guessed.has(l))return;
+  guessed.add(l);
+  if(!word.includes(l)){wrong++; if(wrong>=MAXW){over=true;$('msg').textContent='Out of guesses!';$('msg').className='msg lose'}}
+  else if([...word].every(c=>!/[a-z]/.test(c)||guessed.has(c))){over=true;scores[team]++;$('msg').textContent='Well done! +1 Team '+'AB'[team];$('msg').className='msg win'}
+  render();
+}
+window.score=(i,d)=>{scores[i]=Math.max(0,scores[i]+d);render()};
+window.swap=()=>{team=1-team;render()};
+window.next=next;
+window.showClue=()=>{$('clue').textContent=clue?'Clue: '+clue:'No clue for this word.'};
+window.reveal=()=>{over=true;$('msg').textContent='The word was: '+word;$('msg').className='msg';render()};
+window.saveOwn=()=>{const t=$('ta').value;if(!parse(t).length)return;try{localStorage.setItem('hangman-own',t)}catch(e){}
+  SETS['Your own words (this session)']=parse(t);fillSets();
+  $('set').value=loadOwn()?'Your own words':'Your own words (this session)';dlg.close();
+  list=parse(t);order=list.map((_,i)=>i).sort(()=>Math.random()-.5);idx=-1;next()};
+$('keys').addEventListener('click',e=>{const b=e.target.closest('button');if(b)guess(b.dataset.l)});
+$('set').addEventListener('change',e=>useSet(e.target.value));
+$('edit').addEventListener('click',()=>{$('ta').value=loadOwn();dlg.showModal()});
+document.addEventListener('keydown',e=>{
+  if(dlg.open)return;
+  const k=e.key.toLowerCase();
+  if(/^[a-z]$/.test(k)&&!e.ctrlKey&&!e.metaKey){ guess(k);}
+  else if(e.key==='Enter')next();
+});
+fillSets(); useSet(Object.keys(SETS)[0]);
+}
+</script>
+<div class="atin-logo" aria-label="Made by Atin">
+<svg viewBox="104 28 172 134" width="64" height="50" role="img" aria-hidden="true">
+<text x="139" y="112" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="72" fill="currentColor">A</text>
+<rect x="177" y="83" width="24" height="6" rx="1" fill="currentColor"/>
+<path d="M216 66 L216 106 A25 7 0 0 0 266 106 L266 66" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="241" cy="66" rx="25" ry="7" fill="none" stroke="currentColor" stroke-width="3"/>
+<line x1="216" y1="80" x2="266" y2="80" stroke="currentColor" stroke-width="1.5"/>
+<line x1="216" y1="94" x2="266" y2="94" stroke="currentColor" stroke-width="1.5"/>
+<ellipse cx="241" cy="47" rx="23" ry="5" fill="none" stroke="currentColor" stroke-width="3"/>
+<line x1="114" y1="128" x2="266" y2="128" stroke="currentColor" stroke-width="1"/>
+<text x="190" y="152" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" letter-spacing="2" fill="currentColor">made by Atin</text>
+</svg>
+</div>
+<style>
+.atin-logo{position:fixed;left:calc(6px + env(safe-area-inset-left,0px));bottom:calc(6px + env(safe-area-inset-bottom,0px));z-index:2147483000;pointer-events:none;color:#1F3A5F;background:rgba(255,255,255,.92);border:1px solid #C9D3DF;border-radius:8px;padding:3px 5px;line-height:0}
+.atin-logo svg{display:block}
+@media print{.atin-logo{position:fixed;left:auto;right:6mm;bottom:5mm;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+
+</body>
+</html>

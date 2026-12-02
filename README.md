@@ -168,6 +168,7 @@ Word documents:
 - [E3 Reading – ESB Mock Exam – Set O](e3/reading/esb-mock-exam-set-o.html)
 - [E3 Reading – ESB Sample Set F Practice Paper (Tasks 1–3) – Online Practice Exam](bank/reading/exam-practice-and-papers/esb-sample-set-f-online-practice-paper/student/esb-sample-set-f-online-practice-paper.html) – All 21 questions online: tap or type answers, then a score out of 21 with the correct answers. Works on PCs and phones.
 - [E3 Reading – ESB Set L Full Paper (Tasks 1–3) – Exam Rules, Timer and Answers – Projector Lesson](e3/reading/esb-set-l-full-paper-exam-routine-timer-and-prove-it-projector-lesson.html) – Exam rules with a 60-minute timer, then all 21 answers on one slide, one per click; the paper stays on paper
+- [E3 Reading – ESOL Courses in Hackney – Exam Practice Answers – Projector Feedback](e3/reading/esol-courses-in-hackney-answers-projector-feedback.html) – Class feedback for a 7-question reading worksheet: click to reveal each answer with the proof highlighted in the text.
 - [E3 Reading – Exam Vocabulary – Kahoot](https://create.kahoot.it/details/exam-vocabulary-e3-reading-esol/5857a9a4-183c-4119-81b4-c3072c11c9d7) – 24 questions, play live on Kahoot.
 - [E3 Reading – FIT Test Practice Exam – Timer, Rules, Answers and Second Look – Projector Page](bank/reading/exam-practice-and-papers/fit-test-home-kit/student/fit-test-practice-exam-timer-rules-answers-and-second-look-projector-page.html) – For the printed FIT test practice paper (17 marks, 30 minutes): exam rules and timer, answers one per click, feedback by finding the proof, then eight new questions on the same leaflet and a write-two-questions task.
 - [E3 Reading – Graffiti Warning – Mixed Tenses Online Lesson](e3/reading/graffiti-warning-mixed-tenses-online-lesson.html)
@@ -260,5 +261,6 @@ Word documents:
 - [ESOL All Levels – Classroom Tool – Memory Challenge Timer](games/memory-challenge-timer.html) – Show a picture for a set time, blank it automatically, then reveal it to check.
 - [ESOL All Levels – Classroom Wheel and Picker – Projector Tool](games/classroom-wheel-and-picker.html) – Wheel, tap-to-order and random picker, with presets for days, superlative questions, alphabetical order and Leila's day. Replaces the paper cut-out sheets.
 - [Grammar Blast](games/grammar-blast.html)
+- [Hangman – Word Guessing – Whole-Class Game](games/hangman-word-guessing.html) – Two teams, clues, ready-made word lists (ESOL courses, places, jobs) or paste your own words.
 - [Phone Games – Scan and Play (QR codes for early finishers)](games/phone-games-qr.html)
 - [Verb Catcher](games/verb-catcher.html)
