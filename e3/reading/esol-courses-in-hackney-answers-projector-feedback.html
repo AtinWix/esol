@@ -3,147 +3,253 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>E3 Reading – ESOL Courses in Hackney – Exam Practice Answers – Projector Feedback</title>
+<title>E3 Reading – Three Short Texts (ESOL Courses, January Blues, Favourite Teacher) – Exam Practice Answers – Projector Feedback</title>
 <style>
-  *{box-sizing:border-box}
+  *{box-sizing:border-box;min-width:0}
   html,body{margin:0;height:100%}
   body{font-family:Verdana,Arial,sans-serif;background:#f4f6f9;color:#1d2433;display:flex;flex-direction:column}
-  header{display:flex;align-items:center;justify-content:space-between;padding:10px 22px;background:#1f4e79;color:#fff}
-  header h1{font-size:clamp(18px,2vw,26px);margin:0;font-weight:700}
-  .nav{display:flex;gap:6px;flex-wrap:wrap}
-  .nav button{font:inherit;font-size:clamp(14px,1.4vw,18px);min-width:44px;padding:6px 10px;border:2px solid #fff;background:transparent;color:#fff;border-radius:8px;cursor:pointer}
-  .nav button.on{background:#fff;color:#1f4e79;font-weight:700}
-  .nav button.done:not(.on){background:#2e8b57;border-color:#2e8b57}
-  main{flex:1;display:grid;grid-template-columns:1.05fr 1fr;gap:20px;padding:18px 22px;min-height:0}
-  .card{background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.08);padding:20px 24px;overflow:auto}
-  .text h2{margin:0 0 10px;font-size:clamp(16px,1.6vw,21px);color:#1f4e79}
-  .text p{font-size:clamp(15px,1.55vw,21px);line-height:1.55;margin:0 0 14px}
-  .ev{transition:background .3s;border-radius:4px;padding:1px 2px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 22px;background:#1f4e79;color:#fff;flex-wrap:wrap}
+  .tabs,.nav{display:flex;gap:6px;flex-wrap:wrap}
+  .tabs button{font:inherit;font-size:clamp(15px,1.5vw,19px);padding:8px 14px;border:2px solid #fff;background:transparent;color:#fff;border-radius:10px;cursor:pointer;min-height:44px}
+  .tabs button.on{background:#fff;color:#1f4e79;font-weight:700}
+  .sub{display:flex;align-items:center;gap:6px;padding:8px 22px;background:#e3ebf5;flex-wrap:wrap}
+  .sub b{margin-right:6px;color:#1f4e79}
+  .nav button{font:inherit;font-size:clamp(14px,1.4vw,18px);min-width:44px;min-height:40px;padding:4px 10px;border:2px solid #1f4e79;background:#fff;color:#1f4e79;border-radius:8px;cursor:pointer}
+  .nav button.on{background:#1f4e79;color:#fff;font-weight:700}
+  .nav button.done:not(.on){background:#2e8b57;border-color:#2e8b57;color:#fff}
+  main{flex:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;padding:16px 22px;min-height:0}
+  .card{background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.08);padding:18px 24px;overflow:auto}
+  .text h2{margin:0 0 8px;font-size:clamp(16px,1.6vw,21px);color:#1f4e79}
+  .text p{font-size:clamp(15px,1.55vw,21px);line-height:1.55;margin:0 0 12px}
+  .text.small h2{font-size:clamp(14px,1.3vw,17px);margin-top:6px}
+  .text.small p{font-size:clamp(13px,1.2vw,16px);line-height:1.45;margin-bottom:8px}
+  .ev{transition:background .3s;border-radius:4px}
   .ev.hl{background:#ffe066;box-shadow:0 0 0 2px #ffe066}
-  .ev.hl2{background:#ffb3b3;box-shadow:0 0 0 2px #ffb3b3}
   .qnum{font-size:clamp(14px,1.3vw,17px);color:#5a6475;margin-bottom:4px}
-  .q h2{font-size:clamp(20px,2.2vw,30px);margin:0 0 18px;line-height:1.3}
-  .opts{display:flex;flex-direction:column;gap:12px}
-  .opt{font:inherit;text-align:left;font-size:clamp(17px,1.9vw,26px);padding:14px 18px;border:3px solid #c9d1dd;background:#fff;border-radius:12px;cursor:pointer;display:flex;gap:14px;align-items:center}
+  .q h2{font-size:clamp(19px,2.1vw,28px);margin:0 0 16px;line-height:1.3}
+  .opts{display:flex;flex-direction:column;gap:10px}
+  .opt{font:inherit;text-align:left;font-size:clamp(16px,1.8vw,24px);padding:12px 16px;border:3px solid #c9d1dd;background:#fff;border-radius:12px;cursor:pointer;display:flex;gap:14px;align-items:center}
   .opt b{display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;text-align:center;border-radius:50%;background:#e8edf4;flex:none}
-  .opt.right{border-color:#2e8b57;background:#e6f6ec}
-  .opt.right b{background:#2e8b57;color:#fff}
-  .opt.wrong{border-color:#c0392b;background:#fdecea;opacity:.75}
-  .opt.wrong b{background:#c0392b;color:#fff}
-  .tf{display:flex;gap:14px}
-  .tf .opt{flex:1;justify-content:center;font-weight:700}
-  .why{margin-top:18px;padding:14px 18px;border-left:6px solid #2e8b57;background:#eef8f1;border-radius:8px;font-size:clamp(16px,1.7vw,23px);line-height:1.45;display:none}
+  .opt.right{border-color:#2e8b57;background:#e6f6ec}.opt.right b{background:#2e8b57;color:#fff}
+  .opt.wrong{border-color:#c0392b;background:#fdecea;opacity:.75}.opt.wrong b{background:#c0392b;color:#fff}
+  .tf{display:flex;gap:14px}.tf .opt{flex:1;justify-content:center;font-weight:700}
+  .rows{display:flex;flex-direction:column;gap:8px}
+  .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px;align-items:center;font-size:clamp(15px,1.6vw,21px);padding:10px 14px;border:2px solid #c9d1dd;border-radius:10px;cursor:pointer;background:#fff}
+  .row .ans{color:#9aa3b2}
+  .row.shown{border-color:#2e8b57;background:#eef8f1}.row.shown .ans{color:#1d2433;font-weight:700}
+  .box{display:inline-block;border:2px dashed #1f4e79;border-radius:8px;padding:4px 10px;margin:0 0 12px;font-size:clamp(15px,1.5vw,20px)}
+  .model{font-size:clamp(17px,1.9vw,25px);padding:14px 18px;border:3px dashed #c9d1dd;border-radius:12px;color:#9aa3b2}
+  .model.shown{border:3px solid #2e8b57;background:#e6f6ec;color:#1d2433}
+  .why{margin-top:16px;padding:12px 16px;border-left:6px solid #2e8b57;background:#eef8f1;border-radius:8px;font-size:clamp(15px,1.6vw,21px);line-height:1.45;display:none}
   .why.show{display:block}
-  .controls{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
-  .controls button{font:inherit;font-size:clamp(15px,1.5vw,20px);padding:10px 18px;border-radius:10px;border:none;cursor:pointer}
-  .reveal{background:#1f4e79;color:#fff}
-  .reset{background:#e8edf4;color:#1d2433}
-  .next{background:#2e8b57;color:#fff;margin-left:auto}
-  table{width:100%;border-collapse:collapse;font-size:clamp(16px,1.7vw,22px)}
-  td,th{padding:10px 12px;border-bottom:1px solid #dde3ec;text-align:left;vertical-align:top}
-  th{color:#1f4e79}
-  td.a{font-weight:700;color:#2e8b57;white-space:nowrap}
-  footer{padding-left:90px !important;display:flex;align-items:center;justify-content:space-between;padding:4px 22px 8px;font-size:11px;color:#5a6475}
+  .controls{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+  .controls button{font:inherit;font-size:clamp(15px,1.5vw,19px);padding:10px 16px;border-radius:10px;border:none;cursor:pointer;min-height:44px}
+  .reveal{background:#1f4e79;color:#fff}.reset{background:#e8edf4;color:#1d2433}.next{background:#2e8b57;color:#fff;margin-left:auto}
+  table{width:100%;border-collapse:collapse;font-size:clamp(15px,1.6vw,21px)}
+  td,th{padding:8px 10px;border-bottom:1px solid #dde3ec;text-align:left;vertical-align:top}
+  th{color:#1f4e79}td.a{font-weight:700;color:#2e8b57}
+  footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 22px 8px 90px;font-size:11px;color:#5a6475;flex-wrap:wrap}
+  footer a{color:#5a6475}
   .look{background:#fff;border:1px solid #c9d1dd;border-radius:6px;padding:2px 8px}
-  .logo{display:flex;align-items:center;gap:6px;font-size:12px;color:#1f4e79;font-weight:700}
-  .logo .mark{display:flex;align-items:center;gap:2px;font-size:18px}
-  @media (max-width:800px){main{grid-template-columns:1fr}}
+  @media (max-width:800px){main{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header>
-  <h1>ESOL Courses in Hackney – Answers</h1>
-  <div class="nav" id="nav"></div>
+  <div class="tabs" id="tabs"></div>
 </header>
+<div class="sub"><b id="subt"></b><div class="nav" id="nav"></div></div>
 
 <main>
-  <section class="card text">
-    <h2>ESOL Courses in Hackney</h2>
-    <p>Learning English can help you find a job, continue your education or make everyday life easier. <span class="ev" data-q="1 7">Hackney Council offers ESOL (English for Speakers of Other Languages) courses for adults.</span> <span class="ev" data-q="7">These classes are suitable for beginners as well as more advanced learners.</span></p>
-    <p><span class="ev" data-q="2">The courses help students develop their speaking, listening, reading and writing skills.</span> They also teach students about British culture and everyday life, such as using public transport, understanding signs and attending <span class="ev" data-q="6">doctor's appointments</span>.</p>
-    <p><span class="ev" data-q="3">To apply, visit the Hackney Council website or contact your local library for information.</span> <span class="ev" data-q="5">The courses are free for <span class="ev" data-q="4">eligible</span> adults who receive certain benefits or have a low income.</span> <span class="ev" data-q="4">Eligibility conditions may apply.</span> <span class="ev" data-q="3">Places are limited, so apply as soon as possible!</span></p>
-  </section>
-
+  <section class="card text" id="textbox"></section>
   <section class="card q" id="qbox"></section>
 </main>
 
 <footer>
-  <span class="look">👀 Students: worksheet + board</span>
-  <span>← → change question · Space show answer · R reset</span>
-  <span class="logo">
-    <span class="mark">A-<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="7" rx="8" ry="2.6" fill="#c9d1dd" stroke="#1f4e79" stroke-width="1.4"/><path d="M4 7v11c0 1.5 3.6 2.7 8 2.7s8-1.2 8-2.7V7" fill="#e8edf4" stroke="#1f4e79" stroke-width="1.4"/><path d="M12 4.4 Q18 0 20 3" fill="none" stroke="#1f4e79" stroke-width="1.4"/><path d="M6 12h12M6 15h12" stroke="#1f4e79" stroke-width="1"/></svg></span>
-    made by Atin
-  </span>
+  <span class="look">👀 Students: your worksheet + the board</span>
+  <span>← → question · Space show answer · R reset · 1–4 change task</span>
+  <a href="../../r.html?f=E3%20Reading%20%E2%80%93%20Three%20Short%20Texts%20%E2%80%93%20Exam%20Practice%20Answers%20%E2%80%93%20Projector%20Feedback">Report a problem</a>
 </footer>
 
+<template id="t1"><h2>Task 1: ESOL Courses in Hackney</h2>
+<p>Learning English can help you find a job, continue your education or make everyday life easier. <span class="ev" data-q="t1-1 t1-7">Hackney Council offers ESOL (English for Speakers of Other Languages) courses for adults.</span> <span class="ev" data-q="t1-7">These classes are suitable for beginners as well as more advanced learners.</span></p>
+<p><span class="ev" data-q="t1-2">The courses help students develop their speaking, listening, reading and writing skills.</span> They also teach students about British culture and everyday life, such as using public transport, understanding signs and attending <span class="ev" data-q="t1-6">doctor's appointments</span>.</p>
+<p><span class="ev" data-q="t1-3 xc-1">To apply, visit the Hackney Council website or contact your local library for information.</span> <span class="ev" data-q="t1-5">The courses are free for <span class="ev" data-q="t1-4 xa-1">eligible</span> adults who receive certain benefits or have a low income.</span> <span class="ev" data-q="t1-4">Eligibility conditions may apply.</span> <span class="ev" data-q="t1-3">Places are <span class="ev" data-q="xa-2">limited</span>, so apply as soon as possible!</span></p></template>
+
+<template id="t2"><h2>Task 2: The January Blues</h2>
+<p><span class="ev" data-q="t2-1">January can be a difficult month for many people.</span> Cold weather and shorter days can sometimes make people feel tired, unhappy or less <span class="ev" data-q="xa-3">energetic</span>. These feelings are often called the "January blues" or the "winter blues".</p>
+<p><span class="ev" data-q="t2-1 t2-3">There are several things you can do to feel better.</span> <span class="ev" data-q="t2-4 t2-6 xc-2">Try spending time outside during daylight.</span> <span class="ev" data-q="t2-4">Exercise, such as walking or cycling, can help <span class="ev" data-q="t2-2">improve</span> your <span class="ev" data-q="xa-4">mood</span>.</span> <span class="ev" data-q="t2-4 t2-5">Eating healthy food and staying in touch with friends or family are also important.</span></p>
+<p><span class="ev" data-q="t2-4">These small changes</span> can make a big difference to how you feel during the winter months.</p></template>
+
+<template id="t3"><h2>Task 3: My Favourite Teacher</h2>
+<p><span class="ev" data-q="t3-1">My favourite teacher was Mr Johnson.</span> <span class="ev" data-q="t3-6">He taught history</span> and made every lesson fun. Mr Johnson often told us stories about famous people in the past, and we enjoyed listening to him. He was always kind and <span class="ev" data-q="xa-5">patient</span>, and he explained things clearly.</p>
+<p><span class="ev" data-q="t3-1 xc-3">Mr Johnson gave me <span class="ev" data-q="xa-6">confidence</span> when I found schoolwork difficult.</span> He said, <span class="ev" data-q="t3-2">"Mistakes help you learn,"</span> and <span class="ev" data-q="t3-4">encouraged me to keep trying</span>. <span class="ev" data-q="t3-1 xc-3">Because of him, I started to enjoy school</span>, and I still <span class="ev" data-q="t3-5">love</span> history today.</p></template>
+
 <script>
-const Q = [
-  {q:"What is the text mainly about?", o:["How to find a job in Hackney","ESOL courses in Hackney","British culture","Visiting the library"], a:1,
-   why:"The whole text is about ESOL courses: what they teach, who they are for and how to apply. Jobs, culture and the library are only small parts."},
-  {q:"Which skill is NOT mentioned in the text?", o:["Listening","Writing","Maths","Speaking"], a:2,
+{
+const TASKS = [
+ {name:"Task 1", title:"ESOL Courses in Hackney", key:"t1", text:["t1"], qs:[
+  {k:"mcq", q:"What is the text mainly about?", o:["How to find a job in Hackney","ESOL courses in Hackney","British culture","Visiting the library"], a:1,
+   why:"The whole text is about ESOL courses: what they teach, who they are for and how to apply."},
+  {k:"mcq", q:"Which skill is NOT mentioned in the text?", o:["Listening","Writing","Maths","Speaking"], a:2,
    why:"The text says <b>speaking, listening, reading and writing</b>. It does not say maths."},
-  {q:"What is the purpose of the text?", o:["To invite people to apply for a course","To explain how to find a job","To teach English vocabulary","To describe British culture"], a:0,
-   why:"It tells you how to apply and ends with <b>“apply as soon as possible!”</b>"},
-  {q:"What does the word “eligible” mean in the third paragraph?", o:["Having a lot of money","Meeting the rules to get something","Living in a different city","Being a beginner student"], a:1,
-   why:"<b>Eligible</b> = you meet the rules, so you can get something. Here: people on certain benefits or a low income can get the free course."},
-  {q:"True or False? Everyone can attend the courses for free, regardless of their income.", o:["True","False"], a:1, tf:true,
-   why:"<b>False.</b> The courses are free only for <b>eligible</b> adults – people on certain benefits or a low income. Not everyone."},
-  {q:"The apostrophe in the word “doctor's” shows:", o:["Possession","A missing letter","A plural","The end of a sentence"], a:0,
-   why:"<b>doctor's appointment</b> = the doctor's appointment / an appointment with the doctor. The <b>'s</b> shows possession. (Plural = doctors, no apostrophe.)"},
-  {q:"Who are the courses suitable for?", o:["Children","Beginners only","Adults of all levels","Library members only"], a:2,
-   why:"“courses <b>for adults</b>” + “suitable for <b>beginners as well as more advanced learners</b>” = adults of all levels."}
+  {k:"mcq", q:"What is the purpose of the text?", o:["To invite people to apply for a course","To explain how to find a job","To teach English vocabulary","To describe British culture"], a:0,
+   why:"It tells you how to apply and says <b>“apply as soon as possible!”</b>"},
+  {k:"mcq", q:"What does the word “eligible” mean in the third paragraph?", o:["Having a lot of money","Meeting the rules to get something","Living in a different city","Being a beginner student"], a:1,
+   why:"<b>Eligible</b> = you meet the rules, so you can get something – here, people on certain benefits or a low income get the free course."},
+  {k:"tf", q:"True or False? Everyone can attend the courses for free, regardless of their income.", a:"False",
+   why:"<b>False.</b> The courses are free only for <b>eligible</b> adults – people on certain benefits or a low income."},
+  {k:"mcq", q:"The apostrophe in the word “doctor's” shows:", o:["Possession","A missing letter","A plural","The end of a sentence"], a:0,
+   why:"<b>doctor's appointment</b> = an appointment with the doctor. The <b>'s</b> shows possession. (Plural = doctors, no apostrophe.)"},
+  {k:"mcq", q:"Who are the courses suitable for?", o:["Children","Beginners only","Adults of all levels","Library members only"], a:2,
+   why:"“courses <b>for adults</b>” + “suitable for <b>beginners as well as more advanced learners</b>”."}
+ ]},
+ {name:"Task 2", title:"The January Blues", key:"t2", text:["t2"], qs:[
+  {k:"mcq", q:"What is the text mainly about?", o:["How to stay fit in January","Ways to improve your mood during winter","A cycling club for winter","Why exercise is important"], a:1,
+   why:"Paragraph 1 is about feeling bad in winter; paragraph 2 gives <b>things you can do to feel better</b>. Exercise and cycling are only one part."},
+  {k:"mcq", q:"In the second paragraph, what does the word “improve” mean?", o:["Reduce","Make better","Keep the same","Make worse"], a:1,
+   why:"Exercise can help <b>improve</b> your mood = make your mood <b>better</b>."},
+  {k:"mcq", q:"What is the purpose of the text?", o:["To give advice","To warn people","To explain how winter happens","To describe the weather"], a:0,
+   why:"It tells you what to do: <b>“Try spending time outside…”</b> – that is advice."},
+  {k:"open", q:"What does the word “These” refer to in the last sentence? Give one example.", ans:"The things you can do to feel better, e.g. spending time outside in daylight / exercise (walking or cycling) / eating healthy food / staying in touch with friends or family.",
+   why:"<b>These small changes</b> = the ideas in paragraph 2. Any <b>one</b> example from paragraph 2 gets the mark."},
+  {k:"mcq", q:"Which sentence is correct according to the text?", o:["Eating healthy food can help improve your mood.","Staying indoors will always make you feel happier.","The January blues affect everyone in the same way.","Friends and family cannot help with the winter blues."], a:0,
+   why:"Eating healthy food is one of the <b>things you can do to feel better</b>. b, c and d all say things the text does not say."},
+  {k:"mcq", q:"Which of the following is mentioned as a way to improve your mood?", o:["Spending more time watching television","Going outside during daylight","Avoiding friends and family","Sleeping throughout the day"], a:1,
+   why:"<b>“Try spending time outside during daylight.”</b>"},
+  {k:"list", q:"Put these words in alphabetical order: cycling, family, daylight, exercise", rows:[["1","cycling"],["2","daylight"],["3","exercise"],["4","family"]],
+   why:"<b>c</b> – <b>d</b> – <b>e</b> – <b>f</b>. Look at the first letter only."}
+ ]},
+ {name:"Task 3", title:"My Favourite Teacher", key:"t3", text:["t3"], qs:[
+  {k:"mcq", q:"What is the text mainly about?", o:["A teacher who enjoyed listening to stories","A teacher who taught history","A teacher who influenced the writer","A teacher who was confident"], a:2,
+   why:"The text is about how Mr Johnson <b>changed the writer</b>: <b>“Because of him, I started to enjoy school.”</b> b is true but only one detail."},
+  {k:"mcq", q:"What does the phrase “Mistakes help you learn” mean?", o:["Mistakes make you happy.","It is okay to make mistakes when you are studying.","You should always avoid making mistakes.","Mistakes are not allowed."], a:1,
+   why:"He said it when schoolwork was <b>difficult</b> and told the writer to <b>keep trying</b> – mistakes are OK."},
+  {k:"mcq", q:"What is the purpose of the text?", o:["To describe history lessons","To share memories of a teacher","To explain how to be a good teacher","To teach about confidence"], a:1,
+   why:"<b>“My favourite teacher was…”</b> – the writer remembers a teacher from the past."},
+  {k:"tf", q:"True or False? The word “encouraged” has a similar meaning to “motivated”.", a:"True",
+   why:"<b>True.</b> He <b>encouraged</b> me to keep trying = he gave me the wish to keep trying (motivated me)."},
+  {k:"open", q:"Find a word in the text that means “to like something very much”.", ans:"love",
+   why:"<b>“I still love history today.”</b>"},
+  {k:"mcq", q:"What subject did Mr Johnson teach?", o:["Geography","History","English","Mathematics"], a:1,
+   why:"<b>“He taught history.”</b>"},
+  {k:"list", q:"Put the teachers' surnames in alphabetical order. Write only their surnames: Mrs Carter, Miss Green, Mr Wilson, Mr Johnson", rows:[["1","Carter"],["2","Green"],["3","Johnson"],["4","Wilson"]],
+   why:"Use the <b>surname</b>, not Mr / Mrs / Miss: <b>C</b> – <b>G</b> – <b>J</b> – <b>W</b>."}
+ ]},
+ {name:"Extension", title:"Reading & Vocabulary Skills Builder", key:"x", text:["t1","t2","t3"], small:true, qs:[
+  {k:"list", part:"Part A", hl:"xa", q:"Vocabulary matching – match the words (1–6) with their meanings (a–f).", rows:[
+    ["1. eligible","c – meeting the rules to get or do something"],["2. limited","d – small in number or amount; not many available"],
+    ["3. energetic","f – active, lively, and full of strength"],["4. mood","e – how you feel emotionally at a particular time"],
+    ["5. patient","b – able to wait calmly without getting annoyed"],["6. confident","a – feeling sure about yourself and your abilities"]],
+   why:"Answers: <b>1c 2d 3f 4e 5b 6a</b>. (Task 3 has the noun <b>confidence</b>; <b>confident</b> is the adjective.)"},
+  {k:"list", part:"Part B", q:"Sentence completion – use the words in the box. There is one extra word.", box:"confident | eligible | mood | limited | patient", rows:[
+    ["1. Walking in the park every morning really helps to improve my …","mood"],["2. You need to apply early because places on the cooking course are …","limited"],
+    ["3. My driving instructor is very … and never shouts when I make a mistake.","patient"],["4. After practising English for six months, Sara feels much more … speaking at work.","confident"]],
+   why:"The extra word is <b>eligible</b>."},
+  {k:"list", part:"Part C", hl:"xc", q:"Scan & find – True or False, with proof from the text.", rows:[
+    ["1. You can only apply for Hackney ESOL courses on the internet.","<b>False</b> – “visit the Hackney Council website or contact your local library”"],
+    ["2. In Task 2, the writer says you should stay indoors during winter.","<b>False</b> – “Try spending time outside during daylight.”"],
+    ["3. Mr Johnson helped the writer change how they felt about school.","<b>True</b> – “Because of him, I started to enjoy school”"]],
+   why:"Accept any exact phrase that proves it, e.g. for 3: “Mr Johnson gave me confidence when I found schoolwork difficult.”"}
+ ]}
 ];
-const L = "abcd";
-let cur = 0;
-const state = Q.map(()=>({picked:new Set(), shown:false}));
+const L="abcdef";
+let T=0, cur=0;
+const st=TASKS.map(t=>t.qs.map(()=>({picked:new Set(),shown:false,rows:new Set()})));
+const $=id=>document.getElementById(id);
 
-const nav = document.getElementById('nav');
-Q.forEach((_,i)=>{const b=document.createElement('button');b.textContent=i+1;b.onclick=()=>go(i);nav.appendChild(b)});
-const allBtn=document.createElement('button');allBtn.textContent='All';allBtn.onclick=()=>go(Q.length);nav.appendChild(allBtn);
+TASKS.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t.name;b.onclick=()=>setTask(i);$('tabs').appendChild(b)});
 
-function highlight(i, on){
-  document.querySelectorAll('.ev').forEach(e=>{
-    e.classList.remove('hl','hl2');
-    if(on && e.dataset.q.split(' ').includes(String(i+1))) e.classList.add(i===4?'hl2':'hl');
-  });
+function setTask(i){T=i;cur=0;
+  const t=TASKS[T];
+  $('textbox').className='card text'+(t.small?' small':'');
+  $('textbox').innerHTML=t.text.map(id=>$(id).innerHTML).join('');
+  render();
 }
-
+function qkey(){const t=TASKS[T],x=t.qs[cur];return x.hl||t.key+'-'+(cur+1)}
+function highlight(on){
+  const t=TASKS[T], x=t.qs[cur], s=st[T][cur];
+  document.querySelectorAll('#textbox .ev').forEach(e=>e.classList.remove('hl'));
+  if(!on)return;
+  const keys=x.hl? [...s.rows].map(r=>x.hl+'-'+(r+1)) : [qkey()];
+  let first=null;
+  document.querySelectorAll('#textbox .ev').forEach(e=>{if(e.dataset.q.split(' ').some(k=>keys.includes(k))){e.classList.add('hl');first=first||e}});
+  if(first)first.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function label(x,i){return x.part||('Q'+(i+1))}
 function render(){
-  [...nav.children].forEach((b,i)=>{b.classList.toggle('on',i===cur);b.classList.toggle('done',i<Q.length&&state[i].shown)});
-  const box=document.getElementById('qbox');
-  if(cur===Q.length){
-    highlight(-1,false);
-    box.innerHTML='<div class="qnum">Task 1</div><h2>All answers</h2><table><tr><th>Q</th><th>Answer</th></tr>'+
-      Q.map((x,i)=>`<tr><td>${i+1}</td><td class="a">${x.tf?x.o[x.a]:L[x.a]+'. '+x.o[x.a]}</td></tr>`).join('')+'</table>'+
-      '<div class="controls"><button class="reset" onclick="go(0)">Back to Question 1</button></div>';
+  const t=TASKS[T], n=t.qs.length;
+  [...$('tabs').children].forEach((b,i)=>b.classList.toggle('on',i===T));
+  $('subt').textContent=t.name+': '+t.title;
+  $('nav').innerHTML=t.qs.map((x,i)=>`<button class="${i===cur?'on':''} ${st[T][i].shown?'done':''}" data-i="${i}">${x.part||i+1}</button>`).join('')+`<button class="${cur===n?'on':''}" data-i="${n}">All</button>`;
+  const box=$('qbox');
+  if(cur===n){
+    highlight(false);
+    box.innerHTML=`<div class="qnum">${t.name}</div><h2>All answers</h2><table><tr><th></th><th>Answer</th></tr>`+
+      t.qs.map((x,i)=>`<tr><td>${label(x,i)}</td><td class="a">${summary(x)}</td></tr>`).join('')+`</table>
+      <div class="controls"><button class="reset" data-go="0">Back to the start</button>${T<TASKS.length-1?`<button class="next" data-task="${T+1}">${TASKS[T+1].name} →</button>`:''}</div>`;
     return;
   }
-  const x=Q[cur], s=state[cur];
-  box.innerHTML=`<div class="qnum">Question ${cur+1} of ${Q.length}</div><h2>${x.q}</h2>
-    <div class="${x.tf?'tf':'opts'}">${x.o.map((o,j)=>{
-      let c='opt';
-      if(s.shown && j===x.a) c+=' right';
-      else if(s.picked.has(j)) c+= j===x.a?' right':' wrong';
-      return `<button class="${c}" onclick="pick(${j})">${x.tf?'':'<b>'+L[j]+'</b>'}${o}</button>`;}).join('')}</div>
+  const x=t.qs[cur], s=st[T][cur];
+  let body='';
+  if(x.k==='mcq'||x.k==='tf'){
+    const opts=x.k==='tf'?['True','False']:x.o, ans=x.k==='tf'?opts.indexOf(x.a):x.a;
+    body=`<div class="${x.k==='tf'?'tf':'opts'}">${opts.map((o,j)=>{
+      let c='opt'; if(s.shown&&j===ans)c+=' right'; else if(s.picked.has(j))c+=j===ans?' right':' wrong';
+      return `<button class="${c}" data-pick="${j}">${x.k==='tf'?'':'<b>'+L[j]+'</b>'}${o}</button>`}).join('')}</div>`;
+  } else if(x.k==='open'){
+    body=`<div class="model ${s.shown?'shown':''}">${s.shown?x.ans:'Answer hidden – press Show answer'}</div>`;
+  } else {
+    body=(x.box?`<div class="box">${x.box}</div>`:'')+`<div class="rows">${x.rows.map((r,j)=>`<div class="row ${s.rows.has(j)?'shown':''}" data-row="${j}"><span>${r[0]}</span><span class="ans">${s.rows.has(j)?r[1]:'click to show'}</span></div>`).join('')}</div>`;
+  }
+  box.innerHTML=`<div class="qnum">${t.name} · ${x.part||'Question '+(cur+1)+' of '+n}</div><h2>${x.q}</h2>${body}
     <div class="why ${s.shown?'show':''}">${x.why}</div>
     <div class="controls">
-      <button class="reveal" onclick="reveal()">Show answer</button>
-      <button class="reset" onclick="reset()">Reset</button>
-      <button class="next" onclick="go(cur+1)">${cur===Q.length-1?'All answers':'Next'} →</button>
+      <button class="reveal" data-act="reveal">${x.k==='list'?'Show next':'Show answer'}</button>
+      ${x.k==='list'?'<button class="reveal" data-act="all">Show all</button>':''}
+      <button class="reset" data-act="reset">Reset</button>
+      <button class="next" data-go="${cur+1}">${cur===n-1?'All answers':'Next'} →</button>
     </div>`;
-  highlight(cur, s.shown);
+  highlight(x.hl ? s.rows.size>0 : s.shown);
 }
-function pick(j){const s=state[cur];s.picked.add(j);if(j===Q[cur].a)s.shown=true;render()}
-function reveal(){state[cur].shown=true;render()}
-function reset(){state[cur]={picked:new Set(),shown:false};render()}
-function go(i){cur=Math.max(0,Math.min(Q.length,i));render()}
+function summary(x){
+  if(x.k==='mcq')return L[x.a]+'. '+x.o[x.a];
+  if(x.k==='tf')return x.a;
+  if(x.k==='open')return x.ans;
+  if(x.part==='Part A')return '1c 2d 3f 4e 5b 6a';
+  if(x.part==='Part B')return x.rows.map((r,i)=>(i+1)+' '+r[1]).join(' · ')+' (extra: eligible)';
+  if(x.part==='Part C')return x.rows.map((r,i)=>(i+1)+' '+r[1].replace(/<\/?b>/g,'').split(' – ')[0]).join(' · ');
+  return x.rows.map(r=>r[1]).join(', ');
+}
+function reveal(all){
+  const x=TASKS[T].qs[cur], s=st[T][cur];
+  if(x.k==='list'){ if(all)x.rows.forEach((_,j)=>s.rows.add(j)); else {const j=x.rows.findIndex((_,j)=>!s.rows.has(j)); if(j>=0)s.rows.add(j);} s.shown=s.rows.size===x.rows.length; }
+  else s.shown=true;
+  render();
+}
+function go(i){cur=Math.max(0,Math.min(TASKS[T].qs.length,i));render()}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-i],[data-pick],[data-row],[data-act],[data-go],[data-task]'); if(!b)return;
+  const x=TASKS[T].qs[cur], s=cur<TASKS[T].qs.length?st[T][cur]:null;
+  if(b.dataset.i!==undefined)go(+b.dataset.i);
+  else if(b.dataset.task!==undefined)setTask(+b.dataset.task);
+  else if(b.dataset.go!==undefined)go(+b.dataset.go);
+  else if(b.dataset.pick!==undefined){const j=+b.dataset.pick;s.picked.add(j);const ans=x.k==='tf'?['True','False'].indexOf(x.a):x.a;if(j===ans)s.shown=true;render()}
+  else if(b.dataset.row!==undefined){const j=+b.dataset.row;s.rows.has(j)?s.rows.delete(j):s.rows.add(j);s.shown=s.rows.size===x.rows.length;render()}
+  else if(b.dataset.act==='reveal')reveal(false);
+  else if(b.dataset.act==='all')reveal(true);
+  else if(b.dataset.act==='reset'){st[T][cur]={picked:new Set(),shown:false,rows:new Set()};render()}
+});
 document.addEventListener('keydown',e=>{
+  const n=TASKS[T].qs.length;
   if(e.key==='ArrowRight')go(cur+1);
   else if(e.key==='ArrowLeft')go(cur-1);
-  else if(e.key===' '&&cur<Q.length){e.preventDefault();reveal()}
-  else if((e.key==='r'||e.key==='R')&&cur<Q.length)reset();
+  else if(e.key===' '&&cur<n){e.preventDefault();reveal(false)}
+  else if((e.key==='r'||e.key==='R')&&cur<n){st[T][cur]={picked:new Set(),shown:false,rows:new Set()};render()}
+  else if(/^[1-4]$/.test(e.key))setTask(+e.key-1);
 });
-render();
+setTask(0);
+}
 </script>
 <div class="atin-logo" aria-label="Made by Atin">
 <svg viewBox="104 28 172 134" width="64" height="50" role="img" aria-hidden="true">

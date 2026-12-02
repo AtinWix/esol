@@ -168,7 +168,6 @@ Word documents:
 - [E3 Reading – ESB Mock Exam – Set O](e3/reading/esb-mock-exam-set-o.html)
 - [E3 Reading – ESB Sample Set F Practice Paper (Tasks 1–3) – Online Practice Exam](bank/reading/exam-practice-and-papers/esb-sample-set-f-online-practice-paper/student/esb-sample-set-f-online-practice-paper.html) – All 21 questions online: tap or type answers, then a score out of 21 with the correct answers. Works on PCs and phones.
 - [E3 Reading – ESB Set L Full Paper (Tasks 1–3) – Exam Rules, Timer and Answers – Projector Lesson](e3/reading/esb-set-l-full-paper-exam-routine-timer-and-prove-it-projector-lesson.html) – Exam rules with a 60-minute timer, then all 21 answers on one slide, one per click; the paper stays on paper
-- [E3 Reading – ESOL Courses in Hackney – Exam Practice Answers – Projector Feedback](e3/reading/esol-courses-in-hackney-answers-projector-feedback.html) – Class feedback for a 7-question reading worksheet: click to reveal each answer with the proof highlighted in the text.
 - [E3 Reading – Exam Vocabulary – Kahoot](https://create.kahoot.it/details/exam-vocabulary-e3-reading-esol/5857a9a4-183c-4119-81b4-c3072c11c9d7) – 24 questions, play live on Kahoot.
 - [E3 Reading – FIT Test Practice Exam – Timer, Rules, Answers and Second Look – Projector Page](bank/reading/exam-practice-and-papers/fit-test-home-kit/student/fit-test-practice-exam-timer-rules-answers-and-second-look-projector-page.html) – For the printed FIT test practice paper (17 marks, 30 minutes): exam rules and timer, answers one per click, feedback by finding the proof, then eight new questions on the same leaflet and a write-two-questions task.
 - [E3 Reading – Graffiti Warning – Mixed Tenses Online Lesson](e3/reading/graffiti-warning-mixed-tenses-online-lesson.html)
@@ -187,6 +186,7 @@ Word documents:
 - [E3 Reading – Purpose, Pronouns & Word Meaning – Projector Lesson](e3/reading/purpose-pronouns-word-meaning-projector-lesson.html)
 - [E3 Reading – Tenses and Text Types – Kahoot](https://create.kahoot.it/details/english-tenses-and-text-types-graffiti-lesson-e3/d954c754-9cc2-4889-920c-3abe9afc2bf7) – 20 questions, play live on Kahoot.
 - [E3 Reading – Text Types – Matching Activity](e3/reading/text-types-matching-activity.html)
+- [E3 Reading – Three Short Texts (ESOL Courses, January Blues, Favourite Teacher) – Exam Practice Answers – Projector Feedback](e3/reading/esol-courses-in-hackney-answers-projector-feedback.html) – Class feedback for a 3-text reading worksheet plus vocabulary extension: reveal each answer with the proof highlighted in the text.
 - [E3 Reading – Time Order, Alphabetical Order, Pronouns and Word Meaning – Online Practice](e3/reading/time-order-alphabetical-order-practice.html) – What happened first?, eight time-order texts, 14 alphabetical sets, 18 pronoun / word meaning / purpose questions – PC or phone
 - [E3 Reading – Too Cold to Learn – Exam Practice (PC Room)](e3/reading/too-cold-to-learn-exam-practice.html)
 
