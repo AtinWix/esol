@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-01T15:43:49Z",
+ "updatedAt": "2026-12-02T10:13:55Z",
  "upcoming": {
   "2026-11-02_e3": {
    "afternoon": "PC room: Too Cold to Learn – complaint emails",
@@ -1956,6 +1956,18 @@
    "flags": [],
    "items": [
     {
+     "id": "am0a",
+     "lesson": 1,
+     "text": "Warmer – Hangman: ESOL courses words (two teams)",
+     "url": "https://atinwix.github.io/esol/games/hangman-word-guessing.html"
+    },
+    {
+     "id": "am0b",
+     "lesson": 1,
+     "text": "ESOL Courses in Hackney worksheet (Task 1) – read and answer, then class feedback on the answers projector",
+     "url": "https://atinwix.github.io/esol/e3/reading/esol-courses-in-hackney-answers-projector-feedback.html"
+    },
+    {
      "id": "am1",
      "lesson": 1,
      "text": "AM page 1 – Warm-up: your exam routine",
@@ -2046,8 +2058,8 @@
     "status": "ready",
     "xlsx": "https://atinwix.github.io/esol/bank/reading/conditionals/first-conditional-if-unless/student/first-conditional-if-unless-and-cause-and-result-kahoot.xlsx"
    },
-   "lastAmended": "2026-12-01",
-   "lastAmendedNote": "Approved 2 Dec. PM now a revision lesson (Quick revision box on page 1, quick route in the day plan); Kahoot rewritten with new sentences.",
+   "lastAmended": "2026-12-02",
+   "lastAmendedNote": "2 Dec: first hour added – Hangman warmer and the ESOL Courses in Hackney worksheet with an answers projector; FIT test paper moves after it.",
    "links": [
     {
      "label": "Print pack – print once, double-sided (88 pages) · last amended 1 Dec 2026",
@@ -2060,6 +2072,14 @@
     {
      "label": "Day Plan and Answers · last amended 1 Dec 2026",
      "url": "https://atinwix.github.io/esol/bank/reading/exam-practice-and-papers/fit-test-home-kit/teacher/fit-test-practice-exam-and-if-unless-day-plan-and-answers.pdf"
+    },
+    {
+     "label": "Warmer – Hangman (ESOL courses words, two teams)",
+     "url": "https://atinwix.github.io/esol/games/hangman-word-guessing.html"
+    },
+    {
+     "label": "ESOL Courses in Hackney – answers projector (class feedback)",
+     "url": "https://atinwix.github.io/esol/e3/reading/esol-courses-in-hackney-answers-projector-feedback.html"
     },
     {
      "label": "AM projector page – FIT test: rules, timer, answers, second look",
@@ -2078,18 +2098,18 @@
      "url": "https://atinwix.github.io/esol/bank/reading/conditionals/first-conditional-if-unless/student/first-conditional-if-unless-and-cause-and-result-kahoot.xlsx"
     }
    ],
-   "morning": "Full practice paper on the FIT test (Handout 1: 30 minutes, 17 marks), marking with the answer pages, feedback on the most-missed questions, a second look at the same leaflet (8 new questions) and writing two questions",
+   "morning": "First hour: Hangman warmer (words from the ESOL courses text), then the ESOL Courses in Hackney reading worksheet (Task 1, 7 questions) with class feedback on the answers projector. Then the full practice paper on the FIT test (Handout 1: 30 minutes, 17 marks), marking with the answer pages, feedback on the most-missed questions, a second look at the same leaflet (8 new questions) and writing two questions",
    "pack": {
     "issued": "2026-12-01",
     "pages": 88,
     "url": "https://atinwix.github.io/esol/_class/print-pack-2026-12-02.pdf"
    },
    "plan": {
-    "am": "AM: Learners sat a full Entry 3 reading practice paper on the FIT test, a health test done at home (three tasks, 17 questions, 30 minutes). They marked a partner's paper with the answers on the projector, then found the proof in the text for the questions most of the class got wrong. They used the same leaflet again for eight new questions and wrote two questions of their own for another pair to answer.",
+    "am": "AM: Learners played Hangman in two teams with words from a text about ESOL courses in Hackney, then read the text and answered seven questions (topic, purpose, word meaning, true or false, apostrophe), checking answers together with the proof highlighted on the projector. They then sat a full Entry 3 reading practice paper on the FIT test, a health test done at home (three tasks, 17 questions, 30 minutes). They marked a partner's paper with the answers on the projector, then found the proof in the text for the questions most of the class got wrong. They used the same leaflet again for eight new questions and wrote two questions of their own for another pair to answer.",
     "pm": "PM: Learners revised if and unless. They made a chain of what-will-happen-if sentences, joined sentences with if and rewrote them with unless, and read an advice page and a library notice, answering questions on their phones. They sorted sentence halves into condition and result, corrected typical mistakes and finished with a 20-question Kahoot."
    },
    "prep": "None beyond printing. Open both projector pages with ?teacher (or press T). PM: leave page 1 up as learners arrive – its QR opens the lesson on their phones (pages 2–5). Nothing to cut out.",
-   "print": "Print the pack once, double-sided (88 pages): the day plan and 21 × Handout 1 (the FIT test practice paper, 3 sides).",
+   "print": "Print the pack once, double-sided (88 pages): the day plan and 21 × Handout 1 (the FIT test practice paper, 3 sides). ESOL Courses in Hackney worksheet: your own printed copies (not in the pack).",
    "replaced": [],
    "scheme": {
     "focus": "reading exam practice on a health leaflet; first conditional (if / unless) revision; advice and notice texts",
@@ -2097,7 +2117,7 @@
     "wc": "2026-11-30"
    },
    "title": "FIT test practice exam, then if and unless: advice texts",
-   "amended": "2026-12-01T15:04:28Z"
+   "amended": "2026-12-02T10:12:59Z"
   },
   "2026-12-03_e2": {
    "afternoon": "PC room: choose going to, will or the present continuous; build questions from key words; find the correct sentence; five sentences about you; weekend listening with six questions; Kahoot (20 questions)",
@@ -2222,66 +2242,5 @@
    "state": "later"
   }
  },
- "health": {
-  "checkedAt": "2026-12-01T11:28:00Z",
-  "items": [
-   {
-    "ok": true,
-    "text": "Rechecked 1 Dec midday: both repos reached, all lesson cards checked – no flags. Hub synced."
-   },
-   {
-    "ok": true,
-    "text": "Tue 1 Dec E1 and Thu 3 Dec E2 built, no flags, Kahoots ready."
-   },
-   {
-    "ok": true,
-    "text": "Wed 2 Dec E3 reviewed and approved by you on 1 Dec – card built, Kahoot ready."
-   },
-   {
-    "ok": true,
-    "text": "Lesson Log: every logged day to 30 Nov has its Record of Work snippet. Filing Inbox: nothing pending. No public page is also a Claude artifact (Millionaire kept as a Claude-live tool, your choice)."
-   },
-   {
-    "ask": {
-     "options": [
-      "Yes, add it",
-      "No, leave it"
-     ],
-     "question": "Add the passive voice Kahoot to Wednesday's E3 lesson?"
-    },
-    "fix": "Play it at the end of Wed 2 Dec's afternoon.",
-    "level": "maintenance",
-    "ok": false,
-    "text": "E3 hasn't played a Kahoot since 11 Nov. The passive voice Kahoot (30 Nov) is in your Kahoot library but wasn't reached."
-   },
-   {
-    "ask": {
-     "options": [
-      "Yes – I'll approve it",
-      "No, wait and see"
-     ],
-     "question": "Shall Claude set up the daily check task again?"
-    },
-    "fix": "Set the daily check task up again the same way (you approve one permission prompt).",
-    "level": "maintenance",
-    "ok": false,
-    "text": "This morning's 7:39 daily check couldn't connect to GitHub, so it may fail again tomorrow. The file-and-sync task has connected fine since it was set up again this morning."
-   }
-  ],
-  "ok": false,
-  "replies": {
-   "1qvjyo0": {
-    "answer": "yes but do it at 8am",
-    "at": "2026-12-01T11:38:27.251Z",
-    "item": "This morning's 7:39 daily check couldn't connect to GitHub, so it may fail again tomorrow. The file-and-sync task has connected fine since it was set up again this morning.",
-    "question": "Shall Claude set up the daily check task again?"
-   },
-   "30kht0": {
-    "answer": "we did it on monday",
-    "at": "2026-12-01T11:38:06.558Z",
-    "item": "E3 hasn't played a Kahoot since 11 Nov. The passive voice Kahoot (30 Nov) is in your Kahoot library but wasn't reached.",
-    "question": "Add the passive voice Kahoot to Wednesday's E3 lesson?"
-   }
-  }
- }
+ "health": null
 }
