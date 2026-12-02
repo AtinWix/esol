@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-02T12:53:32Z",
+ "updatedAt": "2026-12-02T12:53:42Z",
  "upcoming": {
   "2026-11-02_e3": {
    "afternoon": "PC room: Too Cold to Learn – complaint emails",
@@ -2250,15 +2250,23 @@
   }
  },
  "health": {
-  "checkedAt": "2026-12-02T13:00:00Z",
-  "ok": true,
+  "checkedAt": "2026-12-02T12:50:00Z",
   "items": [
    {
+    "fix": "Copy and paste this into the ESOL project chat: Set the ESOL daily check scheduled task to run at 8am on teaching days, re-attach GitHub for AtinWix/esol and AtinWix/personal with push access, then run it once to test.",
     "level": "maintenance",
     "ok": false,
-    "text": "The daily check still isn't set to 8am. The file-and-sync task can't change another task's schedule, and can't re-attach GitHub for you, so I haven't done it.",
-    "fix": "Copy and paste this into the ESOL project chat: Set the ESOL daily check scheduled task to run at 8am on teaching days, re-attach GitHub for AtinWix/esol and AtinWix/personal with push access, then run it once to test."
+    "text": "The daily check could not run on Wed 2 Dec (no GitHub). You said yes to running it at 8am, but a scheduled run can't change its own schedule, so it is not done yet. GitHub worked for this file-and-sync run."
    }
-  ]
+  ],
+  "ok": true,
+  "replies": {
+   "12cxk92": {
+    "answer": "Fix this",
+    "at": "2026-12-02T12:52:17.169Z",
+    "item": "The daily check could not run on Wed 2 Dec (no GitHub). You said yes to running it at 8am, but a scheduled run can't change its own schedule, so it is not done yet. GitHub worked for this file-and-sync run.",
+    "question": ""
+   }
+  }
  }
 }
