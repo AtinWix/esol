@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E3 Reading – ESOL Courses in Hackney – Exam Practice Answers – Projector Feedback</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{font-family:Verdana,Arial,sans-serif;background:#f4f6f9;color:#1d2433;display:flex;flex-direction:column}
+  header{display:flex;align-items:center;justify-content:space-between;padding:10px 22px;background:#1f4e79;color:#fff}
+  header h1{font-size:clamp(18px,2vw,26px);margin:0;font-weight:700}
+  .nav{display:flex;gap:6px;flex-wrap:wrap}
+  .nav button{font:inherit;font-size:clamp(14px,1.4vw,18px);min-width:44px;padding:6px 10px;border:2px solid #fff;background:transparent;color:#fff;border-radius:8px;cursor:pointer}
+  .nav button.on{background:#fff;color:#1f4e79;font-weight:700}
+  .nav button.done:not(.on){background:#2e8b57;border-color:#2e8b57}
+  main{flex:1;display:grid;grid-template-columns:1.05fr 1fr;gap:20px;padding:18px 22px;min-height:0}
+  .card{background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.08);padding:20px 24px;overflow:auto}
+  .text h2{margin:0 0 10px;font-size:clamp(16px,1.6vw,21px);color:#1f4e79}
+  .text p{font-size:clamp(15px,1.55vw,21px);line-height:1.55;margin:0 0 14px}
+  .ev{transition:background .3s;border-radius:4px;padding:1px 2px}
+  .ev.hl{background:#ffe066;box-shadow:0 0 0 2px #ffe066}
+  .ev.hl2{background:#ffb3b3;box-shadow:0 0 0 2px #ffb3b3}
+  .qnum{font-size:clamp(14px,1.3vw,17px);color:#5a6475;margin-bottom:4px}
+  .q h2{font-size:clamp(20px,2.2vw,30px);margin:0 0 18px;line-height:1.3}
+  .opts{display:flex;flex-direction:column;gap:12px}
+  .opt{font:inherit;text-align:left;font-size:clamp(17px,1.9vw,26px);padding:14px 18px;border:3px solid #c9d1dd;background:#fff;border-radius:12px;cursor:pointer;display:flex;gap:14px;align-items:center}
+  .opt b{display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;text-align:center;border-radius:50%;background:#e8edf4;flex:none}
+  .opt.right{border-color:#2e8b57;background:#e6f6ec}
+  .opt.right b{background:#2e8b57;color:#fff}
+  .opt.wrong{border-color:#c0392b;background:#fdecea;opacity:.75}
+  .opt.wrong b{background:#c0392b;color:#fff}
+  .tf{display:flex;gap:14px}
+  .tf .opt{flex:1;justify-content:center;font-weight:700}
+  .why{margin-top:18px;padding:14px 18px;border-left:6px solid #2e8b57;background:#eef8f1;border-radius:8px;font-size:clamp(16px,1.7vw,23px);line-height:1.45;display:none}
+  .why.show{display:block}
+  .controls{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+  .controls button{font:inherit;font-size:clamp(15px,1.5vw,20px);padding:10px 18px;border-radius:10px;border:none;cursor:pointer}
+  .reveal{background:#1f4e79;color:#fff}
+  .reset{background:#e8edf4;color:#1d2433}
+  .next{background:#2e8b57;color:#fff;margin-left:auto}
+  table{width:100%;border-collapse:collapse;font-size:clamp(16px,1.7vw,22px)}
+  td,th{padding:10px 12px;border-bottom:1px solid #dde3ec;text-align:left;vertical-align:top}
+  th{color:#1f4e79}
+  td.a{font-weight:700;color:#2e8b57;white-space:nowrap}
+  footer{padding-left:90px !important;display:flex;align-items:center;justify-content:space-between;padding:4px 22px 8px;font-size:11px;color:#5a6475}
+  .look{background:#fff;border:1px solid #c9d1dd;border-radius:6px;padding:2px 8px}
+  .logo{display:flex;align-items:center;gap:6px;font-size:12px;color:#1f4e79;font-weight:700}
+  .logo .mark{display:flex;align-items:center;gap:2px;font-size:18px}
+  @media (max-width:800px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>ESOL Courses in Hackney – Answers</h1>
+  <div class="nav" id="nav"></div>
+</header>
+
+<main>
+  <section class="card text">
+    <h2>ESOL Courses in Hackney</h2>
+    <p>Learning English can help you find a job, continue your education or make everyday life easier. <span class="ev" data-q="1 7">Hackney Council offers ESOL (English for Speakers of Other Languages) courses for adults.</span> <span class="ev" data-q="7">These classes are suitable for beginners as well as more advanced learners.</span></p>
+    <p><span class="ev" data-q="2">The courses help students develop their speaking, listening, reading and writing skills.</span> They also teach students about British culture and everyday life, such as using public transport, understanding signs and attending <span class="ev" data-q="6">doctor's appointments</span>.</p>
+    <p><span class="ev" data-q="3">To apply, visit the Hackney Council website or contact your local library for information.</span> <span class="ev" data-q="5">The courses are free for <span class="ev" data-q="4">eligible</span> adults who receive certain benefits or have a low income.</span> <span class="ev" data-q="4">Eligibility conditions may apply.</span> <span class="ev" data-q="3">Places are limited, so apply as soon as possible!</span></p>
+  </section>
+
+  <section class="card q" id="qbox"></section>
+</main>
+
+<footer>
+  <span class="look">👀 Students: worksheet + board</span>
+  <span>← → change question · Space show answer · R reset</span>
+  <span class="logo">
+    <span class="mark">A-<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="7" rx="8" ry="2.6" fill="#c9d1dd" stroke="#1f4e79" stroke-width="1.4"/><path d="M4 7v11c0 1.5 3.6 2.7 8 2.7s8-1.2 8-2.7V7" fill="#e8edf4" stroke="#1f4e79" stroke-width="1.4"/><path d="M12 4.4 Q18 0 20 3" fill="none" stroke="#1f4e79" stroke-width="1.4"/><path d="M6 12h12M6 15h12" stroke="#1f4e79" stroke-width="1"/></svg></span>
+    made by Atin
+  </span>
+</footer>
+
+<script>
+const Q = [
+  {q:"What is the text mainly about?", o:["How to find a job in Hackney","ESOL courses in Hackney","British culture","Visiting the library"], a:1,
+   why:"The whole text is about ESOL courses: what they teach, who they are for and how to apply. Jobs, culture and the library are only small parts."},
+  {q:"Which skill is NOT mentioned in the text?", o:["Listening","Writing","Maths","Speaking"], a:2,
+   why:"The text says <b>speaking, listening, reading and writing</b>. It does not say maths."},
+  {q:"What is the purpose of the text?", o:["To invite people to apply for a course","To explain how to find a job","To teach English vocabulary","To describe British culture"], a:0,
+   why:"It tells you how to apply and ends with <b>“apply as soon as possible!”</b>"},
+  {q:"What does the word “eligible” mean in the third paragraph?", o:["Having a lot of money","Meeting the rules to get something","Living in a different city","Being a beginner student"], a:1,
+   why:"<b>Eligible</b> = you meet the rules, so you can get something. Here: people on certain benefits or a low income can get the free course."},
+  {q:"True or False? Everyone can attend the courses for free, regardless of their income.", o:["True","False"], a:1, tf:true,
+   why:"<b>False.</b> The courses are free only for <b>eligible</b> adults – people on certain benefits or a low income. Not everyone."},
+  {q:"The apostrophe in the word “doctor's” shows:", o:["Possession","A missing letter","A plural","The end of a sentence"], a:0,
+   why:"<b>doctor's appointment</b> = the doctor's appointment / an appointment with the doctor. The <b>'s</b> shows possession. (Plural = doctors, no apostrophe.)"},
+  {q:"Who are the courses suitable for?", o:["Children","Beginners only","Adults of all levels","Library members only"], a:2,
+   why:"“courses <b>for adults</b>” + “suitable for <b>beginners as well as more advanced learners</b>” = adults of all levels."}
+];
+const L = "abcd";
+let cur = 0;
+const state = Q.map(()=>({picked:new Set(), shown:false}));
+
+const nav = document.getElementById('nav');
+Q.forEach((_,i)=>{const b=document.createElement('button');b.textContent=i+1;b.onclick=()=>go(i);nav.appendChild(b)});
+const allBtn=document.createElement('button');allBtn.textContent='All';allBtn.onclick=()=>go(Q.length);nav.appendChild(allBtn);
+
+function highlight(i, on){
+  document.querySelectorAll('.ev').forEach(e=>{
+    e.classList.remove('hl','hl2');
+    if(on && e.dataset.q.split(' ').includes(String(i+1))) e.classList.add(i===4?'hl2':'hl');
+  });
+}
+
+function render(){
+  [...nav.children].forEach((b,i)=>{b.classList.toggle('on',i===cur);b.classList.toggle('done',i<Q.length&&state[i].shown)});
+  const box=document.getElementById('qbox');
+  if(cur===Q.length){
+    highlight(-1,false);
+    box.innerHTML='<div class="qnum">Task 1</div><h2>All answers</h2><table><tr><th>Q</th><th>Answer</th></tr>'+
+      Q.map((x,i)=>`<tr><td>${i+1}</td><td class="a">${x.tf?x.o[x.a]:L[x.a]+'. '+x.o[x.a]}</td></tr>`).join('')+'</table>'+
+      '<div class="controls"><button class="reset" onclick="go(0)">Back to Question 1</button></div>';
+    return;
+  }
+  const x=Q[cur], s=state[cur];
+  box.innerHTML=`<div class="qnum">Question ${cur+1} of ${Q.length}</div><h2>${x.q}</h2>
+    <div class="${x.tf?'tf':'opts'}">${x.o.map((o,j)=>{
+      let c='opt';
+      if(s.shown && j===x.a) c+=' right';
+      else if(s.picked.has(j)) c+= j===x.a?' right':' wrong';
+      return `<button class="${c}" onclick="pick(${j})">${x.tf?'':'<b>'+L[j]+'</b>'}${o}</button>`;}).join('')}</div>
+    <div class="why ${s.shown?'show':''}">${x.why}</div>
+    <div class="controls">
+      <button class="reveal" onclick="reveal()">Show answer</button>
+      <button class="reset" onclick="reset()">Reset</button>
+      <button class="next" onclick="go(cur+1)">${cur===Q.length-1?'All answers':'Next'} →</button>
+    </div>`;
+  highlight(cur, s.shown);
+}
+function pick(j){const s=state[cur];s.picked.add(j);if(j===Q[cur].a)s.shown=true;render()}
+function reveal(){state[cur].shown=true;render()}
+function reset(){state[cur]={picked:new Set(),shown:false};render()}
+function go(i){cur=Math.max(0,Math.min(Q.length,i));render()}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight')go(cur+1);
+  else if(e.key==='ArrowLeft')go(cur-1);
+  else if(e.key===' '&&cur<Q.length){e.preventDefault();reveal()}
+  else if((e.key==='r'||e.key==='R')&&cur<Q.length)reset();
+});
+render();
+</script>
+<div class="atin-logo" aria-label="Made by Atin">
+<svg viewBox="104 28 172 134" width="64" height="50" role="img" aria-hidden="true">
+<text x="139" y="112" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="72" fill="currentColor">A</text>
+<rect x="177" y="83" width="24" height="6" rx="1" fill="currentColor"/>
+<path d="M216 66 L216 106 A25 7 0 0 0 266 106 L266 66" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="241" cy="66" rx="25" ry="7" fill="none" stroke="currentColor" stroke-width="3"/>
+<line x1="216" y1="80" x2="266" y2="80" stroke="currentColor" stroke-width="1.5"/>
+<line x1="216" y1="94" x2="266" y2="94" stroke="currentColor" stroke-width="1.5"/>
+<ellipse cx="241" cy="47" rx="23" ry="5" fill="none" stroke="currentColor" stroke-width="3"/>
+<line x1="114" y1="128" x2="266" y2="128" stroke="currentColor" stroke-width="1"/>
+<text x="190" y="152" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" letter-spacing="2" fill="currentColor">made by Atin</text>
+</svg>
+</div>
+<style>
+.atin-logo{position:fixed;left:calc(6px + env(safe-area-inset-left,0px));bottom:calc(6px + env(safe-area-inset-bottom,0px));z-index:2147483000;pointer-events:none;color:#1F3A5F;background:rgba(255,255,255,.92);border:1px solid #C9D3DF;border-radius:8px;padding:3px 5px;line-height:0}
+.atin-logo svg{display:block}
+@media print{.atin-logo{position:fixed;left:auto;right:6mm;bottom:5mm;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+
+</body>
+</html>
