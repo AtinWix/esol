@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-02T10:14:15Z",
+ "updatedAt": "2026-12-02T12:42:35Z",
  "upcoming": {
   "2026-11-02_e3": {
    "afternoon": "PC room: Too Cold to Learn – complaint emails",
@@ -1964,7 +1964,7 @@
     {
      "id": "am0b",
      "lesson": 1,
-     "text": "ESOL Courses in Hackney worksheet (Task 1) – read and answer, then class feedback on the answers projector",
+     "text": "Reading worksheet – three short texts (Tasks 1–3) and extension (Parts A–C) – then class feedback on the answers projector",
      "url": "https://atinwix.github.io/esol/e3/reading/esol-courses-in-hackney-answers-projector-feedback.html"
     },
     {
@@ -2059,7 +2059,7 @@
     "xlsx": "https://atinwix.github.io/esol/bank/reading/conditionals/first-conditional-if-unless/student/first-conditional-if-unless-and-cause-and-result-kahoot.xlsx"
    },
    "lastAmended": "2026-12-02",
-   "lastAmendedNote": "2 Dec: first hour added – Hangman warmer and the ESOL Courses in Hackney worksheet with an answers projector; FIT test paper moves after it.",
+   "lastAmendedNote": "2 Dec: first hour added – Hangman warmer and the three-texts reading worksheet (Tasks 1–3 + extension) with an answers projector; FIT test paper moves after it.",
    "links": [
     {
      "label": "Print pack – print once, double-sided (88 pages) · last amended 1 Dec 2026",
@@ -2078,7 +2078,7 @@
      "url": "https://atinwix.github.io/esol/games/hangman-word-guessing.html"
     },
     {
-     "label": "ESOL Courses in Hackney – answers projector (class feedback)",
+     "label": "Reading worksheet answers projector – Tasks 1–3 and extension (class feedback)",
      "url": "https://atinwix.github.io/esol/e3/reading/esol-courses-in-hackney-answers-projector-feedback.html"
     },
     {
@@ -2098,18 +2098,18 @@
      "url": "https://atinwix.github.io/esol/bank/reading/conditionals/first-conditional-if-unless/student/first-conditional-if-unless-and-cause-and-result-kahoot.xlsx"
     }
    ],
-   "morning": "First hour: Hangman warmer (words from the ESOL courses text), then the ESOL Courses in Hackney reading worksheet (Task 1, 7 questions) with class feedback on the answers projector. Then the full practice paper on the FIT test (Handout 1: 30 minutes, 17 marks), marking with the answer pages, feedback on the most-missed questions, a second look at the same leaflet (8 new questions) and writing two questions",
+   "morning": "First hour: Hangman warmer (words from the ESOL courses text), then the reading worksheet (three short texts – ESOL courses in Hackney, the January blues, my favourite teacher – 7 questions each, plus a vocabulary extension) with class feedback on the answers projector. Then the full practice paper on the FIT test (Handout 1: 30 minutes, 17 marks), marking with the answer pages, feedback on the most-missed questions, a second look at the same leaflet (8 new questions) and writing two questions",
    "pack": {
     "issued": "2026-12-01",
     "pages": 88,
     "url": "https://atinwix.github.io/esol/_class/print-pack-2026-12-02.pdf"
    },
    "plan": {
-    "am": "AM: Learners played Hangman in two teams with words from a text about ESOL courses in Hackney, then read the text and answered seven questions (topic, purpose, word meaning, true or false, apostrophe), checking answers together with the proof highlighted on the projector. They then sat a full Entry 3 reading practice paper on the FIT test, a health test done at home (three tasks, 17 questions, 30 minutes). They marked a partner's paper with the answers on the projector, then found the proof in the text for the questions most of the class got wrong. They used the same leaflet again for eight new questions and wrote two questions of their own for another pair to answer.",
+    "am": "AM: Learners played Hangman in two teams with words from a text about ESOL courses in Hackney, then read three short texts (ESOL courses in Hackney, the January blues, a favourite teacher) and answered questions on topic, purpose, word meaning, reference and alphabetical order, plus a vocabulary matching, gap-fill and true-or-false-with-proof extension, checking answers together with the proof highlighted on the projector. They then sat a full Entry 3 reading practice paper on the FIT test, a health test done at home (three tasks, 17 questions, 30 minutes). They marked a partner's paper with the answers on the projector, then found the proof in the text for the questions most of the class got wrong. They used the same leaflet again for eight new questions and wrote two questions of their own for another pair to answer.",
     "pm": "PM: Learners revised if and unless. They made a chain of what-will-happen-if sentences, joined sentences with if and rewrote them with unless, and read an advice page and a library notice, answering questions on their phones. They sorted sentence halves into condition and result, corrected typical mistakes and finished with a 20-question Kahoot."
    },
    "prep": "None beyond printing. Open both projector pages with ?teacher (or press T). PM: leave page 1 up as learners arrive – its QR opens the lesson on their phones (pages 2–5). Nothing to cut out.",
-   "print": "Print the pack once, double-sided (88 pages): the day plan and 21 × Handout 1 (the FIT test practice paper, 3 sides). ESOL Courses in Hackney worksheet: your own printed copies (not in the pack).",
+   "print": "Print the pack once, double-sided (88 pages): the day plan and 21 × Handout 1 (the FIT test practice paper, 3 sides). Three-texts reading worksheet (4 pages): your own printed copies (not in the pack).",
    "replaced": [],
    "scheme": {
     "focus": "reading exam practice on a health leaflet; first conditional (if / unless) revision; advice and notice texts",
@@ -2117,7 +2117,7 @@
     "wc": "2026-11-30"
    },
    "title": "FIT test practice exam, then if and unless: advice texts",
-   "amended": "2026-12-02T10:12:59Z"
+   "amended": "2026-12-02T12:41:31Z"
   },
   "2026-12-03_e2": {
    "afternoon": "PC room: choose going to, will or the present continuous; build questions from key words; find the correct sentence; five sentences about you; weekend listening with six questions; Kahoot (20 questions)",
