@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-02T12:54:00Z",
+ "updatedAt": "2026-12-02T15:21:58Z",
  "upcoming": {
   "2026-11-02_e3": {
    "afternoon": "PC room: Too Cold to Learn – complaint emails",
@@ -2242,6 +2242,12 @@
   }
  },
  "status": {
+  "2026-12-03_e2": {
+   "at": "2026-12-02T13:35:00Z",
+   "link": "https://claude.ai/artifact/LfnsTntPbNZyAgKaTvL9gG",
+   "note": "awaiting Atin's review – post-exam replacement for 'Future plans…'",
+   "state": "review"
+  },
   "2026-12-08_e1": {
    "at": "2026-12-01T15:05:00Z",
    "link": "https://claude.ai/artifact/1H1Fr3qZbGQTN5Zjojqtc6",
