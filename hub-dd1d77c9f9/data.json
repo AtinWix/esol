@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-02T15:21:58Z",
+ "updatedAt": "2026-12-02T16:18:27Z",
  "upcoming": {
   "2026-11-02_e3": {
    "afternoon": "PC room: Too Cold to Learn – complaint emails",
@@ -1945,6 +1945,7 @@
   },
   "2026-12-02_e3": {
    "afternoon": "Classroom, learners on phones via the QR – revision of if and unless (quick route about 70 minutes): chain; join with if / rewrite with unless; advice page; condition or result; find the mistake; Kahoot (20 new questions); library notice and write advice if there is time",
+   "asTaught": "As logged: AM Hangman not used; the three-texts reading worksheet and answers feedback, FIT test practice paper (sat and marked) all taught; Atin disliked the exam-routine warm-up, found the find-the-proof questions too easy, and found the second look and write-your-own-questions pages a boring overuse of the same leaflet. PM: revision of if / unless taught (chain, Tasks A–F; Task E give-advice writing disliked, Task F find the mistake needed to be interactive); page 8, the 20-question Kahoot, not done. Next is Mon 7 Dec, exam day (morning only, about 90 minutes).",
    "cls": "E3 Reading",
    "created": "2026-11-30",
    "date": "2026-12-02",
@@ -2246,6 +2247,12 @@
    "at": "2026-12-02T13:35:00Z",
    "link": "https://claude.ai/artifact/LfnsTntPbNZyAgKaTvL9gG",
    "note": "awaiting Atin's review – post-exam replacement for 'Future plans…'",
+   "state": "review"
+  },
+  "2026-12-07_e3": {
+   "at": "2026-12-02T16:20:00Z",
+   "link": "https://claude.ai/artifact/Ekr9Jg9ty37imUzDNpGR3p",
+   "note": "awaiting Atin's review",
    "state": "review"
   },
   "2026-12-08_e1": {
