@@ -519,14 +519,23 @@ let selCell = null;     // setup selection
 function load(){ try{ const v = JSON.parse(localStorage.getItem("bb-abc-setup")); return v && v.letters && v.letters.length===20 ? Object.assign({}, DEF, v) : null; }catch(e){ return null; } }
 function save(){ try{ localStorage.setItem("bb-abc-setup", JSON.stringify(S)); }catch(e){} }
 
+// first letter of an answer, ignoring "a", "an", "the", "to" and punctuation
+function ansLetter(a){
+  const w = String(a || "").replace(/^[^A-Za-z]+/, "").replace(/^(a|an|the|to)\s+(?=[A-Za-z])/i, "");
+  return w.charAt(0).toUpperCase();
+}
+let badRows = [];
 function parseBank(text){
-  const out = {};
+  const out = {}; badRows = [];
   text.split(/\r?\n/).forEach(line => {
-    const parts = line.split("|").map(s => s.trim());
+    const parts = line.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(s => s.trim());
     if (parts.length < 2 || !parts[0]) return;
     const L = parts[0].charAt(0).toUpperCase();
     if (!/[A-Z]/.test(L) || !parts[1]) return;
-    (out[L] = out[L] || []).push({q: parts[1], a: parts.slice(2).join(" | ")});
+    const a = parts.slice(2).join(" | ");
+    // answer must start with the letter (or the question must ask "What L ...")
+    if (a && ansLetter(a) !== L){ badRows.push(`${L} – ${a}`); return; }
+    (out[L] = out[L] || []).push({q: parts[1], a});
   });
   return out;
 }
@@ -589,8 +598,11 @@ function refreshSetup(){
     return `<span class="${on ? (n ? "on" : "miss") : ""}" title="${on ? "On the board" : "Not on the board"}">${L} ${n}</span>`;
   }).join("");
   const missing = S.letters.filter(L => !bank[L]);
-  $("bankWarn").hidden = !missing.length;
-  $("bankWarn").textContent = missing.length ? `No question yet for ${missing.join(", ")} (on the board). Add one, change the letter, or ask your own in class.` : "";
+  const msg = [];
+  if (badRows.length) msg.push(`Not used – the answer doesn't start with its letter: ${badRows.join(", ")}. Fix the line below or delete it.`);
+  if (missing.length) msg.push(`No question yet for ${missing.join(", ")} (on the board). Add one, change the letter, or ask your own in class.`);
+  $("bankWarn").hidden = !msg.length;
+  $("bankWarn").textContent = msg.join(" ");
   // picker
   const cur = selCell === null ? null : S.letters[selCell];
   $("pickLabel").innerHTML = selCell === null ? "No hexagon selected." : `Change <b>${cur}</b> to:`;
@@ -920,9 +932,11 @@ RULES
 - British English spelling and UK life (GP, chemist, bus pass, pounds, Oyster card).
 - Only use facts you are sure are true. Check every answer.
 - If a letter has more than one question, the answers must be different words.
-- Suitable for adults from many cultures: no alcohol, pork, religion, politics or adult topics.
+- Suitable for adults from many cultures: no alcohol, pork, religion, politics, sex, sexuality or other adult topics.
 - Never use the | character inside a question or an answer.
 - If I ask you again, write completely new questions – do not repeat any.
+
+CHECK BEFORE YOU REPLY: read every line. The answer's FIRST LETTER must be the same as the letter at the start of the line (ignore "a", "an", "the"). "F | ... | homosexual" is WRONG. Rewrite or delete any line that fails.
 
 FORMAT – reply with ONLY the lines below inside one code block. No numbers, no notes, no explanations.
 First line: # ${level} · ${theme}
@@ -945,7 +959,8 @@ $("aiCopy").onclick = async () => {
 // tidy an AI reply: drop code fences, numbering and bullets; keep # headings and question lines
 function cleanAI(t){
   return t.split(/\r?\n/).map(l => l.replace(/^\s*(```\w*|[-*•]\s+|\d+[.)]\s+)/, "").trim())
-    .filter(l => l && (l.startsWith("#") || /^[A-Za-z]\s*\|/.test(l))).join("\n");
+    .map(l => l.replace(/^\|\s*/, "").replace(/\s*\|$/, ""))
+    .filter(l => l && (l.startsWith("#") || /^[A-Za-z]\s*\|/.test(l)) && !/^letter\s*\|/i.test(l)).join("\n");
 }
 function fitLetters(){
   bank = parseBank(S.bank);
@@ -961,7 +976,8 @@ function useAI(raw){
   S.bank = $("aiAdd").checked && S.bank.trim() ? text + "\n" + S.bank.trim() : text;
   $("bank").value = S.bank;
   const swapped = fitLetters(); save(); refreshSetup();
-  aiMsg(`Added ${rows} questions for ${new Set(text.split("\n").filter(l => !l.startsWith("#")).map(l => l.charAt(0).toUpperCase())).size} letters.${swapped ? ` ${swapped} board letter${swapped > 1 ? "s" : ""} changed to match.` : ""} Check them below, then press Start.`, "ok");
+  const bad = badRows.length;
+  aiMsg(`Added ${rows - bad} questions.${bad ? ` ${bad} not used – the answer didn't start with its letter (listed in red below).` : ""}${swapped ? ` ${swapped} board letter${swapped > 1 ? "s" : ""} changed to match.` : ""} Check them below, then press Start.`, bad ? "err" : "ok");
 }
 $("aiPaste").onclick = async () => {
   let t = "";
