@@ -936,9 +936,19 @@ RULES
 - Never use the | character inside a question or an answer.
 - If I ask you again, write completely new questions – do not repeat any.
 
-CHECK BEFORE YOU REPLY: read every line. The answer's FIRST LETTER must be the same as the letter at the start of the line (ignore "a", "an", "the"). "F | ... | homosexual" is WRONG. Rewrite or delete any line that fails.
+STEP 1 – CHECK EACH QUESTION, ONE AT A TIME
+Write your draft questions, then check them one by one. For each question write one short line (do NOT use the | character in these lines):
+  F. What F ...? = answer. Letter OK? Level OK? Theme OK? Suitable OK?
+- Letter: the answer's FIRST LETTER is the letter of the line (ignore "a", "an", "the"). "F ... = homosexual" FAILS.
+- Level: every word in the question is at or below ${level}. A learner at this level would know the answer word.
+- Theme: the question is clearly about the theme(s), not a general question.
+- Suitable: fine for a mixed adult ESOL class (see the rules above). One clear correct answer, and the fact is true.
+If a question fails any check, write a new one for that letter and check the new one the same way. If you can't make a good one, drop the letter.
 
-FORMAT – reply with ONLY the lines below inside one code block. No numbers, no notes, no explanations.
+STEP 2 – FINAL ANSWER
+After the checks, give the final list. Only questions that passed every check.
+
+FORMAT – put the final list in ONE code block at the very end, with ONLY the lines below inside it. No numbers, no notes, no explanations.
 First line: # ${level} · ${theme}
 Then one question per line, in A–Z order, in this exact format:
 letter | question | answer
@@ -956,8 +966,10 @@ $("aiCopy").onclick = async () => {
   if (!ok){ const a = $("aiPrompt"); a.focus(); a.select(); try{ ok = document.execCommand("copy"); }catch(e){} }
   aiMsg(ok ? "Copied! Paste it into the AI, then confirm the level and theme." : "Select the prompt above and press Ctrl+C.", ok ? "ok" : "err");
 };
-// tidy an AI reply: drop code fences, numbering and bullets; keep # headings and question lines
+// tidy an AI reply: use only the last code block if there is one (the checks come before it); drop fences, numbering and bullets
 function cleanAI(t){
+  const blocks = [...String(t).matchAll(/```[^\n]*\n([\s\S]*?)```/g)];
+  if (blocks.length) t = blocks[blocks.length - 1][1];
   return t.split(/\r?\n/).map(l => l.replace(/^\s*(```\w*|[-*•]\s+|\d+[.)]\s+)/, "").trim())
     .map(l => l.replace(/^\|\s*/, "").replace(/\s*\|$/, ""))
     .filter(l => l && (l.startsWith("#") || /^[A-Za-z]\s*\|/.test(l)) && !/^letter\s*\|/i.test(l)).join("\n");
