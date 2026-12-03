@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-02T16:18:27Z",
+ "updatedAt": "2026-12-03T07:43:46Z",
  "upcoming": {
   "2026-11-02_e3": {
    "afternoon": "PC room: Too Cold to Learn – complaint emails",
@@ -1952,12 +1952,7 @@
    "fixed": [
     "l2fn5h"
    ],
-   "flags": [
-    {
-     "code": "reprint",
-     "text": "Handout changed since the print pack was made – reprint? (Three-texts reading worksheet (corrected) – one copy)"
-    }
-   ],
+   "flags": [],
    "items": [
     {
      "id": "am0a",
@@ -2128,7 +2123,7 @@
    "amended": "2026-12-02T12:46:54Z"
   },
   "2026-12-03_e2": {
-   "afternoon": "PC room: choose going to, will or the present continuous; build questions from key words; find the correct sentence; five sentences about you; weekend listening with six questions; Kahoot (20 questions)",
+   "afternoon": "PC room: exam review quiz; winter words; write five sentences about your winter holiday and say them; two truths and a lie; Kahoot (20 questions)",
    "cls": "E2 Speaking & Listening",
    "created": "2026-11-26",
    "date": "2026-12-03",
@@ -2137,118 +2132,124 @@
     {
      "id": "am1",
      "lesson": 1,
-     "text": "AM page 2 – Task A – Listening: library activities (Task 4a), heard twice, six questions",
-     "url": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/future-plans-task-4-and-online-practice/student/future-plans-task-4-and-speaking-projector-lesson.html"
+     "text": "AM page 1 – Welcome and teams",
+     "url": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/after-the-exam-and-winter-plans/student/after-the-exam-and-winter-fortunes-projector-lesson.html"
     },
     {
      "id": "am2",
      "lesson": 1,
-     "text": "AM page 3 – Task B – Group discussion in threes (Task 4b)",
-     "url": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/future-plans-task-4-and-online-practice/student/future-plans-task-4-and-speaking-projector-lesson.html"
+     "text": "AM page 2 – How did the exam go? Eight questions in pairs, then mingle",
+     "url": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/after-the-exam-and-winter-plans/student/after-the-exam-and-winter-fortunes-projector-lesson.html"
     },
     {
      "id": "am3",
      "lesson": 1,
-     "text": "AM page 4 – Task C – One-minute talk: my plans for next year",
-     "url": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/future-plans-task-4-and-online-practice/student/future-plans-task-4-and-speaking-projector-lesson.html"
+     "text": "AM page 3 – Listening: after the exam (Script A, played twice, eight questions)",
+     "url": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/after-the-exam-and-winter-plans/student/after-the-exam-and-winter-fortunes-projector-lesson.html"
     },
     {
      "id": "am4",
      "lesson": 1,
-     "text": "AM page 5 – Task D – What do you say? Plans, offers and promises (eight situations)",
-     "url": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/future-plans-task-4-and-online-practice/student/future-plans-task-4-and-speaking-projector-lesson.html"
+     "text": "AM page 4 – Winter Fortunes team game (six rounds)",
+     "url": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/after-the-exam-and-winter-plans/student/after-the-exam-and-winter-fortunes-projector-lesson.html"
+    },
+    {
+     "id": "am5",
+     "lesson": 1,
+     "text": "AM page 5 – Find someone who… holiday plans (going to, will, present continuous)",
+     "url": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/after-the-exam-and-winter-plans/student/after-the-exam-and-winter-fortunes-projector-lesson.html"
+    },
+    {
+     "id": "am6",
+     "lesson": 1,
+     "text": "AM page 6 – One good thing: a sentence and a question",
+     "url": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/after-the-exam-and-winter-plans/student/after-the-exam-and-winter-fortunes-projector-lesson.html"
     },
     {
      "id": "pm1",
      "lesson": 2,
-     "text": "PM page 2 – Task A – Choose the right form (8 items)",
-     "url": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/future-plans-task-4-and-online-practice/student/future-plans-online-practice-pc-room-projector-lesson.html"
+     "text": "PM page 1 – Log in and open the page",
+     "url": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/after-the-exam-and-winter-plans/student/winter-words-and-holiday-plans-pc-room-lesson.html"
     },
     {
      "id": "pm2",
      "lesson": 2,
-     "text": "PM page 3 – Task B – Build the question from key words (8 items)",
-     "url": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/future-plans-task-4-and-online-practice/student/future-plans-online-practice-pc-room-projector-lesson.html"
+     "text": "PM page 2 – Exam review quiz (ten grammar questions)",
+     "url": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/after-the-exam-and-winter-plans/student/winter-words-and-holiday-plans-pc-room-lesson.html"
     },
     {
      "id": "pm3",
      "lesson": 2,
-     "text": "PM page 4 – Task C – Find the correct sentence (8 sets)",
-     "url": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/future-plans-task-4-and-online-practice/student/future-plans-online-practice-pc-room-projector-lesson.html"
+     "text": "PM page 3 – Winter words (eight meanings)",
+     "url": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/after-the-exam-and-winter-plans/student/winter-words-and-holiday-plans-pc-room-lesson.html"
     },
     {
      "id": "pm4",
      "lesson": 2,
-     "text": "PM page 5 – Task D – Five sentences about you",
-     "url": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/future-plans-task-4-and-online-practice/student/future-plans-online-practice-pc-room-projector-lesson.html"
+     "text": "PM page 4 – Write and say: my winter holiday (five sentences)",
+     "url": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/after-the-exam-and-winter-plans/student/winter-words-and-holiday-plans-pc-room-lesson.html"
     },
     {
      "id": "pm5",
      "lesson": 2,
-     "text": "PM page 6 – Task E – Listening: Ana's weekend (six questions)",
-     "url": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/future-plans-task-4-and-online-practice/student/future-plans-online-practice-pc-room-projector-lesson.html"
+     "text": "PM page 5 – Two truths and a lie",
+     "url": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/after-the-exam-and-winter-plans/student/winter-words-and-holiday-plans-pc-room-lesson.html"
     },
     {
      "id": "pm6",
      "lesson": 2,
-     "text": "PM page 7 – Kahoot, 20 questions",
-     "url": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/future-plans-task-4-and-online-practice/student/future-plans-online-practice-pc-room-projector-lesson.html"
+     "text": "PM page 6 – Kahoot, 20 questions",
+     "url": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/after-the-exam-and-winter-plans/student/winter-words-and-holiday-plans-pc-room-lesson.html"
     }
    ],
    "kahoot": {
-    "details": "https://create.kahoot.it/details/e2-speaking-listening-finish-task-4-4a-and-4b-then-future-plans-going-to-and-will/a0d14941-b878-4321-aed9-6518156542ed",
-    "note": "Title in Kahoot is long: shorten to 'E2 Speaking & Listening – Going to and Will + Task 4'",
-    "status": "ready",
-    "xlsx": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/mock-exam-tasks-1-4/student/going-to-will-and-exam-skills-kahoot.xlsx"
+    "note": "Import file made and checked; import it by hand (Kahoot → Create → Add question → Import spreadsheet).",
+    "status": "not yet in Kahoot",
+    "xlsx": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/after-the-exam-and-winter-plans/student/winter-and-exam-review-kahoot.xlsx"
    },
-   "lastAmended": "2026-11-30",
-   "lastAmendedNote": "Reviewed and approved 30 Nov: AM Task D now shows one situation at a time with its example answer; two model questions above PM Task B.",
+   "lastAmended": "2026-12-02",
+   "lastAmendedNote": "replaces Future plans (going to, will, present continuous), Task 4 listening and discussion, then online practice",
    "links": [
     {
-     "label": "Day Plan and Answers · last amended 30 Nov 2026",
-     "url": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/future-plans-task-4-and-online-practice/teacher/future-plans-task-4-and-online-practice-day-plan-and-answers.pdf"
+     "label": "Day Plan and Answers · last amended 2 Dec 2026",
+     "url": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/after-the-exam-and-winter-plans/teacher/after-the-exam-winter-and-holiday-plans-day-plan-and-answers.pdf"
     },
     {
-     "label": "AM projector lesson page (5 pages; T for teacher mode)",
-     "url": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/future-plans-task-4-and-online-practice/student/future-plans-task-4-and-speaking-projector-lesson.html"
+     "label": "AM projector lesson page (6 pages; T for teacher mode)",
+     "url": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/after-the-exam-and-winter-plans/student/after-the-exam-and-winter-fortunes-projector-lesson.html"
     },
     {
-     "label": "PM lesson page – PC room, projector and learners' PCs (7 pages; learners' codes in the day plan)",
-     "url": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/future-plans-task-4-and-online-practice/student/future-plans-online-practice-pc-room-projector-lesson.html"
-    },
-    {
-     "label": "Kahoot – ready to play (20 Qs)",
-     "url": "https://create.kahoot.it/details/e2-speaking-listening-finish-task-4-4a-and-4b-then-future-plans-going-to-and-will/a0d14941-b878-4321-aed9-6518156542ed"
+     "label": "PM lesson page – PC room (6 pages; learners' codes in the day plan)",
+     "url": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/after-the-exam-and-winter-plans/student/winter-words-and-holiday-plans-pc-room-lesson.html"
     },
     {
      "label": "Kahoot import file (20 Qs)",
-     "url": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/mock-exam-tasks-1-4/student/going-to-will-and-exam-skills-kahoot.xlsx"
+     "url": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/after-the-exam-and-winter-plans/student/winter-and-exam-review-kahoot.xlsx"
     }
    ],
-   "morning": "Classroom, projector only, nothing to print: library announcement listened to twice (Task 4a); group discussion in threes (Task 4b); one-minute talk about plans for next year; eight situations for plans, offers and promises with example answers",
+   "morning": "Classroom, projector only, nothing to print: how did the exam go? in pairs, then mingle; listening after the exam (Script A) with eight questions; Winter Fortunes team game; find someone who… holiday plans; one good thing",
    "plan": {
-    "am": "AM: Learners listened twice to a library announcement and answered questions about it (Task 4a), then discussed in threes how to get more people to use free places in Hackney (Task 4b). They gave a one-minute talk to a friend about their plans for next year and said what they would say in eight situations, using going to, will and the present continuous for plans, offers and promises.",
-    "pm": "PM, PC room: Learners chose the correct future form, built eight questions from key words and found the correct sentence in each of eight sets online. They wrote five sentences about themselves, listened to a weekend plan and answered six questions, and finished with a 20-question Kahoot on going to and will."
+    "am": "AM: Learners talked in pairs about how the exam went, listened twice to a conversation after an exam and answered eight questions, played a team vocabulary game on winter, then asked and answered future questions about holiday plans in a find-someone-who mingle, and finished with one sentence and a question to the class.",
+    "pm": "PM, PC room: Learners completed an online grammar review quiz and a winter vocabulary activity, wrote five sentences about their winter holiday plans and read them to a partner who asked questions, played two truths and a lie, and finished with a 20-question Kahoot."
    },
-   "prep": "None. Check the projector sound (AM page 2 and PM page 6). Before 12:30 post the PM lesson page link in Teams General and open the live Kahoot from your library. Open both pages in teacher mode with T. Page codes for learners are in the day plan (master PIN 9969 opens every page).",
+   "prep": "Check the projector sound (AM page 3). Before 12:30 post the PM lesson page link in Teams General; import the Kahoot file and open it before 2:00. Page codes for learners are in the day plan (master PIN 9969).",
    "print": "Nothing to print",
-   "replaced": [],
+   "replaced": [
+    {
+     "at": "2026-12-02T19:00:00Z",
+     "title": "Future plans (going to, will, present continuous), Task 4 listening and discussion, then online practice"
+    }
+   ],
    "scheme": {
-    "focus": "Speaking & Listening exam Tasks 4a, 4b and 2; going to, will and the present continuous for plans, offers and predictions",
-    "note": "after the exam: the 19 Nov and 26 Nov Thursdays were not taught, so their going to / will, Task 4 and talk content comes first; exam preparation",
+    "focus": "Post-exam day: speaking and listening for fun; going to, will and the present continuous for holiday plans",
+    "note": "replaces the Future plans / Task 4 day because the class sat the exam on 2 Dec",
     "wc": "2026-11-30"
    },
-   "title": "Future plans (going to, will, present continuous), Task 4 listening and discussion, then online practice",
-   "amended": "2026-12-01T13:57:23Z"
+   "title": "After the exam – Winter Fortunes, winter words and holiday plans",
+   "amended": "2026-12-03T07:41:22Z"
   }
  },
  "status": {
-  "2026-12-03_e2": {
-   "at": "2026-12-02T13:35:00Z",
-   "link": "https://claude.ai/artifact/LfnsTntPbNZyAgKaTvL9gG",
-   "note": "awaiting Atin's review – post-exam replacement for 'Future plans…'",
-   "state": "review"
-  },
   "2026-12-07_e3": {
    "at": "2026-12-02T16:20:00Z",
    "link": "https://claude.ai/artifact/Ekr9Jg9ty37imUzDNpGR3p",
@@ -2263,15 +2264,69 @@
   }
  },
  "health": {
-  "checkedAt": "2026-12-02T13:00:00Z",
+  "checkedAt": "2026-12-03T07:43:34Z",
   "items": [
    {
-    "fix": "Copy and paste this into the ESOL project chat: Set the ESOL daily check scheduled task to run at 8am on teaching days, re-attach GitHub for AtinWix/esol and AtinWix/personal with push access, then run it once to test.",
+    "fix": "Kahoot → Create → Add question → Import spreadsheet.",
+    "level": "lesson",
+    "links": [
+     {
+      "label": "Kahoot file",
+      "url": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/after-the-exam-and-winter-plans/student/winter-and-exam-review-kahoot.xlsx"
+     }
+    ],
+    "ok": false,
+    "text": "Today (E2): import the Kahoot file and open it before 2:00."
+   },
+   {
+    "ok": true,
+    "text": "Today's E2 lesson was still waiting in the Filing Inbox; now filed in the library."
+   },
+   {
+    "ok": true,
+    "text": "Next 7 days: today built; Mon 7 and Tue 8 Dec awaiting review; Wed 9 and Thu 10 Dec wait for logs."
+   },
+   {
+    "ok": true,
+    "text": "Last 7 days: logged lessons have ROW snippets and as-taught notes."
+   },
+   {
+    "ok": true,
+    "text": "Scheduled tasks: latest recorded runs succeeded."
+   },
+   {
+    "ask": {
+     "options": [
+      "Yes",
+      "Not now"
+     ],
+     "question": "Shall Claude update the buttons and runbook?"
+    },
+    "fix": "Point both pages and the runbook at the new tasks. Until then, ask in the ESOL project chat.",
     "level": "maintenance",
     "ok": false,
-    "text": "The daily check still isn't set to 8am. The file-and-sync task can't change another task's schedule, and can't re-attach GitHub for you, so I haven't done it."
+    "text": "Buttons on the Teacher Hub (Fix, Build, Approve, Hub sync) and the Lesson Log (Build now, fixes) still point at old task IDs, not the new scheduled tasks, so they may do nothing. The runbook lists old IDs too."
+   },
+   {
+    "ask": {
+     "options": [
+      "Add the times",
+      "Keep 3:20 only"
+     ],
+     "question": "Which?"
+    },
+    "fix": "Add the two missing times, or change the runbook.",
+    "level": "maintenance",
+    "ok": false,
+    "text": "File and sync is scheduled only at 3:20pm; the runbook says 8:20, 12:20 and 3:20."
+   },
+   {
+    "fix": "Play the live if / unless Kahoot on Wed 9 Dec.",
+    "level": "maintenance",
+    "ok": false,
+    "text": "E3 has not played a recent Kahoot (not done 30 Nov or 2 Dec)."
    }
   ],
-  "ok": true
+  "ok": false
  }
 }
