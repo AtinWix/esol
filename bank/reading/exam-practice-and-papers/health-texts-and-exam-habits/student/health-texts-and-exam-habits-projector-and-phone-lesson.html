@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E3 Reading – Health Texts and Exam Habits – Projector and Phone Lesson</title>
+<style>
+:root{--bg:#fff;--ink:#1d2433;--muted:#5b6474;--board:#e6f5e6;--boardline:#7cc47c;--accent:#1f5fbf;--good:#1a7f37;--bad:#cf222e;--card:#f4f6fa;--hl:#fff3b0}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Verdana,Arial,Helvetica,sans-serif;font-size:clamp(15px,1.45vw,25px);line-height:1.35}
+header{display:flex;align-items:center;gap:12px;padding:6px 16px;border-bottom:2px solid #dde3ec}
+header .t{font-weight:700;flex:1;font-size:.72em;min-width:0}
+@media(max-width:700px){header .t{display:none}}
+nav{display:flex;align-items:center;gap:8px}
+button{font:inherit;font-size:.8em;padding:.4em .9em;border-radius:10px;border:2px solid var(--accent);background:#fff;color:var(--accent);cursor:pointer}
+button.p{background:var(--accent);color:#fff}
+button:disabled{opacity:.4;cursor:default}
+#pn{font-weight:700;min-width:6.5em;text-align:center;font-size:.8em}
+.tt{display:none;align-items:center;gap:6px;font-size:.7em;font-variant-numeric:tabular-nums}
+body.teacher .tt{display:flex}
+.tt b{min-width:3.2em;text-align:right}.tt.low b{color:var(--bad)}
+main{padding:8px 16px 30px;max-width:1700px;margin:0 auto}
+.page{display:none;border-radius:16px;padding:12px 20px 14px;position:relative}
+.page.on{display:block}
+.page.board{background:var(--board);border:3px solid var(--boardline)}
+.page>.label{float:right;margin:.35em 0 0 .6em}
+.label{display:inline-block;background:#2f7d32;color:#fff;font-weight:700;font-size:.62em;padding:.2em .7em;border-radius:8px;margin-bottom:4px}
+.label.stu{background:var(--accent)}
+h1{font-size:1.45em;margin:.1em 0 .3em}
+h2{font-size:1.1em;margin:.3em 0}
+p{margin:.35em 0}
+.look{display:none;position:absolute;right:14px;bottom:3px;font-size:9px;color:#555}
+body.teacher .look{display:block}
+.tnb{display:none;font-size:11px;padding:.15em .6em;margin-top:6px}
+body.teacher .tnb{display:inline-block}
+.tn{display:none;font-size:11px;line-height:1.4;color:#333;background:#fffbe6;border:1px dashed #c9a400;padding:6px 9px;margin-top:6px;border-radius:6px}
+.tn.open{display:block}
+body:not(.teacher) .tn{display:none!important}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.g46{display:grid;grid-template-columns:5fr 6fr;gap:16px}
+@media(max-width:900px){.grid2,.grid3,.g46{grid-template-columns:1fr}}
+.card{background:var(--card);border-radius:12px;padding:10px 14px}
+.board .card{background:#fff}
+table.w{border-collapse:collapse;width:100%;font-size:.9em;background:#fff}
+table.w td,table.w th{border:2px solid #9ab;padding:.3em .55em;text-align:left;vertical-align:top}
+table.w th{background:#dfe9f5}
+.ans{visibility:hidden;color:var(--good);font-weight:700}
+.ans.show{visibility:visible}
+ol.q{margin:.2em 0;padding-left:1.5em}
+ol.q li{margin:.28em 0}
+.timer{font-size:5.2em;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.05}
+.timer.low{color:var(--bad)}
+.lookboard{display:none;text-align:center;padding:14vh 0}
+.lookboard .big{font-size:2.2em}
+body.student .page.board .content{display:none}
+body.student .page.board .lookboard{display:block}
+.tonly{display:none}body.teacher .tonly{display:inline-block}
+.page:not(.board){font-size:.9em}
+.item{padding:.22em 0;border-bottom:1px solid #e3e7ee;display:flex;flex-wrap:wrap;align-items:center;gap:.15em .45em;break-inside:avoid}
+.task.cols{display:grid;grid-template-columns:1fr 1fr;column-gap:26px;align-items:start}
+.task.cols>p{grid-column:1/-1}
+.mcq .item{align-items:baseline;row-gap:.1em}
+.mcq .item .n{flex:0 0 auto}
+.mcq .item .s{flex:1 1 calc(100% - 2.4em)}
+.mcq .item>span:last-child{padding-left:1.95em}
+.mcq .opt{font-size:.8em;padding:.05em .5em}
+.mcq .item{padding:.12em 0}
+.txt.two{font-size:.86em;line-height:1.33;padding:6px 12px}
+.txt.two p{margin:.25em 0}
+.txt.two h2{margin:0 0 .2em;font-size:1.05em}
+header .atin-logo{position:static;border:0;padding:0;background:none;line-height:0}
+header .atin-logo svg{width:52px;height:40px}
+.txt.two{column-count:2;column-gap:26px}
+.txt.two h2{column-span:all}
+@media(max-width:900px){.task.cols{grid-template-columns:1fr}.txt.two{column-count:1}}
+.item .n{font-weight:700;min-width:1.6em}
+.item .s{flex:1 1 20em;min-width:0}
+.opt{display:inline-block;padding:.18em .7em;border:2px solid #9ab;border-radius:10px;background:#fff;cursor:pointer;user-select:none;font-size:.9em}
+.opt.ok{background:#dafbe1;border-color:var(--good);font-weight:700}
+.opt.no{background:#ffebe9;border-color:var(--bad)}
+.item.done .opt{pointer-events:none}
+.gap{display:inline-block;min-width:5em;border-bottom:3px solid var(--accent);text-align:center;font-weight:700;color:var(--good)}
+input[type=text],textarea{font:inherit;font-size:.9em;padding:.25em .5em;border:2px solid #9ab;border-radius:8px;width:100%}
+.fb{font-weight:700;font-size:.85em}.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.score{font-weight:700;color:var(--accent);font-size:.85em}
+.small{font-size:.72em;color:var(--muted)}
+a.btn{display:inline-block;text-decoration:none;font-weight:700;padding:.4em 1em;border-radius:10px;background:var(--accent);color:#fff;font-size:.85em}
+.txt{line-height:1.5;font-size:.95em}
+.txt p{margin:.4em 0}
+.kw{background:var(--hl);font-weight:700;padding:0 .15em;border-radius:4px}
+.steps{font-size:1.35em;line-height:1.5;margin:.2em 0;padding-left:1.3em}
+.mark{background:var(--hl);font-weight:700}
+.foot{position:fixed;right:10px;bottom:6px;font-size:10px}
+.foot a{color:var(--muted)}
+body.student .foot{display:none}
+
+.ef{border-color:#8a5a00;color:#8a5a00;font-size:.72em}
+.tn .pin{background:#ffe08a;padding:0 .3em;border-radius:3px}
+#lockbox,#efbox{position:fixed;inset:0;background:rgba(20,30,50,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+#lockbox.on,#efbox.on{display:flex}
+#lockbox .in{background:#fff;border-radius:16px;padding:18px 22px;max-width:30em;width:100%;text-align:center}
+#lockbox input{font-size:1.4em;text-align:center;letter-spacing:.3em;max-width:7em;margin:.3em 0}
+#efbox .in{background:#fff;border-radius:16px;padding:12px 16px;max-width:1100px;width:100%;max-height:96vh;overflow:auto}
+.ws{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.wsg{display:grid;grid-template-columns:repeat(13,1fr);gap:2px;width:min(92vw,60vh,560px);user-select:none;touch-action:manipulation}
+.wsg span{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:clamp(12px,2.6vmin,22px);background:#f4f6fa;border-radius:4px;cursor:pointer}
+.wsg span.sel{background:#ffe08a}.wsg span.got{background:#c8f0d0}
+.wsl{columns:2;font-size:.85em;min-width:14em}.wsl li{list-style:none;margin:.1em 0}.wsl li.got{text-decoration:line-through;color:var(--good)}
+.lw{background:var(--hl);font-weight:700;padding:0 .1em;border-radius:3px}
+.qrrow{display:flex;gap:16px;align-items:center}.qrrow>div{flex:1;min-width:0}.qrmini{flex:0 0 auto!important;width:19em;text-align:center;color:var(--ink);font-size:.62em;font-weight:700;background:#fff;border-radius:10px;padding:6px}@media(max-width:700px){.qrmini{display:none}}body.phone{font-size:max(23px,5.9vw);line-height:1.45}
+body.phone header{font-size:max(15px,4vw)}
+body.phone header .t{display:none}
+body.phone header button{font-size:1em}
+body.phone .page:not(.board){font-size:1em;padding:10px 12px}
+body.phone h1{font-size:1.25em}
+body.phone .small{font-size:.85em}
+body.phone .task.cols{grid-template-columns:1fr}
+body.phone .txt,body.phone .txt.two{font-size:1em;column-count:auto;column-width:auto;columns:auto;overflow-x:hidden;padding-bottom:0;line-height:1.5;position:sticky;top:0;z-index:3;max-height:45vh;overflow:auto;border:2px solid #9ab;box-shadow:0 4px 8px rgba(0,0,0,.15)}
+body.phone .mcq .item>span:last-child{padding-left:0;display:flex;flex-direction:column;gap:.4em;width:100%}
+body.phone .opt,body.phone .mcq .opt{font-size:1em;padding:.45em .7em;display:block}
+body.phone .item{padding:.5em 0}
+body.phone input[type=text]{font-size:1em;padding:.45em .6em}
+body.phone button{font-size:.85em}
+body.phone .score{font-size:1em}
+body.phone .tt,body.phone #ef{display:none}
+body.phone .txt::after{content:"▼  Scroll down to read more  ▼";position:sticky;bottom:0;display:block;margin:0 -12px;padding:1.4em 0 .35em;text-align:center;font-weight:700;font-size:.8em;color:#1f5fbf;background:linear-gradient(rgba(244,246,250,0),#f4f6fa 55%)}
+body.phone .txt.end::after{content:"✓ End of the text";color:#1a7f37}
+@media(max-width:700px){body{font-size:max(23px,5.9vw);line-height:1.45}
+body header{font-size:max(15px,4vw)}
+body header .t{display:none}
+body header button{font-size:1em}
+body .page:not(.board){font-size:1em;padding:10px 12px}
+body h1{font-size:1.25em}
+body .small{font-size:.85em}
+body .task.cols{grid-template-columns:1fr}
+body .txt,body .txt.two{font-size:1em;column-count:auto;column-width:auto;columns:auto;overflow-x:hidden;padding-bottom:0;line-height:1.5;position:sticky;top:0;z-index:3;max-height:45vh;overflow:auto;border:2px solid #9ab;box-shadow:0 4px 8px rgba(0,0,0,.15)}
+body .mcq .item>span:last-child{padding-left:0;display:flex;flex-direction:column;gap:.4em;width:100%}
+body .opt,body .mcq .opt{font-size:1em;padding:.45em .7em;display:block}
+body .item{padding:.5em 0}
+body input[type=text]{font-size:1em;padding:.45em .6em}
+body button{font-size:.85em}
+body .score{font-size:1em}
+body .tt,body #ef{display:none}
+body .txt::after{content:"▼  Scroll down to read more  ▼";position:sticky;bottom:0;display:block;margin:0 -12px;padding:1.4em 0 .35em;text-align:center;font-weight:700;font-size:.8em;color:#1f5fbf;background:linear-gradient(rgba(244,246,250,0),#f4f6fa 55%)}
+body .txt.end::after{content:"✓ End of the text";color:#1a7f37}
+}</style>
+<style id="pinp-css">#pinp{display:none;position:fixed;right:14px;bottom:44px;z-index:300;background:#14213d;color:#fff;border-radius:12px;padding:10px 16px;font:700 22px/1.3 Arial,Helvetica,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.35);text-align:center}#pinp.on{display:block}#pinp b{display:block;font-size:46px;letter-spacing:.12em;color:#ffd54a}#pinp small{display:block;font:400 12px Arial,Helvetica,sans-serif;opacity:.8}#tmode{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:6px;z-index:299;background:#b3261e;color:#fff;font:700 13px/1 Arial,Helvetica,sans-serif;padding:5px 10px;border-radius:12px;pointer-events:none;letter-spacing:.03em}body.teacher #tmode{display:block}</style><script>window.MASTER_PIN="9969";window.PAGE_PINS={"2": "5316", "4": "2748", "6": "9051"};</script>
+</head>
+<body data-default="student">
+<header>
+  <div class="atin-logo" aria-label="Made by Atin">
+<svg viewBox="104 28 172 134" width="64" height="50" role="img" aria-hidden="true">
+<text x="139" y="112" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="72" fill="currentColor">A</text>
+<rect x="177" y="83" width="24" height="6" rx="1" fill="currentColor"/>
+<path d="M216 66 L216 106 A25 7 0 0 0 266 106 L266 66" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="241" cy="66" rx="25" ry="7" fill="none" stroke="currentColor" stroke-width="3"/>
+<line x1="216" y1="80" x2="266" y2="80" stroke="currentColor" stroke-width="1.5"/>
+<line x1="216" y1="94" x2="266" y2="94" stroke="currentColor" stroke-width="1.5"/>
+<ellipse cx="241" cy="47" rx="23" ry="5" fill="none" stroke="currentColor" stroke-width="3"/>
+<line x1="114" y1="128" x2="266" y2="128" stroke="currentColor" stroke-width="1"/>
+<text x="190" y="152" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" letter-spacing="2" fill="currentColor">made by Atin</text>
+</svg>
+</div>
+<style>
+.atin-logo{position:fixed;left:calc(6px + env(safe-area-inset-left,0px));bottom:calc(6px + env(safe-area-inset-bottom,0px));z-index:2147483000;pointer-events:none;color:#1F3A5F;background:rgba(255,255,255,.92);border:1px solid #C9D3DF;border-radius:8px;padding:3px 5px;line-height:0}
+.atin-logo svg{display:block}
+@media print{.atin-logo{position:fixed;left:auto;right:6mm;bottom:5mm;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+
+  <div class="t">E3 Reading – Health texts · exam habits</div>
+  <div class="tt" id="tt"><span>⏱</span><b>0:00</b><button type="button">Start</button></div>
+  <button id="ef" type="button" class="ef">★ Early finishers</button>
+  <nav><button id="prev" type="button" aria-label="Previous page">◀</button><span id="pn"></span><button id="next" class="p" type="button" aria-label="Next page">▶</button></nav>
+</header>
+<main>
+<section class="page board" data-look="Learners: the projector, then their partner" data-min="10">
+ <span class="label">WHOLE CLASS – eyes on the board</span>
+ <div class="content">
+  <div class="qrrow"><div>
+  <h1>Warm-up · Health words – two teams</h1>
+  <p>Read the clue. Talk to your team for ten seconds. Say the word and spell it. Then we show the answer.</p>
+  <ul class="q" style="list-style:none;padding-left:0;font-size:1em"><li><b>1. a visit to a doctor or nurse at a time you have agreed</b> &nbsp; <span class="ans">appointment</span></li><li><b>2. a paper from the doctor that lets you collect medicine</b> &nbsp; <span class="ans">prescription</span></li><li><b>3. a sign that you are ill, such as a cough or a high temperature</b> &nbsp; <span class="ans">symptom</span></li><li><b>4. the place near your home where you go to see your GP</b> &nbsp; <span class="ans">surgery</span></li><li><b>5. a person who welcomes people and makes appointments at a doctor’s practice</b> &nbsp; <span class="ans">receptionist</span></li><li><b>6. an injection that protects you from an illness</b> &nbsp; <span class="ans">vaccination</span></li><li><b>7. a shop where you can collect medicine</b> &nbsp; <span class="ans">pharmacy</span></li><li><b>8. a sick person who is looked after by a doctor or nurse</b> &nbsp; <span class="ans">patient</span></li><li><b>9. your body reacts badly to something, for example nuts or pollen</b> &nbsp; <span class="ans">allergy</span></li><li><b>10. a letter from your GP that sends you to see a specialist</b> &nbsp; <span class="ans">referral</span></li></ul>
+  <p><button class="reveal p" data-sel=".ans" type="button">Show next answer</button></p>
+  </div><div class="qrmini"><svg viewBox="0 0 57 57" role="img" aria-label="QR code: this lesson on your phone" style="width:100%;height:auto;background:#fff" xmlns="http://www.w3.org/2000/svg"><path stroke="#000" d="M2 2.5h7m2 0h1m1 0h1m1 0h2m1 0h2m1 0h1m4 0h1m3 0h3m1 0h1m3 0h2m2 0h3m3 0h7m-53 1h1m5 0h1m3 0h1m1 0h4m4 0h2m1 0h2m6 0h9m2 0h2m2 0h1m5 0h1m-53 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h4m1 0h2m1 0h1m3 0h1m2 0h1m1 0h2m1 0h4m2 0h3m2 0h1m2 0h1m1 0h3m1 0h1m-53 1h1m1 0h3m1 0h1m1 0h2m5 0h1m1 0h3m7 0h1m2 0h2m3 0h3m3 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-53 1h1m1 0h3m1 0h1m1 0h1m4 0h3m1 0h2m1 0h12m4 0h2m1 0h4m3 0h1m1 0h3m1 0h1m-53 1h1m5 0h1m1 0h1m3 0h2m1 0h1m2 0h2m2 0h1m1 0h1m3 0h2m2 0h3m2 0h2m1 0h1m1 0h1m3 0h1m5 0h1m-53 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-45 1h3m4 0h2m2 0h1m2 0h3m3 0h1m3 0h1m1 0h1m4 0h2m1 0h3m-45 1h1m1 0h5m2 0h1m1 0h1m1 0h1m4 0h2m4 0h8m3 0h2m2 0h1m1 0h4m1 0h5m-51 1h2m1 0h1m4 0h1m1 0h2m1 0h2m2 0h2m2 0h6m1 0h3m4 0h3m1 0h1m1 0h3m1 0h1m1 0h1m4 0h1m-53 1h4m1 0h2m1 0h3m2 0h1m2 0h1m3 0h1m2 0h1m1 0h2m2 0h1m3 0h2m1 0h3m2 0h1m4 0h1m1 0h1m1 0h1m-49 1h1m1 0h2m6 0h1m2 0h1m2 0h1m2 0h1m1 0h3m1 0h1m4 0h1m1 0h1m2 0h2m1 0h3m1 0h4m1 0h1m1 0h1m-49 1h1m2 0h2m2 0h2m1 0h1m1 0h2m1 0h4m4 0h1m3 0h2m4 0h2m3 0h4m2 0h2m1 0h3m-51 1h4m1 0h4m3 0h1m2 0h7m4 0h3m1 0h2m1 0h3m3 0h3m3 0h6m-53 1h1m3 0h4m3 0h1m2 0h2m5 0h1m11 0h3m2 0h1m1 0h2m3 0h3m-47 1h1m6 0h1m2 0h1m2 0h4m4 0h1m1 0h2m3 0h1m1 0h2m4 0h1m1 0h2m1 0h2m5 0h1m-50 1h1m1 0h3m1 0h1m3 0h2m1 0h1m1 0h1m4 0h1m2 0h1m2 0h2m1 0h1m1 0h1m1 0h1m1 0h2m4 0h1m2 0h2m2 0h3m1 0h1m-53 1h1m2 0h1m3 0h1m2 0h1m6 0h2m1 0h1m1 0h1m1 0h2m1 0h2m1 0h2m4 0h1m3 0h1m1 0h2m4 0h1m2 0h2m-50 1h1m1 0h3m1 0h3m2 0h1m3 0h1m3 0h1m2 0h1m6 0h5m1 0h1m4 0h4m2 0h1m-50 1h1m2 0h2m2 0h2m1 0h6m4 0h6m2 0h3m1 0h4m4 0h5m1 0h2m1 0h1m-46 1h1m1 0h5m2 0h1m2 0h1m1 0h1m1 0h1m1 0h1m3 0h2m2 0h2m1 0h1m1 0h4m3 0h1m1 0h1m2 0h2m1 0h1m-50 1h4m5 0h3m2 0h4m2 0h1m2 0h1m2 0h1m2 0h2m3 0h3m3 0h3m3 0h2m2 0h2m-52 1h2m3 0h4m1 0h2m6 0h2m1 0h1m1 0h1m1 0h2m6 0h1m3 0h1m2 0h1m1 0h2m1 0h2m1 0h1m-45 1h1m1 0h1m1 0h2m2 0h2m2 0h2m1 0h4m1 0h1m4 0h1m1 0h2m4 0h8m3 0h1m-49 1h8m1 0h1m3 0h3m1 0h1m5 0h6m1 0h1m2 0h3m4 0h2m1 0h5m1 0h2m-52 1h3m1 0h1m3 0h3m1 0h2m1 0h1m1 0h3m1 0h4m3 0h1m1 0h1m1 0h1m9 0h3m3 0h2m2 0h1m-53 1h1m2 0h2m1 0h1m1 0h1m2 0h1m8 0h5m1 0h1m1 0h1m2 0h5m2 0h2m3 0h2m1 0h1m1 0h1m-49 1h5m3 0h1m2 0h2m8 0h1m1 0h2m3 0h7m4 0h4m1 0h1m3 0h2m2 0h1m-53 1h2m1 0h12m1 0h3m5 0h5m1 0h2m1 0h1m1 0h2m1 0h1m3 0h9m1 0h1m-53 1h2m3 0h1m1 0h3m1 0h1m2 0h1m1 0h2m3 0h3m2 0h1m2 0h4m3 0h2m1 0h7m1 0h3m1 0h2m-53 1h1m2 0h1m2 0h5m3 0h1m5 0h1m1 0h1m1 0h3m1 0h2m1 0h4m3 0h1m1 0h1m2 0h2m3 0h2m-50 1h1m2 0h3m3 0h1m2 0h2m2 0h3m3 0h3m1 0h1m2 0h1m2 0h1m1 0h1m2 0h1m1 0h2m2 0h7m1 0h1m-52 1h1m2 0h5m2 0h2m1 0h1m4 0h2m3 0h4m2 0h1m1 0h1m3 0h3m1 0h1m2 0h1m1 0h4m2 0h1m1 0h1m-53 1h1m6 0h6m7 0h4m4 0h4m3 0h3m3 0h2m1 0h6m1 0h2m-53 1h1m2 0h4m1 0h3m1 0h4m2 0h1m6 0h2m1 0h1m4 0h2m1 0h3m1 0h1m3 0h2m2 0h1m2 0h1m-52 1h1m1 0h2m4 0h1m2 0h2m1 0h1m1 0h1m1 0h1m1 0h2m7 0h1m2 0h1m1 0h2m1 0h2m1 0h2m1 0h4m1 0h2m1 0h2m-48 1h2m1 0h2m2 0h1m3 0h2m1 0h2m7 0h2m1 0h1m3 0h3m3 0h2m3 0h1m3 0h2m-51 1h3m1 0h1m2 0h1m2 0h1m1 0h1m1 0h2m1 0h1m2 0h3m2 0h2m1 0h2m1 0h1m2 0h1m1 0h1m1 0h4m2 0h2m1 0h5m-53 1h2m1 0h4m3 0h2m1 0h2m2 0h1m1 0h3m2 0h2m1 0h2m4 0h2m1 0h1m1 0h1m1 0h1m2 0h1m4 0h1m-49 1h3m1 0h1m6 0h4m3 0h1m1 0h1m2 0h3m3 0h1m2 0h1m4 0h4m1 0h2m1 0h5m1 0h1m-51 1h2m1 0h5m2 0h4m1 0h2m3 0h1m2 0h2m1 0h1m1 0h3m3 0h4m2 0h1m2 0h1m4 0h4m-52 1h1m3 0h1m1 0h2m1 0h1m1 0h4m3 0h2m2 0h1m1 0h3m1 0h3m3 0h1m1 0h1m1 0h1m2 0h3m2 0h6m-53 1h2m1 0h4m1 0h1m1 0h2m1 0h2m1 0h1m1 0h3m1 0h1m2 0h1m2 0h2m1 0h6m1 0h1m1 0h1m7 0h1m1 0h1m-50 1h2m5 0h2m3 0h1m3 0h1m4 0h2m5 0h1m2 0h1m4 0h5m1 0h1m2 0h4m-47 1h1m2 0h1m2 0h2m5 0h2m1 0h2m2 0h7m6 0h1m1 0h1m2 0h2m1 0h5m1 0h1m-43 1h2m3 0h3m6 0h3m3 0h3m1 0h2m3 0h1m3 0h4m3 0h2m1 0h2m-53 1h7m2 0h1m2 0h1m1 0h5m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m3 0h3m2 0h1m1 0h1m2 0h2m1 0h1m1 0h1m2 0h1m-52 1h1m5 0h1m1 0h1m2 0h1m1 0h2m2 0h2m1 0h3m1 0h1m3 0h1m1 0h4m1 0h1m3 0h2m2 0h2m3 0h2m2 0h1m-53 1h1m1 0h3m1 0h1m1 0h1m1 0h3m9 0h1m1 0h6m5 0h3m3 0h12m-53 1h1m1 0h3m1 0h1m1 0h2m1 0h1m5 0h5m1 0h3m4 0h1m4 0h3m3 0h2m1 0h1m6 0h2m-53 1h1m1 0h3m1 0h1m1 0h5m2 0h2m5 0h1m1 0h1m1 0h1m4 0h6m1 0h2m3 0h1m1 0h1m2 0h2m1 0h2m-53 1h1m5 0h1m2 0h2m3 0h4m1 0h1m1 0h1m3 0h5m2 0h3m3 0h3m1 0h1m5 0h2m1 0h1m-52 1h7m1 0h3m3 0h5m1 0h1m1 0h5m4 0h1m1 0h1m1 0h2m4 0h2m1 0h3m3 0h1"/></svg><div>Scan now: today’s lesson on your phone (Tasks A–C)</div></div></div>
+  <button type="button" class="tnb">Teacher note</button><div class="tn">SAY: “Good morning. Today we are warm and relaxed. First, health words – the same words you meet in letters from the doctor. Two teams. I read a clue; you talk for ten seconds; then you say AND spell the word.” DO: split the class into two teams, keep a score on the board (one point for the word, one for correct spelling). The clues are on the page; click ‘Show next answer’ after a team has tried (one answer per click). If a team is stuck, let the other team steal. Meanwhile ask the class to scan the QR (page 1) – they will use their phones for Tasks A–C; learners’ pages open with a code (hold P on the page before to see it). If short of time: use the first 7 clues. Learners look at: the projector.</div>
+ </div>
+ <div class="lookboard"><p class="big">👀 Look at the board</p><p>Page <span class="num"></span></p></div>
+</section>
+<section class="page" data-look="Learners: their own phone, this page (Task A)" data-min="15">
+ <span class="label stu">ON YOUR PHONE – work on this page</span>
+ <div class="content">
+<h1>Task A · Read the letter and answer <span class="small">– the point counts only if your first click is right</span></h1><p class="small"><b>The questions and answers use different words from the text.</b> Find the part of the text with the same meaning.</p><div class="card txt two"><h2>Letter from Elm Tree Surgery</h2>
+<p><b>1</b> <i>Elm Tree Surgery, 14 Marsh Road, London E8</i></p>
+<p><b>2</b> Dear Ms Rahman,</p>
+<p><b>3</b> <b>Your free health check</b></p>
+<p><b>4</b> We would like to invite you to a free health check for adults aged 40 to 74. The check takes about 30 minutes. A nurse will measure your blood pressure and your weight, and ask you some questions about the health of your relatives.</p>
+<p><b>5</b> Your appointment is on Thursday 17 December at 10:40. Please arrive ten minutes early and bring a list of all the medicines you take. If you wear glasses, please bring them, because you may need to fill in a form.</p>
+<p><b>6</b> If you cannot come, please telephone the surgery or use the online form at least 24 hours before the appointment, so that we can offer your time to someone else. Patients who miss an appointment without telling us may have to wait several weeks for another one.</p>
+<p><b>7</b> Yours sincerely,<br>Kemi Adeyemi, Practice Manager</p></div><div class="task cols mcq"><script type="application/json">{"type": "mcq", "items": [{"q": "Why has the surgery sent this letter?", "o": ["to give Ms Rahman her test results", "to ask Ms Rahman to come for a free check-up", "to tell Ms Rahman that her doctor has changed"], "c": 1}, {"q": "Who is the free check for?", "o": ["people who are already ill", "people living in a certain street", "grown-ups in a certain age group"], "c": 2}, {"q": "What will the nurse do?", "o": ["take some measurements and ask about family health", "give Ms Rahman an injection", "send Ms Rahman to see the Practice Manager"], "c": 0}, {"q": "What should Ms Rahman do on the day of the appointment?", "o": ["arrive a little before 10:40 with a list of her medicines", "arrive at 10:40 exactly and bring her glasses only", "arrive half an hour early and bring a family member"], "c": 0}, {"q": "Why might she need her glasses?", "o": ["to read the eye chart", "to complete a form", "to read the nurse’s notes"], "c": 1}, {"q": "In paragraph 4, “invite” is closest in meaning to …", "o": ["ask someone politely to come", "tell someone to leave", "send someone a bill"], "c": 0}, {"q": "In paragraph 6, what does “another one” refer to?", "o": ["another surgery", "another appointment", "another letter"], "c": 1}, {"q": "What may happen to a patient who does not come and does not warn the surgery?", "o": ["They will have to pay a fine.", "They may be unable to see anyone for a few weeks.", "They will receive a phone call the same day."], "c": 1}]}</script></div>
+  <button type="button" class="tnb">Teacher note</button><div class="tn"><b class="pin">Learners’ code for page 2: hold P on page 1 to see it</b> – say it or write it on the board. SAY: “Page 2. Read the title and the first words of each paragraph. Then read the whole letter once. Then answer the eight questions. Fifteen minutes.” DO: do not explain words; walk round; fast finishers: ★ Early finishers word search. Learners look at: page 2 on their own phone.</div>
+ </div>
+ 
+</section>
+<section class="page board" data-look="Learners: the projector, their own phone" data-min="8">
+ <span class="label">WHOLE CLASS – eyes on the board</span>
+ <div class="content">
+  <h1>Task A · Check the answers <span class="small">– say where in the letter</span></h1>
+  <ul class="q" style="list-style:none;padding-left:0;font-size:.98em"><li><b>1</b> &nbsp; <span class="ans">to ask Ms Rahman to come for a free check-up</span></li><li><b>2</b> &nbsp; <span class="ans">grown-ups in a certain age group</span></li><li><b>3</b> &nbsp; <span class="ans">take some measurements and ask about family health</span></li><li><b>4</b> &nbsp; <span class="ans">arrive a little before 10:40 with a list of her medicines</span></li><li><b>5</b> &nbsp; <span class="ans">to complete a form</span></li><li><b>6</b> &nbsp; <span class="ans">ask someone politely to come</span></li><li><b>7</b> &nbsp; <span class="ans">another appointment</span></li><li><b>8</b> &nbsp; <span class="ans">They may be unable to see anyone for a few weeks.</span></li></ul>
+  <p><button class="reveal p" data-sel=".ans" type="button">Show next answer</button></p>
+  <button type="button" class="tnb">Teacher note</button><div class="tn">SAY: “Eyes on the board. Hands up – which question did you find difficult?” DO: take the missed questions first; for each, a learner says the part of the letter with the same meaning; then click (one answer per click). Questions 6 and 7 are the two skills the exam always tests: word meaning from the sentence and what a word like “one” or “it” stands for. Answers: 1 to ask Ms Rahman to come for a free check-up 2 grown-ups in a certain age group 3 take some measurements and ask about family health 4 arrive a little before 10:40 with a list of her medicines 5 to complete a form 6 ask someone politely to come 7 another appointment 8 They may be unable to see anyone for a few weeks. Learners look at: the projector.</div>
+ </div>
+ <div class="lookboard"><p class="big">👀 Look at the board</p><p>Page <span class="num"></span></p></div>
+</section>
+<section class="page" data-look="Learners: their own phone, this page (Task B)" data-min="15">
+ <span class="label stu">ON YOUR PHONE – work on this page</span>
+ <div class="content">
+<h1>Task B · Read the notice and answer <span class="small">– the point counts only if your first click is right</span></h1><p class="small"><b>The questions and answers use different words from the text.</b> Two questions are True or False.</p><div class="card txt two"><h2>Notice: Free flu jab clinics</h2>
+<p><b>1</b> <b>Free flu jab clinics at Elm Tree Surgery</b></p>
+<p><b>2</b> <b>Who can have a free jab?</b> Adults aged 65 and over, pregnant women, carers (people who look after a relative or friend), and anyone with a long-term health condition, such as asthma or diabetes.</p>
+<p><b>3</b> <b>When?</b> Wednesdays, 9:00 to 12:00 and 2:00 to 4:30. Saturdays, 9:00 to 11:30.</p>
+<p><b>4</b> <b>How do I book?</b> Telephone 020 7946 0321 and speak to a receptionist. You can also walk in without booking on Saturdays, but you may have to wait.</p>
+<p><b>5</b> <b>What do I need to bring?</b> Your NHS number or your date of birth, so that the nurse can find your records. Please wear a top with loose sleeves.</p>
+<p><b>6</b> <b>Afterwards.</b> Your arm may feel sore for a day or two. This is normal. If you have a high temperature on the day of your appointment, please wait until you feel better and book a new time.</p></div><div class="task cols mcq"><script type="application/json">{"type": "mcq", "items": [{"q": "What is the purpose of this notice?", "o": ["to advertise a private clinic", "to give information about a free service", "to warn people about an illness"], "c": 1}, {"q": "Which of these people can have a free jab?", "o": ["a healthy 40-year-old teacher", "a 30-year-old who looks after her elderly father", "a 55-year-old man with no health problems"], "c": 1}, {"q": "True or false? You can go to the surgery for a jab on any weekday without booking.", "o": ["True", "False"], "c": 1}, {"q": "What do you need to take with you?", "o": ["a letter from your doctor", "a list of your medicines", "details that show who you are"], "c": 2}, {"q": "In paragraph 2, “long-term” means …", "o": ["lasting for a long time", "very serious", "starting recently"], "c": 0}, {"q": "True or false? A person with a high temperature should have the jab as soon as possible.", "o": ["True", "False"], "c": 1}, {"q": "In paragraph 6, what does “This” refer to?", "o": ["the vaccine", "the clinic time", "the feeling of pain in the arm"], "c": 2}, {"q": "Which list is in alphabetical order?", "o": ["carer · asthma · diabetes · pregnant", "asthma · carer · diabetes · pregnant", "asthma · diabetes · carer · pregnant"], "c": 1}]}</script></div>
+  <button type="button" class="tnb">Teacher note</button><div class="tn"><b class="pin">Learners’ code for page 4: hold P on page 3 to see it</b> – say it or write it on the board when the class moves on. SAY: “Page 4. A notice is different from a letter: look at the bold headings first, then read only the part you need.” DO: remind: True or False only – there is no third answer in your exam. Fast finishers: word search. Learners look at: page 4 on their own phone.</div>
+ </div>
+ 
+</section>
+<section class="page board" data-look="Learners: the projector, their own phone" data-min="8">
+ <span class="label">WHOLE CLASS – eyes on the board</span>
+ <div class="content">
+  <h1>Task B · Check the answers <span class="small">– say where in the notice</span></h1>
+  <ul class="q" style="list-style:none;padding-left:0;font-size:.98em"><li><b>1</b> &nbsp; <span class="ans">to give information about a free service</span></li><li><b>2</b> &nbsp; <span class="ans">a 30-year-old who looks after her elderly father</span></li><li><b>3</b> &nbsp; <span class="ans">False</span></li><li><b>4</b> &nbsp; <span class="ans">details that show who you are</span></li><li><b>5</b> &nbsp; <span class="ans">lasting for a long time</span></li><li><b>6</b> &nbsp; <span class="ans">False</span></li><li><b>7</b> &nbsp; <span class="ans">the feeling of pain in the arm</span></li><li><b>8</b> &nbsp; <span class="ans">asthma · carer · diabetes · pregnant</span></li></ul>
+  <p><button class="reveal p" data-sel=".ans" type="button">Show next answer</button></p>
+  <button type="button" class="tnb">Teacher note</button><div class="tn">DO: same routine as page 3. Ask for the heading where each answer is. Q3: the notice says walk-in is for Saturdays only. Q6: the notice says to wait until better. Q8: all three lists have the same four words – only one is in alphabetical order (look at the first letters: a, c, d, p). Answers: 1 to give information about a free service 2 a 30-year-old who looks after her elderly father 3 False 4 details that show who you are 5 lasting for a long time 6 False 7 the feeling of pain in the arm 8 asthma · carer · diabetes · pregnant. Learners look at: the projector.</div>
+ </div>
+ <div class="lookboard"><p class="big">👀 Look at the board</p><p>Page <span class="num"></span></p></div>
+</section>
+<section class="page" data-look="Learners: their own phone, this page (Task C)" data-min="10">
+ <span class="label stu">ON YOUR PHONE – work on this page</span>
+ <div class="content">
+<h1>Task C · Exam habits – do or don’t?</h1><p>Is it a good habit for the reading exam? Choose <b>Do</b> or <b>Don’t</b>.</p><div class="task cols"><script type="application/json">{"type": "sort", "items": [{"s": "Read the whole text once before you start the questions.", "c": 0}, {"s": "Choose an answer only because one word is the same as in the text.", "c": 1}, {"s": "Answer every question, even when you are not sure.", "c": 0}, {"s": "Spend ten minutes on one difficult question.", "c": 1}, {"s": "Look at the title and the headings first.", "c": 0}, {"s": "Check that each answer is next to the right question number.", "c": 0}, {"s": "Look at your neighbour’s paper.", "c": 1}, {"s": "Underline the part of the text that shows the answer.", "c": 0}, {"s": "Change an answer only when you can find proof in the text.", "c": 0}, {"s": "Use your phone or a dictionary.", "c": 1}], "opts": ["Do", "Don’t"]}</script></div>
+  <button type="button" class="tnb">Teacher note</button><div class="tn"><b class="pin">Learners’ code for page 6: hold P on page 5 to see it</b> – say it or write it on the board. SAY: “Page 6. Ten habits. Is it something you do in the exam, or something you do not do? Choose.” MODEL number 1: “Read the whole text once – that is a good habit: Do.” DO: pairs may talk; ten minutes. Learners look at: page 6 on their own phone.</div>
+ </div>
+ 
+</section>
+<section class="page board" data-look="Learners: the projector, their own phone" data-min="10">
+ <span class="label">WHOLE CLASS – eyes on the board</span>
+ <div class="content">
+  <h1>Task C · Check – the habits</h1>
+  <ul class="q" style="list-style:none;padding-left:0;font-size:.95em"><li><b>1. Read the whole text once before you start the questions.</b> &nbsp; <span class="ans">Do – you understand the topic and the order of ideas.</span></li><li><b>2. Choose an answer only because one word is the same as in the text.</b> &nbsp; <span class="ans">Don’t – the question words are often different; find the same meaning.</span></li><li><b>3. Answer every question, even when you are not sure.</b> &nbsp; <span class="ans">Do – a blank answer can never get a mark.</span></li><li><b>4. Spend ten minutes on one difficult question.</b> &nbsp; <span class="ans">Don’t – leave it, do the others, come back.</span></li><li><b>5. Look at the title and the headings first.</b> &nbsp; <span class="ans">Do – they tell you what the text is about.</span></li><li><b>6. Check that each answer is next to the right question number.</b> &nbsp; <span class="ans">Do – a right answer in the wrong place gets no mark.</span></li><li><b>7. Look at your neighbour’s paper.</b> &nbsp; <span class="ans">Don’t – the exam rules.</span></li><li><b>8. Underline the part of the text that shows the answer.</b> &nbsp; <span class="ans">Do – it shows you the proof.</span></li><li><b>9. Change an answer only when you can find proof in the text.</b> &nbsp; <span class="ans">Do – your first idea is often right.</span></li><li><b>10. Use your phone or a dictionary.</b> &nbsp; <span class="ans">Don’t – the exam rules.</span></li></ul>
+  <p><button class="reveal p" data-sel=".ans" type="button">Show next answer</button></p>
+  <button type="button" class="tnb">Teacher note</button><div class="tn">SAY: “Eyes on the board. Which ones were hard to decide?” DO: one answer per click; ask a learner for the reason before you click. Answers: Do: 1, 3, 5, 6, 8, 9. Don’t: 2, 4, 7, 10. Keep it brisk – the class has already done the reading practice; the point is calm. Close with the exam logistics (time, room) in your own words; do not read out dates. Learners look at: the projector.</div>
+ </div>
+ <div class="lookboard"><p class="big">👀 Look at the board</p><p>Page <span class="num"></span></p></div>
+</section>
+</main>
+<div id="lockbox" role="dialog" aria-modal="true" aria-label="Page code"><div class="in"><h2>Wait for your teacher</h2><p>The next page is not open yet. When your teacher gives you the code, type it here.</p><p><input id="lockin" type="text" inputmode="numeric" autocomplete="off" maxlength="4" aria-label="Code"></p><p class="fb no" id="lockfb"></p><p><button class="p" id="lockgo" type="button">Open</button> <button id="lockx" type="button">Close</button></p><p class="small">Finished early? Try the ★ Early finishers word search.</p></div></div>
+<div id="efbox" role="dialog" aria-modal="true" aria-label="Early finishers"><div class="in"><div style="display:flex;justify-content:space-between;align-items:center;gap:1em"><h2 style="margin:0">★ Early finishers · Word search</h2><button id="efx" type="button">Back to the lesson</button></div><p class="small">Find 14 words from today’s lesson. Click the first letter, then the last letter. Words go → ↓ or ↘. When you finish, choose four words and write a sentence with each one.</p><div class="ws"><div class="wsg" id="wsg"></div><div><ul class="wsl" id="wsl"></ul><p class="score" id="wss"></p></div></div></div></div>
+<div class="foot"><a href="https://atinwix.github.io/esol/r.html?f=E3%20Reading%20–%20Health%20Texts%20and%20Exam%20Habits%20–%20Projector%20and%20Phone%20Lesson" target="_blank" rel="noopener">⚠ Report a problem (teachers)</a></div>
+<script>
+(function(){
+var qs=new URLSearchParams(location.search), D=document, B=D.body;
+var teacher=qs.has('teacher')||(B.dataset.default==='teacher'&&!qs.has('student'));
+var phone=qs.has('phone')&&!qs.has('teacher');if(phone){B.classList.add('phone');var upTxt=function(){[].forEach.call(D.querySelectorAll('.txt'),function(t){if(t.clientHeight)t.classList.toggle('end',t.scrollTop+t.clientHeight>=t.scrollHeight-4)})};setTimeout(function(){[].forEach.call(D.querySelectorAll('.txt'),function(t){t.addEventListener('scroll',upTxt)});upTxt()},0);D.addEventListener('click',function(){setTimeout(upTxt,50)})}
+function mode(){B.classList.toggle('teacher',teacher);B.classList.toggle('student',!teacher)}
+mode();
+var pages=[].slice.call(D.querySelectorAll('.page')), cur=0;
+pages.forEach(function(p,i){
+  var lk=D.createElement('div');lk.className='look';lk.textContent='Page '+(i+1)+' · '+(p.dataset.look||'');p.appendChild(lk);
+  [].forEach.call(p.querySelectorAll('.num'),function(n){n.textContent=i+1});p.dataset.n=i+1;
+});
+if(phone){pages=pages.filter(function(p){if(p.classList.contains('board')){p.remove();return false}return true})}
+var CODES=window.PAGE_PINS, want=1, LK='cl-lock-'+location.pathname, opened=1;
+try{opened=Math.max(1,parseInt(localStorage.getItem(LK)||'1',10)||1)}catch(x){}
+if(phone)opened=99;
+function allow(i){return teacher||i<opened}
+function ask(){var b=D.getElementById('lockbox');b.classList.add('on');D.getElementById('lockfb').textContent='';b.querySelector('h2').textContent='Ask your teacher for the code for page '+(want+1);var inp=D.getElementById('lockin');inp.value='';inp.focus()}
+D.getElementById('lockgo').onclick=function(){var v=D.getElementById('lockin').value.trim(),hit=0;if(v===window.MASTER_PIN){opened=pages.length;try{localStorage.setItem(LK,opened)}catch(x){}D.getElementById('lockbox').classList.remove('on');go(want);return}for(var k in CODES)if(CODES[k]===v&&parseInt(k,10)===want+1)hit=parseInt(k,10);
+  if(hit){opened=Math.max(opened,hit);try{localStorage.setItem(LK,opened)}catch(x){}D.getElementById('lockbox').classList.remove('on');go(hit-1)}
+  else D.getElementById('lockfb').textContent='That code is not right. Ask your teacher.'};
+D.getElementById('lockin').onkeydown=function(e){if(e.key==='Enter')D.getElementById('lockgo').click()};
+D.getElementById('lockx').onclick=function(){D.getElementById('lockbox').classList.remove('on')};
+function go(i){var j=Math.max(0,Math.min(pages.length-1,i));if(!allow(j)){for(var k=opened;k<=j;k++){if(CODES[k+1]){want=k;ask();return}}opened=j+1;try{localStorage.setItem(LK,opened)}catch(x){}}cur=Math.max(0,Math.min(pages.length-1,i));pages.forEach(function(p,k){p.classList.toggle('on',k===cur)});
+  D.getElementById('pn').textContent=phone?'Page '+pages[cur].dataset.n:'Page '+(cur+1)+' of '+pages.length;D.getElementById('prev').disabled=cur===0;D.getElementById('next').disabled=cur===pages.length-1;
+  history.replaceState(null,'',location.pathname+location.search);setMin(parseInt(pages[cur].dataset.min||'0',10));window.scrollTo(0,0)}
+D.getElementById('prev').onclick=function(){go(cur-1)};D.getElementById('next').onclick=function(){go(cur+1)};
+D.addEventListener('keydown',function(e){var t=e.target.tagName;if(t==='INPUT'||t==='TEXTAREA')return;
+  if(e.key==='ArrowRight'||e.key==='PageDown')go(cur+1);else if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1);
+  else if(e.key==='t'||e.key==='T'){if(teacher){teacher=false;mode();go(Math.min(cur,opened-1))}else{teacher=true;mode()}}});
+// small teacher timer in the header (minutes come from each page)
+var tt=D.getElementById('tt'), tl=0, tk=null;
+function fmt(s){return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+function show(){tt.querySelector('b').textContent=fmt(tl);tt.classList.toggle('low',tl<=60&&tl>0)}
+function setMin(m){clearInterval(tk);tk=null;tl=m*60;show();tt.style.visibility=m?'visible':'hidden';tt.querySelector('button').textContent='Start'}
+tt.querySelector('button').onclick=function(){if(tk){clearInterval(tk);tk=null;this.textContent='Start'}else{var b=this;b.textContent='Pause';tk=setInterval(function(){tl=Math.max(0,tl-1);show();if(!tl){clearInterval(tk);tk=null;b.textContent='Start'}},1000)}};
+// one answer per click
+[].forEach.call(D.querySelectorAll('button.reveal'),function(b){
+  var pg=b.closest('.page'), label=b.textContent;
+  function left(){return pg.querySelectorAll(b.dataset.sel+':not(.show)').length}
+  function total(){return pg.querySelectorAll(b.dataset.sel).length}
+  function upd(){var l=left();b.textContent=l?label+' ('+(total()-l+1)+' of '+total()+')':'All shown';b.disabled=!l}
+  b.onclick=function(){var n=pg.querySelector(b.dataset.sel+':not(.show)');if(n)n.classList.add('show');upd()};upd();
+});
+// big exam timer
+[].forEach.call(D.querySelectorAll('.bigtimer'),function(box){
+  var total=parseInt(box.dataset.min,10)*60, l=total, iv=null, out=box.querySelector('.timer'), st=box.querySelector('.start');
+  function sh(){out.textContent=fmt(l);out.classList.toggle('low',l<=300)}
+  st.onclick=function(){if(iv){clearInterval(iv);iv=null;st.textContent='Resume'}else{st.textContent='Pause';iv=setInterval(function(){l=Math.max(0,l-1);sh();if(!l){clearInterval(iv);iv=null;st.textContent='Time is up'}},1000)}};
+  box.querySelector('.reset').onclick=function(){clearInterval(iv);iv=null;l=total;sh();st.textContent='Start '+box.dataset.min+' minutes'};sh();
+});
+// ---- self-marking tasks ----
+function el(t,c,x){var e=D.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function norm(s){s=s.replace(/won['’]t/gi,'will not').replace(/['’]ll/gi,' will').replace(/can['’]t/gi,'cannot').replace(/don['’]t/gi,'do not').replace(/doesn['’]t/gi,'does not');return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim()}
+[].forEach.call(D.querySelectorAll('.task'),function(box){
+  var T=JSON.parse(box.querySelector('script').textContent), right=0, tried=0, rows=[];
+  var sc=el('div','score');
+  function upd(){sc.textContent='Score: '+right+' of '+T.items.length+(tried===T.items.length?(right===T.items.length?' – excellent!':' – finished. Check the red ones with your partner.'):'')}
+  T.items.forEach(function(it,i){
+    var row=el('div','item'), ok=false, fin=false;
+    row.appendChild(el('span','n',(i+1)+'.'));
+    var s=el('span','s'), gap=null;
+    if(T.type==='choose'){var parts=it.s.split('___');s.appendChild(D.createTextNode(parts[0]));gap=el('span','gap',' ');s.appendChild(gap);s.appendChild(D.createTextNode(parts[1]||''))}
+    else s.textContent=it.s||it.q;
+    row.appendChild(s);
+    function finish(good){if(fin)return;fin=true;tried++;if(good)right++;row.classList.add('done');upd()}
+    if(T.type==='join'){
+      var hint=el('span','small','Use: '+it.w);row.appendChild(hint);
+      var inp=el('input');inp.type='text';inp.setAttribute('aria-label','Your sentence for number '+(i+1));inp.autocomplete='off';inp.spellcheck=false;
+      var ck=el('button',null,'Check'), fb=el('span','fb'), n=0;
+      var wrap=el('div');wrap.style.cssText='flex:1 1 100%;display:flex;gap:.5em;align-items:center;flex-wrap:wrap';inp.style.flex='1 1 18em';
+      wrap.appendChild(inp);wrap.appendChild(ck);wrap.appendChild(fb);row.appendChild(wrap);
+      var acc=it.a.map(norm);
+      ck.onclick=function(){if(fin||!inp.value.trim())return;n++;
+        if(acc.indexOf(norm(inp.value))>=0){fb.textContent='✓ Correct';fb.className='fb ok';inp.disabled=ck.disabled=true;finish(true)}
+        else if(n>=2){fb.textContent='Answer: '+it.a[0];fb.className='fb no';inp.disabled=ck.disabled=true;finish(false)}
+        else{fb.textContent='Not yet – check the word order and the linking word. One more try.';fb.className='fb no'}};
+      inp.onkeydown=function(e){if(e.key==='Enter')ck.click()};
+      row.reveal=function(){if(fin)return false;fb.textContent='Answer: '+it.a[0];fb.className='fb ok';inp.disabled=ck.disabled=true;finish(false);return true};
+    } else {
+      var opts=T.opts||it.o, first=true;
+      var ow=el('span');ow.style.cssText='display:inline-flex;gap:.3em;flex-wrap:wrap';
+      opts.forEach(function(o,k){var b=el('span','opt',o);b.tabIndex=0;b.setAttribute('role','button');
+        function pick(){if(fin)return;var good=(k===it.c);
+          if(good){b.classList.add('ok');if(gap){gap.textContent=it.fill||o}finish(first)}
+          else{b.classList.add('no');first=false}}
+        b.onclick=pick;b.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}};ow.appendChild(b)});
+      row.appendChild(ow);
+      row.reveal=function(){if(fin)return false;ow.children[it.c].classList.add('ok');if(gap)gap.textContent=it.fill||opts[it.c];finish(false);return true};
+    }
+    rows.push(row);box.appendChild(row);
+  });
+  var bar=el('p');bar.appendChild(sc);
+  var sh=el('button','tonly','Show next answer');sh.style.marginLeft='1em';sh.onclick=function(){for(var i=0;i<rows.length;i++){if(rows[i].reveal())return}};bar.appendChild(sh);
+  box.appendChild(bar);upd();
+});
+[].forEach.call(D.querySelectorAll('[data-qr]'),function(e){try{new QRCode(e,{text:e.dataset.qr,width:150,height:150})}catch(x){e.textContent=e.dataset.qr}});
+[].forEach.call(D.querySelectorAll('.tnb'),function(b){b.onclick=function(){b.nextElementSibling.classList.toggle('open')}});
+// always opens at page 1 (a #pN in the link is ignored)
+go(0);
+// ---- early finishers word search ----
+(function(){
+  var W=["APPOINTMENT", "PRESCRIPTION", "SYMPTOM", "VACCINATION", "RECEPTIONIST", "PHARMACY", "ALLERGY", "REFERRAL", "PATIENT", "NURSE", "SURGERY", "DOCTOR", "MEDICINE", "LETTER"];
+  var N=13,G,pos,seed;
+  function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648}
+  function build(sd){seed=sd;G=[];for(var r=0;r<N;r++){G.push([]);for(var c=0;c<N;c++)G[r].push('')}pos={};
+    var dirs=[[0,1],[1,0],[1,1]];
+    for(var w=0;w<W.length;w++){var word=W[w],ok=false;
+      for(var t=0;t<400&&!ok;t++){var d=dirs[Math.floor(rnd()*3)],r0=Math.floor(rnd()*N),c0=Math.floor(rnd()*N),r1=r0+d[0]*(word.length-1),c1=c0+d[1]*(word.length-1);
+        if(r1>=N||c1>=N)continue;var fit=true;
+        for(var k=0;k<word.length;k++){var ch=G[r0+d[0]*k][c0+d[1]*k];if(ch&&ch!==word[k]){fit=false;break}}
+        if(!fit)continue;for(k=0;k<word.length;k++)G[r0+d[0]*k][c0+d[1]*k]=word[k];pos[word]=[r0,c0,r1,c1];ok=true}
+      if(!ok)return false}
+    var AZ='ABCDEFGHIKLMNOPRSTUWY';for(r=0;r<N;r++)for(c=0;c<N;c++)if(!G[r][c])G[r][c]=AZ[Math.floor(rnd()*AZ.length)];return true}
+  var sd=7;while(!build(sd))sd++;
+  var g=D.getElementById('wsg'),l=D.getElementById('wsl'),sc=D.getElementById('wss'),cells=[],first=null,found={},nf=0;
+  for(var r=0;r<N;r++)for(var c=0;c<N;c++){(function(r,c){var e=D.createElement('span');e.textContent=G[r][c];e.onclick=function(){pick(r,c)};g.appendChild(e);cells.push(e)})(r,c)}
+  W.slice().sort().forEach(function(w){var li=D.createElement('li');li.textContent=w.toLowerCase();li.id='ws-'+w;l.appendChild(li)});
+  function cell(r,c){return cells[r*N+c]}
+  function upd(){sc.textContent='Found: '+nf+' of '+W.length+(nf===W.length?' – well done! Now write your four sentences.':'')}
+  function pick(r,c){if(!first){first=[r,c];cell(r,c).classList.add('sel');return}
+    var a=first;first=null;cell(a[0],a[1]).classList.remove('sel');
+    for(var w in pos){var q=pos[w];if(found[w])continue;
+      if((q[0]===a[0]&&q[1]===a[1]&&q[2]===r&&q[3]===c)||(q[2]===a[0]&&q[3]===a[1]&&q[0]===r&&q[1]===c)){
+        found[w]=1;nf++;var dr=Math.sign(q[2]-q[0]),dc=Math.sign(q[3]-q[1]);
+        for(var k=0;k<w.length;k++)cell(q[0]+dr*k,q[1]+dc*k).classList.add('got');D.getElementById('ws-'+w).classList.add('got');upd();return}}
+    if(a[0]!==r||a[1]!==c){first=[r,c];cell(r,c).classList.add('sel')}}
+  upd();
+  D.getElementById('ef').onclick=function(){D.getElementById('efbox').classList.add('on')};
+  D.getElementById('efx').onclick=function(){D.getElementById('efbox').classList.remove('on')};
+})();
+})();
+</script>
+<script id="pinp-js">
+(function(){
+/* Hold P (teacher mode): show the PIN for the NEXT page, on this page. PINs are random per page and fixed in this file, so every screen uses the same ones. */
+var PINS=window.PAGE_PINS||{},D=document,box=D.createElement('div');box.id='pinp';D.body.appendChild(box);
+var tm=D.createElement('div');tm.id='tmode';tm.textContent='TEACHER MODE – pages open freely · T = learner view';D.body.appendChild(tm);
+function pages(){return [].slice.call(D.querySelectorAll('.page'))}
+function upd(){var ps=pages(),i=ps.findIndex(function(p){return p.classList.contains('on')}),n=i+2;
+ if(i<0)return;
+ if(n>ps.length)box.innerHTML='Last page<small>No next page.</small>';
+ else if(PINS[n])box.innerHTML='PIN for page '+n+'<b>'+PINS[n]+'</b><small>Let go of P to hide it.</small>';
+ else box.innerHTML='Page '+n+': no PIN<small>Board page – learners see “Look at the board”.</small>'}
+D.addEventListener('keydown',function(e){var t=e.target.tagName;if(t==='INPUT'||t==='TEXTAREA'||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.key==='p'||e.key==='P'){if(e.repeat)return;if(!D.body.classList.contains('teacher')){box.classList.remove('on');return}upd();box.classList.add('on')}});
+/* Hold P to see it: the box goes the moment P is let go, the window loses focus, or the page changes. */
+D.addEventListener('keyup',function(e){if(e.key==='p'||e.key==='P')box.classList.remove('on')});
+window.addEventListener('blur',function(){box.classList.remove('on')});
+new MutationObserver(function(ms){if(ms.some(function(m){return m.target!==box}))box.classList.remove('on')}).observe(D.body,{subtree:true,attributes:true,attributeFilter:['class']});
+})();
+</script>
+</body>
+</html>
