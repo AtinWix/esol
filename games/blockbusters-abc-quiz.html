@@ -7,6 +7,8 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
 /* Layout: TV-studio board on a navy stage; setup is a single scrolling column of numbered steps, game is one screen sized for a projector. */
 :root{
@@ -101,7 +103,7 @@ code{background:var(--stage);border:1px solid var(--line);border-radius:5px;padd
 .dots i{width:12px;height:12px;border-radius:50%;border:2px solid var(--muted)}
 .dots i.won{background:var(--gold);border-color:var(--gold)}
 .tools{display:flex;gap:6px;flex-wrap:wrap}
-.arena{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,300px);gap:20px;min-height:0;padding-block:0 14px;align-items:center}
+.arena{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,300px);grid-template-rows:auto minmax(0,1fr);gap:20px;min-height:0;padding-block:0 14px;align-items:center}
 .board-wrap{min-height:0;height:100%;display:flex;align-items:center;justify-content:center}
 #mainBoard{width:100%;height:100%;max-height:calc(100vh - 110px);display:block}
 .side{display:flex;flex-direction:column;gap:16px;font-size:clamp(16px,1.5vw,20px)}
@@ -160,6 +162,25 @@ code{background:var(--stage);border:1px solid var(--line);border-radius:5px;padd
 .judge .btn{justify-content:center;font-size:clamp(20px,2.4vw,30px);padding:16px;color:#fff}
 .btn.ok{background:#14874b;border-color:#7dffb0}.btn.bad{background:#b3121f;border-color:#ff8d98}
 .nextup{color:var(--muted);font-size:.9em;margin:-6px 0 0}
+/* whose turn on the board */
+.bigturn{grid-column:1/-1;border-radius:14px;padding:12px 18px;text-align:center;font-family:var(--display);font-size:clamp(22px,2.8vw,40px);line-height:1.1;color:#fff;background:var(--panel)}
+.bigturn.red{background:var(--red)}.bigturn.blue{background:var(--blue)}
+#mainBoard.t-red .hex.cell.open polygon{stroke:var(--red);stroke-width:7}
+#mainBoard.t-blue .hex.cell.open polygon{stroke:var(--blue);stroke-width:7}
+/* phone buzzers */
+.qrs{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.qrbox{border-radius:16px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:20px;text-align:center}
+.qrbox.red{background:var(--red)}.qrbox.blue{background:var(--blue)}
+.qrbox .qr{background:#fff;padding:10px;border-radius:10px}
+.qrbox .qr img,.qrbox .qr canvas{display:block;width:220px;height:220px}
+.qrbox small{font-weight:400;font-size:15px}
+.pstat{font-size:15px;color:#fff;opacity:.85}.pstat.on{opacity:1;font-weight:700}.pstat.on::before{content:"✓ "}
+#phone{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:16px;padding:24px max(16px,env(safe-area-inset-left,0px)) max(24px,env(safe-area-inset-bottom,0px));text-align:center}
+#phone h1{margin:0;font-family:var(--display);font-weight:400;font-size:32px}
+#phone .msg{font-size:22px;font-weight:700;min-height:2.6em}
+#phBtn{width:min(78vw,340px);aspect-ratio:1;border-radius:50%;border:12px solid #fff;font-family:var(--display);font-size:56px;color:#fff;box-shadow:0 14px 0 rgba(0,0,0,.45);touch-action:manipulation}
+#phBtn:disabled{filter:grayscale(.7) brightness(.6)}
+#phBtn:active:not(:disabled){transform:translateY(10px);box-shadow:0 4px 0 rgba(0,0,0,.45)}
 /* win */
 .win{text-align:center;align-items:center}
 .win h2{font-family:var(--display);font-weight:400;font-size:clamp(34px,6vw,72px);line-height:1.05;margin:0}
@@ -308,12 +329,14 @@ code{background:var(--stage);border:1px solid var(--line);border-radius:5px;padd
     <div class="tools">
       <button class="btn small" id="undo" title="Undo last letter">↶ Undo</button>
       <button class="btn small" id="newRound">New round</button>
+      <button class="btn small" id="phones">📱 Phone buzzers</button>
       <button class="btn small" id="full">⛶ Full screen</button>
       <button class="btn small" id="toSetup">⚙ Setup</button>
     </div>
     <div class="score"><span class="dots" id="blueDots"></span><span id="blueLabel"></span><span class="chip" style="background:var(--blue)"></span></div>
   </div>
   <div class="arena">
+    <div class="bigturn" id="bigTurn"></div>
     <div class="board-wrap"><svg id="mainBoard" class="play" role="img" aria-label="Game board"></svg></div>
     <aside class="side">
       <h1>Blockbusters<small id="roundLabel">Round 1</small></h1>
@@ -321,7 +344,7 @@ code{background:var(--stage);border:1px solid var(--line);border-radius:5px;padd
       <p class="nextup" id="nextUp"></p>
       <ol class="rules">
         <li>Choose a letter and listen to the question.</li>
-        <li>Only the next player in each team can buzz. First to buzz answers.</li>
+        <li>Only the player holding the team phone (or the next player) can buzz. First to buzz answers.</li>
         <li>Wrong? The other team's next player gets one try.</li>
         <li>Right answer wins the letter, and that team chooses the next one.</li>
         <li><b class="r">Red</b> joins top to bottom. <b class="b">Blue</b> joins left to right.</li>
@@ -362,6 +385,20 @@ code{background:var(--stage);border:1px solid var(--line);border-radius:5px;padd
   </div>
 </div>
 
+<!-- phone buzzers -->
+<div class="overlay" id="phModal" hidden>
+  <div class="card">
+    <h2 style="margin:0">Phone buzzers</h2>
+    <p class="hint" style="font-size:17px">One phone per team. Scan the code for your team. Pass the phone to the next player after each question. The board buttons and Z / M keys still work too.</p>
+    <div class="qrs">
+      <div class="qrbox red"><span id="qrRedT"></span><div class="qr" id="qrRed"></div><small class="pstat" id="stRed">No phone yet</small></div>
+      <div class="qrbox blue"><span id="qrBlueT"></span><div class="qr" id="qrBlue"></div><small class="pstat" id="stBlue">No phone yet</small></div>
+    </div>
+    <p class="hint" id="phInfo"></p>
+    <div class="row" style="justify-content:flex-end"><button class="btn primary" id="phClose">Done</button></div>
+  </div>
+</div>
+
 <!-- win -->
 <div class="overlay" id="winModal" hidden>
   <div class="card win">
@@ -376,6 +413,38 @@ code{background:var(--stage);border:1px solid var(--line);border-radius:5px;padd
 
 <script>
 (() => {
+const QS = new URLSearchParams(location.search);
+if (QS.get("buzz")){ phoneMode(QS.get("buzz"), QS.get("team") === "blue" ? "blue" : "red"); return; }
+function phoneMode(room, team){
+  document.querySelectorAll("body > section, body > .overlay").forEach(e => e.remove());
+  const col = team === "red" ? "var(--red)" : "var(--blue)";
+  document.body.insertAdjacentHTML("beforeend", `<div id="phone" style="background:${col}">
+    <h1 id="phT">${team === "red" ? "Red" : "Blue"} team</h1>
+    <p class="msg" id="phMsg">Connecting…</p>
+    <button id="phBtn" style="background:${col}" disabled>BUZZ</button>
+    <p class="msg" id="phSub"></p>
+    <span class="logo"><svg viewBox="0 0 120 60"><use href="#atin"/></svg><span><b>made by Atin</b>A-tin</span></span></div>`);
+  const m = document.getElementById("phMsg"), sub = document.getElementById("phSub"), btn = document.getElementById("phBtn");
+  let conn = null, tries = 0;
+  if (!window.Peer){ m.textContent = "Can't load the buzzer. Check the phone has internet."; return; }
+  const peer = new Peer();
+  function connect(){
+    conn = peer.connect("atin-bb-" + room, {reliable: true});
+    conn.on("open", () => { tries = 0; conn.send({hello: team}); m.textContent = "Connected. Wait for the question."; });
+    conn.on("data", d => {
+      if (d.name) document.getElementById("phT").textContent = d.name;
+      sub.textContent = d.player ? "Holding the phone: " + d.player : "";
+      btn.disabled = d.st !== "buzz";
+      m.textContent = d.st === "buzz" ? "BUZZ when you know the answer!" : d.st === "you" ? "You buzzed first – answer now!" : d.st === "other" ? "The other team buzzed first." : d.st === "try" ? "Your turn – answer now!" : d.st === "pass" ? "Pass the phone to " + d.player + "." : "Wait for the question.";
+      if (d.st === "you" || d.st === "try"){ try{ navigator.vibrate && navigator.vibrate(200); }catch(e){} }
+    });
+    conn.on("close", retry); conn.on("error", retry);
+  }
+  function retry(){ m.textContent = "Lost connection – trying again…"; btn.disabled = true; if (tries++ < 20) setTimeout(connect, 1500); else m.textContent = "Can't connect. Check the game is open on the board, then scan again."; }
+  peer.on("open", connect);
+  peer.on("error", e => { if (String(e.type) === "peer-unavailable") retry(); else m.textContent = "Connection problem – scan the code again."; });
+  btn.addEventListener("click", () => { if (conn && conn.open){ conn.send({buzz: 1}); btn.disabled = true; } });
+}
 const COLS = 5, ROWS = 4;
 const idx = (c, r) => c * ROWS + r;
 const CLASSIC = ["D","S","O","B","G","P","V","K","T","A","H","N","I","C","L","R","F","W","M","E"]; // column by column
@@ -575,6 +644,10 @@ function drawGame(){
   const turn = $("turn");
   turn.className = "turn " + (G.next || "");
   turn.textContent = G.over ? "Round over." : `${tName(G.next)}: choose ${G.history.length ? "the next" : "the first"} letter.`;
+  const bt = $("bigTurn"), tn = G.over ? "" : G.next;
+  bt.className = "bigturn " + tn; bt.textContent = G.over ? "Round over" : `${tName(G.next).toUpperCase()} – choose ${G.history.length ? "the next" : "a"} letter`;
+  $("mainBoard").setAttribute("class", "play" + (tn ? " t-" + tn : ""));
+  phSend();
   $("nextUp").textContent = G.over ? "" : `Next to buzz: ${S.red} ${pName("red")} · ${S.blue} ${pName("blue")}`;
   $("undo").disabled = !G.history.length;
 }
@@ -620,9 +693,47 @@ function oPaint(){
   $("bzBlue").innerHTML = `${esc(S.blue)}<small>${pName("blue")} – BUZZ <kbd>M</kbd></small>`;
   $("buzzRow").hidden = st !== "buzz"; $("judge").hidden = st !== "ans";
   $("fixAward").hidden = !cur.fix; $("fixBtn").textContent = cur.fix ? "Hide fix" : "Teacher fix";
+  phSend();
   if (st === "buzz"){ o.className = "ostat"; o.textContent = `Ask the question. ${pName("red")} v ${pName("blue")} – first to buzz.`; }
   else if (st === "ans"){ o.className = "ostat " + cur.who; o.textContent = `${cur.who !== cur.first ? "Wrong! " : ""}${tName(cur.who)} – ${pName(cur.who)} answers`; }
   else { o.className = "ostat none"; o.textContent = `Both wrong. ${$("nextQ").hidden ? "Press Nobody – close, or ask your own question and use Teacher fix." : "Try the next question for " + cur.L + ", or close."}`; }
+}
+/* ---- phone buzzers (PeerJS) ---- */
+let room = null, hostPeer = null; const phConns = {red: [], blue: []};
+function phState(t){
+  if (!G) return "wait";
+  if (!cur) return "pass";
+  if (cur.st === "buzz") return "buzz";
+  if (cur.st === "ans") return cur.who === t ? (cur.first === t ? "you" : "try") : "other";
+  return "wait";
+}
+function phSend(){
+  ["red","blue"].forEach(t => phConns[t] = phConns[t].filter(c => c.open));
+  ["red","blue"].forEach(t => phConns[t].forEach(c => { try{ c.send({st: phState(t), name: tName(t), player: G ? pName(t) : ""}); }catch(e){} }));
+  if ($("stRed")) ["red","blue"].forEach(t => { const n = phConns[t].length, el = $(t === "red" ? "stRed" : "stBlue"); el.textContent = n ? `${n} phone${n > 1 ? "s" : ""} connected` : "No phone yet"; el.className = "pstat" + (n ? " on" : ""); });
+}
+function phStart(){
+  if (hostPeer || !window.Peer){ if (!window.Peer) $("phInfo").textContent = "Phone buzzers need internet. Use the board buttons or Z / M keys."; return; }
+  room = Math.random().toString(36).slice(2, 7);
+  hostPeer = new Peer("atin-bb-" + room);
+  hostPeer.on("open", () => { $("phInfo").textContent = "Room code " + room.toUpperCase() + ". Phones must be on the internet (Wi-Fi or mobile data)."; drawQR(); });
+  hostPeer.on("connection", c => {
+    c.on("data", d => {
+      if (d.hello){ c.team = d.hello; phConns[c.team].push(c); phSend(); }
+      if (d.buzz && c.team) buzzIn(c.team);
+    });
+    c.on("close", phSend);
+  });
+  hostPeer.on("error", e => { $("phInfo").textContent = "Phone link problem (" + e.type + "). The board buttons still work."; if (e.type === "unavailable-id"){ hostPeer = null; phStart(); } });
+  hostPeer.on("disconnected", () => { try{ hostPeer.reconnect(); }catch(e){} });
+}
+function drawQR(){
+  const base = location.href.split("?")[0].split("#")[0];
+  ["red","blue"].forEach(t => {
+    const box = $(t === "red" ? "qrRed" : "qrBlue"); box.innerHTML = "";
+    const url = base + "?buzz=" + room + "&team=" + t;
+    if (window.QRCode) new QRCode(box, {text: url, width: 220, height: 220, correctLevel: QRCode.CorrectLevel.M}); else box.textContent = url;
+  });
 }
 function buzzIn(team){ if (!cur || cur.st !== "buzz") return; cur.st = "ans"; cur.who = cur.first = team; beep(team === "red" ? 660 : 520, .2); oPaint(); $("ok").focus(); }
 function judge(right){
@@ -634,7 +745,7 @@ function judge(right){
   else { cur.st = "none"; clearInterval(timerId); }
   oPaint();
 }
-function closeQ(advance){ clearInterval(timerId); $("qModal").hidden = true; if (cur && advance) G.qPtr[cur.L] = (cur.k + 1); cur = null; }
+function closeQ(advance){ clearInterval(timerId); $("qModal").hidden = true; if (cur && advance) G.qPtr[cur.L] = (cur.k + 1); cur = null; phSend(); }
 function award(team){
   if (!cur) return;
   const i = cur.i; closeQ(true);
@@ -671,6 +782,8 @@ $("giveBlue").onclick = () => award("blue");
 $("undo").onclick = () => { if (!G.history.length) return; const i = G.history.pop(); if (G.over){ const t = G.owner[i]; G.wins[t]--; G.over = false; G.path = null; } G.owner[i] = null; G.next = G.history.length ? G.owner[G.history[G.history.length - 1]] : starter(); drawGame(); };
 $("newRound").onclick = () => { $("newRound").textContent === "Sure? Click again" ? (G.round += G.over ? 1 : 0, startRound(true), drawGame(), $("newRound").textContent = "New round") : ($("newRound").textContent = "Sure? Click again", setTimeout(() => $("newRound").textContent = "New round", 2500)); };
 $("toSetup").onclick = () => show("setup");
+$("phones").onclick = () => { $("qrRedT").textContent = S.red; $("qrBlueT").textContent = S.blue; $("phModal").hidden = false; phStart(); if (room && hostPeer && hostPeer.open) drawQR(); phSend(); };
+$("phClose").onclick = () => { $("phModal").hidden = true; };
 $("seeBoard").onclick = () => { $("winModal").hidden = true; $("turn").textContent = "Round over. Press “New round” or Undo."; };
 $("full").onclick = () => { try{ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); }catch(e){} };
 
