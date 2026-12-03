@@ -21,7 +21,7 @@ body{background:var(--ink);color:var(--text);font-family:var(--f-body);position:
   -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;box-sizing:border-box;
   transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:center;
-  display:grid;grid-template-columns:330px 1fr 330px;gap:26px;padding:28px;
+  display:grid;grid-template-columns:330px minmax(0,1fr) 330px;gap:26px;padding:28px;
   background:radial-gradient(1200px 800px at 50% 40%,#1a2a8f 0%,var(--ink2) 45%,var(--ink) 100%)}
 button{font-family:inherit;touch-action:manipulation;cursor:pointer}
 button:focus-visible,[contenteditable]:focus-visible,textarea:focus-visible{outline:5px solid #fff;outline-offset:3px}
@@ -47,6 +47,11 @@ button:focus-visible,[contenteditable]:focus-visible,textarea:focus-visible{outl
   background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.55),rgba(255,255,255,0) 42%),var(--c);
   box-shadow:0 16px 0 var(--cd),0 26px 50px rgba(0,0,0,.55);transition:transform .06s,box-shadow .06s}
 .buzz.wait{filter:grayscale(.6) brightness(.75);font-size:110px}
+.buzz.sm{font-size:64px}
+.pl{text-align:center;font:700 28px var(--f-body);color:var(--muted)}
+#stage:not(.fix) .add,#stage:not(.fix) .undo{display:none}
+#stage.fix #fix{background:var(--gold);color:#1a1200;border-color:#fff}
+.turnbar{height:66px;flex:none;display:flex;align-items:center;justify-content:center;padding:0 24px;border-radius:18px;border:4px solid #fff;color:var(--dark);font:900 36px/1 var(--f-display);text-align:center;white-space:nowrap;overflow:hidden}
 .buzz:active,.buzz.hit{transform:translateY(14px);box-shadow:0 2px 0 var(--cd),0 8px 20px rgba(0,0,0,.55)}
 .add{border:0;border-radius:20px;padding:16px 10px;background:linear-gradient(var(--gold),var(--gold2));color:#1a1200;
   font:900 30px/1.1 var(--f-display);box-shadow:0 7px 0 #8a5a00}
@@ -88,7 +93,7 @@ button:focus-visible,[contenteditable]:focus-visible,textarea:focus-visible{outl
 #xmsg:empty{display:none}
 #pick{position:absolute;inset:0;z-index:28;display:none;flex-direction:column;align-items:center;justify-content:center;gap:40px;background:rgba(3,6,24,.88)}
 #pick.show{display:flex}
-#pick p{margin:0;font:900 80px var(--f-display);color:var(--gold)}
+#pick p{margin:0;max-width:1600px;text-align:center;font:900 72px/1.1 var(--f-display);color:var(--gold)}
 #pick .row{gap:40px}
 .pk{min-width:520px;padding:40px 50px;border:10px solid #fff;border-radius:30px;color:var(--dark);font:900 60px var(--f-display);background:var(--left);text-transform:uppercase}
 .pk.r{background:var(--right)}
@@ -124,7 +129,7 @@ button:focus-visible,[contenteditable]:focus-visible,textarea:focus-visible{outl
 .row1{display:grid;grid-template-columns:1fr auto auto 1fr;gap:12px;align-items:stretch}
 .btn{flex:1;border:3px solid var(--line);border-radius:16px;padding:14px 12px;background:var(--royal);color:#fff;
   font:700 26px/1.1 var(--f-body)}
-.row .btn{white-space:nowrap}
+.row .btn{white-space:nowrap;padding:14px 8px;font-size:24px}
 .btn:hover{background:#2c42d0}.btn:active{transform:translateY(3px)}
 .btn.strike{background:#d9142a;border-color:#ff8d98;font:900 28px/1.1 var(--f-display);white-space:nowrap}
 .btn.strike:hover{background:#ef2238}
@@ -187,7 +192,7 @@ textarea{flex:1;min-height:0;resize:none;box-sizing:border-box;padding:16px;bord
 #setup.show{display:grid}
 #setup [hidden]{display:none!important}
 .su-row input{min-width:0;width:0}
-.su-card{width:1300px;background:rgba(7,16,47,.85);border:3px solid var(--line);border-radius:36px;padding:50px 60px;display:flex;flex-direction:column;gap:34px;box-sizing:border-box}
+.su-card{width:1300px;background:rgba(7,16,47,.85);border:3px solid var(--line);border-radius:36px;padding:40px 60px;display:flex;flex-direction:column;gap:26px;box-sizing:border-box}
 .su-head{display:flex;align-items:center;justify-content:space-between}
 .su-head h2{margin:0;font:900 72px var(--f-display);color:var(--gold);text-transform:uppercase}
 .su-logo svg{width:290px;height:60px}
@@ -205,7 +210,7 @@ textarea{flex:1;min-height:0;resize:none;box-sizing:border-box;padding:16px;bord
 .su-ai{display:flex;flex-direction:column;gap:14px;border-left:6px solid var(--gold);padding-left:26px;margin-left:24px}
 .su-row{display:flex;gap:16px;align-items:center}
 .su-row input,#suReply{flex:1;background:var(--dark);color:var(--text);border:3px solid var(--line);border-radius:16px;padding:16px 20px;font:26px var(--f-body);box-sizing:border-box}
-#suReply{height:170px;resize:none;font-size:22px}
+#suReply{height:120px;resize:none;font-size:22px}
 .su-row .btn{flex:none;padding:16px 34px;font-size:26px}
 .su-hint{margin:0;font:22px var(--f-body);color:var(--muted)}
 .su-team.l{border-left:16px solid #e2332c!important}.su-team.r{border-left:16px solid #1d6ff2!important}
@@ -216,6 +221,7 @@ textarea{flex:1;min-height:0;resize:none;box-sizing:border-box;padding:16px;bord
   <section class="side l" id="sideL" aria-label="Left team">
     <div class="tname" id="nameL" contenteditable="true" spellcheck="false" aria-label="Left team name">TEAM LEFT</div>
     <div class="score" id="scoreL">0</div>
+    <div class="pl" id="plL">Next: Player 1</div>
     <div class="bz"><button class="buzz" id="buzzL" type="button">BUZZ!</button></div>
     <button class="add" id="addL" type="button">+ ADD POINTS<small id="addLn">0 on the board</small></button>
     <button class="undo" id="undoL" type="button" hidden>Undo points</button>
@@ -223,6 +229,7 @@ textarea{flex:1;min-height:0;resize:none;box-sizing:border-box;padding:16px;bord
 
   <main class="mid">
     <div class="qbar"><span class="lvl" id="lvl">E2</span><span id="q"></span></div>
+    <div class="turnbar" id="turnbar" role="status" aria-live="polite"></div>
     <div class="status">
       <div class="strikes" id="strikes" aria-label="Strikes"></div>
       <div class="bank"><span>BOARD TOTAL</span><b id="bank">0</b></div>
@@ -245,6 +252,7 @@ textarea{flex:1;min-height:0;resize:none;box-sizing:border-box;padding:16px;bord
         <button class="btn strike" id="strike" type="button">&#10005; STRIKE</button>
         <button class="btn" id="revealAll" type="button">Reveal all</button>
         <button class="btn" id="reset" type="button">Reset</button>
+        <button class="btn" id="fix" type="button" title="Shows + Add points / Undo and lets you tap answers">Teacher fix</button>
         <button class="btn" id="topics" type="button">Topics</button>
         <button class="btn gold" id="aiMain" type="button">Setup</button>
         <button class="btn" id="sound" type="button">Sound: On</button>
@@ -269,13 +277,14 @@ textarea{flex:1;min-height:0;resize:none;box-sizing:border-box;padding:16px;bord
   <section class="side r" id="sideR" aria-label="Right team">
     <div class="tname" id="nameR" contenteditable="true" spellcheck="false" aria-label="Right team name">TEAM RIGHT</div>
     <div class="score" id="scoreR">0</div>
+    <div class="pl" id="plR">Next: Player 1</div>
     <div class="bz"><button class="buzz" id="buzzR" type="button">BUZZ!</button></div>
     <button class="add" id="addR" type="button">+ ADD POINTS<small id="addRn">0 on the board</small></button>
     <button class="undo" id="undoR" type="button" hidden>Undo points</button>
   </section>
 
   <div id="banner" role="status" aria-live="assertive"></div>
-  <div id="pick" role="dialog" aria-label="Who is stealing?"><p>Who is stealing?</p><div class="row"><button class="pk" id="pick0" type="button">TEAM LEFT</button><button class="pk r" id="pick1" type="button">TEAM RIGHT</button></div></div>
+  <div id="pick" role="dialog" aria-label="Play or pass?"><p id="pickT">Play or pass?</p><div class="row"><button class="pk" id="pick0" type="button">PLAY</button><button class="pk" id="pick1" type="button">PASS</button></div></div>
   <div id="strikeov" aria-hidden="true"><div class="xs" id="xs"></div><p id="xmsg"></p></div>
 
   <div id="aibox" role="dialog" aria-label="AI prompt">
@@ -318,6 +327,8 @@ textarea{flex:1;min-height:0;resize:none;box-sizing:border-box;padding:16px;bord
       </div>
       <div class="su-step"><span class="su-n">3</span><span class="su-lab">Teams</span>
         <div class="su-row"><input id="suNameL" class="su-team l" maxlength="20" spellcheck="false" aria-label="Left team name"><input id="suNameR" class="su-team r" maxlength="20" spellcheck="false" aria-label="Right team name"></div></div>
+      <div class="su-step"><span class="su-n">4</span><span class="su-lab">Players per team</span>
+        <div class="su-pills" id="suNp"><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button><button type="button" data-n="4">4</button><button type="button" data-n="5">5</button><button type="button" data-n="6">6</button><button type="button" data-n="7">7</button><button type="button" data-n="8">8</button></div></div>
       <button class="btn gold su-start" id="suStart" type="button">Start game &#9654;</button>
     </div>
   </div>
@@ -423,7 +434,7 @@ DECK0.sort(function(x,y){return ({E2:0,E3:1,L1:2}[x.lvl])-({E2:0,E3:1,L1:2}[y.lv
 var EXAMPLE="[E2] Name something you take to the beach.\nSun cream / suncream / sunscreen, 30\nTowel, 24\nSwimming costume / swimsuit / bikini / trunks, 20\nSunglasses, 14\nWater / drink, 8\nHat / cap, 4";
 
 var pool=DECK0.slice(), curLvl='', deck=pool.slice(), idx=0, open=[], strikes=0, bank=0, scores=[0,0], turn=-1, last=null, locked=false, muted=false, log=[], phase='play', stealer=-1, pend=-1;
-var timers={}, LOCK=5, PEN=50;
+var timers={};
 var stage=$('#stage');
 
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -454,9 +465,18 @@ addEventListener('pointerdown',function(){ctx()},{passive:true});
 
 /* ---------- Board ---------- */
 function name(i){var t=$(i===0?'#nameL':'#nameR').textContent.trim();return t||(i===0?'TEAM LEFT':'TEAM RIGHT')}
+/* ---------- Round flow: face-off -> play or pass -> play -> steal -> done ---------- */
+var round=0, NP=5, cur=[0,0], ctrl=-1, fo={st:'buzz',first:-1,fa:-2}, cfLeft=0, fix=false;
+function pl(t){return 'Player '+(cur[t]+1)}
+function adv(t){cur[t]=(cur[t]+1)%NP}
+function overlayOpen(){return ['#menu','#aibox','#setup'].some(function(s){return $(s).classList.contains('show')})}
+function clearT(){
+  ['steal','flash','buzz','strike','fo','pick'].forEach(function(k){clearTimeout(timers[k])}); clearInterval(timers.cf);
+  $('#banner').classList.remove('show'); $('#strikeov').classList.remove('show'); $('#pick').classList.remove('show');
+}
 function renderQ(){
   var d=deck[idx], n=d.a.length, cols=n>4?2:1, rows=Math.ceil(n/cols), s=$('#slots');
-  open=d.a.map(function(){return false}); log=[]; phase='play'; stealer=-1; pend=-1; clearTimeout(timers.steal); $('#pick').classList.remove('show'); strikes=0; bank=0; turn=-1; last=null;
+  clearT(); round++; open=d.a.map(function(){return false}); log=[]; strikes=0; bank=0; last=null; ctrl=-1; stealer=-1; cfLeft=0;
   $('#q').textContent=d.q; $('#lvl').textContent=d.lvl;
   $('.qbar').style.fontSize=d.q.length>56?'36px':(d.q.length>42?'42px':'');
   s.style.gridTemplateColumns='repeat('+cols+',1fr)'; s.style.gridTemplateRows='repeat('+rows+',1fr)';
@@ -466,21 +486,41 @@ function renderQ(){
       '<span class="face front"><span class="num">'+(i+1)+'</span></span>'+
       '<span class="face back"><span class="ans">'+esc(a[0])+'</span><span class="pts">'+a[1]+'</span></span></span></button>';
   }).join('');
-  hud(); renderList();
+  startFaceoff(); renderList();
 }
+function startFaceoff(){phase='faceoff'; fo={st:'buzz',first:-1,fa:-2}; turn=-1; var g=$('#guess'); if(document.activeElement===g) g.blur(); hud()}
 function hud(){
   $('#scoreL').textContent=scores[0]; $('#scoreR').textContent=scores[1];
   $('#bank').textContent=bank;
   $('#addLn').textContent=bank+' on the board'; $('#addRn').textContent=bank+' on the board';
   var sb=''; for(var i=0;i<3;i++) sb+='<div class="sbox'+(i<strikes?' on':'')+'"></div>';
   $('#strikes').innerHTML=sb;
-  $('#count').innerHTML=log.slice(0,2).map(function(g){return '<span class="lg '+g.c+'">'+(g.c==='x'?'\u2717 ':'\u2713 ')+esc(g.t)+(g.i>=0?' \u2192 '+(g.i+1):'')+'</span>'}).join('');
+  $('#count').innerHTML=log.slice(0,2).map(function(g){return '<span class="lg '+g.c+'">'+(g.c==='x'?'✗ ':'✓ ')+esc(g.t)+(g.i>=0?' → '+(g.i+1):'')+'</span>'}).join('');
   $('#chip').textContent='Question '+(idx+1)+' of '+deck.length+' · '+deck[idx].lvl;
-  $('#sideL').classList.toggle('turn',turn===0); $('#sideR').classList.toggle('turn',turn===1);
-  $('#sideL').classList.toggle('dim',turn===1); $('#sideR').classList.toggle('dim',turn===0);
-  $('#glbl').textContent=phase==='steal'?'STEAL':'GUESS';
-  $('#guess').placeholder=phase==='steal'?'One steal guess for '+name(stealer):'Type the student\'s answer';
+  // whose turn
+  var txt='', col=-1, glbl='GUESS', ph='Type the student\'s answer';
+  if(phase==='faceoff'){
+    if(fo.st==='buzz'){txt='FACE-OFF: '+pl(0)+' v '+pl(1)+' – first to buzz'; ph='Buzz first (or tap the team that was first)'}
+    else {col=turn; txt='FACE-OFF: '+name(turn)+' – '+pl(turn)+' answers'; glbl='FACE-OFF'}
+  } else if(phase==='decide'){col=turn; txt=name(turn)+' win the face-off – play or pass?'}
+  else if(phase==='play'){col=ctrl; txt=name(ctrl)+' playing – '+pl(ctrl)+' to answer'}
+  else if(phase==='wait'){col=ctrl; txt=name(ctrl)+' – 3 strikes!'}
+  else if(phase==='steal'){col=stealer; txt=name(stealer)+' STEAL – talk together, then ONE answer'; glbl='STEAL'; ph='One steal answer for '+name(stealer)}
+  else {txt='Round over – press Next ▶'}
+  var tb=$('#turnbar'); tb.textContent=txt; tb.style.fontSize=txt.length>50?'30px':'';
+  tb.style.background=col===0?'var(--left)':(col===1?'var(--right)':'var(--gold)');
+  $('#glbl').textContent=glbl; $('#guess').placeholder=ph;
+  $('#sideL').classList.toggle('turn',col===0); $('#sideR').classList.toggle('turn',col===1);
+  $('#sideL').classList.toggle('dim',col===1); $('#sideR').classList.toggle('dim',col===0);
+  $('#plL').textContent='Next: '+pl(0); $('#plR').textContent='Next: '+pl(1);
+  ['#buzzL','#buzzR'].forEach(function(id,s){
+    var x=$(id), on=phase==='faceoff'&&fo.st==='buzz', t='–';
+    if(on) t='BUZZ!'; else if(phase==='faceoff'&&fo.first===s) t='IN'; else if(phase==='steal'&&s===stealer) t=cfLeft>0?String(cfLeft):'TIME';
+    x.textContent=t; x.classList.toggle('wait',!on); x.classList.toggle('sm',t==='TIME');
+    x.classList.toggle('hit',phase==='faceoff'&&fo.st!=='buzz'&&fo.first===s);
+  });
   $('#undoL').hidden=!(last&&last.team===0); $('#undoR').hidden=!(last&&last.team===1);
+  $('#fix').textContent=fix?'Fix: ON':'Teacher fix'; $('#stage').classList.toggle('fix',fix);
 }
 function reveal(i,scored){
   var el=$('#slots').children[i]; if(!el||open[i]) return;
@@ -489,7 +529,7 @@ function reveal(i,scored){
   hud();
 }
 function revealAll(){
-  var k=0; deck[idx].a.forEach(function(_,i){ if(!open[i]){ setTimeout(function(){reveal(i,false)},k*260); k++; } });
+  var k=0, r=round; deck[idx].a.forEach(function(_,i){ if(!open[i]){ setTimeout(function(){if(r===round)reveal(i,false)},k*260); k++; } });
 }
 function showX(n,caption,ms){
   $('#xmsg').textContent=caption||''; strikeSound();
@@ -498,64 +538,87 @@ function showX(n,caption,ms){
   clearTimeout(timers.strike); timers.strike=setTimeout(function(){o.classList.remove('show')},ms||(caption?2200:1300));
 }
 function flash(text,team,ms){
-  var b=$('#banner'); b.textContent=text; b.style.background=team===0?'var(--left)':'var(--right)'; b.classList.add('show');
+  var b=$('#banner'); b.textContent=text; b.style.background=team===0?'var(--left)':(team===1?'var(--right)':'var(--gold)'); b.classList.add('show');
   clearTimeout(timers.flash); timers.flash=setTimeout(function(){b.classList.remove('show')},ms||2000);
 }
-function penalty(caption){
-  if(pend<0) return caption;
-  var t=pend; pend=-1; scores[t]-=PEN;
-  var s=$(t===0?'#scoreL':'#scoreR'); s.classList.remove('pop'); void s.offsetWidth; s.classList.add('pop');
-  return (caption?caption+' \u2013 ':'')+name(t)+' loses '+PEN;
-}
-function strike(caption){
-  if(phase==='steal'){stealFail(caption);return}
-  if(phase!=='play') return;
-  caption=penalty(caption);
-  strikes=Math.min(3,strikes+1); hud(); showX(strikes,caption);
-  if(strikes===3){clearTimeout(timers.steal); timers.steal=setTimeout(startSteal,caption?2300:1400)}
-}
-function startSteal(){
-  if(phase!=='play'||strikes<3) return;
-  if(turn<0){$('#pick0').textContent=name(0);$('#pick1').textContent=name(1);$('#pick').classList.add('show');return}
-  beginSteal(1-turn);
-}
-function beginSteal(team){
-  $('#pick').classList.remove('show');
-  phase='steal'; stealer=team; turn=team; hud();
-  buzzSound(team); flash(name(team)+' \u2013 STEAL!',team,2500);
-}
-function stealWin(i){
-  phase='done'; reveal(i,true);
-  setTimeout(function(){flash(name(stealer)+' STEALS THE POINTS!',stealer,2600); award(stealer); timers.steal=setTimeout(revealAll,2000)},800);
-}
-function stealFail(caption){
-  phase='done'; clearTimeout(timers.flash); $('#banner').classList.remove('show'); var keep=1-stealer; turn=keep;
-  showX(1,(caption?caption+' \u2013 ':'No steal \u2013 ')+name(keep)+' keeps the points',2800);
-  timers.steal=setTimeout(function(){if(bank>0)award(keep);else hud(); timers.steal=setTimeout(revealAll,1500)},2200);
-}
-function pickSlot(i){
-  if(phase==='play') pend=-1;
-  if(phase==='steal'){if(!open[i]){log.unshift({t:deck[idx].a[i][0],c:'ok',i:i}); stealWin(i)} return}
-  reveal(i,true);
-}
-function unlockBuzz(){
-  clearInterval(timers.cd); locked=false;
-  ['#buzzL','#buzzR'].forEach(function(id){var x=$(id);x.classList.remove('wait','hit');x.textContent='BUZZ!'});
-}
+function pulse(i){var el=$('#slots').children[i]; el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse')}
+function cap(t,already){return t?'“'+t+'” '+(already?'is already on the board':'is not on the board'):(already?'Already on the board':'')}
 function buzz(side){
-  if(phase!=='play'||locked||$('#menu').classList.contains('show')||$('#aibox').classList.contains('show')) return;
-  locked=true; turn=side; pend=side; buzzSound(side);
-  var b=$('#banner'); b.textContent=name(side)+' BUZZED IN!';
-  b.style.background=side===0?'var(--left)':'var(--right)'; b.classList.add('show');
-  var btn=$(side===0?'#buzzL':'#buzzR'); btn.classList.add('hit');
-  hud();
-  clearTimeout(timers.buzz); clearInterval(timers.cd);
-  timers.buzz=setTimeout(function(){b.classList.remove('show');btn.classList.remove('hit')},2000);
-  var left=LOCK;
-  function tick(){['#buzzL','#buzzR'].forEach(function(id){var x=$(id);x.classList.add('wait');x.textContent=left})}
-  tick();
-  timers.cd=setInterval(function(){left--; if(left<=0) unlockBuzz(); else tick()},1000);
+  if(phase!=='faceoff'||fo.st!=='buzz'||overlayOpen()) return;
+  fo.st='first'; fo.first=side; turn=side; buzzSound(side);
+  flash(name(side)+' BUZZED IN!',side,1600); hud(); $('#guess').focus();
 }
+/* One way in for every answer: typed guess, slot tap (teacher fix) or STRIKE (i = -1). */
+function answer(i,t){
+  var already=i>=0&&open[i], good=i>=0&&!already;
+  if(phase==='faceoff'){
+    if(fo.st==='buzz'){flash('Buzz first!',-1,1500); return}
+    var s=turn, first=fo.first;
+    log.unshift({t:t||(good?deck[idx].a[i][0]:'Miss'),c:good?'ok':'x',i:good?i:-1});
+    if(good) reveal(i,true); else {hud(); showX(1,cap(t,already))}
+    var wait=good?1000:2300;
+    if(fo.st==='first'){
+      if(good&&i===0) return foWin(s,wait,'Top answer!');
+      fo.fa=good?i:-1; fo.st='second'; turn=1-s; hud();
+      timers.fo=setTimeout(function(){flash(name(1-s)+' – your turn!',1-s,1600)},wait);
+      return;
+    }
+    if(good) return foWin((fo.fa<0||i<fo.fa)?s:first,wait,fo.fa<0||i<fo.fa?'Higher answer!':'');
+    if(fo.fa>=0) return foWin(first,wait,'');
+    phase='wait2'; adv(0); adv(1);
+    timers.fo=setTimeout(function(){flash('Both missed – next two players',-1,2000); startFaceoff()},wait);
+    return;
+  }
+  if(phase==='play'){
+    if(already){log.unshift({t:(t||deck[idx].a[i][0])+' (already)',c:'ok',i:i}); hud(); pulse(i); return}
+    adv(ctrl);
+    if(good){
+      log.unshift({t:t||deck[idx].a[i][0],c:'ok',i:i}); reveal(i,true);
+      if(open.every(Boolean)){phase='done'; hud(); var c=ctrl; timers.steal=setTimeout(function(){flash(name(c)+' CLEAR THE BOARD!',c,2600); award(c)},900)}
+      return;
+    }
+    log.unshift({t:t||'Strike',c:'x',i:-1}); strikes++;
+    if(strikes>=3){phase='wait'; timers.steal=setTimeout(beginSteal,2400)}
+    hud(); showX(strikes,cap(t,false));
+    return;
+  }
+  if(phase==='steal'){
+    clearInterval(timers.cf); phase='done';
+    if(good){
+      log.unshift({t:t||deck[idx].a[i][0],c:'ok',i:i}); reveal(i,true);
+      timers.steal=setTimeout(function(){flash(name(stealer)+' STEAL THE POINTS!',stealer,2600); award(stealer); timers.steal=setTimeout(revealAll,2200)},900);
+    } else {
+      log.unshift({t:t||'Miss',c:'x',i:-1}); hud();
+      var k=ctrl; showX(1,(t?cap(t,already)+' – ':'No steal – ')+name(k)+' keep the points',2800);
+      timers.steal=setTimeout(function(){award(k); timers.steal=setTimeout(revealAll,1500)},2400);
+    }
+  }
+}
+function foWin(team,wait,why){
+  phase='decide'; turn=team; adv(0); adv(1); hud();
+  if(open.every(Boolean)){phase='done'; timers.pick=setTimeout(function(){award(team)},wait); return}
+  timers.pick=setTimeout(function(){
+    $('#pickT').textContent=(why?why+' ':'')+name(team)+' win the face-off';
+    ['#pick0','#pick1'].forEach(function(id){$(id).style.background=team===0?'var(--left)':'var(--right)'});
+    $('#pick').classList.add('show'); buzzSound(team);
+  },wait);
+}
+function choose(play){
+  if(phase!=='decide') return;
+  $('#pick').classList.remove('show');
+  ctrl=play?turn:1-turn; turn=ctrl; strikes=0; phase='play'; hud();
+  flash(name(ctrl)+' PLAY!',ctrl,1600); $('#guess').focus();
+}
+function beginSteal(){
+  if(phase!=='wait') return;
+  phase='steal'; stealer=1-ctrl; turn=stealer; cfLeft=20; hud();
+  buzzSound(stealer); flash(name(stealer)+' – STEAL!',stealer,2500);
+  clearInterval(timers.cf);
+  timers.cf=setInterval(function(){cfLeft--; if(cfLeft<=0){clearInterval(timers.cf); tone(220,0,.6,'square',.15)} hud()},1000);
+}
+function canAnswer(){return phase==='play'||phase==='steal'||(phase==='faceoff')}
+function pickSlot(i){if(fix&&canAnswer()&&i<deck[idx].a.length) answer(i)}
+function strike(){if(canAnswer()) answer(-1)}
 function award(team){
   var btn=$(team===0?'#addL':'#addR');
   if(bank<=0){btn.classList.remove('shake');void btn.offsetWidth;btn.classList.add('shake');return}
@@ -569,11 +632,8 @@ function undo(team){
 function go(n){
   if(!deck.length) return;
   idx=(n+deck.length)%deck.length;
-  clearTimeout(timers.buzz); clearTimeout(timers.steal); unlockBuzz();
-  $('#banner').classList.remove('show');
   renderQ();
 }
-
 /* ---------- Typed guesses ---------- */
 var STOP={a:1,an:1,the:1,my:1,your:1,his:1,her:1,their:1,our:1,some:1,please:1};
 function stem(w){
@@ -617,18 +677,9 @@ function matchGuess(text){
   return best;
 }
 function submitGuess(){
-  var inp=$('#guess'), t=inp.value.trim(); if(!t) return;
-  inp.value='';
-  var i=matchGuess(t);
-  if(phase==='done') return;
-  if(phase==='steal'){
-    if(i>=0&&!open[i]){log.unshift({t:t,c:'ok',i:i}); stealWin(i)}
-    else {log.unshift({t:t,c:'x',i:-1}); hud(); stealFail('\u201C'+t+'\u201D'+(i>=0?' is already on the board':' is not on the board'))}
-    return;
-  }
-  if(i<0){log.unshift({t:t,c:'x',i:-1}); strike('\u201C'+t+'\u201D is not on the board')}
-  else if(open[i]){log.unshift({t:t+' (already)',c:'ok',i:i}); hud(); var el=$('#slots').children[i]; el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse')}
-  else {pend=-1; log.unshift({t:t,c:'ok',i:i}); reveal(i,true)}
+  var inp=$('#guess'), t=inp.value.trim(); if(!t||!canAnswer()) return;
+  if(phase==='faceoff'&&fo.st==='buzz'){flash('Buzz first!',-1,1500); return}
+  inp.value=''; answer(matchGuess(t),t);
 }
 
 /* ---------- Menu & custom surveys ---------- */
@@ -677,8 +728,9 @@ function closeMenu(){$('#menu').classList.remove('show')}
 
 /* ---------- Wiring ---------- */
 $('#slots').addEventListener('click',function(e){var b=e.target.closest('.slot');if(b)pickSlot(+b.dataset.i)});
-$('#pick0').addEventListener('click',function(){beginSteal(0)});
-$('#pick1').addEventListener('click',function(){beginSteal(1)});
+$('#pick0').addEventListener('click',function(){choose(true)});
+$('#pick1').addEventListener('click',function(){choose(false)});
+$('#fix').addEventListener('click',function(){fix=!fix;hud()});
 ['L','R'].forEach(function(S,side){
   var b=$('#buzz'+S);
   b.addEventListener('pointerdown',function(e){e.preventDefault();buzz(side)});
@@ -779,7 +831,7 @@ document.addEventListener('keydown',function(e){
   var k=e.key.toLowerCase();
   if(k==='l'){nextLevel()} else if(k==='z'){buzz(0)} else if(k==='m'){buzz(1)} else if(k==='x'){strike()}
   else if(k==='arrowright'){go(idx+1)} else if(k==='arrowleft'){go(idx-1)}
-  else if(/^[1-8]$/.test(k)){pickSlot(+k-1)}
+  else if(/^[1-8]$/.test(k)){pickSlot(+k-1)} else if(k==='p'&&phase==='decide'){choose(true)} else if(k==='o'&&phase==='decide'){choose(false)}
 });
 
 try{var d=localStorage.getItem('ff_custom');$('#custom').value=d!==null&&d!==''?d:EXAMPLE}catch(e){$('#custom').value=EXAMPLE}
@@ -787,13 +839,14 @@ renderLevels();
 renderQ();
 
 /* ---------- landing setup ---------- */
-var LVN={E1:'Entry 1',E2:'Entry 2',E3:'Entry 3',L1:'Level 1'}, su={lv:'E2',src:'ready'};
+var LVN={E1:'Entry 1',E2:'Entry 2',E3:'Entry 3',L1:'Level 1'}, su={lv:'E2',src:'ready',np:5};
 try{var sv=JSON.parse(localStorage.getItem('ff_setup')||'null'); if(sv) su=Object.assign(su,sv)}catch(e){}
 function suSave(){try{localStorage.setItem('ff_setup',JSON.stringify(su))}catch(e){}}
 function suCount(l){return DECK0.filter(function(d){return d.lvl===l}).length}
 function suPaint(){
   [].forEach.call($('#suLv').children,function(b){b.setAttribute('aria-pressed',b.dataset.l===su.lv)});
   [].forEach.call($('#suSrc').children,function(b){b.setAttribute('aria-pressed',b.dataset.src===su.src)});
+  [].forEach.call($('#suNp').children,function(b){b.setAttribute('aria-pressed',+b.dataset.n===su.np)});
   $('#suAi').hidden=su.src!=='ai';
   var n=suCount(su.lv); $('#suReadyNote').textContent=n?n+' '+LVN[su.lv]+' surveys':'None for '+LVN[su.lv]+' – use AI';
 }
@@ -801,6 +854,7 @@ function suMsg(t,err){var m=$('#suAiMsg');m.textContent=t;m.style.color=err?'#ff
 function openSetup(){$('#suNameL').value=name(0);$('#suNameR').value=name(1);suPaint();$('#setup').classList.add('show')}
 $('#suLogo').innerHTML=$('.foot .logo').outerHTML;
 $('#suLv').addEventListener('click',function(e){var b=e.target.closest('[data-l]');if(!b)return;su.lv=b.dataset.l;if(su.src==='ready'&&!suCount(su.lv))su.src='ai';suSave();suPaint()});
+$('#suNp').addEventListener('click',function(e){var b=e.target.closest('[data-n]');if(!b)return;su.np=+b.dataset.n;suSave();suPaint()});
 $('#suSrc').addEventListener('click',function(e){var b=e.target.closest('[data-src]');if(!b)return;if(b.dataset.src==='ready'&&!suCount(su.lv)){$('#suReadyNote').textContent='None for '+LVN[su.lv]+' – choose another level or use AI';return}su.src=b.dataset.src;suSave();suPaint()});
 $('#suCopy').addEventListener('click',function(){
   aiL=su.lv; $('#aiTopic').value=$('#suTopic').value; aiRender();
@@ -815,7 +869,7 @@ $('#suStart').addEventListener('click',function(){
   } else { pool=DECK0.slice(); setLevel(su.lv); }
   $('#nameL').textContent=($('#suNameL').value.trim()||'TEAM LEFT').toUpperCase();
   $('#nameR').textContent=($('#suNameR').value.trim()||'TEAM RIGHT').toUpperCase();
-  scores=[0,0]; hud(); $('#setup').classList.remove('show');
+  NP=su.np||5; cur=[0,0]; scores=[0,0]; hud(); $('#setup').classList.remove('show');
 });
 $('#aiMain').addEventListener('click',openSetup);
 openSetup();

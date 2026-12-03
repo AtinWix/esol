@@ -149,6 +149,17 @@ code{background:var(--stage);border:1px solid var(--line);border-radius:5px;padd
 .award .btn{justify-content:center;font-size:clamp(18px,2vw,26px);padding:14px}
 .card .row{justify-content:space-between}
 
+/* who answers */
+.ostat{border-radius:12px;padding:12px 16px;font-weight:700;font-size:clamp(20px,2.4vw,30px);text-align:center;background:var(--gold);color:var(--gold-ink)}
+.ostat.red{background:var(--red);color:#fff}.ostat.blue{background:var(--blue);color:#fff}.ostat.none{background:var(--stage);color:var(--muted);border:2px solid var(--line)}
+.buzzrow,.judge{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bz{border:5px solid #fff;border-radius:22px;padding:16px 10px;font-family:var(--display);font-size:clamp(26px,3.4vw,44px);line-height:1.05;color:#fff;box-shadow:0 8px 0 rgba(0,0,0,.4)}
+.bz small{display:block;font-family:var(--body);font-weight:700;font-size:clamp(15px,1.6vw,20px);margin-top:6px}
+.bz.red{background:var(--red)}.bz.blue{background:var(--blue)}
+.bz:active{transform:translateY(5px);box-shadow:0 3px 0 rgba(0,0,0,.4)}
+.judge .btn{justify-content:center;font-size:clamp(20px,2.4vw,30px);padding:16px;color:#fff}
+.btn.ok{background:#14874b;border-color:#7dffb0}.btn.bad{background:#b3121f;border-color:#ff8d98}
+.nextup{color:var(--muted);font-size:.9em;margin:-6px 0 0}
 /* win */
 .win{text-align:center;align-items:center}
 .win h2{font-family:var(--display);font-weight:400;font-size:clamp(34px,6vw,72px);line-height:1.05;margin:0}
@@ -245,6 +256,7 @@ code{background:var(--stage);border:1px solid var(--line);border-radius:5px;padd
       <div class="su-row">
         <input id="redName" class="su-team r" maxlength="20" aria-label="Red team name">
         <input id="blueName" class="su-team b" maxlength="20" aria-label="Blue team name">
+        <select id="players" aria-label="Players per team"><option value="2">2 players per team</option><option value="3">3 players per team</option><option value="4">4 players per team</option><option value="5">5 players per team</option><option value="6">6 players per team</option><option value="7">7 players per team</option><option value="8">8 players per team</option></select>
         <select id="target" aria-label="Match length"><option value="1">One round</option><option value="2">Best of 3</option><option value="3">Best of 5</option></select>
       </div>
     </div>
@@ -306,9 +318,12 @@ code{background:var(--stage);border:1px solid var(--line);border-radius:5px;padd
     <aside class="side">
       <h1>Blockbusters<small id="roundLabel">Round 1</small></h1>
       <div class="turn" id="turn">Choose a letter.</div>
+      <p class="nextup" id="nextUp"></p>
       <ol class="rules">
         <li>Choose a letter and listen to the question.</li>
-        <li>The first team to answer correctly wins the letter and chooses the next one.</li>
+        <li>Only the next player in each team can buzz. First to buzz answers.</li>
+        <li>Wrong? The other team's next player gets one try.</li>
+        <li>Right answer wins the letter, and that team chooses the next one.</li>
         <li><b class="r">Red</b> joins top to bottom. <b class="b">Blue</b> joins left to right.</li>
       </ol>
       <span class="logo"><svg viewBox="0 0 120 60"><use href="#atin"/></svg><span><b>made by Atin</b>A-tin</span></span>
@@ -326,12 +341,22 @@ code{background:var(--stage);border:1px solid var(--line);border-radius:5px;padd
     <div class="timer" id="timerBar" hidden><i></i></div>
     <div class="qmeta"><span>Answer:</span><button class="btn small" id="reveal">Show answer <kbd>Space</kbd></button><button class="btn small ghost" id="showQnow" hidden>Show question</button></div>
     <div class="answer hide" id="qAnswer"></div>
-    <div class="award">
+    <div class="ostat" id="oStat" role="status" aria-live="polite"></div>
+    <div class="buzzrow" id="buzzRow">
+      <button class="bz red" id="bzRed"></button>
+      <button class="bz blue" id="bzBlue"></button>
+    </div>
+    <div class="judge" id="judge" hidden>
+      <button class="btn ok" id="ok">✓ Correct <kbd>C</kbd></button>
+      <button class="btn bad" id="bad">✗ Wrong <kbd>X</kbd></button>
+    </div>
+    <div class="award" id="fixAward" hidden>
       <button class="btn red" id="giveRed"></button>
       <button class="btn blue" id="giveBlue"></button>
     </div>
     <div class="row">
       <button class="btn small" id="nextQ">Next question <kbd>N</kbd></button>
+      <button class="btn small ghost" id="fixBtn" title="Give the letter to a team by hand">Teacher fix</button>
       <button class="btn small ghost" id="closeQ">Nobody – close <kbd>Esc</kbd></button>
     </div>
   </div>
@@ -416,7 +441,7 @@ W | What W is the money you get for your work every week? | wages
 Y | What Y is the opposite of "old" for a person? | young
 Z | What Z is the number before one? | zero`;
 
-const DEF = {red:"Red team", blue:"Blue team", target:"2", showQ:true, newLetters:false, timer:"0", letters:CLASSIC.slice(), bank:SAMPLE};
+const DEF = {red:"Red team", blue:"Blue team", players:"4", target:"2", showQ:true, newLetters:false, timer:"0", letters:CLASSIC.slice(), bank:SAMPLE};
 let S = load() || JSON.parse(JSON.stringify(DEF));
 let G = null;           // game state
 let bank = {};          // letter -> [{q,a}]
@@ -481,7 +506,7 @@ function findPath(team, owner){
 /* ---------- setup ---------- */
 const $ = id => document.getElementById(id);
 function fillSetup(){
-  $("redName").value = S.red; $("blueName").value = S.blue; $("target").value = S.target;
+  $("redName").value = S.red; $("blueName").value = S.blue; $("target").value = S.target; $("players").value = S.players || "4";
   $("showQ").checked = S.showQ; $("newLetters").checked = S.newLetters; $("timer").value = S.timer; $("bank").value = S.bank;
   refreshSetup();
 }
@@ -510,6 +535,7 @@ function shuffledLetters(){
 }
 ["redName","blueName"].forEach(id => $(id).addEventListener("input", e => { S[id === "redName" ? "red" : "blue"] = e.target.value || (id === "redName" ? "Red team" : "Blue team"); save(); }));
 $("target").addEventListener("change", e => { S.target = e.target.value; save(); });
+$("players").addEventListener("change", e => { S.players = e.target.value; save(); });
 $("timer").addEventListener("change", e => { S.timer = e.target.value; save(); });
 $("showQ").addEventListener("change", e => { S.showQ = e.target.checked; save(); });
 $("newLetters").addEventListener("change", e => { S.newLetters = e.target.checked; save(); });
@@ -531,10 +557,13 @@ $("resume").onclick = () => show("game");
 
 /* ---------- game ---------- */
 function show(which){ $("setup").hidden = which !== "setup"; $("game").hidden = which !== "game"; if (which === "setup"){ $("resume").hidden = !G; fillSetup(); } else drawGame(); }
-function newGame(){ bank = parseBank(S.bank); G = {round: 1, wins: {red: 0, blue: 0}, qPtr: {}}; startRound(false); show("game"); }
+function newGame(){ bank = parseBank(S.bank); G = {round: 1, wins: {red: 0, blue: 0}, qPtr: {}, pl: {red: 0, blue: 0}}; startRound(false); show("game"); }
+const tName = t => t === "red" ? S.red : S.blue, other = t => t === "red" ? "blue" : "red", pName = t => "Player " + (G.pl[t] + 1);
+function advP(t){ G.pl[t] = (G.pl[t] + 1) % (+S.players || 4); }
+function starter(){ return G.round % 2 ? "red" : "blue"; }
 function startRound(shuffle){
   if (shuffle && S.newLetters){ S.letters = shuffledLetters(); save(); }
-  G.letters = S.letters.slice(); G.owner = Array(20).fill(null); G.history = []; G.next = null; G.path = null; G.over = false;
+  G.letters = S.letters.slice(); G.owner = Array(20).fill(null); G.history = []; G.next = starter(); G.path = null; G.over = false;
 }
 function drawGame(){
   $("redLabel").textContent = S.red; $("blueLabel").textContent = S.blue;
@@ -545,18 +574,19 @@ function drawGame(){
   boardSVG($("mainBoard"), {letters: G.letters, owner: G.owner, path: G.path || []});
   const turn = $("turn");
   turn.className = "turn " + (G.next || "");
-  turn.textContent = G.over ? "Round over." : G.next ? `${G.next === "red" ? S.red : S.blue}: choose the next letter.` : "Choose a letter to start.";
+  turn.textContent = G.over ? "Round over." : `${tName(G.next)}: choose ${G.history.length ? "the next" : "the first"} letter.`;
+  $("nextUp").textContent = G.over ? "" : `Next to buzz: ${S.red} ${pName("red")} · ${S.blue} ${pName("blue")}`;
   $("undo").disabled = !G.history.length;
 }
 let cur = null, timerId = null, revealed = false;
 function openQ(i){
   if (G.over || G.owner[i]) return;
   const L = G.letters[i], list = bank[L] || [];
-  cur = {i, L, k: G.qPtr[L] || 0};
+  cur = {i, L, k: G.qPtr[L] || 0, fix: false};
   $("qLetter").textContent = L;
   $("giveRed").innerHTML = `${esc(S.red)} <kbd>1</kbd>`; $("giveBlue").innerHTML = `${esc(S.blue)} <kbd>2</kbd>`;
   $("nextQ").hidden = list.length < 2;
-  $("qModal").hidden = false; renderQ(); $("reveal").focus();
+  $("qModal").hidden = false; renderQ(); $("bzRed").focus();
 }
 function renderQ(){
   const list = bank[cur.L] || [];
@@ -569,7 +599,8 @@ function renderQ(){
   revealed = false;
   const ans = $("qAnswer"); ans.className = "answer hide"; ans.textContent = item ? item.a : "";
   $("reveal").hidden = !item;
-  startTimer();
+  cur.st = "buzz"; cur.who = null; cur.first = null;
+  oPaint(); startTimer();
 }
 function startTimer(){
   clearInterval(timerId);
@@ -582,6 +613,26 @@ function startTimer(){
     fill.style.width = (left * 100) + "%";
     if (left <= 0){ clearInterval(timerId); bar.classList.add("done"); fill.style.width = "100%"; beep(220, .35); }
   }, 100);
+}
+function oPaint(){
+  const st = cur.st, o = $("oStat");
+  $("bzRed").innerHTML = `${esc(S.red)}<small>${pName("red")} – BUZZ <kbd>Z</kbd></small>`;
+  $("bzBlue").innerHTML = `${esc(S.blue)}<small>${pName("blue")} – BUZZ <kbd>M</kbd></small>`;
+  $("buzzRow").hidden = st !== "buzz"; $("judge").hidden = st !== "ans";
+  $("fixAward").hidden = !cur.fix; $("fixBtn").textContent = cur.fix ? "Hide fix" : "Teacher fix";
+  if (st === "buzz"){ o.className = "ostat"; o.textContent = `Ask the question. ${pName("red")} v ${pName("blue")} – first to buzz.`; }
+  else if (st === "ans"){ o.className = "ostat " + cur.who; o.textContent = `${cur.who !== cur.first ? "Wrong! " : ""}${tName(cur.who)} – ${pName(cur.who)} answers`; }
+  else { o.className = "ostat none"; o.textContent = `Both wrong. ${$("nextQ").hidden ? "Press Nobody – close, or ask your own question and use Teacher fix." : "Try the next question for " + cur.L + ", or close."}`; }
+}
+function buzzIn(team){ if (!cur || cur.st !== "buzz") return; cur.st = "ans"; cur.who = cur.first = team; beep(team === "red" ? 660 : 520, .2); oPaint(); $("ok").focus(); }
+function judge(right){
+  if (!cur || cur.st !== "ans") return;
+  const t = cur.who; advP(t);
+  if (right){ award(t); return; }
+  beep(160, .4);
+  if (t === cur.first){ cur.who = other(t); startTimer(); }
+  else { cur.st = "none"; clearInterval(timerId); }
+  oPaint();
 }
 function closeQ(advance){ clearInterval(timerId); $("qModal").hidden = true; if (cur && advance) G.qPtr[cur.L] = (cur.k + 1); cur = null; }
 function award(team){
@@ -611,8 +662,13 @@ $("showQnow").onclick = () => { cur.forceShow = true; renderQ(); };
 $("nextQ").onclick = () => { cur.k++; cur.forceShow = false; renderQ(); };
 $("closeQ").onclick = () => closeQ(true);
 $("giveRed").onclick = () => award("red");
+$("bzRed").onclick = () => buzzIn("red");
+$("bzBlue").onclick = () => buzzIn("blue");
+$("ok").onclick = () => judge(true);
+$("bad").onclick = () => judge(false);
+$("fixBtn").onclick = () => { cur.fix = !cur.fix; oPaint(); };
 $("giveBlue").onclick = () => award("blue");
-$("undo").onclick = () => { if (!G.history.length) return; const i = G.history.pop(); if (G.over){ const t = G.owner[i]; G.wins[t]--; G.over = false; G.path = null; } G.owner[i] = null; G.next = G.history.length ? G.owner[G.history[G.history.length - 1]] : null; drawGame(); };
+$("undo").onclick = () => { if (!G.history.length) return; const i = G.history.pop(); if (G.over){ const t = G.owner[i]; G.wins[t]--; G.over = false; G.path = null; } G.owner[i] = null; G.next = G.history.length ? G.owner[G.history[G.history.length - 1]] : starter(); drawGame(); };
 $("newRound").onclick = () => { $("newRound").textContent === "Sure? Click again" ? (G.round += G.over ? 1 : 0, startRound(true), drawGame(), $("newRound").textContent = "New round") : ($("newRound").textContent = "Sure? Click again", setTimeout(() => $("newRound").textContent = "New round", 2500)); };
 $("toSetup").onclick = () => show("setup");
 $("seeBoard").onclick = () => { $("winModal").hidden = true; $("turn").textContent = "Round over. Press “New round” or Undo."; };
@@ -625,6 +681,10 @@ document.addEventListener("keydown", e => {
     else if (e.key === "1") award("red");
     else if (e.key === "2") award("blue");
     else if (e.key.toLowerCase() === "n" && !$("nextQ").hidden) $("nextQ").click();
+    else if (e.key.toLowerCase() === "z") buzzIn("red");
+    else if (e.key.toLowerCase() === "m") buzzIn("blue");
+    else if (e.key.toLowerCase() === "c" || (e.key === "Enter" && cur && cur.st === "ans")){ e.preventDefault(); judge(true); }
+    else if (e.key.toLowerCase() === "x" || e.key.toLowerCase() === "w") judge(false);
     else if (e.key === "Escape") closeQ(true);
     return;
   }
