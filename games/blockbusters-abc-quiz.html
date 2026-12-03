@@ -259,8 +259,9 @@ code{background:var(--stage);border:1px solid var(--line);border-radius:5px;padd
     </div>
 
     <div class="su-ai" id="suAi" hidden>
-      <div class="su-row"><input id="aiThemes" placeholder="Topic (optional) – e.g. food, shopping, health" maxlength="200" aria-label="Topic"></div>
-      <div class="chips" id="aiChips" hidden></div>
+      <span class="su-lab">Topic</span>
+      <div class="su-pills" id="aiChips" role="group" aria-label="Topic"></div>
+      <div class="su-row" id="aiOtherRow" hidden><input id="aiThemes" placeholder="Type your topic – e.g. the NHS, London, jobs" maxlength="200" aria-label="Your topic"></div>
       <div class="su-row" id="gen"><button class="btn primary" id="genGo">✨ Make with Claude</button><button class="btn small ghost" id="genStop" hidden>Stop</button><p class="gen-status" id="genStatus" aria-live="polite"></p></div>
       <div class="su-row">
         <button class="btn primary" id="aiCopy">Copy AI prompt</button>
@@ -901,22 +902,28 @@ Reply with only a JSON array of objects: [{"letter":"A","question":"What A ...?"
 };
 
 /* ---------- copyable prompt for any AI ---------- */
-$("aiChips").innerHTML = THEMES.map(t => `<button type="button" data-t="${t}">+ ${t}</button>`).join("");
+const TOP5 = ["Food and drink","Shopping","Health","Work and jobs","Transport"];
+$("aiChips").innerHTML = TOP5.map(t => `<button type="button" data-t="${t}">${t}</button>`).join("") + `<button type="button" data-t="">Other…</button>`;
+let topicOther = false;
+function chipPaint(){
+  const v = $("aiThemes").value.trim(), pick = !topicOther && TOP5.includes(v) ? v : null;
+  if (!pick && v) topicOther = true;
+  [...$("aiChips").children].forEach(b => b.setAttribute("aria-pressed", b.dataset.t ? b.dataset.t === pick : topicOther));
+  $("aiOtherRow").hidden = !topicOther;
+}
 $("aiChips").addEventListener("click", e => {
   const b = e.target.closest("[data-t]"); if (!b) return;
-  const cur = $("aiThemes").value.split(",").map(s => s.trim()).filter(Boolean);
-  if (!cur.includes(b.dataset.t)) cur.push(b.dataset.t);
-  $("aiThemes").value = cur.join(", "); aiRefresh();
+  if (b.dataset.t){ topicOther = false; $("aiThemes").value = b.dataset.t; }
+  else { topicOther = true; if (TOP5.includes($("aiThemes").value.trim())) $("aiThemes").value = ""; }
+  chipPaint(); aiRefresh(); if (topicOther) $("aiThemes").focus();
 });
+$("aiThemes").addEventListener("input", chipPaint);
 function aiPrompt(){
   const level = $("aiLevel").value, per = +$("aiPer").value, themes = $("aiThemes").value.trim();
   const theme = themes || "mixed everyday life in the UK";
   return `You are an experienced UK ESOL teacher. Write new questions for a classroom "Blockbusters" ABC quiz.
 
-FIRST – before you write any questions, ask me to confirm two things, then wait for my answer:
-1. The class level. Suggested: ${level}.
-2. The theme(s) for the quiz. Suggested: ${theme}.
-Use what I confirm (or change). Only write the questions after I reply.
+Don't ask me any questions first – the level and theme below are already chosen. Start straight away.
 
 LEARNERS: adult ESOL learners in London. Level: ${LEVELS[level]}
 THEME(S): ${theme}
@@ -962,7 +969,7 @@ $("aiCopy").onclick = async () => {
   const t = aiPrompt(); let ok = false;
   try{ await navigator.clipboard.writeText(t); ok = true; }catch(e){}
   if (!ok){ const a = $("aiPrompt"); a.focus(); a.select(); try{ ok = document.execCommand("copy"); }catch(e){} }
-  aiMsg(ok ? "Copied! Paste it into the AI, then confirm the level and theme." : "Select the prompt above and press Ctrl+C.", ok ? "ok" : "err");
+  aiMsg(ok ? "Copied! Paste it into the AI. When it has finished, copy its whole answer and press Paste." : "Select the prompt above and press Ctrl+C.", ok ? "ok" : "err");
 };
 // tidy an AI reply: use only the last code block if there is one (the checks come before it); drop fences, numbering and bullets
 function cleanAI(t){
@@ -1004,7 +1011,7 @@ $("bank").addEventListener("paste", e => {
   if (whole || !ta.value.trim()){ const keep = $("aiAdd").checked; $("aiAdd").checked = false; useAI(t); $("aiAdd").checked = keep; }
   else { ta.setRangeText(cleanAI(t), ta.selectionStart, ta.selectionEnd, "end"); S.bank = ta.value; fitLetters(); save(); refreshSetup(); }
 });
-aiRefresh();
+chipPaint(); aiRefresh();
 
 /* ---------- landing setup glue ---------- */
 const LVN = {E1:"Entry 1", E2:"Entry 2", E3:"Entry 3", L1:"Level 1"};
