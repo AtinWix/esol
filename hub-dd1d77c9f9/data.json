@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-03T10:19:50Z",
+ "updatedAt": "2026-12-03T10:26:12Z",
  "upcoming": {
   "2026-11-02_e3": {
    "afternoon": "PC room: Too Cold to Learn – complaint emails",
@@ -2127,7 +2127,12 @@
    "cls": "E2 Speaking & Listening",
    "created": "2026-11-26",
    "date": "2026-12-03",
-   "flags": [],
+   "flags": [
+    {
+     "code": "kahoot",
+     "text": "Kahoot marked ready but there is no create.kahoot.it link"
+    }
+   ],
    "items": [
     {
      "id": "am1",
@@ -2203,8 +2208,8 @@
     }
    ],
    "kahoot": {
-    "note": "Import file made and checked; import it by hand (Kahoot → Create → Add question → Import spreadsheet).",
-    "status": "not yet in Kahoot",
+    "note": "Marked made by Atin 3 Dec – link to add",
+    "status": "ready",
     "xlsx": "https://atinwix.github.io/esol/bank/speaking-listening/esb-speaking-tasks/after-the-exam-and-winter-plans/student/winter-and-exam-review-kahoot.xlsx"
    },
    "lastAmended": "2026-12-02",
@@ -2265,6 +2270,9 @@
  },
  "health": {
   "checkedAt": "2026-12-03T07:43:34Z",
+  "fixed": [
+   "1o7n817"
+  ],
   "items": [
    {
     "ask": {
