@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-03T19:12:48Z",
+ "updatedAt": "2026-12-03T23:48:07Z",
  "upcoming": {
   "2026-11-02_e3": {
    "afternoon": "PC room: Too Cold to Learn – complaint emails",
@@ -2253,15 +2253,92 @@
    },
    "title": "After the exam – Winter Fortunes, winter words and holiday plans",
    "amended": "2026-12-03T07:41:22Z"
+  },
+  "2026-12-07_e3": {
+   "afternoon": "",
+   "cls": "E3 Reading",
+   "created": "2026-12-02",
+   "date": "2026-12-07",
+   "flags": [],
+   "items": [
+    {
+     "id": "am1",
+     "lesson": 1,
+     "pages": [
+      1,
+      1
+     ],
+     "text": "Warm-up – Health words, two teams",
+     "url": "https://atinwix.github.io/esol/bank/reading/exam-practice-and-papers/health-texts-and-exam-habits/student/health-texts-and-exam-habits-projector-and-phone-lesson.html"
+    },
+    {
+     "id": "am2",
+     "lesson": 1,
+     "pages": [
+      2,
+      3
+     ],
+     "text": "Task A – Surgery letter: 8 questions and check",
+     "url": "https://atinwix.github.io/esol/bank/reading/exam-practice-and-papers/health-texts-and-exam-habits/student/health-texts-and-exam-habits-projector-and-phone-lesson.html"
+    },
+    {
+     "id": "am3",
+     "lesson": 1,
+     "pages": [
+      4,
+      5
+     ],
+     "text": "Task B – Free-service notice: 8 questions and check",
+     "url": "https://atinwix.github.io/esol/bank/reading/exam-practice-and-papers/health-texts-and-exam-habits/student/health-texts-and-exam-habits-projector-and-phone-lesson.html"
+    },
+    {
+     "id": "am4",
+     "lesson": 1,
+     "pages": [
+      6,
+      7
+     ],
+     "text": "Task C – Exam habits: do or don’t? (10) and check",
+     "url": "https://atinwix.github.io/esol/bank/reading/exam-practice-and-papers/health-texts-and-exam-habits/student/health-texts-and-exam-habits-projector-and-phone-lesson.html"
+    }
+   ],
+   "lastAmended": "2026-12-03",
+   "lastAmendedNote": "filed after review approval",
+   "links": [
+    {
+     "label": "Day Plan and Answers · last amended 3 Dec 2026",
+     "url": "https://atinwix.github.io/esol/bank/reading/exam-practice-and-papers/health-texts-and-exam-habits/teacher/health-texts-and-exam-habits-day-plan-and-answers.pdf"
+    },
+    {
+     "label": "Projector and phone lesson page – pages 1–7",
+     "url": "https://atinwix.github.io/esol/bank/reading/exam-practice-and-papers/health-texts-and-exam-habits/student/health-texts-and-exam-habits-projector-and-phone-lesson.html"
+    },
+    {
+     "label": "Learners’ phone version",
+     "url": "https://atinwix.github.io/esol/bank/reading/exam-practice-and-papers/health-texts-and-exam-habits/student/health-texts-and-exam-habits-projector-and-phone-lesson.html?phone"
+    },
+    {
+     "label": "SMART Notebook version",
+     "url": "https://atinwix.github.io/esol/bank/reading/exam-practice-and-papers/health-texts-and-exam-habits/student/health-texts-and-exam-habits-projector-and-phone-lesson.notebook"
+    }
+   ],
+   "morning": "Exam day, about 90 minutes: health words warm-up in two teams, a surgery letter with eight questions and check, a free-service notice with eight questions and check, ten exam habits (do or don’t?) and check",
+   "plan": {
+    "am": "AM: Learners played a two-team health words game, guessing and spelling words met in letters from the doctor. They read a letter from a surgery and a notice about a free service and answered eight questions on each on their phones, covering purpose, detail, word meaning, reference, true or false and alphabetical order, then checked the answers together. They finished by deciding whether ten exam habits were things to do or not to do, giving reasons.",
+    "pm": "PM, PC room: There was no afternoon lesson because it was the Reading exam day."
+   },
+   "prep": "None. Learners use their phones: put page 1 on the board and let them scan the QR. Open the projector page with ?teacher (or press T).",
+   "print": "Nothing to print",
+   "scheme": {
+    "focus": "health and service vocabulary; reading formal information: appointment letters and notices",
+    "note": "Reading exam day, so a short morning only: warm-up, two short reading tasks and exam habits (Atin, 30 Nov).",
+    "wc": "2026-12-07"
+   },
+   "title": "Health texts and exam habits (exam day, morning only)",
+   "amended": "2026-12-03T23:47:42Z"
   }
  },
  "status": {
-  "2026-12-07_e3": {
-   "at": "2026-12-02T16:20:00Z",
-   "link": "https://claude.ai/artifact/Ekr9Jg9ty37imUzDNpGR3p",
-   "note": "awaiting Atin's review",
-   "state": "review"
-  },
   "2026-12-08_e1": {
    "at": "2026-12-03T10:35:00Z",
    "link": "https://claude.ai/artifact/1H1Fr3qZbGQTN5Zjojqtc6",
