@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E2 Speaking and Listening – After the Exam and Winter Fortunes – Projector Lesson</title><style>
+:root{--bg:#fff;--ink:#1d2433;--muted:#5b6474;--board:#e6f5e6;--boardline:#7cc47c;--accent:#1f5fbf;--good:#1a7f37;--bad:#cf222e;--hl:#fff3b0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Verdana,Arial,Helvetica,sans-serif;font-size:clamp(15px,1.5vw,26px);line-height:1.35}
+header{display:flex;align-items:center;gap:12px;padding:6px 16px;border-bottom:2px solid #dde3ec;flex-wrap:wrap}
+header .t{font-weight:700;flex:1;font-size:.72em;min-width:0}
+@media(max-width:700px){header .t{display:none}}
+nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-size:.8em;padding:.4em .9em;border-radius:10px;border:2px solid var(--accent);background:#fff;color:var(--accent);cursor:pointer}
+button.p{background:var(--accent);color:#fff}
+button:disabled{opacity:.4;cursor:default}
+#pn{font-weight:700;min-width:6.5em;text-align:center;font-size:.8em}
+#pgs{display:flex;gap:4px;flex-wrap:wrap}#pgs button{min-width:2em;padding:.2em .45em;font-size:.75em}#pgs button.cur{background:var(--accent);color:#fff;border-color:transparent}
+main{padding:8px 16px 70px;max-width:1700px;margin:0 auto}
+.page{display:none;border-radius:16px;padding:12px 20px 14px;position:relative;border:3px solid #dde3ec}
+.page.on{display:block}
+.page.board{background:var(--board);border-color:var(--boardline)}
+.label{float:right;margin:.35em 0 0 .6em;background:#2f7d32;color:#fff;font-weight:700;font-size:.62em;padding:.2em .7em;border-radius:8px}
+h1{font-size:1.4em;margin:.1em 0 .3em}h2{font-size:1.1em;margin:.3em 0}p{margin:.35em 0}
+.look{font-size:9px;color:#555;margin-top:10px}
+.tnb{display:none;font-size:11px;padding:.15em .6em;margin-top:2px}body.teacher .tnb{display:inline-block}
+.tn{display:none;font-size:12px;line-height:1.4;color:#333;background:#fffbe6;border:1px dashed #c9a400;padding:6px 9px;margin-top:6px;border-radius:6px}
+.tn.open{display:block}body:not(.teacher) .tn{display:none!important}
+.tonly{display:none!important}body.teacher .tonly{display:inline-block!important}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:12px;padding:10px 14px;border:1px solid #cfd8e3}
+.row{padding:.3em 0;border-bottom:1px solid #e3e7ee;display:flex;gap:.5em;align-items:baseline;flex-wrap:wrap}
+.row .n{font-weight:700;min-width:1.7em}.row .q{flex:1;min-width:10em}
+.ans{visibility:hidden;color:var(--good);font-weight:700;flex-basis:100%;padding-left:2.2em}
+.ans.show{visibility:visible}
+.clk{display:none;font-size:2em;font-weight:700;font-variant-numeric:tabular-nums}body.teacher .clk{display:inline-block}
+.clk.low{color:var(--bad)}
+.ctl{display:flex;gap:.5em;align-items:center;flex-wrap:wrap;margin-top:.5em}
+.lookboard{display:none;text-align:center;padding:14vh 0}.lookboard .big{font-size:2.2em}
+body.student .page.board .content{display:none}body.student .page.board .lookboard{display:block}
+.tmode{display:none;position:fixed;left:50%;bottom:6px;transform:translateX(-50%);background:#cf222e;color:#fff;font-weight:700;font-size:11px;padding:2px 10px;border-radius:6px;z-index:90}
+body.teacher .tmode{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:.3em .5em;margin:.3em 0}.chips span{background:var(--hl);border-radius:8px;padding:.1em .6em;font-weight:700}
+.res{font-weight:700;min-width:5em}.res.ok{color:var(--good)}.res.no{color:var(--bad)}
+select,input[type=text]{font:inherit;font-size:.95em;padding:.2em .4em;border:2px solid #9ab;border-radius:8px;max-width:100%}
+.big2{font-size:1.25em;font-weight:700}
+#pinm{display:none;position:fixed;inset:0;background:rgba(20,30,50,.6);z-index:200;align-items:center;justify-content:center}
+#pinm.on{display:flex}#pinm .box{background:#fff;border-radius:16px;padding:20px 26px;text-align:center}
+#pinm input{font:inherit;font-size:1.4em;width:4.5em;text-align:center}
+#pinp{display:none;position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#1d2433;color:#fff;padding:10px 22px;border-radius:12px;z-index:150;font-weight:700}
+</style></head>
+<body class="student"><header><div class="atin-logo" aria-label="Made by Atin"><svg viewBox="104 28 172 134" width="64" height="50" role="img" aria-hidden="true"><text x="139" y="112" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="72" fill="currentColor">A</text><rect x="177" y="83" width="24" height="6" rx="1" fill="currentColor"/><path d="M216 66 L216 106 A25 7 0 0 0 266 106 L266 66" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><ellipse cx="241" cy="66" rx="25" ry="7" fill="none" stroke="currentColor" stroke-width="3"/><line x1="216" y1="80" x2="266" y2="80" stroke="currentColor" stroke-width="1.5"/><line x1="216" y1="94" x2="266" y2="94" stroke="currentColor" stroke-width="1.5"/><ellipse cx="241" cy="47" rx="23" ry="5" fill="none" stroke="currentColor" stroke-width="3"/><line x1="114" y1="128" x2="266" y2="128" stroke="currentColor" stroke-width="1"/><text x="190" y="152" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" letter-spacing="2" fill="currentColor">made by Atin</text></svg></div>
+<style>.atin-logo{position:fixed;left:6px;bottom:6px;z-index:2147483000;pointer-events:none;color:#1F3A5F;background:rgba(255,255,255,.92);border:1px solid #C9D3DF;border-radius:8px;padding:3px 5px;line-height:0}.atin-logo svg{display:block}</style><div class="t">E2 Speaking &amp; Listening – After the exam and Winter Fortunes</div><nav><button id="prev" type="button" aria-label="Previous page">&#9664;</button><span id="pn"></span><span id="pgs"></span><button id="next" class="p" type="button" aria-label="Next page">&#9654;</button></nav></header>
+<span class="tmode">TEACHER MODE (press T to leave)</span>
+<main><section class="page board"><div class="content"><span class="label">WHOLE CLASS – eyes on the board</span><h1>Well done! The exam is finished.</h1>
+<div class="grid2"><div class="card"><h2>This morning</h2><ol><li>How did the exam go? (talk in pairs)</li><li>Listening: after the exam</li><li>Team game: Winter Fortunes</li><li>Find someone who… holiday plans</li><li>One good thing</li></ol></div>
+<div class="card"><h2>Today</h2><p>No exam practice today!</p><p>We are going to talk, listen and play games.</p><p class="big2">Make two teams and choose a team name.</p></div></div><div class="look">Learners look at the projector.</div><button type="button" class="tnb">Teacher note</button><div class="tn">Welcome the class and congratulate them. Learners make two teams (A and B) for the game on page 4 and choose a name. Write the names on the board.</div></div><div class="lookboard"><div class="big">Look at the board</div></div></section><section class="page board"><div class="content"><span class="label">WHOLE CLASS – eyes on the board</span><h1>How did the exam go?</h1><p>Ask your partner. Give long answers. Then ask: <b>Why?</b> or <b>What about you?</b></p>
+<div class="card"><div class="row"><span class="n">1</span><span class="q">How did you feel on the morning of the exam?</span></div><div class="row"><span class="n">2</span><span class="q">How did you get to college for the exam?</span></div><div class="row"><span class="n">3</span><span class="q">Which part was easier, the listening or the discussion?</span></div><div class="row"><span class="n">4</span><span class="q">Which part was more difficult for you? Why?</span></div><div class="row"><span class="n">5</span><span class="q">Were you nervous? When?</span></div><div class="row"><span class="n">6</span><span class="q">Who was in your group for the discussion?</span></div><div class="row"><span class="n">7</span><span class="q">What did you do after the exam?</span></div><div class="row"><span class="n">8</span><span class="q">What will you do differently next time?</span></div></div><div class="ctl"><span class="clk" data-t="600"></span><button type="button" class="tm tonly">Start timer</button></div><div class="look">Learners look at the projector and talk in pairs.</div><button type="button" class="tnb">Teacher note</button><div class="tn">Model question 3 with a strong learner first. Pairs ask all eight questions (10 minutes). Then learners stand up and ask a new partner questions 4, 7 and 8. Feedback: three or four learners tell the class one thing their partner said ("Amina said the listening was more difficult.").</div></div><div class="lookboard"><div class="big">Look at the board</div></div></section><section class="page board"><div class="content"><span class="label">WHOLE CLASS – eyes on the board</span><h1>Listening: after the exam (Script A)</h1><p>Rosa and Ali meet outside college after the exam. Listen and answer the questions. You will hear it two times.</p>
+<div class="ctl"><button type="button" class="p tonly" id="playA">&#9654; Play Script A</button><span class="tonly" id="playAs" style="font-size:.7em"></span></div>
+<div class="card"><div class="row"><span class="n">1</span><span class="q">How did Ali feel at the start of the exam?</span><span class="ans">He was very nervous.</span></div><div class="row"><span class="n">2</span><span class="q">Which part was more difficult for Ali?</span><span class="ans">The listening was more difficult for him.</span></div><div class="row"><span class="n">3</span><span class="q">Why was the listening difficult for Ali?</span><span class="ans">The man spoke quite fast.</span></div><div class="row"><span class="n">4</span><span class="q">Why was the discussion easier for Ali?</span><span class="ans">Because they talked about Hackney.</span></div><div class="row"><span class="n">5</span><span class="q">What did Rosa talk about in the discussion?</span><span class="ans">She talked about the market on Ridley Road.</span></div><div class="row"><span class="n">6</span><span class="q">What time is Rosa meeting her sister?</span><span class="ans">She is meeting her sister at two o'clock.</span></div><div class="row"><span class="n">7</span><span class="q">What are Rosa and her sister going to buy?</span><span class="ans">They are going to buy a coat for her sister's son.</span></div><div class="row"><span class="n">8</span><span class="q">What does Ali think he will do at home?</span><span class="ans">He thinks he will sleep for an hour.</span></div></div><div class="ctl"><button type="button" class="tonly" data-next-ans>Show next answer</button><button type="button" class="tonly" data-hide-ans>Hide answers</button></div><div class="look">Learners look at the projector and listen. They write short answers in their notebooks.</div><button type="button" class="tnb">Teacher note</button><div class="tn">Read the eight questions together first. Play Script A once; pairs compare. Play it again. Check one answer per click. The script is in the day plan. Ask: "Was your exam like Rosa and Ali's?"</div></div><div class="lookboard"><div class="big">Look at the board</div></div></section><section class="page board"><div class="content"><span class="label">WHOLE CLASS – eyes on the board</span><h1>Winter Fortunes – team game</h1>
+<div class="ctl" id="ftrounds"><button type="button" class="ftq p" data-r="0">Round 1</button><button type="button" class="ftq" data-r="1">Round 2</button><button type="button" class="ftq" data-r="2">Round 3</button><button type="button" class="ftq" data-r="3">Round 4</button><button type="button" class="ftq" data-r="4">Round 5</button><button type="button" class="ftq" data-r="5">Round 6</button></div>
+<p class="big2" id="ftq"></p>
+<div id="ftb" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:.5em 0"></div>
+<div class="ctl"><span class="big2" id="fts"></span></div>
+<div class="ctl tonlyrow"><button type="button" class="tonly" id="ftA">Team A gets the points</button><button type="button" class="tonly" id="ftB">Team B gets the points</button><button type="button" class="tonly" id="ftX">&#10007; Wrong answer</button><button type="button" class="tonly" id="ftAll">Show all answers</button><span id="ftx" style="color:#cf222e;font-size:1.6em;font-weight:700"></span></div>
+<p class="small" style="font-size:.7em;color:#5b6474">There are six answers for each question. The first answer gets 6 points, the last gets 1 point.</p><div class="look">Learners look at the projector and play in two teams.</div><button type="button" class="tnb">Teacher note</button><div class="tn">Click a round. One player from each team says an answer. If it is on the board, click that answer to turn it over. The team that finds more answers in the round wins its points: click "Team A/B gets the points". Three wrong answers (&#10007;) and the other team can steal with one answer. Ask a follow-up question each round, e.g. "What do you wear in winter in your country?"</div></div><div class="lookboard"><div class="big">Look at the board</div></div></section><section class="page board"><div class="content"><span class="label">WHOLE CLASS – eyes on the board</span><h1>Find someone who… holiday plans</h1><p>Make the question. Stand up and ask your classmates. Write a name. Then ask one more question: <b>Where? When? Who with?</b></p>
+<div class="card"><div class="row"><span class="n">1</span><span class="q">Find someone who is going to visit family in the holidays.</span><span class="ans">Are you going to visit family in the holidays?</span></div><div class="row"><span class="n">2</span><span class="q">Find someone who is cooking a big meal this month.</span><span class="ans">Are you cooking a big meal this month?</span></div><div class="row"><span class="n">3</span><span class="q">Find someone who will watch a film this weekend.</span><span class="ans">Will you watch a film this weekend?</span></div><div class="row"><span class="n">4</span><span class="q">Find someone who is travelling outside London in December.</span><span class="ans">Are you travelling outside London in December?</span></div><div class="row"><span class="n">5</span><span class="q">Find someone who is going to practise English in the holidays.</span><span class="ans">Are you going to practise English in the holidays?</span></div><div class="row"><span class="n">6</span><span class="q">Find someone who will sleep late on Saturday.</span><span class="ans">Will you sleep late on Saturday?</span></div><div class="row"><span class="n">7</span><span class="q">Find someone who is going to see friends next week.</span><span class="ans">Are you going to see friends next week?</span></div><div class="row"><span class="n">8</span><span class="q">Find someone who is starting something new in January.</span><span class="ans">Are you starting something new in January?</span></div></div><div class="ctl"><button type="button" class="tonly" data-next-ans>Show next answer</button><button type="button" class="tonly" data-hide-ans>Hide answers</button><span class="clk" data-t="900"></span><button type="button" class="tm tonly">Start timer</button></div><div class="look">Learners copy the eight lines into their notebooks, then stand up and ask.</div><button type="button" class="tnb">Teacher note</button><div class="tn">First build the questions together: click "Show next answer" for each one after learners say it. Learners copy the eight lines, stand up and find a different name for each line (15 minutes). Feedback: "Who is going to visit family?" – learners report with going to / will / the present continuous ("Bilal is travelling to Manchester on 20 December.").</div></div><div class="lookboard"><div class="big">Look at the board</div></div></section><section class="page board"><div class="content"><span class="label">WHOLE CLASS – eyes on the board</span><h1>One good thing</h1><div class="grid2"><div class="card"><h2>Tell the class</h2><p>One thing I learned this term is…</p><p>My English is better now because…</p><p>In January I'm going to…</p></div>
+<div class="card"><h2>Listen and ask</h2><p>Ask one question:</p><p><b>Why?</b> &nbsp; <b>How?</b> &nbsp; <b>When?</b></p><p class="big2">Well done, everyone!</p></div></div><div class="look">Learners look at the projector and speak to the class.</div><button type="button" class="tnb">Teacher note</button><div class="tn">Each learner says one sentence from the left (about 30 seconds each). Another learner asks one question from the right. Thank the class; announce the winning team.</div></div><div class="lookboard"><div class="big">Look at the board</div></div></section></main><div id="pinp"></div>
+<script>
+var A_LINES=[["Rosa", "Hi Ali! How was the exam?"], ["Ali", "Not bad, thanks. I was very nervous at the start, but the examiner was kind."], ["Rosa", "Me too. Which part was more difficult for you?"], ["Ali", "The listening. The man spoke quite fast. The discussion was easier, because we talked about Hackney."], ["Rosa", "I liked the discussion too. I talked about the market on Ridley Road."], ["Ali", "So what are you going to do now?"], ["Rosa", "I'm meeting my sister at two o'clock. We're going to buy a coat for her son. It's getting cold!"], ["Ali", "Good idea. I'm going home. I think I'll sleep for an hour!"], ["Rosa", "Are you coming to class on Thursday?"], ["Ali", "Yes, of course. Our teacher says we're playing games!"], ["Rosa", "Great. See you on Thursday, then."]];
+var mp3=new Audio('audio/after-the-exam/script-a.mp3'),useTTS=false,playing=false,idx=0;
+mp3.addEventListener('error',function(){useTTS=true});
+function rank(v){var n=v.name;if(/Natural|Online|Neural/i.test(n)&&/en-GB/i.test(v.lang))return 0;if(/Natural|Online|Neural/i.test(n)&&/^en/i.test(v.lang))return 1;if(/Google UK English/i.test(n))return 2;if(/en-GB/i.test(v.lang)&&!/Desktop/i.test(n))return 3;if(/^en/i.test(v.lang)&&!/Desktop/i.test(n))return 4;if(/^en/i.test(v.lang))return 5;return 9}
+function voices(){var vs=(speechSynthesis.getVoices()||[]).filter(function(v){return rank(v)<9}).sort(function(a,b){return rank(a)-rank(b)});
+ var f=vs.filter(function(v){return /Sonia|Libby|Maisie|Female/i.test(v.name)})[0]||vs[0],m=vs.filter(function(v){return /Ryan|Thomas|Male/i.test(v.name)})[0]||vs[1]||vs[0];return {Rosa:f,Ali:m}}
+function sayNext(){if(!playing||idx>=A_LINES.length){playing=false;btn();return}var l=A_LINES[idx++],u=new SpeechSynthesisUtterance(l[1]),v=voices()[l[0]];if(v){u.voice=v;u.lang=v.lang}else u.lang='en-GB';u.rate=.92;u.onend=function(){setTimeout(sayNext,350)};speechSynthesis.speak(u)}
+function btn(){var b=document.getElementById('playA');if(b)b.innerHTML=playing?'&#10074;&#10074; Pause Script A':'&#9654; Play Script A'}
+window.stopAudio=function(){playing=false;try{mp3.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}btn()};
+document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('playA');if(!b)return;b.onclick=function(){
+ if(playing){window.stopAudio();return}playing=true;btn();
+ if(!useTTS){mp3.play().then(function(){mp3.onended=function(){playing=false;btn()}}).catch(function(){useTTS=true;idx=0;sayNext()})}
+ else{if(idx>=A_LINES.length)idx=0;sayNext()}}});
+
+var FT=[["Name something you wear in winter.", ["Coat", "Scarf", "Gloves", "Hat", "Boots", "Jumper"]], ["Name a hot food or drink for a cold day.", ["Soup", "Tea", "Hot chocolate", "Coffee", "Porridge", "Curry"]], ["Name something people do in the winter holidays.", ["Visit family", "Watch films", "Cook a big meal", "Go shopping", "Sleep late", "Go for a walk"]], ["Name a place in London people go to in December.", ["Oxford Street", "A Christmas market", "An ice rink", "The cinema", "A museum", "A park"]], ["Name a way to practise English in the holidays.", ["Watch TV in English", "Talk to neighbours", "Read books", "Listen to the radio", "Go to the library", "Write messages"]], ["Name something people are going to do next year.", ["Find a job", "Study", "Travel", "Learn to drive", "Visit family", "Move house"]]],ftr=0,sc={A:0,B:0},open=[],wrong=0,banked=false;
+function ftDraw(){var r=FT[ftr];document.getElementById('ftq').textContent='Round '+(ftr+1)+': '+r[0];
+ var b=document.getElementById('ftb');b.innerHTML='';r[1].forEach(function(a,i){var t=document.createElement('button');t.type='button';t.style.cssText='font-size:1em;padding:.5em;text-align:left;border-radius:12px;'+(open[i]?'background:#fff3b0;color:#1d2433;border-color:#c9a400':'background:#1f5fbf;color:#fff');
+  t.textContent=open[i]?(i+1)+'. '+a+'  ('+(6-i)+')':(i+1);t.onclick=function(){if(!document.body.classList.contains('teacher'))return;open[i]=true;ftDraw()};b.appendChild(t)});
+ document.getElementById('fts').textContent='Team A: '+sc.A+'   |   Team B: '+sc.B;document.getElementById('ftx').textContent=Array(wrong+1).join('✗ ');
+ [].forEach.call(document.querySelectorAll('.ftq'),function(x,k){x.classList.toggle('p',k===ftr)})}
+function pts(){var p=0;open.forEach(function(o,i){if(o)p+=6-i});return p}
+document.addEventListener('DOMContentLoaded',function(){
+ [].forEach.call(document.querySelectorAll('.ftq'),function(x){x.onclick=function(){ftr=+x.getAttribute('data-r');open=[];wrong=0;banked=false;ftDraw()}});
+ function give(t){if(banked)return;sc[t]+=pts();banked=true;ftDraw()}
+ document.getElementById('ftA').onclick=function(){give('A')};document.getElementById('ftB').onclick=function(){give('B')};
+ document.getElementById('ftX').onclick=function(){wrong=Math.min(3,wrong+1);ftDraw()};
+ document.getElementById('ftAll').onclick=function(){open=[true,true,true,true,true,true];ftDraw()};ftDraw()});
+</script><script>
+(function(){
+var pages=[].slice.call(document.querySelectorAll('.page')),cur=0,unlocked=0,PINS=window.PAGE_PINS||{};
+var qs=new URLSearchParams(location.search);
+function teacher(){return document.body.classList.contains('teacher')}
+function setMode(t){document.body.classList.toggle('teacher',t);document.body.classList.toggle('student',!t);if(!t)stopAudio();show(cur)}
+window.stopAudio=window.stopAudio||function(){};
+if(qs.has('teacher')||location.hash==='#teacher')setMode(true);
+document.addEventListener('keydown',function(e){if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+ if(e.key==='t'||e.key==='T')setMode(!teacher());
+ if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);
+ if((e.key==='p'||e.key==='P')&&teacher())pin(true)});
+document.addEventListener('keyup',function(e){if(e.key==='p'||e.key==='P')pin(false)});
+function pin(on){var b=document.getElementById('pinp');if(!b)return;if(!on){b.style.display='none';return}
+ var n=cur+2;b.textContent=PINS[n]?'PIN for page '+n+': '+PINS[n]:(pages[n-1]?'Page '+n+': no PIN':'Last page');b.style.display='block'}
+function locked(k){return !!PINS[k+1]&&k>unlocked&&!teacher()&&/github\.io$/.test(location.hostname)}
+function show(i){cur=i;pages.forEach(function(p,k){p.classList.toggle('on',k===i)});
+ document.getElementById('pn').textContent='Page '+(i+1)+' of '+pages.length;
+ document.getElementById('prev').disabled=i===0;document.getElementById('next').disabled=i===pages.length-1;
+ [].forEach.call(document.querySelectorAll('#pgs button'),function(b,k){b.classList.toggle('cur',k===i)});window.scrollTo(0,0)}
+(function(){var w=document.getElementById('pgs');pages.forEach(function(p,k){var b=document.createElement('button');b.type='button';b.textContent=k+1;b.onclick=function(){go(k)};w.appendChild(b)})})();
+function go(i){if(i<0||i>=pages.length)return;if(locked(i)){ask(i);return}stopAudio();show(i)}
+function ask(i){var m=document.getElementById('pinm');if(!m){show(i);return}document.getElementById('pini').value='';document.getElementById('pinb').textContent='';m.classList.add('on');m._t=i;document.getElementById('pini').focus()}
+var ok=document.getElementById('pinok');if(ok){ok.onclick=function(){var m=document.getElementById('pinm'),v=document.getElementById('pini').value.trim();
+ if(v===window.MASTER_PIN){unlocked=pages.length-1;m.classList.remove('on');show(m._t);return}
+ for(var n in PINS){if(PINS[n]===v&&(+n-1)>=m._t){unlocked=Math.max(unlocked,+n-1);m.classList.remove('on');show(+n-1);return}}
+ document.getElementById('pinb').textContent='Not the PIN'};
+ document.getElementById('pinx').onclick=function(){document.getElementById('pinm').classList.remove('on')};
+ document.getElementById('pini').addEventListener('keydown',function(e){if(e.key==='Enter')ok.click()})}
+document.getElementById('prev').onclick=function(){go(cur-1)};document.getElementById('next').onclick=function(){go(cur+1)};
+[].forEach.call(document.querySelectorAll('.tnb'),function(b){b.onclick=function(){b.nextElementSibling.classList.toggle('open')}});
+[].forEach.call(document.querySelectorAll('[data-next-ans]'),function(b){b.onclick=function(){var a=b.closest('.page').querySelector('.ans:not(.show)');if(a)a.classList.add('show')}});
+[].forEach.call(document.querySelectorAll('[data-hide-ans]'),function(b){b.onclick=function(){[].forEach.call(b.closest('.page').querySelectorAll('.ans'),function(a){a.classList.remove('show')})}});
+[].forEach.call(document.querySelectorAll('.page'),function(pg){var c=pg.querySelector('.clk'),b=pg.querySelector('.tm');if(!c||!b)return;
+ var total=parseInt(c.getAttribute('data-t'),10),left=total,iv=null;
+ function f(){c.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');c.classList.toggle('low',left<=60)}
+ b.onclick=function(){if(iv){clearInterval(iv);iv=null;b.textContent='Start timer';return}if(left<=0)left=total;b.textContent='Pause';
+  iv=setInterval(function(){left--;f();if(left<=0){clearInterval(iv);iv=null;b.textContent='Start timer'}},1000)};f()});
+show(0);
+})();
+</script></body></html>
