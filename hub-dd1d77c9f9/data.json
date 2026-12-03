@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-03T10:26:12Z",
+ "updatedAt": "2026-12-03T10:30:24Z",
  "upcoming": {
   "2026-11-02_e3": {
    "afternoon": "PC room: Too Cold to Learn – complaint emails",
@@ -2262,10 +2262,10 @@
    "state": "review"
   },
   "2026-12-08_e1": {
-   "at": "2026-12-01T15:05:00Z",
+   "at": "2026-12-03T10:35:00Z",
    "link": "https://claude.ai/artifact/1H1Fr3qZbGQTN5Zjojqtc6",
-   "note": "awaiting Atin's review",
-   "state": "later"
+   "note": "rebuilt after review – awaiting Atin's review",
+   "state": "review"
   }
  },
  "health": {
