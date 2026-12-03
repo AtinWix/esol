@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-03T07:43:46Z",
+ "updatedAt": "2026-12-03T10:19:50Z",
  "upcoming": {
   "2026-11-02_e3": {
    "afternoon": "PC room: Too Cold to Learn – complaint emails",
@@ -2267,7 +2267,14 @@
   "checkedAt": "2026-12-03T07:43:34Z",
   "items": [
    {
-    "fix": "Kahoot → Create → Add question → Import spreadsheet.",
+    "ask": {
+     "options": [
+      "Imported – link in box",
+      "Skip the Kahoot today"
+     ],
+     "question": "Imported it? Paste the Kahoot link in the box."
+    },
+    "fix": "Claude can't import it for you: Kahoot has no connection to Claude. It takes about a minute: download the Kahoot file below, then Kahoot → Create → Add question → Import spreadsheet. Paste the share link here or in a chat and Claude will add it to the Hub and library.",
     "level": "lesson",
     "links": [
      {
@@ -2327,6 +2334,7 @@
     "text": "E3 has not played a recent Kahoot (not done 30 Nov or 2 Dec)."
    }
   ],
-  "ok": false
+  "ok": false,
+  "replies": {}
  }
 }
