@@ -248,7 +248,7 @@ code{background:var(--stage);border:1px solid var(--line);border-radius:5px;padd
     </div>
 
     <div class="su-step"><span class="su-n">1</span><span class="su-lab">Level</span>
-      <div class="su-pills" id="suLv"><button data-l="E1">Entry 1</button><button data-l="E2">Entry 2</button><button data-l="E3">Entry 3</button><button data-l="L1">Level 1</button></div>
+      <div class="su-pills" id="suLv"><button data-l="E1">Entry 1</button><button data-l="E2">Entry 2</button><button data-l="E3">Entry 3</button><button data-l="L1">Level 1</button><button data-l="L2">Level 2</button></div>
     </div>
 
     <div class="su-step"><span class="su-n">2</span><span class="su-lab">Questions</span>
@@ -1018,7 +1018,7 @@ $("bank").addEventListener("paste", e => {
 chipPaint(); aiRefresh();
 
 /* ---------- landing setup glue ---------- */
-const LVN = {E1:"Entry 1", E2:"Entry 2", E3:"Entry 3", L1:"Level 1"};
+const LVN = {E1:"Entry 1", E2:"Entry 2", E3:"Entry 3", L1:"Level 1", L2:"Level 2"};
 if (!S.lv) S.lv = "E2";
 if (!S.src) S.src = (S.bank === SAMPLE || S.bank === SAMPLE2) ? "ready" : "ai";
 if (S.src === "ai" && S.aiBank == null) S.aiBank = S.bank;
@@ -1031,7 +1031,7 @@ function suPaint(){
   document.querySelectorAll("#suLv button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === S.lv));
   document.querySelectorAll("#suSrc button").forEach(b => b.setAttribute("aria-pressed", b.dataset.src === S.src));
   $("suAi").hidden = S.src !== "ai";
-  $("suReadyNote").textContent = (S.lv === "E1" || S.lv === "E2") ? "Everyday English (E1–E2)" : "Harder questions (E3)";
+  $("suReadyNote").textContent = (S.lv === "E1" || S.lv === "E2") ? "Everyday English (E1–E2)" : "Harder questions (E3+)";
   $("genLevel").value = $("aiLevel").value = LVN[S.lv];
   $("genThemes").value = $("aiThemes").value; $("genPer").value = $("aiPer").value;
   aiRefresh();
