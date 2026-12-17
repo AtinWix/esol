@@ -37,6 +37,7 @@ input[type=text]{width:100%}
 .script.open{display:block}
 table.t{border-collapse:collapse;width:100%;background:var(--surface)}table.t th,table.t td{border:2px solid var(--line);padding:.35em .6em;text-align:left}table.t th{background:var(--soft);font-family:var(--display)}
 table.t td.gap input{width:100%}
+@media (max-width:480px){table.t{font-size:.8em}table.t th,table.t td{padding:.25em .3em;word-break:break-word}}
 .askme{color:var(--muted);font-size:.85em}
 .sent{font-size:1.2em;line-height:2}.w{cursor:pointer;border-radius:5px;padding:0 .12em}.w:hover{background:var(--mark)}
 .w.hit{background:var(--bad-bg);color:var(--bad);text-decoration:line-through}.w.miss{animation:sh .4s}@keyframes sh{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}

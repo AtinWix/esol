@@ -1,0 +1,59 @@
+{
+ "title": "E2 After the Exam and Winter Plans – Lesson Audio",
+ "voices": {
+  "Rosa": "Kore",
+  "Ali": "Puck"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – After the exam (projector listening)",
+   "lines": [
+    [
+     "Rosa",
+     "Hi Ali! How was the exam?"
+    ],
+    [
+     "Ali",
+     "Not bad, thanks. I was very nervous at the start, but the examiner was kind."
+    ],
+    [
+     "Rosa",
+     "Me too. Which part was more difficult for you?"
+    ],
+    [
+     "Ali",
+     "The listening. The man spoke quite fast. The discussion was easier, because we talked about Hackney."
+    ],
+    [
+     "Rosa",
+     "I liked the discussion too. I talked about the market on Ridley Road."
+    ],
+    [
+     "Ali",
+     "So what are you going to do now?"
+    ],
+    [
+     "Rosa",
+     "I'm meeting my sister at two o'clock. We're going to buy a coat for her son. It's getting cold!"
+    ],
+    [
+     "Ali",
+     "Good idea. I'm going home. I think I'll sleep for an hour!"
+    ],
+    [
+     "Rosa",
+     "Are you coming to class on Thursday?"
+    ],
+    [
+     "Ali",
+     "Yes, of course. Our teacher says we're playing games!"
+    ],
+    [
+     "Rosa",
+     "Great. See you on Thursday, then."
+    ]
+   ]
+  }
+ ]
+}

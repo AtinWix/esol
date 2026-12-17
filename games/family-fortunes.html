@@ -873,5 +873,13 @@ $('#suStart').addEventListener('click',function(){
 });
 $('#aiMain').addEventListener('click',openSetup);
 openSetup();
+/* ?s=<base64url survey text> opens straight into a ready-made set (used by projector lessons) */
+(function(){try{var q=new URLSearchParams(location.search).get('s');if(!q)return;
+  var b=q.replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';
+  var bin=atob(b),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+  var list=parseSurveys(new TextDecoder().decode(u));if(!list.length)return;
+  pool=list.slice();applyLevel('');scores=[0,0];go(0);
+  NP=su.np||5;cur=[0,0];hud();$('#setup').classList.remove('show');
+}catch(e){}})();
 })();
 </script>

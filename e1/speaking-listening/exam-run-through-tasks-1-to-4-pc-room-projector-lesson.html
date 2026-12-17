@@ -129,8 +129,7 @@ function timer(){if(tick){stop();$('tbtn').textContent='Start timer';return;}if(
  tick=setInterval(()=>{left--;$('clock').textContent=fmt(left);if(left<=0){stop();$('clock').classList.add('end');$('tbtn').textContent='Start timer';$('timeup').hidden=false;setTimeout(()=>$('timeup').hidden=true,2500);}},1000);}
 /* audio: MP3 from the lesson audio page, or the browser's own voice if the MP3 isn't there */
 let cur=null;
-function voices(){const v=speechSynthesis.getVoices().filter(x=>/^en(-|_)GB/i.test(x.lang));const all=v.length?v:speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));
- const f=all.find(x=>/female|libby|sonia|maisie|hazel|kate|serena|susan/i.test(x.name))||all[0];const m=all.find(x=>/male|ryan|thomas|george|daniel|oliver/i.test(x.name)&&x!==f)||all[1]||all[0];return{Ann:f,Ben:m};}
+function voices(){var all=speechSynthesis.getVoices().filter(function(x){return /^en/i.test(x.lang)});function sc(x){var n=x.name,s=0;if(/natural|neural|online/i.test(n))s+=10;else if(/google uk/i.test(n))s+=7;if(/en(-|_)GB/i.test(x.lang))s+=3;if(/desktop/i.test(n))s-=8;return s}all.sort(function(a,b){return sc(b)-sc(a)});var f=all.filter(function(x){return /female|sonia|libby|maisie|kate|serena|fiona|martha|hazel|susan/i.test(x.name)})[0]||all[0];var m=all.filter(function(x){return /\bmale\b|ryan|thomas|george|daniel|oliver/i.test(x.name)&&x!==f})[0]||all.filter(function(x){return x!==f})[0]||all[0];return{Ann:f,Ben:m}}
 function stopAudio(){if(cur){cur.stop();cur=null;}}
 function makePlayer(id,btn,stat){let a=new Audio('audio/short-conversations/'+id+'.mp3');let useTTS=false,round=0,paused=false,active=false,gapT=null,q=[],qi=0;
  a.addEventListener('error',()=>{useTTS=true;});
