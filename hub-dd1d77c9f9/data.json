@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-03T23:48:07Z",
+ "updatedAt": "2026-12-17T05:33:50Z",
  "upcoming": {
   "2026-11-02_e3": {
    "afternoon": "PC room: Too Cold to Learn – complaint emails",
@@ -2336,15 +2336,120 @@
    },
    "title": "Health texts and exam habits (exam day, morning only)",
    "amended": "2026-12-03T23:47:42Z"
+  },
+  "2026-12-08_e1": {
+   "afternoon": "PC room: what can you do now?; choose the best message; join a class (listening and forms); meet someone new; team noughts and crosses; early finishers word order",
+   "asTaught": "As logged: class cancelled by Atin on 7 Dec – no lesson took place (AM and PM). Nothing ticked. Next class is in February; Atin will update closer to the time. Nothing from this day is planned or carried forward until then.",
+   "cls": "E1 Speaking & Listening",
+   "created": "2026-12-03",
+   "date": "2026-12-08",
+   "flags": [],
+   "items": [
+    {
+     "id": "am1",
+     "lesson": 1,
+     "text": "AM page 1 – Today – after the exam",
+     "url": "https://atinwix.github.io/esol/bank/speaking-listening/everyday-english/after-the-exam-what-next/student/after-the-exam-what-next-projector-lesson.html"
+    },
+    {
+     "id": "am2",
+     "lesson": 1,
+     "text": "AM page 2 – Task A: How do they feel? (eight lines)",
+     "url": "https://atinwix.github.io/esol/bank/speaking-listening/everyday-english/after-the-exam-what-next/student/after-the-exam-what-next-projector-lesson.html"
+    },
+    {
+     "id": "am3",
+     "lesson": 1,
+     "text": "AM page 3 – Task B: Find a friend who … (present simple questions)",
+     "url": "https://atinwix.github.io/esol/bank/speaking-listening/everyday-english/after-the-exam-what-next/student/after-the-exam-what-next-projector-lesson.html"
+    },
+    {
+     "id": "am4",
+     "lesson": 1,
+     "text": "AM page 4 – Task C: What do you say? (A, B or C)",
+     "url": "https://atinwix.github.io/esol/bank/speaking-listening/everyday-english/after-the-exam-what-next/student/after-the-exam-what-next-projector-lesson.html"
+    },
+    {
+     "id": "am5",
+     "lesson": 1,
+     "text": "AM page 5 – Task D: At the college office (model dialogue and role-play)",
+     "url": "https://atinwix.github.io/esol/bank/speaking-listening/everyday-english/after-the-exam-what-next/student/after-the-exam-what-next-projector-lesson.html"
+    },
+    {
+     "id": "am6",
+     "lesson": 1,
+     "text": "AM page 6 – Team game: talk and move (board game)",
+     "url": "https://atinwix.github.io/esol/bank/speaking-listening/everyday-english/after-the-exam-what-next/student/after-the-exam-what-next-projector-lesson.html"
+    },
+    {
+     "id": "pm1",
+     "lesson": 2,
+     "text": "PM page 1 – Today – what next?",
+     "url": "https://atinwix.github.io/esol/bank/speaking-listening/everyday-english/after-the-exam-what-next/student/after-the-exam-what-next-pc-room-lesson.html"
+    },
+    {
+     "id": "pm2",
+     "lesson": 2,
+     "text": "PM page 2 – Task A: What can you do now? (ten can lines)",
+     "url": "https://atinwix.github.io/esol/bank/speaking-listening/everyday-english/after-the-exam-what-next/student/after-the-exam-what-next-pc-room-lesson.html"
+    },
+    {
+     "id": "pm3",
+     "lesson": 2,
+     "text": "PM page 3 – Task B: Choose the best message (eight)",
+     "url": "https://atinwix.github.io/esol/bank/speaking-listening/everyday-english/after-the-exam-what-next/student/after-the-exam-what-next-pc-room-lesson.html"
+    },
+    {
+     "id": "pm4",
+     "lesson": 2,
+     "text": "PM page 4 – Task C: Join a class (listen and complete two forms)",
+     "url": "https://atinwix.github.io/esol/bank/speaking-listening/everyday-english/after-the-exam-what-next/student/after-the-exam-what-next-pc-room-lesson.html"
+    },
+    {
+     "id": "pm5",
+     "lesson": 2,
+     "text": "PM page 5 – Task D: Meet someone new (ask, answer, introduce)",
+     "url": "https://atinwix.github.io/esol/bank/speaking-listening/everyday-english/after-the-exam-what-next/student/after-the-exam-what-next-pc-room-lesson.html"
+    },
+    {
+     "id": "pm6",
+     "lesson": 2,
+     "text": "PM page 6 – Team game: noughts and crosses",
+     "url": "https://atinwix.github.io/esol/bank/speaking-listening/everyday-english/after-the-exam-what-next/student/after-the-exam-what-next-pc-room-lesson.html"
+    }
+   ],
+   "lastAmended": "2026-12-03",
+   "lastAmendedNote": "approved – filing in progress; links work once the Filing Inbox day is filed",
+   "links": [
+    {
+     "label": "Day Plan and Answers · last amended 3 Dec 2026",
+     "url": "https://atinwix.github.io/esol/bank/speaking-listening/everyday-english/after-the-exam-what-next/teacher/E1%20After%20the%20Exam%20%E2%80%93%20What%20Next%20%E2%80%93%20Day%20Plan%20and%20Answers.pdf"
+    },
+    {
+     "label": "AM projector lesson page (6 pages; T for teacher mode)",
+     "url": "https://atinwix.github.io/esol/bank/speaking-listening/everyday-english/after-the-exam-what-next/student/after-the-exam-what-next-projector-lesson.html"
+    },
+    {
+     "label": "PM PC-room lesson page (6 pages; PINs in day plan)",
+     "url": "https://atinwix.github.io/esol/bank/speaking-listening/everyday-english/after-the-exam-what-next/student/after-the-exam-what-next-pc-room-lesson.html"
+    }
+   ],
+   "morning": "Classroom, projector: how do they feel?; find a friend who …; what do you say?; at the college office; team board game",
+   "plan": {
+    "am": "AM: Learners match eight short speeches to feeling words and ask each other how they feel. They practise present simple questions in a find-a-friend mingle, choose useful replies, practise a short college office role-play and play a team speaking board game.",
+    "pm": "PM, PC room: Learners say what they can do now and choose the best short message for eight situations. They listen to the teacher and complete two enrolment forms, interview classmates and introduce one person, and finish with a team speaking game of noughts and crosses."
+   },
+   "prep": "None",
+   "print": "Nothing to print",
+   "scheme": {
+    "focus": "General skills: speaking and listening",
+    "note": "After the semester 1 exam: no exam practice",
+    "wc": "2026-12-07"
+   },
+   "title": "After the exam – what next?"
   }
  },
  "status": {
-  "2026-12-08_e1": {
-   "at": "2026-12-03T10:35:00Z",
-   "link": "https://claude.ai/artifact/1H1Fr3qZbGQTN5Zjojqtc6",
-   "note": "rebuilt after review – awaiting Atin's review",
-   "state": "review"
-  },
   "2026-12-10_e2": {
    "at": "2026-12-03T19:35:00Z",
    "link": "https://claude.ai/artifact/HHwC7xUye5KVQqnpsCGzSi",
