@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-17T05:33:50Z",
+ "updatedAt": "2026-12-23T17:13:37Z",
  "upcoming": {
   "2026-11-02_e3": {
    "afternoon": "PC room: Too Cold to Learn – complaint emails",
@@ -150,7 +150,7 @@
   },
   "2026-11-10_e1": {
    "afternoon": "REPLANNED, learners on their own PCs for most of the lesson: one community-centre timetable, present simple only – timetable tasks and partner questions on the PC; Task 4 Scripts A–F answered on the PC as you play them; Partner A/B information gap; find the mistake; Hangman Paragraphs; Sara's talk gap-fill, then each learner's 'My week' talk on screen and given to a partner; Kahoot. Projector only for instructions and checking.",
-   "amended": "2026-11-22T21:36:55Z",
+   "amended": "2026-12-17T05:34:08Z",
    "asTaught": "As taught: AM Task 4 days, times and prices with a gapfill added; PM (PC room) replanned community-centre timetable tasks, Scripts, information gap and present simple corrections. The Kahoot and the paired talk preparation were not finished and are carried to Tue 17 Nov.",
    "cls": "E1 Speaking & Listening",
    "date": "2026-11-10",
@@ -215,7 +215,7 @@
   },
   "2026-11-11_e3": {
    "afternoon": "Classroom, paper: time order with Hawa's Morning (3A); alphabetical order on the projector – learners come up and tap the words in order (slides 7–9), then 3B; then ESB Set L Tasks 1 and 2 (14 questions) under timed conditions, swap-and-mark with proof from the text",
-   "amended": "2026-11-22T21:36:55Z",
+   "amended": "2026-12-17T05:34:08Z",
    "asTaught": "As taught: AM Exam Prep Lesson 2 as planned. PM time order (3A) and alphabetical order (3B) on the projector – the projector lesson was covered (slides 1–10). Only the ESB Set L paper (Tasks 1–2) was not sat; it moves to Mon 16 Nov.",
    "cls": "E3 Reading",
    "date": "2026-11-11",
@@ -652,7 +652,7 @@
     "wc": "2026-11-16"
    },
    "title": "Task 4 short conversations, Task 1 questions and a full Tasks 1–4 run-through",
-   "amended": "2026-11-22T21:36:55Z"
+   "amended": "2026-12-17T05:34:08Z"
   },
   "2026-11-18_e3": {
    "afternoon": "Two opinion letters (for and against a Saturday market) in a jigsaw: finishing sentences with because, so, although, however; read one letter and answer six questions; share and compare the two writers' reasons; Kahoot (20 questions)",
@@ -965,7 +965,7 @@
   },
   "2026-11-23_e3": {
    "afternoon": "PC room, one page on projector and PCs: a what-will-happen-if chain; join with if and rewrite with unless; read an advice page and a library notice and answer questions on results; condition or result; advice in Teams; find the mistake; Kahoot (20 questions)",
-   "amended": "2026-12-01T15:04:28Z",
+   "amended": "2026-12-17T05:34:08Z",
    "asTaught": "As taught: AM all six activities ticked (opinion letters 3A/3B and 4, Cross Road and the rule, Tasks E and F on phones, Handout 5 sentences). PM, PC room: skipped, nothing ticked; the whole PM plan moves to Wed 25 Nov, rebuilt as a classroom lesson (Wednesday is not a PC day).",
    "cls": "E3 Reading",
    "created": "2026-11-20",
@@ -1312,7 +1312,7 @@
     "wc": "2026-11-23"
    },
    "title": "Task 4 short conversations, Task 1 questions and a Tasks 1–4 exam mock",
-   "amended": "2026-12-01T14:06:38Z"
+   "amended": "2026-12-17T05:34:08Z"
   },
   "2026-11-25_e3": {
    "afternoon": "Classroom, learners on phones via the QR: what-will-happen-if chain; join with if / rewrite with unless; advice page and library notice (results); condition or result; write advice in notebooks; find the mistake; Kahoot (20 questions)",
@@ -1941,7 +1941,7 @@
     "wc": "2026-11-30"
    },
    "title": "Task 4 short texts, Task 1 questions and Tasks 3, 2, 1 and 4 final practice",
-   "amended": "2026-12-01T14:20:45Z"
+   "amended": "2026-12-17T05:34:08Z"
   },
   "2026-12-02_e3": {
    "afternoon": "Classroom, learners on phones via the QR – revision of if and unless (quick route about 70 minutes): chain; join with if / rewrite with unless; advice page; condition or result; find the mistake; Kahoot (20 new questions); library notice and write advice if there is time",
@@ -2120,7 +2120,7 @@
     "wc": "2026-11-30"
    },
    "title": "FIT test practice exam, then if and unless: advice texts",
-   "amended": "2026-12-02T12:46:54Z"
+   "amended": "2026-12-17T05:34:08Z"
   },
   "2026-12-03_e2": {
    "afternoon": "PC room: exam review quiz; winter words; write five sentences about your winter holiday and say them; two truths and a lie; Kahoot (20 questions)",
@@ -2252,7 +2252,7 @@
     "wc": "2026-11-30"
    },
    "title": "After the exam – Winter Fortunes, winter words and holiday plans",
-   "amended": "2026-12-03T07:41:22Z"
+   "amended": "2026-12-17T05:34:08Z"
   },
   "2026-12-07_e3": {
    "afternoon": "",
@@ -2499,17 +2499,8 @@
     "text": "Scheduled tasks: latest recorded runs succeeded."
    },
    {
-    "ask": {
-     "options": [
-      "Yes",
-      "Not now"
-     ],
-     "question": "Shall Claude update the buttons and runbook?"
-    },
-    "fix": "Point both pages and the runbook at the new tasks. Until then, ask in the ESOL project chat.",
-    "level": "maintenance",
-    "ok": false,
-    "text": "Buttons on the Teacher Hub (Fix, Build, Approve, Hub sync) and the Lesson Log (Build now, fixes) still point at old task IDs, not the new scheduled tasks, so they may do nothing. The runbook lists old IDs too."
+    "ok": true,
+    "text": "Buttons on the Teacher Hub and Lesson Log now point at the current tasks (fixed 23 Dec); runbook updated too."
    },
    {
     "ask": {
