@@ -1,0 +1,51 @@
+{
+ "title": "E3 Speaking & Listening – Choosing from Reviews (Tasks 3 and 4) – Lesson Audio",
+ "voices": {
+  "Joe": "Puck",
+  "Amira": "Kore"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – Amira and Joe choose a café",
+   "lines": [
+    [
+     "Joe",
+     "Amira, we need to choose a café for the class party on Friday. I’ve read the reviews of three places near the college."
+    ],
+    [
+     "Amira",
+     "Great. What do people say?"
+    ],
+    [
+     "Joe",
+     "Well, Café Sol is the cheapest. A tea is one pound twenty. But one review says it’s tiny. There are only six tables."
+    ],
+    [
+     "Amira",
+     "That’s too small. There are eighteen of us."
+    ],
+    [
+     "Joe",
+     "OK. The Green Cup is the biggest, and the reviews say the cakes are excellent. But it’s the most expensive. A tea is two pounds eighty."
+    ],
+    [
+     "Amira",
+     "Hmm, that’s a lot for some people. What about the third one?"
+    ],
+    [
+     "Joe",
+     "Mo’s Corner. It’s cheaper than The Green Cup, about two pounds for a tea, and it has a big room at the back. Most people give it four stars. One person says the service is slow."
+    ],
+    [
+     "Amira",
+     "I don’t mind slow service. We’ll be there to talk! Why don’t we go to Mo’s Corner?"
+    ],
+    [
+     "Joe",
+     "Good idea. I’ll phone them and book the back room for three o’clock."
+    ]
+   ]
+  }
+ ]
+}

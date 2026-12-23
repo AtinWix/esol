@@ -1,0 +1,73 @@
+{
+ "title": "E3 Speaking & Listening – Honest Reviews (Task 2) – Lesson Audio",
+ "voices": {
+  "Kofi": "Puck",
+  "Nadia": "Kore"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – Kofi: my local library",
+   "lines": [
+    [
+     "Kofi",
+     "I’m going to review my local library. I’ve been a member for two years, since I came to London."
+    ],
+    [
+     "Kofi",
+     "First of all, it’s free, and you can’t say that about many things in London! The staff are brilliant. They’ve helped me with my CV and my emails."
+    ],
+    [
+     "Kofi",
+     "Another good point is the computers. They’re fast, and the Wi-Fi is excellent."
+    ],
+    [
+     "Kofi",
+     "On the other hand, there are some problems. The chairs are really uncomfortable, and in winter the reading room is freezing. Also, it’s closed on Sundays, which is annoying."
+    ],
+    [
+     "Kofi",
+     "Last week I lost my library card, and the new one cost two pounds."
+    ],
+    [
+     "Kofi",
+     "To sum up, I’d give it four stars out of five. I recommend it to everyone in my class."
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – Nadia: the British weather",
+   "lines": [
+    [
+     "Nadia",
+     "I’m going to review something you can’t buy: the British weather."
+    ],
+    [
+     "Nadia",
+     "I’ve lived here for three years, so I know it well."
+    ],
+    [
+     "Nadia",
+     "First of all, it’s never boring. You can have sun, rain and wind in one afternoon."
+    ],
+    [
+     "Nadia",
+     "Another good point is that it gives everyone something to talk about. People at the bus stop always say, “Lovely day, isn’t it?”"
+    ],
+    [
+     "Nadia",
+     "On the other hand, it’s terrible for clothes. I never know what to wear, so I carry an umbrella and sunglasses every day."
+    ],
+    [
+     "Nadia",
+     "For example, last Saturday I went to the park in a T-shirt and came home soaking wet."
+    ],
+    [
+     "Nadia",
+     "To sum up, I’d give it two stars out of five. I don’t recommend it, but I can’t send it back!"
+    ]
+   ]
+  }
+ ]
+}
