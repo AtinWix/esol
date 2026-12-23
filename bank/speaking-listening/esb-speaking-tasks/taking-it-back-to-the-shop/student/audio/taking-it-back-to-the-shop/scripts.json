@@ -1,0 +1,103 @@
+{
+ "title": "E3 Speaking & Listening – Taking It Back to the Shop (Task 3) – Lesson Audio",
+ "voices": {
+  "Daniel": "Puck",
+  "Fatima": "Kore",
+  "Assistant": "Aoede",
+  "Mr Mensah": "Charon"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – The hairdryer",
+   "lines": [
+    [
+     "Daniel",
+     "Hello. Can I help you?"
+    ],
+    [
+     "Fatima",
+     "Yes, please. I bought this hairdryer here last week, but it doesn’t work."
+    ],
+    [
+     "Daniel",
+     "Oh, I’m sorry about that. What happens when you switch it on?"
+    ],
+    [
+     "Fatima",
+     "Nothing. The light doesn’t come on, and it doesn’t get hot. I used it on Monday and Tuesday, and then it stopped."
+    ],
+    [
+     "Daniel",
+     "Only twice? That’s not right. Do you have the receipt?"
+    ],
+    [
+     "Fatima",
+     "Yes, here it is. I paid twenty-five pounds."
+    ],
+    [
+     "Daniel",
+     "Thank you. I can give you a new hairdryer, or I can give you a refund. Which would you like?"
+    ],
+    [
+     "Fatima",
+     "I’d like a refund, please. I don’t want the same model again."
+    ],
+    [
+     "Daniel",
+     "No problem. I’ll put the money back on your card. It will take three to five days."
+    ],
+    [
+     "Fatima",
+     "That’s fine. Thank you for your help."
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – The coat",
+   "lines": [
+    [
+     "Assistant",
+     "Good morning. How can I help?"
+    ],
+    [
+     "Mr Mensah",
+     "Good morning. I’d like to return this coat, please. I bought it on Saturday for my son, but it’s too small for him."
+    ],
+    [
+     "Assistant",
+     "I see. Would you like a bigger size?"
+    ],
+    [
+     "Mr Mensah",
+     "Yes, please. He needs a large. Could you check if you have one in blue?"
+    ],
+    [
+     "Assistant",
+     "I’ll have a look on the system. I’m sorry, we don’t have any large ones in blue at the moment. We have a large one in black or in green."
+    ],
+    [
+     "Mr Mensah",
+     "Hmm. He doesn’t like green. Black is OK, I think. Is it the same price?"
+    ],
+    [
+     "Assistant",
+     "Yes, it’s the same price, forty pounds, so you don’t have to pay any more. Do you have your receipt?"
+    ],
+    [
+     "Mr Mensah",
+     "I’m afraid I don’t know where it is. I looked everywhere this morning."
+    ],
+    [
+     "Assistant",
+     "That’s all right. You paid by card, so I can see it here. Right, here’s the black coat in large. If it doesn’t fit, you can bring it back in the next twenty-eight days."
+    ],
+    [
+     "Mr Mensah",
+     "Great. Thank you very much."
+    ]
+   ]
+  }
+ ]
+}

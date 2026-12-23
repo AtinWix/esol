@@ -1,0 +1,69 @@
+{
+ "title": "E3 Speaking & Listening – Describe a Place or a Person (Task 2) – Lesson Audio",
+ "voices": {
+  "Grace": "Kore",
+  "Ahmed": "Puck"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – Grace: a park I love",
+   "lines": [
+    [
+     "Grace",
+     "I’m going to talk about a place which is very special to me: Clissold Park in Stoke Newington."
+    ],
+    [
+     "Grace",
+     "It’s a big green park which has two small lakes, a café and some animals. There are deer and goats, and my children love them."
+    ],
+    [
+     "Grace",
+     "I first went there four years ago. I was walking home from the station one Sunday when I saw the gates. I went in, and I was really surprised because it was so quiet and peaceful."
+    ],
+    [
+     "Grace",
+     "Now I go there on Mondays, Wednesdays and Fridays. In the summer, I sit by the lake and read. In the winter, I walk round the park fast to keep warm! I often see a woman called Rosa, who walks her dog there. Sometimes we have a coffee together."
+    ],
+    [
+     "Grace",
+     "However, it can be very crowded on sunny weekends, and the café is quite expensive. That’s why I usually take some tea from home."
+    ],
+    [
+     "Grace",
+     "To sum up, Clissold Park is my favourite place because it’s green, it’s calm and it’s free."
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – Ahmed: a person I respect",
+   "lines": [
+    [
+     "Ahmed",
+     "I’d like to talk about a person who helped me a lot when I came to London: my neighbour, Mrs Patel."
+    ],
+    [
+     "Ahmed",
+     "She lives in the flat below me. She’s about seventy, and she’s quite small, with short grey hair and glasses. She’s kind and very patient."
+    ],
+    [
+     "Ahmed",
+     "I met her on my second day in the building. I was carrying a big box up the stairs when it broke, and all my plates fell on the floor. Mrs Patel opened her door and helped me to pick everything up. Then she made me a cup of tea."
+    ],
+    [
+     "Ahmed",
+     "She also helped me with my English. Every Friday we sat in her kitchen, and she corrected my letters."
+    ],
+    [
+     "Ahmed",
+     "The only problem is that she worries about me too much! If I come home late, she always asks where I was."
+    ],
+    [
+     "Ahmed",
+     "To sum up, Mrs Patel is like a grandmother to me. She never gets angry, but the best thing is that she always has time for me."
+    ]
+   ]
+  }
+ ]
+}

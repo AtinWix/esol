@@ -1,0 +1,71 @@
+{
+ "title": "E3 Speaking & Listening – Joining a Course (Task 3) – Lesson Audio",
+ "voices": {
+  "Receptionist": "Kore",
+  "Yusuf": "Puck"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – Yusuf phones a college",
+   "lines": [
+    [
+     "Receptionist",
+     "Good morning, college reception. How can I help you?"
+    ],
+    [
+     "Yusuf",
+     "Hello. I’m calling about the computer course for beginners. Can you tell me when it starts, please?"
+    ],
+    [
+     "Receptionist",
+     "Yes, of course. The next course starts on the third of March. It’s on Mondays and Wednesdays, from ten o’clock until twelve."
+    ],
+    [
+     "Yusuf",
+     "That’s good. How many weeks is it?"
+    ],
+    [
+     "Receptionist",
+     "It’s ten weeks."
+    ],
+    [
+     "Yusuf",
+     "And how much does it cost?"
+    ],
+    [
+     "Receptionist",
+     "If you get benefits, it’s free. If you don’t, it costs sixty pounds."
+    ],
+    [
+     "Yusuf",
+     "I get benefits. Do I have to bring my own laptop?"
+    ],
+    [
+     "Receptionist",
+     "No, you don’t. We have computers in the classroom. But you have to bring a USB stick to save your work."
+    ],
+    [
+     "Yusuf",
+     "OK. How do I join?"
+    ],
+    [
+     "Receptionist",
+     "You have to come to a meeting for new students first. There’s one this Thursday at two o’clock. Bring your passport and a letter with your address on it."
+    ],
+    [
+     "Yusuf",
+     "I work on Thursdays. Can I come on Friday?"
+    ],
+    [
+     "Receptionist",
+     "I’m afraid not. If you can’t come on Thursday, the next meeting is on Tuesday at half past five."
+    ],
+    [
+     "Yusuf",
+     "That’s better for me. I’ll come then. Thank you very much."
+    ]
+   ]
+  }
+ ]
+}
