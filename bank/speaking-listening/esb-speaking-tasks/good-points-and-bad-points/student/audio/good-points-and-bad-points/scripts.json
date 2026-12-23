@@ -1,0 +1,77 @@
+{
+ "title": "E3 Speaking & Listening – Good Points and Bad Points (Task 2) – Lesson Audio",
+ "voices": {
+  "Hamid": "Puck",
+  "Lina": "Kore"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – Hamid: mobile phones",
+   "lines": [
+    [
+     "Hamid",
+     "I’m going to talk about the good points and bad points of mobile phones."
+    ],
+    [
+     "Hamid",
+     "First of all, phones are really useful. I use mine to call my family in Afghanistan every Saturday and Sunday, and video calls are free if you have Wi-Fi."
+    ],
+    [
+     "Hamid",
+     "Another good point is that you can find information quickly. For example, if I don’t know the way, I look at the map, and I find the right street in a minute."
+    ],
+    [
+     "Hamid",
+     "On the other hand, there are some bad points. Phones can be very expensive. My contract is twenty-two pounds a month, and a new phone can cost hundreds of pounds."
+    ],
+    [
+     "Hamid",
+     "Also, people spend too much time on them. My children watch videos all evening, although I tell them to stop at eight o’clock."
+    ],
+    [
+     "Hamid",
+     "However, I don’t think we can live without them now. If I lose my phone, it will be difficult to call my doctor, my college or my bank."
+    ],
+    [
+     "Hamid",
+     "To sum up, phones have good and bad points, but for me the good points are more important. We just need to use them carefully."
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – Lina: living in London",
+   "lines": [
+    [
+     "Lina",
+     "I’m going to talk about the good points and bad points of living in London."
+    ],
+    [
+     "Lina",
+     "First of all, there are lots of good points. There are jobs, colleges and museums."
+    ],
+    [
+     "Lina",
+     "For example, my son goes to the Natural History Museum every month, and it’s free."
+    ],
+    [
+     "Lina",
+     "Another good point is the transport. Some buses run all night, so you can get home at any time."
+    ],
+    [
+     "Lina",
+     "On the other hand, there are some bad points. The biggest problem is the rent."
+    ],
+    [
+     "Lina",
+     "I pay one thousand four hundred pounds a month for mine, although my flat is very small."
+    ],
+    [
+     "Lina",
+     "To sum up, London is expensive and noisy. However, for me the good points are more important."
+    ]
+   ]
+  }
+ ]
+}

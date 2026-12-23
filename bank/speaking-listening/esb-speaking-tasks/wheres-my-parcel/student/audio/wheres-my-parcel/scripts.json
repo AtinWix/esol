@@ -1,0 +1,99 @@
+{
+ "title": "E3 Speaking & Listening – Where’s My Parcel? (Task 3) – Lesson Audio",
+ "voices": {
+  "Sam": "Puck",
+  "Joy": "Kore",
+  "Priya": "Aoede",
+  "Mr Rossi": "Charon"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – Joy phones about her parcel",
+   "lines": [
+    [
+     "Sam",
+     "Good afternoon, Swift Parcels. Sam speaking. How can I help?"
+    ],
+    [
+     "Joy",
+     "Hello. I’m calling about a parcel. The driver was coming yesterday, but I’m still waiting for it."
+    ],
+    [
+     "Sam",
+     "I’m sorry about that. What’s your order number, please?"
+    ],
+    [
+     "Joy",
+     "It’s S P four four seven one. I was at home all day."
+    ],
+    [
+     "Sam",
+     "Thank you. Let me check. The driver says he came at four o’clock, but there was no answer."
+    ],
+    [
+     "Joy",
+     "That’s strange. I was reading next to the door at four o’clock, and nobody knocked."
+    ],
+    [
+     "Sam",
+     "I’m very sorry. Maybe he knocked on the wrong door. I’ll send it again tomorrow."
+    ],
+    [
+     "Joy",
+     "OK. What time? I’m starting work at one o’clock."
+    ],
+    [
+     "Sam",
+     "The driver will come between eight and twelve. I promise he’ll call you first."
+    ],
+    [
+     "Joy",
+     "That’s great. Thank you for your help."
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – Mr Rossi phones about his sofa",
+   "lines": [
+    [
+     "Priya",
+     "Good morning, HomeStore. This is Priya. How can I help you?"
+    ],
+    [
+     "Mr Rossi",
+     "Good morning. My name’s Marco Rossi. I ordered a sofa three weeks ago. You said it was coming this morning between eight and ten. It’s now half past eleven, and there’s no sofa."
+    ],
+    [
+     "Priya",
+     "I’m really sorry, Mr Rossi. Let me see. Yes, the lorry broke down on the motorway at seven o’clock. The driver was waiting for help for three hours."
+    ],
+    [
+     "Mr Rossi",
+     "Oh no. I took a day off for this, and I lost a day’s money."
+    ],
+    [
+     "Priya",
+     "I understand, and I’m very sorry. We can bring it on Saturday morning. And you paid thirty-five pounds for the delivery. I’ll give you that back."
+    ],
+    [
+     "Mr Rossi",
+     "Thank you. Saturday is fine, but my daughter is playing football at eleven, and I’m going to the match."
+    ],
+    [
+     "Priya",
+     "No problem. We’ll put you first on the list. The driver will be there by half past nine."
+    ],
+    [
+     "Mr Rossi",
+     "That’s perfect. Will you send me an email about it?"
+    ],
+    [
+     "Priya",
+     "Yes, I’ll do it now."
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,173 @@
+{
+ "title": "E3 Speaking & Listening – Phone Calls and Bills (Task 4) – Lesson Audio",
+ "voices": {
+  "Tom": "Puck",
+  "Amina": "Kore",
+  "Kerry": "Aoede",
+  "Daniel": "Charon",
+  "Voice": "Leda",
+  "Leon": "Orus"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – Amina’s electricity bill",
+   "lines": [
+    [
+     "Tom",
+     "Good morning, London Power. My name’s Tom. How can I help you?"
+    ],
+    [
+     "Amina",
+     "Hello. I’m calling about my electricity bill. It came yesterday, and it’s much higher than usual."
+    ],
+    [
+     "Tom",
+     "I’m sorry to hear that. Let me look. Yes, I can see it here. It’s one hundred and eighty-four pounds for October and November."
+    ],
+    [
+     "Amina",
+     "That’s right. Usually I pay about ninety pounds."
+    ],
+    [
+     "Tom",
+     "Ah, I can see the problem. We didn’t have the numbers from your meter, so we didn’t know how much you used. This bill is only an estimate. Can you read your meter today?"
+    ],
+    [
+     "Amina",
+     "Yes, I can do that this afternoon. How do I send you the numbers?"
+    ],
+    [
+     "Tom",
+     "You can use our app, or you can call us back. Then we’ll send you a new bill in five days."
+    ],
+    [
+     "Amina",
+     "Great. And do I have to pay this bill?"
+    ],
+    [
+     "Tom",
+     "No, you don’t. Please wait for the new one. Is there anything else I can help you with?"
+    ],
+    [
+     "Amina",
+     "No, that’s all. Thank you very much."
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – A call from the dentist",
+   "lines": [
+    [
+     "Kerry",
+     "Hello, is that Daniel?"
+    ],
+    [
+     "Daniel",
+     "Yes, speaking."
+    ],
+    [
+     "Kerry",
+     "Hi, it’s Kerry from Well Street Dental Practice. I’m calling about your appointment on Thursday the eleventh at ten past nine."
+    ],
+    [
+     "Daniel",
+     "Oh yes. Is there a problem?"
+    ],
+    [
+     "Kerry",
+     "I’m afraid Dr Shah is going on a course that day. She won’t be here. Are you free on Monday the fifteenth?"
+    ],
+    [
+     "Daniel",
+     "No, sorry. I’m working all day on Monday. What about Tuesday?"
+    ],
+    [
+     "Kerry",
+     "Let me see. On Tuesday the sixteenth we have quarter to four or half past four."
+    ],
+    [
+     "Daniel",
+     "Hmm, I’m picking my son up from school at half past three. Half past four is better."
+    ],
+    [
+     "Kerry",
+     "OK, that’s fine. And could you tell me where you live now? We still have your old flat on the computer."
+    ],
+    [
+     "Daniel",
+     "Yes, of course. It’s 15 Well Street. How much is the appointment?"
+    ],
+    [
+     "Kerry",
+     "It’s twenty-six pounds eighty. See you on Tuesday!"
+    ]
+   ]
+  },
+  {
+   "id": "script-c",
+   "label": "Script C – Which one do you hear?",
+   "lines": [
+    [
+     "Voice",
+     "Number one. Your bill is sixty-three pounds fifteen."
+    ],
+    [
+     "Voice",
+     "Number two. Your appointment is on the thirteenth of January."
+    ],
+    [
+     "Voice",
+     "Number three. The office opens at quarter to nine."
+    ],
+    [
+     "Voice",
+     "Number four. Please call us on oh two oh, seven nine four six, oh three one eight."
+    ],
+    [
+     "Voice",
+     "Number five. Your parcel is coming on Saturday the twenty-first."
+    ],
+    [
+     "Voice",
+     "Number six. That’s two hundred and forty pounds a year."
+    ],
+    [
+     "Voice",
+     "Number seven. Your customer number is five, eight, three, oh, six, two."
+    ],
+    [
+     "Voice",
+     "Number eight. The engineer is coming between half past one and three o’clock."
+    ]
+   ]
+  },
+  {
+   "id": "script-d",
+   "label": "Script D – A message for Mrs Begum",
+   "lines": [
+    [
+     "Leon",
+     "Hello, this is a message for Mrs Begum. My name’s Leon, and I’m calling from City Water."
+    ],
+    [
+     "Leon",
+     "We’re putting new water meters in all the homes in your street next week. We can come to your flat on Wednesday the twenty-fourth of March, between eleven and one."
+    ],
+    [
+     "Leon",
+     "If that time is no good for you, please call me back on oh eight oh eight, one five seven, oh two one four."
+    ],
+    [
+     "Leon",
+     "The work takes about forty minutes, and it’s free. The meter goes under your kitchen sink, so please move everything out of that cupboard before we come."
+    ],
+    [
+     "Leon",
+     "Thank you, and have a good day."
+    ]
+   ]
+  }
+ ]
+}

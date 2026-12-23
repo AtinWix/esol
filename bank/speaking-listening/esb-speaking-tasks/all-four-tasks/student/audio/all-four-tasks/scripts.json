@@ -1,0 +1,53 @@
+{
+ "title": "E3 Speaking & Listening – All Four Tasks (Tasks 1 to 4) – Lesson Audio",
+ "voices": {
+  "Librarian": "Kore",
+  "Ali": "Puck"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – Free classes at the library",
+   "lines": [
+    [
+     "Librarian",
+     "Hello, and welcome to the library. Here’s some information about our free classes this spring."
+    ],
+    [
+     "Librarian",
+     "Every Tuesday morning from ten to twelve, there’s a computer class for beginners. We’ll show you how to write to people by email and fill in forms online. You don’t need your own laptop. We have twenty computers here."
+    ],
+    [
+     "Librarian",
+     "On Thursday evenings, there’s a conversation club for people who are learning English. It starts at six o’clock and it’s an hour and a half long. It’s a great way to meet people."
+    ],
+    [
+     "Librarian",
+     "Everything is free, but you have to book at the front desk or on our website. Please bring your library card when you come. If you don’t have one, you can join today. It only takes five minutes."
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – A message from Ali",
+   "lines": [
+    [
+     "Ali",
+     "Hi Sofia, it’s Ali. I’m calling about Saturday. The film starts at quarter past seven, not seven o’clock, so we don’t have to meet at half past six. Let’s meet at seven, by the big doors on the street."
+    ],
+    [
+     "Ali",
+     "I bought two tickets online last night, so you don’t need to pay."
+    ],
+    [
+     "Ali",
+     "Oh, and my brother is having some friends at his flat when the film finishes. There’ll be music and food, and he’d like you to come too."
+    ],
+    [
+     "Ali",
+     "Don’t call me, because I’ll be at work. Just text me. Bye!"
+    ]
+   ]
+  }
+ ]
+}

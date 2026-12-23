@@ -1,0 +1,74 @@
+{
+ "title": "E3 Speaking & Listening – Travel, Weather and What’s On (Task 4) – Lesson Audio",
+ "voices": {
+  "Jo": "Kore",
+  "Ama": "Aoede",
+  "Ben": "Puck"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – Travel news",
+   "lines": [
+    [
+     "Jo",
+     "Good morning. It’s eight o’clock, and here’s the London travel news with me, Jo."
+    ],
+    [
+     "Jo",
+     "On the roads, there are long delays on the A10 in Stoke Newington this morning. A water pipe broke in the night, and only one side of the road is open. If you’re driving into the city, you should use another road."
+    ],
+    [
+     "Jo",
+     "There are no trains between Hackney Downs and Liverpool Street until ten o’clock because the signals aren’t working. If you have a train ticket, you can use it on the buses outside the station."
+    ],
+    [
+     "Jo",
+     "The number 38 isn’t stopping on Mare Street this week because of road works. The nearest stop is on Morning Lane."
+    ],
+    [
+     "Jo",
+     "And finally, a new food market is opening today behind the Town Hall. There’s nowhere to park, so please walk or cycle."
+    ],
+    [
+     "Jo",
+     "That’s all from me. The next travel news is at half past eight."
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – The weekend weather and what’s on",
+   "lines": [
+    [
+     "Ben",
+     "And now it’s time for the weekend weather with Ama. What’s it going to be like?"
+    ],
+    [
+     "Ama",
+     "Well, Ben, it’s going to be a cold weekend. On Saturday morning it will be cloudy, and there might be some light rain after lunch. The temperature will only be about four degrees."
+    ],
+    [
+     "Ama",
+     "Sunday is going to be sunny but freezing, only one degree. The roads might be icy early in the morning, so please drive carefully."
+    ],
+    [
+     "Ben",
+     "Thanks, Ama. And what’s on in London this weekend?"
+    ],
+    [
+     "Ama",
+     "There’s going to be a free music festival on Saturday, from two until six. You don’t need to book. Just come. But lots of people are going to be there, so don’t be late!"
+    ],
+    [
+     "Ama",
+     "And on Sunday, ten thousand people are going to run round Victoria Park, so the roads near the park will be closed from seven until one."
+    ],
+    [
+     "Ben",
+     "Great. So, a cold weekend, but lots to do. Thanks, Ama."
+    ]
+   ]
+  }
+ ]
+}

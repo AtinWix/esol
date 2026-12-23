@@ -1,0 +1,60 @@
+{
+ "title": "E3 Speaking & Listening – Save Energy, Save Money (Task 4) – Lesson Audio",
+ "voices": {
+  "Nadia": "Kore",
+  "Kofi": "Puck",
+  "Ewa": "Aoede"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – Three friends talk about saving energy",
+   "lines": [
+    [
+     "Nadia",
+     "Our gas bill was so high this winter! I think everyone should turn the heating down by one degree. It really helps."
+    ],
+    [
+     "Kofi",
+     "I agree. And people shouldn’t leave the TV on standby. My brother does that every night!"
+    ],
+    [
+     "Ewa",
+     "Yes, but I don’t think that’s enough. Small things like that only save a few pounds."
+    ],
+    [
+     "Nadia",
+     "Maybe, but a few pounds every month is better than nothing."
+    ],
+    [
+     "Kofi",
+     "That’s true. What about cooking? I use a slow cooker now. It’s cheaper than the oven, and the food tastes nicer too."
+    ],
+    [
+     "Ewa",
+     "I’m not sure about that. My slow cooker takes eight hours! If you live alone, like me, a microwave is quicker and cheaper."
+    ],
+    [
+     "Nadia",
+     "For you, maybe. But I have four children, so I cook big meals."
+    ],
+    [
+     "Ewa",
+     "OK, I see your point. For me, the biggest problem is my flat. The windows are thirty years old, and it’s always cold."
+    ],
+    [
+     "Kofi",
+     "You should talk to your landlord. The council put new windows in my building last year, and now the flats are much warmer."
+    ],
+    [
+     "Ewa",
+     "I talked to him in November, but he didn’t do anything. I think I’m going to send him a letter."
+    ],
+    [
+     "Nadia",
+     "Good idea. Somebody at the advice centre can help you with that."
+    ]
+   ]
+  }
+ ]
+}
