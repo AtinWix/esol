@@ -1,0 +1,79 @@
+{
+ "title": "E3 Speaking & Listening – Keep the Conversation Going (Task 1) – Lesson Audio",
+ "voices": {
+  "Amina": "Kore",
+  "Dawit": "Puck"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – Amina and Dawit: the weekend",
+   "lines": [
+    [
+     "Amina",
+     "Hi, Dawit. Did you have a good weekend?"
+    ],
+    [
+     "Dawit",
+     "Yes, thanks. I went to a football match on Saturday."
+    ],
+    [
+     "Amina",
+     "Really? Who did you go with?"
+    ],
+    [
+     "Dawit",
+     "My brother. His friend was ill, so he gave me the ticket. I didn’t have to pay!"
+    ],
+    [
+     "Amina",
+     "Lucky you! It’s a long way to the stadium, isn’t it?"
+    ],
+    [
+     "Dawit",
+     "No, not really. It’s only twenty minutes from my flat, so we walked. What about you? You worked on Saturday, didn’t you?"
+    ],
+    [
+     "Amina",
+     "Yes, I did. And on Sunday I cooked for my friend’s birthday. I made rice, salad and a big chicken stew. There were fifteen people!"
+    ],
+    [
+     "Dawit",
+     "Sorry, did you say fifteen or fifty?"
+    ],
+    [
+     "Amina",
+     "Fifteen! It took five hours. I was so tired in the evening."
+    ],
+    [
+     "Dawit",
+     "I’m not surprised! And what are you going to do next weekend?"
+    ],
+    [
+     "Amina",
+     "I’m going to see my aunt in Luton. She’s got a new house."
+    ],
+    [
+     "Dawit",
+     "Sorry, could you repeat that? Where does she live?"
+    ],
+    [
+     "Amina",
+     "Luton. It’s about forty minutes by train. What about you? Have you got any plans?"
+    ],
+    [
+     "Dawit",
+     "Not for next weekend, but I’m going to start driving lessons next month."
+    ],
+    [
+     "Amina",
+     "Good luck! That’s expensive, isn’t it?"
+    ],
+    [
+     "Dawit",
+     "Yes, it is, but I need to drive for work."
+    ]
+   ]
+  }
+ ]
+}

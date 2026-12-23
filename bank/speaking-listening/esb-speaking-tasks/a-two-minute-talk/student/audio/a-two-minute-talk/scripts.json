@@ -1,0 +1,75 @@
+{
+ "title": "E3 Speaking & Listening – A Two-Minute Talk (Task 2) – Lesson Audio",
+ "voices": {
+  "Joseph": "Puck",
+  "Tom": "Charon",
+  "Elif": "Kore",
+  "Teacher": "Aoede"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – Joseph: a place I like",
+   "lines": [
+    [
+     "Joseph",
+     "I’m going to talk about a place in Hackney that I really like: Ridley Road Market in Dalston. First of all, I’ll tell you how I found it. When I moved to Hackney five years ago, my neighbour took me there on my first Saturday. Now I go almost every week."
+    ],
+    [
+     "Joseph",
+     "The food is great. You can buy fruit and vegetables from all over the world, and they’re usually cheaper than in the supermarket. For example, last week I bought a big bag of tomatoes for two pounds."
+    ],
+    [
+     "Joseph",
+     "Another thing I like is the people. The sellers are very friendly, and they shout their prices, so it’s quite noisy! Some of them know me now, so we chat."
+    ],
+    [
+     "Joseph",
+     "However, there is one thing I don’t like. On Saturday mornings it’s very crowded, and it’s difficult to walk with a shopping trolley. That’s why I usually go at about eight o’clock."
+    ],
+    [
+     "Joseph",
+     "To sum up, Ridley Road is my favourite place because it’s cheap and friendly, and it’s like the markets in my country."
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – Questions after Elif’s talk",
+   "lines": [
+    [
+     "Tom",
+     "Thank you, Elif. That was interesting. When did you get your first phone?"
+    ],
+    [
+     "Elif",
+     "When I was fifteen. It was my brother’s old phone, and it was very big!"
+    ],
+    [
+     "Tom",
+     "And what do you use your phone for most?"
+    ],
+    [
+     "Elif",
+     "For video calls with my family. My parents are in Turkey, and my sister lives in Germany, so we talk every evening."
+    ],
+    [
+     "Teacher",
+     "You said there’s one thing you don’t like about phones. Can you tell me more about that?"
+    ],
+    [
+     "Elif",
+     "Yes. Sometimes I meet my friends in a café, and everybody is looking at a phone. Nobody talks! At home, my husband and I have a rule. When we eat dinner, all the phones go in the kitchen and we eat in the living room."
+    ],
+    [
+     "Teacher",
+     "That’s a good idea. Do you think children should have phones?"
+    ],
+    [
+     "Elif",
+     "Older children, yes, because they travel to school alone. But I don’t think small children need a phone."
+    ]
+   ]
+  }
+ ]
+}
