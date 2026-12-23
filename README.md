@@ -256,6 +256,16 @@ Word documents:
 
 ## e3/speaking-listening
 - [E3 Speaking & Listening – Comparatives and Superlatives – Kahoot](https://create.kahoot.it/details/e2-comparatives-and-superlatives/ad7a0988-4bf8-43cf-bbbb-ae5ab24a76fc) – 20 questions, play live on Kahoot.
+- [E3 Speaking & Listening – Then, Now and Next (Task 1) – Projector Lesson](bank/speaking-listening/esb-speaking-tasks/then-now-and-next/student/then-now-and-next-projector-lesson.html) – Personal information in the past, present and future: listening, find the mistake, interview, longer answers and a fact-card game.
+
+Word documents:
+- [E3 Speaking & Listening – Then, Now and Next (Task 1) – Handout 1A – Student Handout](bank/speaking-listening/esb-speaking-tasks/then-now-and-next/student/then-now-and-next-handout-1a.pdf) (PDF) · [Word](bank/speaking-listening/esb-speaking-tasks/then-now-and-next/student/then-now-and-next-handout-1a.docx)
+- [E3 Speaking & Listening – Then, Now and Next (Task 1) – Handout 1B – Student Handout](bank/speaking-listening/esb-speaking-tasks/then-now-and-next/student/then-now-and-next-handout-1b.pdf) (PDF) · [Word](bank/speaking-listening/esb-speaking-tasks/then-now-and-next/student/then-now-and-next-handout-1b.docx)
+- [E3 Speaking & Listening – Then, Now and Next (Task 1) – Handout 2A – Student Handout](bank/speaking-listening/esb-speaking-tasks/then-now-and-next/student/then-now-and-next-handout-2a.pdf) (PDF) · [Word](bank/speaking-listening/esb-speaking-tasks/then-now-and-next/student/then-now-and-next-handout-2a.docx)
+- [E3 Speaking & Listening – Then, Now and Next (Task 1) – Handout 2B – Student Handout](bank/speaking-listening/esb-speaking-tasks/then-now-and-next/student/then-now-and-next-handout-2b.pdf) (PDF) · [Word](bank/speaking-listening/esb-speaking-tasks/then-now-and-next/student/then-now-and-next-handout-2b.docx)
+- [E3 Speaking & Listening – Then, Now and Next (Task 1) – Kahoot](bank/speaking-listening/esb-speaking-tasks/then-now-and-next/student/then-now-and-next-kahoot.xlsx)
+- [E3 Speaking & Listening – Then, Now and Next (Task 1) – SMART Notebook](bank/speaking-listening/esb-speaking-tasks/then-now-and-next/student/then-now-and-next-projector-lesson.notebook)
+- [E3 Speaking & Listening – Then, Now and Next (Task 1) – Day Plan and Answers (teacher)](bank/speaking-listening/esb-speaking-tasks/then-now-and-next/teacher/then-now-and-next-day-plan-and-answers.pdf) (PDF) · [Word](bank/speaking-listening/esb-speaking-tasks/then-now-and-next/teacher/then-now-and-next-day-plan-and-answers.docx)
 
 ## e3/writing
 - [E3 Writing – Complaint Email: Too Cold to Learn – Kahoot](https://create.kahoot.it/details/too-cold-to/bec650b2-79fa-4654-ba06-02f06e06aaaa) – 14 questions, play live on Kahoot.

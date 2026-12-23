@@ -1,0 +1,78 @@
+{
+ "title": "E3 Speaking & Listening – Then, Now and Next (Task 1) – Lesson Audio",
+ "voices": {
+  "Samira": "Kore",
+  "Hana": "Aoede",
+  "Tomasz": "Puck"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – Samira: my life then, now and next",
+   "lines": [
+    [
+     "Samira",
+     "Hello. My name is Samira. I grew up in a small town near Aleppo, in Syria. When I was a child, I used to help my grandmother in her garden every summer. I left school at sixteen and got a job in a clothes shop. I worked there for five years."
+    ],
+    [
+     "Samira",
+     "I came to London six years ago. At first I lived with my cousin in Walthamstow, but now I live in Hackney with my husband and our two sons."
+    ],
+    [
+     "Samira",
+     "At the moment I'm studying English at college three days a week, and I work in a bakery on Saturdays. I really like the people there."
+    ],
+    [
+     "Samira",
+     "Next year I'm going to take my driving test, because I want to drive my sons to school. In the future I might train to be a teaching assistant. I really enjoy being with children."
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – Hana and Tomasz: Task 1 practice",
+   "lines": [
+    [
+     "Tomasz",
+     "Hi, Hana. So, where did you grow up?"
+    ],
+    [
+     "Hana",
+     "I grew up in Brno, in the Czech Republic. It's a big city, but there are parks and trees everywhere."
+    ],
+    [
+     "Tomasz",
+     "And when did you come to London?"
+    ],
+    [
+     "Hana",
+     "Four years ago. I came to work in a hotel, but now I work at a nursery in Dalston."
+    ],
+    [
+     "Tomasz",
+     "Oh, nice. Do you like it?"
+    ],
+    [
+     "Hana",
+     "Yes, I love it, but I start at seven, so I get up very early! What about you, Tomasz? What do you do?"
+    ],
+    [
+     "Tomasz",
+     "I'm a delivery driver. I usually work in the evenings, so I come to college in the mornings."
+    ],
+    [
+     "Hana",
+     "And what are you going to do after this course?"
+    ],
+    [
+     "Tomasz",
+     "I'm going to do a course in IT, because I want to work with computers. I'll probably start in September."
+    ],
+    [
+     "Hana",
+     "Good luck!"
+    ]
+   ]
+  }
+ ]
+}
