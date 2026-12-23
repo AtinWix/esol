@@ -1,0 +1,67 @@
+{
+ "title": "E3 Speaking & Listening – Let’s Make a Plan (Task 3) – Lesson Audio",
+ "voices": {
+  "Kemi": "Kore",
+  "Daniel": "Puck"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – Kemi and Daniel plan Sunday",
+   "lines": [
+    [
+     "Kemi",
+     "Hi Daniel. Are you doing anything on Sunday?"
+    ],
+    [
+     "Daniel",
+     "Not much. My son is playing football in the morning, and I’m driving him there. I’m free after that. Why?"
+    ],
+    [
+     "Kemi",
+     "Why don’t we take the children to Kew Gardens? They’d love the big trees."
+    ],
+    [
+     "Daniel",
+     "Hmm, I’m not sure. It takes an hour and a half from here, and the tickets cost a lot for two families."
+    ],
+    [
+     "Kemi",
+     "That’s true. What about Victoria Park, then?"
+    ],
+    [
+     "Daniel",
+     "That sounds great. We don’t have to pay, and the kids can use the playground."
+    ],
+    [
+     "Kemi",
+     "And there’s a food market there on Sundays. How about getting something to eat there?"
+    ],
+    [
+     "Daniel",
+     "Good idea. Shall we meet at Hackney Wick station? It’s easy for both of us."
+    ],
+    [
+     "Kemi",
+     "Yes. What time does football finish?"
+    ],
+    [
+     "Daniel",
+     "At half past eleven, so let’s meet at twelve."
+    ],
+    [
+     "Kemi",
+     "Perfect. But what if it rains?"
+    ],
+    [
+     "Daniel",
+     "If it rains, we’ll go to the Museum of the Home. It’s inside, and it’s free too."
+    ],
+    [
+     "Kemi",
+     "Great. So, twelve o’clock on Sunday. See you then!"
+    ]
+   ]
+  }
+ ]
+}

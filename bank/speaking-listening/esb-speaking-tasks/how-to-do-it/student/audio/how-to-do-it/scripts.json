@@ -1,0 +1,81 @@
+{
+ "title": "E3 Speaking & Listening – How to Do It (Task 2) – Lesson Audio",
+ "voices": {
+  "Amal": "Kore",
+  "Bilal": "Puck"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – Amal: how to join a doctor’s surgery",
+   "lines": [
+    [
+     "Amal",
+     "Today I’m going to explain how to register with a doctor in London. It’s easier than you think."
+    ],
+    [
+     "Amal",
+     "First of all, you have to find a surgery near your home. Go to the NHS website and type in your postcode."
+    ],
+    [
+     "Amal",
+     "Next, you have to fill in a form. Usually the form is on the surgery’s website. If you don’t like using a computer, you can ask for a paper one at reception."
+    ],
+    [
+     "Amal",
+     "On the form, write your name, your address and your date of birth."
+    ],
+    [
+     "Amal",
+     "You don’t have to show your passport. A lot of people don’t know that."
+    ],
+    [
+     "Amal",
+     "After that, you have to wait. The surgery usually contacts you in a few days. Sometimes they ask you to come in, and a nurse checks your height, your weight and your blood pressure."
+    ],
+    [
+     "Amal",
+     "Then you can book appointments by phone or online."
+    ],
+    [
+     "Amal",
+     "My advice is: do this in your first week in a new area. Don’t wait until you have a problem!"
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – Bilal: how to top up an Oyster card",
+   "lines": [
+    [
+     "Bilal",
+     "I’m going to explain how to top up an Oyster card. An Oyster card is a travel card for London."
+    ],
+    [
+     "Bilal",
+     "First of all, find a ticket machine with a yellow card reader."
+    ],
+    [
+     "Bilal",
+     "Now put your card on the yellow reader. The screen shows how much money is on it."
+    ],
+    [
+     "Bilal",
+     "If it’s less than you need, touch “Top up” on the screen."
+    ],
+    [
+     "Bilal",
+     "Next, choose how much money you want to add. For example, you can choose ten pounds."
+    ],
+    [
+     "Bilal",
+     "After that, pay with your bank card or cash. Leave the Oyster card on the reader while you pay."
+    ],
+    [
+     "Bilal",
+     "When the screen says you can take your card, take it. To sum up, it only takes a minute!"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "title": "E3 Speaking & Listening – At the Doctor’s (Tasks 3 and 4) – Lesson Audio",
+ "voices": {
+  "Doctor": "Puck",
+  "Ana": "Kore",
+  "Message": "Aoede"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – Ana sees the doctor",
+   "lines": [
+    [
+     "Doctor",
+     "Good morning. Come in and sit down. What’s the problem?"
+    ],
+    [
+     "Ana",
+     "Good morning. I have a terrible cough. It started about ten days ago."
+    ],
+    [
+     "Doctor",
+     "I see. Is it worse at any time of day?"
+    ],
+    [
+     "Ana",
+     "Yes. When I lie down in bed, I can’t stop."
+    ],
+    [
+     "Doctor",
+     "Did you have a temperature?"
+    ],
+    [
+     "Ana",
+     "Yes, for the first three days, but it’s normal now."
+    ],
+    [
+     "Doctor",
+     "And did you take anything for it?"
+    ],
+    [
+     "Ana",
+     "I got a bottle of something from the pharmacy, but it didn’t help."
+    ],
+    [
+     "Doctor",
+     "OK. Let me listen to your chest. Breathe in, and out. That’s fine. It’s a virus, so it will go away without antibiotics. They don’t work on viruses."
+    ],
+    [
+     "Ana",
+     "OK. So what should I do?"
+    ],
+    [
+     "Doctor",
+     "You should drink two litres of water a day, and you should rest."
+    ],
+    [
+     "Ana",
+     "What about work? I look after small children."
+    ],
+    [
+     "Doctor",
+     "Stay at home today and tomorrow. The day after that, you can start again. But if it’s hard to breathe, call 111."
+    ],
+    [
+     "Ana",
+     "Thank you, doctor."
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – A message from the pharmacy",
+   "lines": [
+    [
+     "Message",
+     "Thank you for calling Mare Street Pharmacy. We are open from Monday to Friday, from nine a.m. to seven p.m. On Saturday we close two hours earlier. We are not open on Sundays."
+    ],
+    [
+     "Message",
+     "If you’re calling about a repeat prescription, please give us two days to get your medicine ready."
+    ],
+    [
+     "Message",
+     "Are you ill with a cough, a cold or a sore throat? Our pharmacists can help you for free. Just walk in and ask."
+    ],
+    [
+     "Message",
+     "If you need medical help and we are closed, please call 111. In an emergency, call 999."
+    ],
+    [
+     "Message",
+     "To talk to one of our team, please stay on the line."
+    ]
+   ]
+  }
+ ]
+}
