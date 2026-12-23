@@ -1,0 +1,63 @@
+{
+ "title": "E1 Writing – My Street: a Message to a Neighbour (Task 2) – Lesson Audio",
+ "voices": {
+  "Ana": "Kore",
+  "Ben": "Puck"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – Ana and Ben",
+   "lines": [
+    [
+     "Ben",
+     "Hi! I’m Ben. I’m your new neighbour."
+    ],
+    [
+     "Ana",
+     "Hello, Ben! I’m Ana. I live in flat 12, above the bakery. Welcome to Homerton!"
+    ],
+    [
+     "Ben",
+     "Thank you. Is there a launderette near here?"
+    ],
+    [
+     "Ana",
+     "Yes. It’s next to the café. You can wash your clothes there every day."
+    ],
+    [
+     "Ben",
+     "Great. And where can I buy fruit?"
+    ],
+    [
+     "Ana",
+     "There’s a market on this street every Saturday. It’s very cheap."
+    ],
+    [
+     "Ben",
+     "I’ve got two children. Is there a park?"
+    ],
+    [
+     "Ana",
+     "Yes, there’s a big park with a pool. Children can swim there."
+    ],
+    [
+     "Ben",
+     "And the station? Is it near?"
+    ],
+    [
+     "Ana",
+     "Yes, you can walk there in five minutes."
+    ],
+    [
+     "Ben",
+     "Is it a quiet street?"
+    ],
+    [
+     "Ana",
+     "In the day, yes. But at night it’s very noisy!"
+    ]
+   ]
+  }
+ ]
+}

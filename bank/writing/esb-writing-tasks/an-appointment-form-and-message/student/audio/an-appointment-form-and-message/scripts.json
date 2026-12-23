@@ -1,0 +1,63 @@
+{
+ "title": "E1 Writing – An Appointment: Form and Message (Tasks 1 and 2) – Lesson Audio",
+ "voices": {
+  "Receptionist": "Puck",
+  "Nadia": "Kore"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – Nadia phones the surgery",
+   "lines": [
+    [
+     "Receptionist",
+     "Good morning, Well Street Surgery."
+    ],
+    [
+     "Nadia",
+     "Hello. Can I have an appointment with the nurse, please?"
+    ],
+    [
+     "Receptionist",
+     "Yes. What’s your surname?"
+    ],
+    [
+     "Nadia",
+     "It’s Begum. B, E, G, U, M."
+    ],
+    [
+     "Receptionist",
+     "Thank you. Can you come on Wednesday?"
+    ],
+    [
+     "Nadia",
+     "Yes, I can. What’s the date?"
+    ],
+    [
+     "Receptionist",
+     "It’s the tenth of March. The nurse is free at nine forty in the morning."
+    ],
+    [
+     "Nadia",
+     "Nine forty. That’s good, thank you."
+    ],
+    [
+     "Receptionist",
+     "Please bring your medicine with you."
+    ],
+    [
+     "Nadia",
+     "OK. And what’s your phone number? I can’t find it."
+    ],
+    [
+     "Receptionist",
+     "It’s oh two oh, seven nine four six, oh three two one."
+    ],
+    [
+     "Nadia",
+     "Thank you. Goodbye!"
+    ]
+   ]
+  }
+ ]
+}
