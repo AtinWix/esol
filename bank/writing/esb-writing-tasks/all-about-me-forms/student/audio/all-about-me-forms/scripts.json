@@ -1,0 +1,75 @@
+{
+ "title": "E1 Writing – All About Me: Forms (Task 1) – Lesson Audio",
+ "voices": {
+  "Teacher": "Kore",
+  "Kamal": "Puck"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – Kamal’s details",
+   "lines": [
+    [
+     "Teacher",
+     "Hello. What’s your first name, please?"
+    ],
+    [
+     "Kamal",
+     "Kamal. That’s K, A, M, A, L."
+    ],
+    [
+     "Teacher",
+     "And your surname?"
+    ],
+    [
+     "Kamal",
+     "Hussain. H, U, double S, A, I, N."
+    ],
+    [
+     "Teacher",
+     "Thank you. What’s your address?"
+    ],
+    [
+     "Kamal",
+     "Flat 4, 18 Mare Street, London."
+    ],
+    [
+     "Teacher",
+     "And your postcode?"
+    ],
+    [
+     "Kamal",
+     "It’s E eight, one H L."
+    ],
+    [
+     "Teacher",
+     "What’s your mobile number?"
+    ],
+    [
+     "Kamal",
+     "Oh double seven, double oh, nine double oh, two four six."
+    ],
+    [
+     "Teacher",
+     "And your date of birth?"
+    ],
+    [
+     "Kamal",
+     "The ninth of June, nineteen eighty-seven."
+    ],
+    [
+     "Teacher",
+     "Which languages do you speak?"
+    ],
+    [
+     "Kamal",
+     "I speak Bengali and English."
+    ],
+    [
+     "Teacher",
+     "Great. Thank you, Kamal."
+    ]
+   ]
+  }
+ ]
+}

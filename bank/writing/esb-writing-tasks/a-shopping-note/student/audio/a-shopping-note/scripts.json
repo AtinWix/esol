@@ -1,0 +1,34 @@
+{
+ "title": "E1 Writing – A Shopping Note (Task 2) – Lesson Audio",
+ "voices": {
+  "Nina": "Kore"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – Nina’s phone message to Sam",
+   "lines": [
+    [
+     "Nina",
+     "Hi Sam, it’s Mum. It’s Friday, and we need some food for dinner. I can’t go to the shop because I finish work at seven."
+    ],
+    [
+     "Nina",
+     "Can you go, please? We need half a dozen eggs. That’s six. We need a bag of rice and two tins of tomatoes."
+    ],
+    [
+     "Nina",
+     "And please get some fruit. Get some apples, not bananas."
+    ],
+    [
+     "Nina",
+     "Don’t buy bread. We’ve got a lot of bread."
+    ],
+    [
+     "Nina",
+     "There’s ten pounds for you. It’s in the kitchen, next to the kettle. Thank you, Sam. Bye!"
+    ]
+   ]
+  }
+ ]
+}
