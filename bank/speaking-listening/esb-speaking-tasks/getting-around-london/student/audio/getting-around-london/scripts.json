@@ -1,0 +1,73 @@
+{
+ "title": "E2 Speaking & Listening – Getting Around – Asking How to Get Somewhere (Task 4) – Lesson Audio",
+ "voices": {
+  "Man": "Puck",
+  "Woman": "Kore"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – To the market",
+   "lines": [
+    [
+     "Woman",
+     "Excuse me. How do I get to Ridley Road Market, please?"
+    ],
+    [
+     "Man",
+     "It’s a bit far to walk from here. Take the 38 bus from that stop over there."
+    ],
+    [
+     "Woman",
+     "The 38. Where do I get off?"
+    ],
+    [
+     "Man",
+     "Get off at Dalston Junction. Then walk for about two minutes. Go straight on, and the market is on the left."
+    ],
+    [
+     "Woman",
+     "Thank you very much."
+    ],
+    [
+     "Man",
+     "You’re welcome."
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – To the hospital",
+   "lines": [
+    [
+     "Man",
+     "Excuse me. I need to get to Homerton Hospital. My brother is there. Can I walk?"
+    ],
+    [
+     "Woman",
+     "Not really. It’s too far – about forty minutes. Take the 242 bus. It comes every ten minutes."
+    ],
+    [
+     "Man",
+     "How long does it take?"
+    ],
+    [
+     "Woman",
+     "About fifteen minutes. It stops right outside the hospital."
+    ],
+    [
+     "Man",
+     "Can I pay with cash?"
+    ],
+    [
+     "Woman",
+     "No, you can’t pay with cash on London buses. Use a bank card or an Oyster card."
+    ],
+    [
+     "Man",
+     "OK. Thanks a lot."
+    ]
+   ]
+  }
+ ]
+}

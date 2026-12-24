@@ -1,0 +1,90 @@
+{
+ "title": "E2 Speaking & Listening – At the Pharmacy – Asking for Advice (Task 4) – Lesson Audio",
+ "voices": {
+  "Pharmacist": "Kore",
+  "Man": "Puck",
+  "Woman": "Aoede"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – A cough",
+   "lines": [
+    [
+     "Pharmacist",
+     "Hello. Can I help you?"
+    ],
+    [
+     "Man",
+     "Yes, please. I’ve got a bad cough."
+    ],
+    [
+     "Pharmacist",
+     "How long have you had it?"
+    ],
+    [
+     "Man",
+     "About four days."
+    ],
+    [
+     "Pharmacist",
+     "Are you taking any other medicine?"
+    ],
+    [
+     "Man",
+     "No, nothing."
+    ],
+    [
+     "Pharmacist",
+     "OK. This cough medicine is good. Take one spoon three times a day. And you should drink lots of water."
+    ],
+    [
+     "Man",
+     "Thank you. How much is it?"
+    ],
+    [
+     "Pharmacist",
+     "It’s £4.20. If it isn’t better in a week, you should see your doctor."
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – For a child",
+   "lines": [
+    [
+     "Woman",
+     "Excuse me. My daughter has a temperature. Can you help?"
+    ],
+    [
+     "Pharmacist",
+     "Of course. How old is she?"
+    ],
+    [
+     "Woman",
+     "She’s six."
+    ],
+    [
+     "Pharmacist",
+     "Is she taking any other medicine?"
+    ],
+    [
+     "Woman",
+     "No, she isn’t."
+    ],
+    [
+     "Pharmacist",
+     "OK. This is for children from three to twelve years old. Read the label carefully, and give her the right amount for her age."
+    ],
+    [
+     "Woman",
+     "Thank you. How much is it?"
+    ],
+    [
+     "Pharmacist",
+     "It’s £3.50."
+    ]
+   ]
+  }
+ ]
+}

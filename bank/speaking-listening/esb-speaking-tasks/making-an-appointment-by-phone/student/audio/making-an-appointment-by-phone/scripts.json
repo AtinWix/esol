@@ -1,0 +1,91 @@
+{
+ "title": "E2 Speaking & Listening – Making and Changing an Appointment by Phone (Task 4) – Lesson Audio",
+ "voices": {
+  "Receptionist": "Kore",
+  "Man": "Puck",
+  "Officer": "Charon",
+  "Woman": "Aoede"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – The dentist",
+   "lines": [
+    [
+     "Receptionist",
+     "Good morning, Hackney Dental Practice."
+    ],
+    [
+     "Man",
+     "Hello. I’d like to make an appointment, please. I’ve got toothache."
+    ],
+    [
+     "Receptionist",
+     "I’m sorry to hear that. We have Monday at nine o’clock."
+    ],
+    [
+     "Man",
+     "I’m afraid I can’t come in the morning. I have an English class."
+    ],
+    [
+     "Receptionist",
+     "OK. What about Tuesday at half past two?"
+    ],
+    [
+     "Man",
+     "Yes, that’s fine."
+    ],
+    [
+     "Receptionist",
+     "Can I have your name, please?"
+    ],
+    [
+     "Man",
+     "It’s Karim Saleh. S-A-L-E-H."
+    ],
+    [
+     "Receptionist",
+     "Thank you, Mr Saleh. So that’s Tuesday at 2.30. You don’t need to bring anything."
+    ],
+    [
+     "Man",
+     "Great. Thank you. Goodbye."
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – Changing a time",
+   "lines": [
+    [
+     "Officer",
+     "Hello, Hackney Jobcentre. How can I help?"
+    ],
+    [
+     "Woman",
+     "Hello. I have an appointment on Wednesday at ten o’clock, but I can’t come. My son is ill."
+    ],
+    [
+     "Officer",
+     "Oh dear. Would you like to change it?"
+    ],
+    [
+     "Woman",
+     "Yes, please. Is Thursday possible?"
+    ],
+    [
+     "Officer",
+     "I’m sorry, Thursday is full. We have Friday at quarter to two."
+    ],
+    [
+     "Woman",
+     "Friday at 1.45. Yes, that’s OK."
+    ],
+    [
+     "Officer",
+     "Fine. See you on Friday."
+    ]
+   ]
+  }
+ ]
+}
