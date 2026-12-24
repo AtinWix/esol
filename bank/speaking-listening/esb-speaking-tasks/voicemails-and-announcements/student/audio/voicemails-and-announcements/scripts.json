@@ -1,0 +1,40 @@
+{
+ "title": "E3 Speaking & Listening – Voicemails and Announcements – Listening for Key Information (Task 4) – Lesson Audio",
+ "voices": {
+  "Receptionist": "Kore",
+  "Announcer": "Puck",
+  "Sara": "Aoede"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – Voicemail from the surgery",
+   "lines": [
+    [
+     "Receptionist",
+     "Hello, this is a message for Mr Ahmed from Homerton Surgery. I’m afraid we need to change your appointment with the nurse on Thursday at 10am, because the nurse is not at work that day. We can give you a new appointment on Friday at 11.20am. If this time is no good for you, please phone us before 6pm today. Our number is 020 7946 0832. Thank you, goodbye."
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – Station announcement",
+   "lines": [
+    [
+     "Announcer",
+     "This is an announcement for passengers waiting for the 10.15 train to Cambridge. This train is delayed by about 20 minutes because of a problem with the signals. The train will now leave from Platform 4, not Platform 3. We apologise for the delay. Passengers can get a free hot drink from the café on Platform 1. Thank you."
+    ]
+   ]
+  },
+  {
+   "id": "script-c",
+   "label": "Script C – Message from a friend",
+   "lines": [
+    [
+     "Sara",
+     "Hi Amal, it’s Sara. Listen, I’m really sorry, but I can’t go to the market with you on Saturday. My manager just called and I have to work. Can we go on Sunday morning instead? Let’s meet outside the station at ten o’clock, like before. Send me a text to say yes or no. Bye!"
+    ]
+   ]
+  }
+ ]
+}

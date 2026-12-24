@@ -1,0 +1,106 @@
+{
+ "title": "E3 Speaking & Listening – Reporting a Lost Item (Task 3) – Lesson Audio",
+ "voices": {
+  "Worker": "Kore",
+  "Woman": "Aoede",
+  "Man": "Puck"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – At the station",
+   "lines": [
+    [
+     "Worker",
+     "Good morning. Can I help you?"
+    ],
+    [
+     "Woman",
+     "Yes, I hope so. I left my bag on the train yesterday. The train to Stratford."
+    ],
+    [
+     "Worker",
+     "OK. Can you describe it?"
+    ],
+    [
+     "Woman",
+     "It’s a dark blue bag, like a sports bag. It’s made of material, not leather. It’s quite big."
+    ],
+    [
+     "Worker",
+     "Is there anything inside it?"
+    ],
+    [
+     "Woman",
+     "Yes, a towel and my purse. I was going to the swimming pool."
+    ],
+    [
+     "Worker",
+     "And what were you doing on the train? Do you remember?"
+    ],
+    [
+     "Woman",
+     "I was talking on the phone to my sister, and I got off without it."
+    ],
+    [
+     "Worker",
+     "Let me look. Yes – a dark blue sports bag with a towel and a purse. Is this it?"
+    ],
+    [
+     "Woman",
+     "Yes! That’s it. Thank you so much."
+    ],
+    [
+     "Worker",
+     "You’re welcome. I just need to see some ID, please."
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – A phone call to the library",
+   "lines": [
+    [
+     "Worker",
+     "Hackney Central Library, how can I help?"
+    ],
+    [
+     "Man",
+     "Hello. I think I left my phone in the library yesterday afternoon."
+    ],
+    [
+     "Worker",
+     "I’m sorry to hear that. Where were you sitting?"
+    ],
+    [
+     "Man",
+     "Upstairs, near the window. I was studying for my test."
+    ],
+    [
+     "Worker",
+     "And what does the phone look like?"
+    ],
+    [
+     "Man",
+     "It’s black, in a red case. And there’s a photo of my dog on the screen."
+    ],
+    [
+     "Worker",
+     "Just a moment … Yes, we have a black phone in a red case. There’s a dog on the screen. A brown dog?"
+    ],
+    [
+     "Man",
+     "Yes, that’s Max! Great."
+    ],
+    [
+     "Worker",
+     "You can collect it from the front desk. We close at seven o’clock today. Please bring some ID."
+    ],
+    [
+     "Man",
+     "Thank you. I’ll come this afternoon."
+    ]
+   ]
+  }
+ ]
+}

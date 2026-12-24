@@ -1,0 +1,35 @@
+{
+ "title": "E3 Speaking & Listening – Should Children Help at Home? – Listen and Discuss (Task 4) – Lesson Audio",
+ "voices": {
+  "Nadia": "Kore",
+  "Tom": "Puck"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – Nadia and Tom",
+   "lines": [
+    [
+     "Nadia",
+     "In my house, everyone helps. My son is ten, and he washes up after dinner. My daughter tidies her room every weekend."
+    ],
+    [
+     "Tom",
+     "Really? Every day? I’m not sure about that. My daughter is fourteen, and she’s got so much homework. I don’t ask her to do much."
+    ],
+    [
+     "Nadia",
+     "But ten minutes a day isn’t too much. And they learn to look after themselves. When they leave home, they can cook and clean."
+    ],
+    [
+     "Tom",
+     "OK, you’re right about that. Maybe she can do something small, like the washing up on Saturdays."
+    ],
+    [
+     "Nadia",
+     "Exactly. Small jobs are good. But I agree with you – school comes first."
+    ]
+   ]
+  }
+ ]
+}
