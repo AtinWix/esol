@@ -1,0 +1,90 @@
+{
+ "title": "E1 Speaking & Listening – In a Café – Ordering Food and Drink (Task 4) – Lesson Audio",
+ "voices": {
+  "Worker": "Puck",
+  "Sam": "Kore",
+  "Woman": "Aoede"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – Sam orders",
+   "lines": [
+    [
+     "Worker",
+     "Hello. Can I help you?"
+    ],
+    [
+     "Sam",
+     "Yes. Can I have a cheese sandwich, please?"
+    ],
+    [
+     "Worker",
+     "Of course. Anything to drink?"
+    ],
+    [
+     "Sam",
+     "A tea, please. With milk."
+    ],
+    [
+     "Worker",
+     "To eat in or take away?"
+    ],
+    [
+     "Sam",
+     "To eat in, please."
+    ],
+    [
+     "Worker",
+     "That’s £4.30, please."
+    ],
+    [
+     "Sam",
+     "Here you are. Thank you."
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – No soup today",
+   "lines": [
+    [
+     "Worker",
+     "Hi. What would you like?"
+    ],
+    [
+     "Woman",
+     "Can I have the soup, please?"
+    ],
+    [
+     "Worker",
+     "Sorry, we don’t have soup today."
+    ],
+    [
+     "Woman",
+     "Oh. OK. Can I have a jacket potato with beans, then?"
+    ],
+    [
+     "Worker",
+     "Yes. Anything to drink?"
+    ],
+    [
+     "Woman",
+     "An orange juice, please."
+    ],
+    [
+     "Worker",
+     "That’s £5.20."
+    ],
+    [
+     "Woman",
+     "Here you are. It’s cash."
+    ],
+    [
+     "Worker",
+     "Thank you."
+    ]
+   ]
+  }
+ ]
+}

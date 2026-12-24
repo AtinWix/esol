@@ -1,0 +1,78 @@
+{
+ "title": "E1 Speaking & Listening – At the Bus Stop – Which Bus? How Long? (Task 4) – Lesson Audio",
+ "voices": {
+  "Man": "Puck",
+  "Woman": "Kore",
+  "Driver": "Charon"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – Which bus?",
+   "lines": [
+    [
+     "Man",
+     "Excuse me. Which bus goes to Hackney Central?"
+    ],
+    [
+     "Woman",
+     "The 38. It comes every five minutes."
+    ],
+    [
+     "Man",
+     "When is the next bus?"
+    ],
+    [
+     "Woman",
+     "Look, the sign says two minutes."
+    ],
+    [
+     "Man",
+     "Where do I get off?"
+    ],
+    [
+     "Woman",
+     "Get off at the station. It’s Hackney Central station."
+    ],
+    [
+     "Man",
+     "How much is it?"
+    ],
+    [
+     "Woman",
+     "It’s £1.75. You pay with your card."
+    ],
+    [
+     "Man",
+     "Thank you."
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – On the bus",
+   "lines": [
+    [
+     "Woman",
+     "Hello. Does this bus go to the library?"
+    ],
+    [
+     "Driver",
+     "No, sorry. Take the 30. The stop is across the road."
+    ],
+    [
+     "Woman",
+     "Across the road. When is the next 30?"
+    ],
+    [
+     "Driver",
+     "About five minutes."
+    ],
+    [
+     "Woman",
+     "Great. Thank you very much."
+    ]
+   ]
+  }
+ ]
+}

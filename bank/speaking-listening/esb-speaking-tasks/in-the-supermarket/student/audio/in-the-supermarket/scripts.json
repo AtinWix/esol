@@ -1,0 +1,74 @@
+{
+ "title": "E1 Speaking & Listening – In the Supermarket – Asking Where Things Are (Task 4) – Lesson Audio",
+ "voices": {
+  "Man": "Puck",
+  "Worker": "Kore",
+  "Woman": "Aoede"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – Where is the rice?",
+   "lines": [
+    [
+     "Man",
+     "Excuse me. Where is the rice, please?"
+    ],
+    [
+     "Worker",
+     "It’s in aisle 4, next to the pasta."
+    ],
+    [
+     "Man",
+     "Aisle 4. Thank you. And where are the eggs?"
+    ],
+    [
+     "Worker",
+     "The eggs are at the back of the shop, with the milk."
+    ],
+    [
+     "Man",
+     "Great. Thank you very much."
+    ],
+    [
+     "Worker",
+     "You’re welcome."
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – At the till",
+   "lines": [
+    [
+     "Worker",
+     "Hello. Do you have a card for points?"
+    ],
+    [
+     "Woman",
+     "No, I don’t."
+    ],
+    [
+     "Worker",
+     "OK. Bread, milk and bananas. That’s £4.60, please. Do you want a bag?"
+    ],
+    [
+     "Woman",
+     "Yes, one bag, please."
+    ],
+    [
+     "Worker",
+     "The bag is 10p. So that’s £4.70."
+    ],
+    [
+     "Woman",
+     "Can I pay by card?"
+    ],
+    [
+     "Worker",
+     "Yes, of course. Thank you."
+    ]
+   ]
+  }
+ ]
+}
