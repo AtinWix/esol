@@ -37,7 +37,7 @@
 
   // ---------- screens ----------
   let mode = 'title', panelId = 'start', toastTimer, target = null;
-  const hudIds = ['hud'], BESIDE = ['talking', 'ride', 'phone', 'pause', 'result', 'word', 'book', 'jobs', 'home', 'games', 'game']; // the card and the map stay on the screen beside these
+  const hudIds = ['hud'], BESIDE = ['talking', 'ride', 'phone', 'pause', 'result', 'word', 'book', 'jobs', 'home', 'games', 'game', 'shopping', 'progress']; // the card and the map stay on the screen beside these
   function toast(text, who) { const t = $('toast'); t.textContent = ''; if (who) { const b = document.createElement('b'); b.textContent = who; t.append(b); } t.append(text); t.classList.remove('off'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.add('off'), Math.max(4000, text.length * 85)); }
   function show(id, m) {
     mode = m; panelId = id; letGo(); if (document.pointerLockElement) document.exitPointerLock();
@@ -58,9 +58,9 @@
 
   // The card stays on the screen, in the street and during a conversation.
   function showNote() {
-    const talking = mode === 'talk', busyNow = mode !== 'play', a = act && !free(act.kind) ? act : card, on = talking && a === act; $('hud').classList.toggle('busy', busyNow); $('hud').classList.toggle('talking', talking);
+    const talking = mode === 'talk', busyNow = mode !== 'play', a = (!talking && Shopping.note()) || (act && !free(act.kind) ? act : card), on = talking && a === act; $('hud').classList.toggle('busy', busyNow); $('hud').classList.toggle('talking', talking);
     for (const b of ['cardchip', 'phonebtn', 'menu']) $(b).hidden = busyNow;
-    $('notesmall').textContent = !a ? 'No card yet' : a.kind ? 'What is happening' : 'Your challenge card'; $('notetitle').textContent = a ? a.title : 'Take a card'; $('notetext').textContent = a ? a.story : '';
+    $('notesmall').textContent = !a ? 'No card yet' : a.kind === 'list' ? 'At the supermarket' : a.kind ? 'What is happening' : 'Your challenge card'; $('notetitle').textContent = a ? a.title : 'Take a card'; $('notetext').textContent = a ? a.story : '';
     $('notetasks').textContent = ''; if (a) a.steps.forEach((s, i) => $('notetasks').append(el('li', s.task, on && talk ? (i < talk.i ? 'past' : i === talk.i ? 'now' : '') : '')));
     const now = $('notetasks').querySelector('.now'); if (now) $('note').scrollTop = Math.max(0, now.offsetTop - $('note').clientHeight + now.offsetHeight + 16); else $('note').scrollTop = 0;
     $('cardchip').textContent = coarse ? 'Card' : 'Card (C)'; $('menu').textContent = coarse ? 'Menu' : 'Menu (M)';
@@ -96,7 +96,7 @@
     $('byspeak').disabled = !can; $('nospeak').hidden = can; $('nospeak').textContent = 'Speaking is not available in this browser. Try Chrome or Edge on a computer.';
   }
   $('bywrite').onclick = () => { mem.mode = 'write'; save(); skill(); }; $('byspeak').onclick = () => { mem.mode = 'speak'; save(); skill(); };
-  $('cardgo').onclick = walk; $('cardnext').onclick = () => { deal(); openCard(); }; $('cardchip').onclick = openCard; $('note').onclick = () => { if (mode === 'play') openCard(); };
+  $('cardgo').onclick = walk; $('cardnext').onclick = () => { deal(); openCard(); }; $('cardchip').onclick = openCard; $('note').onclick = () => { if (mode === 'play') (Shopping.note() ? Shopping.list : openCard)(); };
   $('begin').onclick = () => { save(); openCard(); };
 
   // Menu
@@ -310,10 +310,11 @@ Reply with JSON only: {"understood": true if, taken together, a real ${person.jo
   $('phonebtn').onclick = openPhone; $('phoneback').onclick = walk;
   function useSpot(s) {
     if (s.kind === 'seat') { if (booked) { seat = s; sitDown(); Exam.open(booked); } else meet({ id: 'examiner' }); return; }
-    if (s.kind === 'word') Play.word(s); else if (s.kind === 'home') Play.home(s.part); else if (s.kind === 'train') Play.train();
+    if (s.kind === 'word') Play.word(s); else if (s.kind === 'home') Play.home(s.part); else if (s.kind === 'train') Play.train(); else if (s.kind === 'shop') Shopping.use(s); else if (s.kind === 'sos') sos();
     else if (s.kind === 'sign') Exam.sign(Life.forLevel(Life.SIGNS.find(x => x.id === s.id), mem.level));
     else { act = Life.ticket(s.at, mem.level); act.from = s.at; startTalk(act, { name: 'Gary', job: 'bus driver', voice: 'm' }); }
   }
+  const sos = () => startTalk(More.SOS.find(x => x.level === mem.level), More.OPERATOR); // the phone boxes
   // On the bus: listen for the stop you asked for, and press the bell. Get it wrong and you are somewhere else in town.
   let trip = null;
   function ride() {
@@ -349,6 +350,7 @@ Reply with JSON only: {"understood": true if, taken together, a real ${person.jo
     toCollege: sitDown,
   });
   Play.init({ THREE, scene, town, mem, save, show, walk, el, coarse, startTalk, place, read: Exam.sign });
+  { const a = { mem, save, show, walk, el, coarse, note: showNote }; Shopping.init(a); Progress.init(a); $('menushop').onclick = Shopping.list; $('menuprogress').onclick = Progress.open; $('menusos').onclick = sos; }
   function place(x, z, turnTo) { const old = { x: me.x, z: me.z, face: me.face, yaw, pitch }; me.x = x; me.z = z; me.face = yaw = turnTo; pitch = Math.max(pitch, 0.72); return () => { me.x = old.x; me.z = old.z; me.face = old.face; yaw = old.yaw; pitch = old.pitch; }; }
   $('menujobs').onclick = Play.jobs; $('menuhome').onclick = () => Play.home(); $('menutrain').onclick = Play.train; $('menubook').onclick = Play.book; $('menugames').onclick = Play.games;
   // For a shared computer: clear everything and start again. It needs two presses.
@@ -364,7 +366,7 @@ Reply with JSON only: {"understood": true if, taken together, a real ${person.jo
     if (e.code === 'KeyM' && panelId === 'pause' && !e.repeat) { walk(); return; }
     // Esc leaves a talk. In the middle of a task, the first press only moves to the Leave button, so that nobody loses their work by mistake.
     if (e.code === 'Escape' && mode === 'talk') { if (e.repeat) return; if (free(act.kind) || document.activeElement === $('leave')) $('leave').click(); else $('leave').focus(); return; }
-    if (e.code === 'Escape') { if (mode === 'play') openMenu(); else if (panelId === 'pause' || ['card', 'phone', 'word', 'book', 'games', 'jobs', 'home'].includes(panelId)) { Voice.stop(); walk(); }; return; }
+    if (e.code === 'Escape') { if (mode === 'play') openMenu(); else if (panelId === 'pause' || ['card', 'phone', 'word', 'book', 'games', 'jobs', 'home', 'shopping', 'progress'].includes(panelId)) { Voice.stop(); walk(); }; return; }
     if (mode !== 'play') return;
     if (KEYS[e.code]) { e.preventDefault(); down.add(KEYS[e.code]); } else if (e.repeat) return;
     else if (e.code === 'KeyE' || ((e.code === 'Enter' || e.code === 'Space') && e.target === document.body)) { e.preventDefault(); use(); } else if (e.code === 'KeyC') openCard(); else if (e.code === 'KeyP') openPhone(); else if (e.code === 'KeyM') openMenu();
@@ -399,9 +401,11 @@ Reply with JSON only: {"understood": true if, taken together, a real ${person.jo
   addEventListener('resize', resize);
   function findTarget() {
     let best = null, d = 9; const chair = town.seats.find(s => Math.hypot(s.x - me.x, s.z - me.z) < 1.4); if (chair) return chair;
+    let shelf = null, sd = 1.9; for (const s of town.spots) if (s.kind === 'shop') { const k = Math.hypot(s.x - me.x, s.z - me.z); if (k < sd) { sd = k; shelf = s; } } // in the supermarket, the nearest shelf or person
+    if (shelf && !town.staff.some(s => Math.hypot(s.x - me.x, s.z - me.z) < sd)) return shelf;
     for (const s of town.staff) { const k = Math.hypot(s.x - me.x, s.z - me.z); if (k < 3.3 && k < d) { d = k; best = s; } }
     if (!best) for (const w of town.walkers) if (w.event && Math.hypot(w.x - me.x, w.z - me.z) < 3) return w;
-    if (!best) for (const w of [...town.walkers, ...town.spots]) { if (w.off) continue; const k = Math.hypot(w.x - me.x, w.z - me.z); if (k < (w.kind === 'stop' ? 3 : 2.6) && k < d) { d = k; best = w; } }
+    if (!best) for (const w of [...town.walkers, ...town.spots]) { if (w.off || w.kind === 'shop') continue; const k = Math.hypot(w.x - me.x, w.z - me.z); if (k < (w.kind === 'stop' ? 3 : 2.6) && k < d) { d = k; best = w; } }
     return best;
   }
   const prompt = t => { const n = t.kind === 'seat' ? 'Sit down for the exam' : t.street ? `Talk to ${t.name}` : t.kind === 'sign' ? `Read: ${t.title}` : t.kind === 'word' ? 'Find the word' : t.kind === 'stop' ? 'Take the bus' : t.say ? t.say : `Talk to ${PEOPLE[t.id].name}, ${PEOPLE[t.id].job}`; return coarse ? n : `${n} (E)`; };

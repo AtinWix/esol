@@ -145,7 +145,7 @@ label{display:block;font-weight:600;font-size:17px}input{width:100%;font:400 18p
 <main id="panel">
   <section id="start">
     <div class="row" style="align-items:center;justify-content:space-between"><h1>Atin Town</h1><div class="maker"><svg viewBox="0 0 92 48" width="69" height="36" aria-hidden="true"><text x="2" y="40" font-family="Lexend,Verdana,sans-serif" font-weight="800" font-size="42" fill="#0b4a3a">A</text><path d="M36 26h12" stroke="#0b4a3a" stroke-width="5"/><path d="M55 16v24c0 3 7 5 15 5s15-2 15-5V16" fill="#c5d0d4" stroke="#14261f" stroke-width="2.5"/><path d="M55 25c0 3 7 5 15 5s15-2 15-5M55 33c0 3 7 5 15 5s15-2 15-5" fill="none" stroke="#14261f" stroke-width="1.5"/><ellipse cx="70" cy="16" rx="15" ry="5" fill="#50635b" stroke="#14261f" stroke-width="2.5"/><ellipse cx="78" cy="7" rx="12" ry="4" transform="rotate(-24 78 7)" fill="#eef2f0" stroke="#14261f" stroke-width="2.5"/></svg><span>made by Atin</span></div></div>
-    <p id="intro">Take a challenge card. Ask people the way to the right place. Then talk to the people there in English. You can also visit the college and look round.</p>
+    <p id="intro">Take a challenge card. Ask people the way to the right place. Then talk to the people there in English. You can also go shopping, get a job or visit the college.</p>
     <h3>Your level</h3>
     <div class="row fill" id="levels"></div>
     <h3>Your character</h3>
@@ -192,7 +192,7 @@ label{display:block;font-weight:600;font-size:17px}input{width:100%;font:400 18p
 
   <section id="pause" hidden>
     <h2>Menu</h2>
-    <div class="row fill"><button id="menubook">Your words</button><button id="menugames">Quick games</button><button id="menujobs">Jobs</button><button id="menuhome">Your home</button><button id="menutrain">Catch a train</button></div>
+    <div class="row fill"><button id="menubook">Your words</button><button id="menugames">Quick games</button><button id="menujobs">Jobs</button><button id="menuhome">Your home</button><button id="menutrain">Catch a train</button><button id="menushop">Go shopping</button><button id="menusos">Practise 999</button><button id="menuprogress">Your progress</button></div>
     <h3>Your challenges</h3>
     <div class="stamps" id="stamps"></div>
     <h3>Around the town</h3>
@@ -269,6 +269,25 @@ label{display:block;font-weight:600;font-size:17px}input{width:100%;font:400 18p
     <div class="row push"><button id="gagain">Hear it again</button><button id="gwords" hidden>Show the words</button><button id="gcheck" class="go">Check</button><button id="gnext" class="go"></button></div>
   </section>
 
+  <section id="shopping" hidden>
+    <div class="who"><h2 id="shoptitle"></h2><button id="shopleave" class="leave">Leave</button></div>
+    <p id="shoptext"></p>
+    <div id="shopbody" class="part"></div>
+    <div class="row push"><button id="shopgo" class="go"></button><button id="shopmore"></button></div>
+  </section>
+
+  <section id="progress" hidden>
+    <h2>Your progress</h2>
+    <p id="prolevel"></p>
+    <div class="stamps" id="proplaces"></div>
+    <dl class="slip" id="protable"></dl>
+    <h3>For your teacher</h3>
+    <label>Your first name<input id="proname" maxlength="30" autocomplete="off" spellcheck="false"></label>
+    <textarea id="protext" readonly aria-label="Your progress report" style="height:220px;flex:none"></textarea>
+    <p id="procopied" role="status"></p>
+    <div class="row push"><button id="procopy" class="go">Copy the report</button><button id="proback">Back to town</button></div>
+  </section>
+
   <section id="ride" hidden>
     <h2>On the bus</h2>
     <div class="tasknote"><b id="rideto"></b>Listen to the announcements. Press the bell when the next stop is yours.</div>
@@ -332,6 +351,7 @@ label{display:block;font-weight:600;font-size:17px}input{width:100%;font:400 18p
 <script src="cards-e1.js"></script>
 <script src="cards-e2.js"></script>
 <script src="cards-e3.js"></script>
+<script src="cards-town.js"></script>
 <script src="talk.js"></script>
 <script src="exams.js"></script>
 <script src="reading.js"></script>
@@ -343,10 +363,12 @@ label{display:block;font-weight:600;font-size:17px}input{width:100%;font:400 18p
 <script src="jobs.js"></script>
 <script src="home.js"></script>
 <script src="trains.js"></script>
+<script src="more.js"></script>
 <script src="voice.js"></script>
 <script src="town.js"></script>
 <script src="exam.js"></script>
 <script src="play.js"></script>
+<script src="shopping.js"></script>
 <script>if (!window.claude) document.getElementById('claudelink').hidden = false; // only on the public page, not in Claude</script>
 <script src="game.js"></script>
 </body>
