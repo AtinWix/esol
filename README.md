@@ -61,11 +61,16 @@ Word documents:
 - [Voices Past and Present (E2–E3) – Adjectives – student worksheet](child-migrant-stories/voices-past-and-present/e2-e3-adjectives-worksheet.pdf) (PDF) · [Word](child-migrant-stories/voices-past-and-present/e2-e3-adjectives-worksheet.docx)
 
 ## e1/reading
+- [E1 Reading – A Café Menu – Food, Prices and Times – Projector Lesson](bank/reading/signs-and-notices/a-cafe-menu/student/a-cafe-menu-projector-lesson.html) – A café menu with prices and opening times: food words, find the price, True/False, add up an order, read a short text, a–z order, what can you have.
 - [E1 Reading – Appointment Cards – Day, Time, Place – Projector Lesson](bank/reading/signs-and-notices/appointment-cards/student/appointment-cards-projector-lesson.html) – Three appointment cards (surgery, Jobcentre, college): words on a card, complete a table, True/False, which card, a–z order, check notes, read a new card.
 - [E1 Reading – Signs and Notices at the Library – Projector Lesson](bank/reading/signs-and-notices/library-signs-and-notices/student/library-signs-and-notices-projector-lesson.html) – Library signs, an opening-times notice and a club notice: what signs mean, True/False, short answers, find the word, a–z order, which notice.
 
 Word documents:
 - [E1 Reading – FIT Test Home Kit Leaflet – Practice Exam Paper](bank/reading/exam-practice-and-papers/fit-test-home-kit/student/e1-fit-test-reading-practice-exam-student-paper.pdf) (PDF) · [Word](bank/reading/exam-practice-and-papers/fit-test-home-kit/student/e1-fit-test-reading-practice-exam-student-paper.docx)
+- [E1 Reading – A Café Menu – Food, Prices and Times – Handout 1 – Student Handout](bank/reading/signs-and-notices/a-cafe-menu/student/a-cafe-menu-handout-1.pdf) (PDF) · [Word](bank/reading/signs-and-notices/a-cafe-menu/student/a-cafe-menu-handout-1.docx)
+- [E1 Reading – A Café Menu – Food, Prices and Times – Kahoot](bank/reading/signs-and-notices/a-cafe-menu/student/a-cafe-menu-kahoot.xlsx)
+- [E1 Reading – A Café Menu – Food, Prices and Times – SMART Notebook](bank/reading/signs-and-notices/a-cafe-menu/student/a-cafe-menu-projector-lesson.notebook)
+- [E1 Reading – A Café Menu – Food, Prices and Times – Day Plan and Answers (teacher)](bank/reading/signs-and-notices/a-cafe-menu/teacher/a-cafe-menu-day-plan-and-answers.pdf) (PDF) · [Word](bank/reading/signs-and-notices/a-cafe-menu/teacher/a-cafe-menu-day-plan-and-answers.docx)
 - [E1 Reading – Appointment Cards – Day, Time, Place – Handout 1 – Student Handout](bank/reading/signs-and-notices/appointment-cards/student/appointment-cards-handout-1.pdf) (PDF) · [Word](bank/reading/signs-and-notices/appointment-cards/student/appointment-cards-handout-1.docx)
 - [E1 Reading – Appointment Cards – Day, Time, Place – Kahoot](bank/reading/signs-and-notices/appointment-cards/student/appointment-cards-kahoot.xlsx)
 - [E1 Reading – Appointment Cards – Day, Time, Place – SMART Notebook](bank/reading/signs-and-notices/appointment-cards/student/appointment-cards-projector-lesson.notebook)
@@ -215,6 +220,7 @@ Word documents:
 - [About me – model texts, questions and capital letters](e1/writing/docs/about-me-model-texts-questions-and-capital-letters.pdf) (PDF) · [Word](e1/writing/docs/about-me-model-texts-questions-and-capital-letters.docx)
 
 ## e2/reading
+- [E2 Reading – A Leisure Centre Timetable and Prices – Projector Lesson](bank/reading/signs-and-notices/a-leisure-centre-timetable/student/a-leisure-centre-timetable-projector-lesson.html) – A leisure centre timetable and price list: word meaning, days, times and prices, True/False, choose an activity for each person, work out the cost, plan a visit.
 - [E2 Reading – A School Trip Letter and a Permission Slip – Projector Lesson](bank/reading/purpose-and-main-idea/a-school-trip-letter/student/a-school-trip-letter-projector-lesson.html) – A letter from a primary school about a class trip, with a permission slip: purpose, find the information, True/False, word meaning, a–z order, fill in the slip.
 - [E2 Reading – Notices for Residents – Bin Collections and a Lost Cat – Projector Lesson](bank/reading/purpose-and-main-idea/notices-for-residents/student/notices-for-residents-projector-lesson.html) – A housing newsletter about Christmas bin collections and a lost-cat notice: purpose, find the information, True/False, word meaning, a–z order, correct the mistakes.
 
@@ -228,6 +234,10 @@ Word documents:
 - [E2 Reading – Notices for Residents – Bin Collections and a Lost Cat – Kahoot](bank/reading/purpose-and-main-idea/notices-for-residents/student/notices-for-residents-kahoot.xlsx)
 - [E2 Reading – Notices for Residents – Bin Collections and a Lost Cat – SMART Notebook](bank/reading/purpose-and-main-idea/notices-for-residents/student/notices-for-residents-projector-lesson.notebook)
 - [E2 Reading – Notices for Residents – Bin Collections and a Lost Cat – Day Plan and Answers (teacher)](bank/reading/purpose-and-main-idea/notices-for-residents/teacher/notices-for-residents-day-plan-and-answers.pdf) (PDF) · [Word](bank/reading/purpose-and-main-idea/notices-for-residents/teacher/notices-for-residents-day-plan-and-answers.docx)
+- [E2 Reading – A Leisure Centre Timetable and Prices – Handout 1 – Student Handout](bank/reading/signs-and-notices/a-leisure-centre-timetable/student/a-leisure-centre-timetable-handout-1.pdf) (PDF) · [Word](bank/reading/signs-and-notices/a-leisure-centre-timetable/student/a-leisure-centre-timetable-handout-1.docx)
+- [E2 Reading – A Leisure Centre Timetable and Prices – Kahoot](bank/reading/signs-and-notices/a-leisure-centre-timetable/student/a-leisure-centre-timetable-kahoot.xlsx)
+- [E2 Reading – A Leisure Centre Timetable and Prices – SMART Notebook](bank/reading/signs-and-notices/a-leisure-centre-timetable/student/a-leisure-centre-timetable-projector-lesson.notebook)
+- [E2 Reading – A Leisure Centre Timetable and Prices – Day Plan and Answers (teacher)](bank/reading/signs-and-notices/a-leisure-centre-timetable/teacher/a-leisure-centre-timetable-day-plan-and-answers.pdf) (PDF) · [Word](bank/reading/signs-and-notices/a-leisure-centre-timetable/teacher/a-leisure-centre-timetable-day-plan-and-answers.docx)
 - [E2 Reading – Daily Routine – Leila's Typical Day – Ordering Paragraphs – Answers (teacher)](e2/reading/docs/leila-typical-day-ordering-paragraphs-answers.pdf) (PDF) · [Word](e2/reading/docs/leila-typical-day-ordering-paragraphs-answers.docx)
 - [E2 Reading – Daily Routine – Leila's Typical Day – Ordering Paragraphs – Student Handout](e2/reading/docs/leila-typical-day-ordering-paragraphs.pdf) (PDF) · [Word](e2/reading/docs/leila-typical-day-ordering-paragraphs.docx)
 - [Personal hygiene at work – reading, conversation order and matching – answers (teacher)](e2/reading/docs/personal-hygiene-at-work-reading-answers.pdf) (PDF) · [Word](e2/reading/docs/personal-hygiene-at-work-reading-answers.docx)
