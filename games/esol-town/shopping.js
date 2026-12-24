@@ -1,4 +1,4 @@
-// A shopping trip in the supermarket: take a list, find the right things on the shelves, and pay at the till. At the end of the file: the progress report.
+// A shopping trip in the supermarket: take a list, find the right things on the shelves, and pay at the till.
 // The list never names the product. It says what the learner needs it for, so they have to think and read the labels.
 window.Shopping = (() => {
   const $ = id => document.getElementById(id), { LEVELS } = Content;
@@ -34,7 +34,7 @@ window.Shopping = (() => {
   let api, trip = null, at = null;
   const level = () => api.mem.level, el = (...a) => api.el(...a), total = () => trip.basket.reduce((n, id) => n + P[id][2], 0);
   // The list on the screen while the learner walks round. It stays until the trip is finished or stopped.
-  const note = () => trip && !trip.paid && { kind: 'list', title: 'Your shopping list', story: (api.coarse ? 'Tap here to read your list. ' : '') + (trip.basket.length ? `In your basket: ${trip.basket.map(id => P[id][1].toLowerCase()).join('; ')}` : 'Your basket is empty. Walk to the shelves, then pay at the self-checkout.'), steps: trip.needs.map(n => ({ task: n[0] })) };
+  const note = () => trip && !trip.paid && { kind: 'list', title: 'Your shopping list', story: (api.coarse ? 'Tap "List" to read your list. ' : '') + (trip.basket.length ? `In your basket: ${trip.basket.map(id => P[id][1].toLowerCase()).join('; ')}` : 'Your basket is empty. Walk to the shelves, then pay at the self-checkout.'), steps: trip.needs.map(n => ({ task: n[0] })) };
   function screen(title, text) { api.show('shopping', 'panel'); $('shoptitle').textContent = title; $('shoptext').textContent = text; $('shopbody').textContent = ''; $('shopgo').hidden = $('shopmore').hidden = true; $('panel').scrollTop = 0; }
   const button = (id, text, go) => { $(id).textContent = text; $(id).hidden = false; $(id).onclick = go; };
   function pick() { const used = new Set(), out = []; for (const n of shuffle(NEEDS[level()])) { if (n[1].some(id => used.has(id))) continue; n[1].forEach(id => used.add(id)); out.push(n); if (out.length === 5) break; } return out; }
@@ -69,27 +69,4 @@ window.Shopping = (() => {
   }
   function init(a) { api = a; $('shopleave').onclick = api.walk; }
   return { init, list, shelf, till, note, use: s => (s.shop === 'list' ? list() : s.shop === 'till' ? till() : shelf(s.shop)), P, NEEDS, AISLES, get trip() { return trip; } };
-})();
-
-// The progress report: what this learner has done at this level, with a text version to send to a teacher.
-window.Progress = (() => {
-  const $ = id => document.getElementById(id), { CHALLENGES, PLACES, LEVELS } = Content; let api;
-  const group = () => {
-    const m = api.mem, l = m.level, has = k => !!(m.done[k] || m.exam[k]), own = x => x.level === l, talks = Object.keys(Campus.TALKS).map(k => `cp-${k}-${l}`), row = (name, keys) => [name, keys.filter(has).length, keys.length];
-    return [row('Street surprises', Life.EVENTS.filter(own).map(x => x.id)), row('Phone calls and messages', Life.PHONE.filter(own).map(x => x.id)), row('999 practice', More.SOS.filter(own).map(x => x.id)), row('Signs read', Life.SIGNS.map(x => `${x.id}-${l}`)), row('Jobs', Jobs.SHIFTS.filter(own).map(x => x.id)), row('College conversations', talks), row('Repairs at home', Home.REPAIRS.filter(own).map(x => x.id)), row('Shopping, bus and train', ['list-' + l, 'bus-' + l, 'train-' + l]), ['Words found', Play.found().length, Play.count()]];
-  };
-  function report() {
-    const m = api.mem, done = CHALLENGES.filter(c => c.level === m.level && m.done[c.id]), here = done.filter(c => !m.done[c.id].kept), all = CHALLENGES.filter(c => c.level === m.level).length, sum = k => here.reduce((n, c) => n + m.done[c.id][k], 0);
-    return ['Atin Town: progress report', `Name: ${m.name || '…'}`, `Date: ${new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}`, `Level: ${LEVELS[m.level]}`, '', `Challenge cards: ${done.length} of ${all}${here.length ? ` (on this computer: ${sum('alone')} of ${sum('of')} steps done without help)` : ''}`, ...done.map(c => `- ${PLACES[c.place].short}: ${c.title} (${c.practise})${m.done[c.id].kept ? '' : `, ${m.done[c.id].alone}/${m.done[c.id].of}`}`), '', ...group().map(([n, a, b]) => `${n}: ${a} of ${b}`)].join('\n');
-  }
-  function open() {
-    api.show('progress', 'panel'); const m = api.mem, box = $('proplaces'); box.textContent = ''; $('prolevel').textContent = `${LEVELS[m.level]}. Every place has a stamp. You get it when you have done all its cards.`; $('procopied').textContent = '';
-    for (const id in PLACES) { const cs = CHALLENGES.filter(c => c.place === id && c.level === m.level), n = cs.filter(c => m.done[c.id]).length; if (!cs.length) continue; const d = api.el('div', '', 'stamp' + (n === cs.length ? ' got' : '')); d.append(api.el('b', PLACES[id].short), n === cs.length ? 'Stamped!' : `${n} of ${cs.length} ${cs.length === 1 ? 'card' : 'cards'}`); box.append(d); }
-    const u = $('protable'); u.textContent = ''; for (const [n, a, b] of group()) u.append(api.el('dt', n), api.el('dd', `${a} of ${b}`)); $('proname').value = m.name || ''; $('protext').value = report();
-  }
-  function init(a) {
-    api = a; $('proback').onclick = api.walk; $('proname').oninput = () => { api.mem.name = $('proname').value.replace(/[^\p{L}\p{M}' -]/gu, '').trim().slice(0, 30); api.save(); $('protext').value = report(); };
-    $('procopy').onclick = async () => { const t = $('protext'); let ok = false; try { await navigator.clipboard.writeText(t.value); ok = true; } catch (e) { t.focus(); t.select(); try { ok = document.execCommand('copy'); } catch (x) {} } $('procopied').textContent = ok ? 'Copied. Now paste it into a message to your teacher.' : 'Select the text above and copy it with Ctrl and C.'; };
-  }
-  return { init, open, report };
 })();

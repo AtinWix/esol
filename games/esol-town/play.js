@@ -120,7 +120,7 @@ window.Play = (() => {
   function slip(x) {
     const i = el('input'), l = el('label', 'Write it correctly.'); i.maxLength = 160; i.autocomplete = 'off'; i.spellcheck = false; l.append(i); $('gbody').append(el('p', 'You wrote this, but it has a mistake:'), el('p', x.said, 'line me'), l); $('gcheck').hidden = false; if (!api.coarse) i.focus({ preventScroll: true });
     const flat = t => t.toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[^a-z0-9' ]/g, ' ').replace(/\s+/g, ' ').trim();
-    $('gcheck').onclick = () => { if (!i.value.trim()) return; const ok = flat(i.value) === flat(x.better); i.disabled = true; $('gcheck').hidden = true; x.n = ok ? (x.n || 0) + 1 : 0; if (x.n > 1) api.mem.slips = api.mem.slips.filter(s => s !== x); api.save(); mark(ok, `${ok ? '' : `It should be: "${x.better}". `}${x.why}${x.n > 1 ? ' You know this one now.' : ''}`); };
+    $('gcheck').onclick = () => { if (!i.value.trim()) return; const ok = flat(i.value) === flat(x.better); i.disabled = true; $('gcheck').hidden = true; x.n = ok ? (x.n || 0) + 1 : 0; if (x.n > 1) { api.mem.slips = api.mem.slips.filter(s => s !== x); api.mem.fixed = (api.mem.fixed || 0) + 1; } api.save(); mark(ok, `${ok ? '' : `It should be: "${x.better}". `}${x.why}${x.n > 1 ? ' You know this one now.' : ''}`); };
     i.onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); e.stopPropagation(); $('gcheck').click(); } };
   }
   function addSlips(list) { for (const { said, better, why } of list) { const old = api.mem.slips.find(s => s.better === better); if (old) old.n = 0; else api.mem.slips.push({ said, better, why, n: 0 }); } api.mem.slips = api.mem.slips.slice(-30); }

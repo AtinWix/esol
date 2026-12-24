@@ -23,10 +23,10 @@ window.Save = (() => {
     m.level = l; m.skin = Math.floor(look % 216 / 36) % 5; m.head = HEADS[Math.floor(look % 36 / 6)]; m.top = look % 6; return n;
   }
   const text = d => (d.kept || !d.of ? 'Done' : `Done: ${d.alone} of ${d.of} without help`);
-  function open() { api.show('code', 'panel'); $('mycode').textContent = make(api.mem); $('codelevel').textContent = `This code keeps your ${Content.LEVELS[api.mem.level]} tasks, your words and how you look. It does not keep your name.`; $('codemsg').textContent = ''; $('codein').value = ''; }
+  function open() { api.show('code', 'panel'); $('mycode').textContent = make(api.mem); $('codelevel').textContent = `This short code keeps your ${Content.LEVELS[api.mem.level]} tasks, your words and how you look. It does not keep your name, dates, exam practice or corrections. Your passport file keeps everything.`; $('codemsg').textContent = ''; $('codein').value = ''; }
   function init(a) {
-    api = a; $('codeback').onclick = api.walk; $('codecopy').onclick = async () => { $('codemsg').textContent = await copy(make(api.mem)) ? 'Copied. Paste it into an email or a message to yourself.' : 'Write the code on paper, or take a photo of it.'; };
-    $('codeload').onclick = () => { const n = load($('codein').value, api.mem); if (n < 0) { $('codemsg').textContent = 'That code is not right. Check every letter and number, then try again.'; return; } api.save(); api.refresh(); open(); $('codemsg').textContent = `Welcome back! ${n} ${n === 1 ? 'thing is' : 'things are'} back.`; };
+    api = a; $('codeback').onclick = api.walk; $('codefile').onclick = () => Passport.open('keep'); $('codecopy').onclick = async () => { $('codemsg').textContent = await copy(make(api.mem)) ? 'Copied. Paste it into an email or a message to yourself.' : 'Write the code on paper, or take a photo of it.'; };
+    $('codeload').onclick = () => { const n = load($('codein').value, api.mem); if (n < 0) { $('codemsg').textContent = 'That code is not right. Check every letter and number, then try again.'; return; } Passport.quiet(); api.save(); api.refresh(); open(); $('codemsg').textContent = `Welcome back! ${n} ${n === 1 ? 'thing is' : 'things are'} back.`; };
     $('codein').onkeydown = e => { if (e.key === 'Enter') $('codeload').click(); };
   }
   async function copy(t) { try { await navigator.clipboard.writeText(t); return true; } catch (e) { const x = document.createElement('textarea'); x.value = t; document.body.append(x); x.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (y) {} x.remove(); return ok; } }

@@ -13,15 +13,16 @@
   catch (e) { return fail('This browser cannot draw 3D graphics (WebGL is off or missing).'); }
   try { await Promise.race([Promise.all(['400 20px Lexend', '600 20px Lexend', '800 20px Lexend'].map(f => document.fonts.load(f))), new Promise(r => setTimeout(r, 3000))]); } catch (e) {}
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, coarse = matchMedia('(pointer:coarse)').matches;
-  const howTo = () => { $('how').textContent = coarse ? 'Drag on the left side to walk. Drag on the right side to look around.' : mem.easy ? 'Press the up arrow to walk, and the left and right arrows to turn. Hold Shift to run. Press E to talk or read, C for your card, P for your phone and M for the menu.' : 'Move the mouse to look. Walk with W, A, S, D or the arrow keys, and hold Shift to run. Press E to talk or read, C for your card, P for your phone and M for the menu.'; };
+  const howTo = () => { $('how').textContent = coarse ? 'Drag on the left side to walk. Drag on the right side to look around. Tap the card or the map to hide it.' : mem.easy ? 'Press the up arrow to walk, and the left and right arrows to turn. Hold Shift to run. Press E to talk or read, C for your card, P for your phone and M for the menu.' : 'Move the mouse to look. Walk with W, A, S, D or the arrow keys, and hold Shift to run. Press E to talk or read, C for your card, P for your phone and M for the menu.'; };
 
   // ---------- what is remembered on this computer ----------
   const SKINS = [0xf4cdb0, 0xdba57c, 0xb97d50, 0x8d5a3b, 0x4f3324], TOPS = [0xc8202f, 0x2467a8, 0xf2a71b, 0x1f8a4c, 0x7a4a9a, 0x2aa198];
   const HEADS = { short: 'Short hair', long: 'Long hair', bun: 'Bun', scarf: 'Headscarf', turban: 'Turban', cap: 'Cap' };
+  let mapAt = 0; // when to draw the small map again
   const mem = { level: 1, skin: 2, head: 'short', top: 0, voice: true, smart: true, exam: {}, mouse: 1, mode: 'write', card: '', done: {}, surprises: true, inbox: [], words: {}, pals: {}, best: {}, tasks: 0, name: '', wages: 0, slips: [], twists: true, steps: false, easy: true };
   try { const old = JSON.parse(localStorage.getItem('esoltown') || 'null'); if (old) Object.assign(mem, { easy: false }, old); } catch (e) {} // people who played before the keyboard-only way keep the mouse
   howTo();
-  const save = () => { try { localStorage.setItem('esoltown', JSON.stringify(mem)); } catch (e) {} };
+  const save = () => { Passport.note(); try { localStorage.setItem('esoltown', JSON.stringify(mem)); } catch (e) {} };
 
   // ---------- scene ----------
   const sharp = Math.min(devicePixelRatio || 1, coarse ? 1.5 : 1.75); renderer.setPixelRatio(simple ? 0.65 : sharp);
@@ -51,7 +52,7 @@
   function walk() {
     const first = !begun; if (first) { begun = true; me.face = yaw; }
     mode = 'play'; panelId = ''; me.sit = false; letGo(); Voice.stop(); $('panel').hidden = true; hudIds.forEach(h => { $(h).hidden = false; });
-    Play.leave(); act = card; buddy = null; showNote(); phoneCount();
+    Play.leave(); act = card; buddy = null; showNote(); phoneCount(); const won = first ? [] : Passport.news(); if (won.length) toast(won.map(x => x.join(': ')).join('. '), 'In your passport');
     if (document.activeElement) document.activeElement.blur(); grab();
     if (first) toast($('how').textContent, 'How to move');
   }
@@ -60,14 +61,19 @@
   // At Entry 2 and Entry 3 the learner sees one step at a time, so they have to listen. At Entry 3 the step itself is only shown when they ask for help.
   const listens = a => a.level > 1 && !mem.steps && !/^(text|voicemail|bus|way|desk|list)$/.test(a.kind || ''); let shown = -1;
   const veiled = () => talk && !talk.done && act.level === 3 && listens(act) && shown !== talk.i;
+  // On a touch screen, a tap hides the card or the map, and a button brings it back. The choice is remembered.
+  function tucked() { if (!coarse) return; const h = mem.tuck || {}; $('note').hidden = !!h.note; $('shownote').hidden = !h.note; $('minimap').hidden = !!h.map; $('showmap').hidden = !h.map; document.body.classList.toggle('map', !h.map); mapAt = 0; }
+  function tuck(what, away) { mem.tuck = { ...mem.tuck, [what]: away }; save(); showNote(); }
+  document.body.classList.toggle('touch', coarse); $('shownote').onclick = () => tuck('note', false); $('showmap').onclick = () => tuck('map', false); $('minimap').onclick = () => { if (coarse) tuck('map', true); };
   // The card stays on the screen, in the street and during a conversation.
   function showNote() {
+    tucked();
     const talking = mode === 'talk', busyNow = mode !== 'play', a = (!talking && Shopping.note()) || (act && !free(act.kind) ? act : card), on = talking && a === act; $('hud').classList.toggle('busy', busyNow); $('hud').classList.toggle('talking', talking);
     for (const b of ['cardchip', 'phonebtn', 'menu']) $(b).hidden = busyNow;
     $('notesmall').textContent = !a ? 'No card yet' : a.kind === 'list' ? 'At the supermarket' : a.kind ? 'What is happening' : 'Your challenge card'; $('notetitle').textContent = a ? a.title : 'Take a card'; $('notetext').textContent = a ? a.story : '';
     $('notetasks').textContent = ''; if (a) { const hide = listens(a); a.steps.forEach((s, i) => { if (hide && (!on || !talk || i > talk.i)) return; $('notetasks').append(el('li', hide && i === talk.i && veiled() ? 'Listen, then answer' : s.task, on && talk ? (i < talk.i ? 'past' : i === talk.i ? 'now' : '') : '')); }); } $('notetasks').hidden = !$('notetasks').children.length;
     const now = $('notetasks').querySelector('.now'); if (now) $('note').scrollTop = Math.max(0, now.offsetTop - $('note').clientHeight + now.offsetHeight + 16); else $('note').scrollTop = 0;
-    $('cardchip').textContent = coarse ? 'Card' : 'Card (C)'; $('menu').textContent = coarse ? 'Menu' : 'Menu (M)';
+    $('cardchip').textContent = coarse ? (Shopping.note() ? 'List' : 'Card') : 'Card (C)'; $('menu').textContent = coarse ? 'Menu' : 'Menu (M)';
   }
 
   // Start screen
@@ -105,7 +111,7 @@
   function goTo(b) { [me.x, me.z] = b.to; yaw = me.face = b.to[2]; town.push(me, 0.32); walk(); toast(b.id === 'library' ? 'It is closed this week. You can read the notice outside.' : coarse ? 'You are outside. Walk in.' : `You are outside. Walk ${b.id === 'park' || b.id === 'market' ? 'forward' : 'in'}, and press E to talk.`, `This is ${b.name}.`); }
   $('bigmap').addEventListener('click', e => { const q = $('bigmap').getBoundingClientRect(), b = town.mapHit($('bigmap'), me, e.clientX - q.left, e.clientY - q.top); if (b) goTo(b); });
   for (const b of town.NAMED) { const k = el('button', b.name.replace(/^(the|your) /, m => (m === 'your ' ? 'Your ' : '')).replace(/^./, c => c.toUpperCase())); k.onclick = () => goTo(b); $('golist').append(k); }
-  $('cardgo').onclick = walk; $('cardnext').onclick = () => { deal(); openCard(); }; $('cardchip').onclick = openCard; $('note').onclick = () => { if (mode === 'play') (Shopping.note() ? Shopping.list : openCard)(); };
+  $('cardgo').onclick = walk; $('cardnext').onclick = () => { deal(); openCard(); }; $('cardchip').onclick = () => (coarse && Shopping.note() ? Shopping.list : openCard)(); $('note').onclick = () => { if (coarse) tuck('note', true); else if (mode === 'play') (Shopping.note() ? Shopping.list : openCard)(); };
   $('begin').onclick = () => { save(); if (setLeft().length) nextTask(); else openCard(); };
 
   // Menu
@@ -260,7 +266,7 @@ Reply with JSON only: {"understood": true if, taken together, a real ${person.jo
 
   // ---------- tasks from a teacher's link ----------
   let set = mem.set || null; // { ids, done }
-  function did(id) { if (set && set.ids.includes(id) && !set.done.includes(id)) { set.done.push(id); mem.set = set; if (!setLeft().length) setTimeout(() => toast('Show your teacher "Your progress" in the Menu.', 'You have finished all the tasks!'), 600); } }
+  function did(id) { if (set && set.ids.includes(id) && !set.done.includes(id)) { set.done.push(id); mem.set = set; if (!setLeft().length) setTimeout(() => toast('Open "Your passport" in the Menu to hand in your work.', 'You have finished all the tasks!'), 600); } }
   const setLeft = () => (set ? set.ids.filter(id => !set.done.includes(id)) : []);
   function setLevel(l) { if (mem.level !== l) { mem.level = l; if (card && card.level !== l) card = null; phoneCount(); } choices(); }
   function launch(id) { // open any task by its name, as a link does
@@ -277,8 +283,9 @@ Reply with JSON only: {"understood": true if, taken together, a real ${person.jo
     if (act.kind === 'desk') { if (talk.book) booked = talk.book; const yes = talk.book; talk = null; walk(); if (yes) toast('Go to the exam hall, Block B, and sit down at an empty table.', 'Your exam'); return; }
     if (act.kind === 'way') { talk = null; walk(); return; } if (act.kind === 'bus') { ride(); return; }
     Voice.stop(); const alone = talk.results.filter(r => r === 'alone').length, of = talk.results.length, old = mem.done[act.id];
-    if (!old || alone >= old.alone) mem.done[act.id] = { alone, of }; mem.inbox = mem.inbox.filter(x => x !== act.id); Play.finished(act, talk.turns); did(act.id); save(); show('result', 'panel');
+    const spoke = (by() === 'speak' && Voice.canListen()) || !!(old && old.spoke); if (!old || alone >= old.alone) mem.done[act.id] = { alone, of }; if (spoke) mem.done[act.id].spoke = 1; mem.inbox = mem.inbox.filter(x => x !== act.id); Play.finished(act, talk.turns); did(act.id); save(); show('result', 'panel');
     $('resulttitle').textContent = `${act.title}: done!`; $('scorenum').textContent = `${alone}/${of}`; $('scoretext').textContent = alone === of ? 'You did every task without help.' : 'tasks done without help. Try again to do more on your own.';
+    { const won = Passport.news(), w = $('won'); w.textContent = ''; w.hidden = !won.length; for (const [what, name] of won) { const p = el('p'); p.append(el('b', what + ': '), name); w.append(p); } if (won.length) { const b = el('button', 'See your passport'); b.onclick = () => Passport.open(); w.append(b); } }
     const box = $('tipbox'), own = act.kind === 'voicemail' ? [] : tips(talk, by() === 'write'), seen = new Set(), wrong = [...fixes, ...own.filter(t => !t.kind)].filter(t => !seen.has(t.why) && seen.add(t.why)).slice(0, 4), keep = wrong.filter(t => t.said && t.better), part = (title, list) => { if (!list.length) return; box.append(el('h3', title)); list.forEach(t => { const d = el('div', undefined, 'tip'), p = el('p'); if (t.said && !t.kind) p.append(el('s', t.said), ' '); p.append(el('strong', t.better)); d.append(p, el('p', t.why, 'soft')); box.append(d); }); };
     box.textContent = ''; if (!wrong.length) box.append(el('h3', 'No mistakes found. Good work!')); part('Correct these', wrong); if (keep.length) { Play.addSlips(keep); save(); box.append(el('p', 'You can practise these in the Menu, in "My corrections".', 'soft')); } part('Correct, but you can be more polite:', own.filter(t => t.kind === 'idea')); part('When you write, remember:', own.filter(t => t.kind === 'check'));
     $('fact').textContent = act.fact || ''; $('fact').hidden = !act.fact;
@@ -384,7 +391,7 @@ Reply with JSON only: {"understood": true if, taken together, a real ${person.jo
     toCollege: sitDown,
   });
   Play.init({ THREE, scene, town, mem, save, show, walk, el, coarse, startTalk, place, read: Exam.sign });
-  { const a = { mem, save, show, walk, el, coarse, did, note: showNote, refresh() { if (card && card.level !== mem.level) card = null; choices(); dress(); phoneCount(); } }; Save.init(a); Teacher.init(a); Shopping.init(a); Progress.init(a); $('menushop').onclick = Shopping.list; $('menuprogress').onclick = Progress.open; $('menusos').onclick = sos; }
+  { const a = { mem, save, show, walk, el, coarse, did, launch, note: showNote, refresh() { if (card && card.level !== mem.level) card = null; choices(); dress(); phoneCount(); } }; Save.init(a); Teacher.init(a); Shopping.init(a); Passport.init(a); $('menushop').onclick = Shopping.list; $('menuprogress').onclick = () => Passport.open(); $('menusos').onclick = sos; }
   function place(x, z, turnTo) { const old = { x: me.x, z: me.z, face: me.face, yaw, pitch }; me.x = x; me.z = z; me.face = yaw = turnTo; pitch = Math.max(pitch, 0.72); return () => { me.x = old.x; me.z = old.z; me.face = old.face; yaw = old.yaw; pitch = old.pitch; }; }
   $('menujobs').onclick = Play.jobs; $('menuhome').onclick = () => Play.home(); $('menutrain').onclick = Play.train; $('menubook').onclick = Play.book; $('menugames').onclick = Play.games;
   // For a shared computer: clear everything and start again. It needs two presses.
@@ -415,8 +422,12 @@ Reply with JSON only: {"understood": true if, taken together, a real ${person.jo
   document.addEventListener('mousedown', e => { if (mode === 'play' && steering()) { e.preventDefault(); if (e.button === 0) use(); if (e.button === 2) down.add('f'); } });
   document.addEventListener('mouseup', e => { if (e.button === 2) down.delete('f'); });
   document.addEventListener('mousemove', e => { if (!steering() || mode !== 'play') return; const cap = v => Math.max(-150, Math.min(150, v)), k = SPEEDS[mem.mouse][1]; yaw -= cap(e.movementX) * k; tilt(cap(e.movementY) * k * 0.7); });
+  // In the street, the map lets a finger through to look around, so a short tap on it is noticed here.
+  let tap = null;
+  const onMap = e => { const r = $('minimap').getBoundingClientRect(); return coarse && r.width > 0 && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; };
+  view.addEventListener('pointerup', e => { if (tap && tap.id === e.pointerId && mode === 'play' && onMap(e) && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 12 && performance.now() - tap.at < 500) tuck('map', true); if (tap && tap.id === e.pointerId) tap = null; });
   view.addEventListener('pointerdown', e => {
-    if (mode !== 'play' || steering()) return; if (e.pointerType === 'mouse') grab();
+    if (mode !== 'play' || steering()) return; if (onMap(e)) tap = { id: e.pointerId, x: e.clientX, y: e.clientY, at: performance.now() }; if (e.pointerType === 'mouse') grab();
     try { view.setPointerCapture(e.pointerId); } catch (x) {}
     if (e.pointerType !== 'mouse' && e.clientX < innerWidth * 0.5 && !walker) { walker = { id: e.pointerId, x: e.clientX, y: e.clientY }; $('stick').hidden = false; $('stick').style.left = walker.x + 'px'; $('stick').style.top = walker.y + 'px'; knob.style.transform = ''; }
     else if (!looker) looker = { id: e.pointerId, x: e.clientX, y: e.clientY };
@@ -430,7 +441,7 @@ Reply with JSON only: {"understood": true if, taken together, a real ${person.jo
   view.addEventListener('wheel', e => { e.preventDefault(); zoom = Math.max(0.55, Math.min(1.5, zoom * Math.exp(e.deltaY * 0.001))); }, { passive: false });
 
   // ---------- frame ----------
-  let last = performance.now(), clock = 0, mapAt = 0, dist = 4.6, tall = 0.13, offX = 0, offY = 0, turn = 0; const eye = new THREE.Vector3();
+  let last = performance.now(), clock = 0, dist = 4.6, tall = 0.13, offX = 0, offY = 0, turn = 0; const eye = new THREE.Vector3();
   function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.fov = camera.aspect < 0.8 ? 62 : 50; camera.updateProjectionMatrix(); if (panelId === 'card') town.drawMap($('bigmap'), me); }
   addEventListener('resize', resize);
   function findTarget() {

@@ -126,18 +126,46 @@ label{display:block;font-weight:600;font-size:17px}input{width:100%;font:400 18p
   #task,.tasknote{padding:6px 10px}#task b,.tasknote b{font-size:15px}#bar{margin-bottom:4px}#log,#xlog{min-height:52px;gap:6px}.line{padding:7px 11px}textarea{height:46px;font-size:16px;padding:8px 10px}#mic,#xmic{min-height:50px}
   #note{padding:8px 10px;font-size:16px}#note>b{font-size:18px}#note ol{display:none}#toast{top:auto;bottom:76px}#talk{bottom:16px}
 }
+/* On a touch screen, a tap hides the card or the map, and a button brings it back. The map sits at the bottom right, above the talk button. */
+#shownote,#showmap,.hide{display:none}
+.touch{--mw:26vw;--mh:40dvh;--mb:calc(12px + env(safe-area-inset-bottom));--mr:calc(12px + env(safe-area-inset-right))}
+.touch #shownote:not([hidden]),.touch #showmap:not([hidden]){display:block}
+.touch .hide{display:block;float:right;margin-left:10px;padding:2px 10px;border-radius:99px;background:var(--wash);color:var(--green);font-size:15px;font-weight:600;line-height:1.5}
+.touch #hud:not(.busy) #minimap{position:fixed;left:auto;right:var(--mr);bottom:var(--mb);width:var(--mw);height:var(--mh)}
+.touch #hud:not(.busy) #showmap{position:fixed;right:var(--mr);bottom:var(--mb)}
+.touch #hud.busy #minimap{pointer-events:auto}
+.touch #maphide{position:fixed;float:none;margin:0;right:calc(var(--mr) + 7px);bottom:calc(var(--mb) + var(--mh) - 34px);background:#fff}
+.touch #hud.busy .hide,.touch #minimap[hidden]+#maphide{display:none}
+@media(min-aspect-ratio:1001/1000){.touch #hud.busy #showmap{position:fixed;left:calc(12px + env(safe-area-inset-left));bottom:var(--mb)}.touch #talk{max-width:42vw}.touch.map #toast{max-width:42vw}}
+@media(max-aspect-ratio:1/1){.touch{--mw:min(44vw,300px);--mh:min(40vw,260px);--mb:calc(124px + env(safe-area-inset-bottom))}.touch.map #toast{bottom:calc(var(--mb) + var(--mh) + 12px)}}
+.pstamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.pstamp{aspect-ratio:1;border:2px dashed #b9cac2;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:14px;line-height:1.25;color:var(--soft);padding:8px}.pstamp b{font-size:15px}
+.pstamp.got{border:4px double var(--red);color:var(--red);transform:rotate(var(--turn));font-weight:600}
+.badge{display:flex;gap:14px;align-items:center;background:#eef2f0;border-radius:12px;padding:10px 14px;font-size:16px;line-height:1.35}.badge b,.badge span{display:block}.badge b{font-size:18px}.badge i{flex:none;width:44px;height:44px;border-radius:50%;border:2px dashed #9fb5ab;display:grid;place-items:center;font-style:normal;font-size:24px}.badge.got{background:#fff5d1}.badge.got i{background:var(--sun);border:0}
+.tabs button{padding:8px 12px;font-size:16px;min-height:42px}#canlist .small{min-height:32px;padding:3px 12px;font-size:15px;border-radius:8px}#won p{margin:2px 0 6px}#won b{display:inline}#passask .row{margin-top:8px}
+.grid{border-collapse:collapse;width:100%;font-size:15px;line-height:1.35}.grid th,.grid td{text-align:left;border-bottom:1px solid #d5e0db;padding:5px 6px;vertical-align:top}#classbox{overflow-x:auto}.tight td{white-space:nowrap}.tasknote button:not(.go){background:#fff}
+#print{display:none}
+@media print{
+  html,body{height:auto!important;overflow:visible!important;background:#fff!important}body>*:not(#print){display:none!important}#print{display:block!important;color:#14261f;font:400 11pt/1.4 Lexend,Verdana,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print h1{font-size:20pt;letter-spacing:0;line-height:1.15}#print h2{font-size:13pt;margin:10pt 0 3pt;break-after:avoid}#print li{margin:1pt 0;break-inside:avoid}#print .small{font-size:11pt;margin-top:8pt;color:#50635b}
+  .sheet{width:100%;border-collapse:collapse}.sheet>tfoot td{padding-top:8pt}.sheet>tbody>tr>td{padding:0}#print .grid{font-size:11pt}#print .grid tr{break-inside:avoid}#print .grid td:not(:nth-child(2)){white-space:nowrap}#print .grid th,#print .grid td{padding:2pt 5pt}
+  .cert .frame{height:184mm;border:3mm double var(--c);border-radius:5mm;padding:7mm 14mm;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5mm;font-size:14pt}.cert .maker{align-self:flex-end}.cert .town{font-size:18pt;font-weight:600}.cert h1{font-size:32pt!important;color:var(--c)}.cert .who{font-size:30pt;font-weight:800;border-bottom:1pt solid var(--c);padding:0 12mm;line-height:1.3}.cert ul{text-align:left;columns:2;column-gap:12mm;font-size:12pt;margin:1mm 0}.cert .day{font-weight:600}
+  .bronze{--c:#8a5a2b}.silver{--c:#5f6f78}.gold{--c:#a67c00}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <canvas id="view" aria-label="The town"></canvas>
 <div id="hud" hidden>
-  <div id="note"><small id="notesmall"></small><b id="notetitle"></b><span id="notetext"></span><ol id="notetasks"></ol></div>
+  <div id="note"><span class="hide">Hide</span><small id="notesmall"></small><b id="notetitle"></b><span id="notetext"></span><ol id="notetasks"></ol></div>
+  <button id="shownote" hidden>Show card</button>
   <span class="gap"></span>
   <button id="cardchip">Card</button>
   <button id="phonebtn">Phone</button>
   <button id="menu">Menu</button>
-  <canvas id="minimap" aria-label="Map"></canvas>
+  <canvas id="minimap" aria-label="Map"></canvas><span id="maphide" class="hide">Hide</span>
+  <button id="showmap" hidden>Show map</button>
 </div>
 <button id="talk" class="go" hidden></button>
 <div id="stick" hidden><i></i></div>
@@ -158,7 +186,7 @@ label{display:block;font-weight:600;font-size:17px}input{width:100%;font:400 18p
     <div class="row fill" id="moves"></div>
     <div class="row push"><button id="begin" class="go" disabled>Loading the town</button></div>
     <p class="soft" id="how"></p>
-    <div class="row"><button id="havecode">I have a save code</button></div>
+    <div class="row"><button id="havefile">I have a passport file</button><button id="havecode">I have a short code</button></div>
     <div id="claudelink" class="tasknote" hidden><b>Have you got a Claude account?</b>In the Claude version, the people understand more of what you say, and Claude can read your exam answers. Sign in to Claude first. You must be 18 or over to have an account. <a href="https://claude.ai/artifact/8DZaSo7BVnPoeajuqDczga" target="_blank" rel="noopener">Play the Claude version</a></div>
   </section>
 
@@ -190,6 +218,7 @@ label{display:block;font-weight:600;font-size:17px}input{width:100%;font:400 18p
   <section id="result" hidden>
     <h2 id="resulttitle"></h2>
     <div class="score"><b id="scorenum"></b><span id="scoretext"></span></div>
+    <div id="won" class="tasknote" role="status" hidden></div>
     <div id="tipbox"></div>
     <p id="fact"></p>
     <details id="comparebox"><summary>See other ways to say it</summary><p class="soft">Your answers can be different and still be right.</p><div id="compare"></div></details>
@@ -208,7 +237,7 @@ label{display:block;font-weight:600;font-size:17px}input{width:100%;font:400 18p
     <div class="stamps" id="byplace"></div>
     <div class="stamps two" id="stamps"></div>
     <h3>Your work</h3>
-    <div class="row fill"><button id="menuprogress">Your progress</button><button id="menucode">Save code</button><button id="menuteacher">For teachers</button></div>
+    <div class="row fill"><button id="menuprogress">Your passport</button><button id="menucode">Save code</button><button id="menuteacher">For teachers</button></div>
     <h3>Settings</h3>
     <div class="row" id="settings"><button id="look">Change your character</button><button id="moving"></button><button id="mouse"></button><button id="voice"></button><button id="surprise"></button><button id="steps"></button><button id="twists"></button><button id="picture"></button><button id="smart" hidden></button><button id="newlearner">New learner</button></div>
     <p class="soft" id="voicename"></p>
@@ -289,19 +318,32 @@ label{display:block;font-weight:600;font-size:17px}input{width:100%;font:400 18p
   </section>
 
   <section id="progress" hidden>
-    <h2>Your progress</h2>
-    <p id="prolevel"></p>
-    <div class="stamps" id="proplaces"></div>
-    <dl class="slip" id="protable"></dl>
-    <h3>For your teacher</h3>
-    <label>Your first name<input id="proname" maxlength="30" autocomplete="off" spellcheck="false"></label>
-    <textarea id="protext" readonly aria-label="Your progress report" style="height:220px;flex:none"></textarea>
+    <h2>Your Town Passport</h2>
+    <div class="row tabs" id="passtabs"></div>
+    <div class="row fill" id="passlevels"></div>
+    <div id="passask" class="tasknote" hidden></div>
+    <div class="part" id="pass-stamps"><p id="prolevel"></p><div class="pstamps" id="proplaces"></div><h3>Other work</h3><dl class="slip" id="protable"></dl></div>
+    <div class="part" id="pass-can"><p id="cancount"></p><div id="canlist" class="part"></div></div>
+    <div class="part" id="pass-badges"><div id="badgelist" class="part"></div></div>
+    <div class="part" id="pass-certs"><p>Certificates show how many challenge cards you have done at this level. They are for practice, not a qualification.</p><div id="certlist" class="part"></div></div>
+    <div class="part" id="pass-keep">
+      <p id="passclaude" class="tasknote" hidden>Printing and files may not work inside Claude. Use the free version for these: atinwix.github.io/esol/games/esol-town</p>
+      <h3>Keep your passport</h3>
+      <p>This computer remembers your work, but another computer does not. Save your passport file, and open it the next time.</p>
+      <div class="row"><button id="passsave" class="dark">Save my passport file</button><button id="passopen">Open a passport file</button><button id="passcode">Use a short code</button></div>
+      <p id="passlast" class="soft"></p><input type="file" id="passfile" accept=".json,application/json" hidden aria-label="Your passport file">
+      <h3>For your teacher</h3>
+      <p>Print your passport. To hand it in on Teams, choose "Save as PDF" where you choose the printer.</p>
+      <div class="row"><button id="passprint" class="dark">Print or save as PDF</button><button id="procopy">Copy as text</button></div>
+      <details><summary>See the text</summary><textarea id="protext" readonly aria-label="Your passport as text" style="height:220px"></textarea></details>
+    </div>
+    <label>Your name (for your passport and certificates)<input id="proname" maxlength="40" autocomplete="off" spellcheck="false"></label>
     <p id="procopied" role="status"></p>
-    <div class="row push"><button id="procopy" class="go">Copy the report</button><button id="proback">Back to town</button></div>
+    <div class="row push"><button id="proback" class="go">Back to town</button></div>
   </section>
 
   <section id="code" hidden>
-    <h2>Your save code</h2>
+    <h2>Your short code</h2>
     <p>Are you going to use another computer? Copy this code, or write it down. Type it in there, and you can carry on.</p>
     <p id="mycode"></p>
     <p class="soft" id="codelevel"></p>
@@ -310,7 +352,7 @@ label{display:block;font-weight:600;font-size:17px}input{width:100%;font:400 18p
     <label>Type or paste your code here<input id="codein" maxlength="60" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
     <div class="row"><button id="codeload">Load it</button></div>
     <p id="codemsg" role="status"></p>
-    <div class="row push"><button id="codeback" class="go">Back to town</button></div>
+    <div class="row push"><button id="codeback" class="go">Back to town</button><button id="codefile">Use a passport file</button></div>
   </section>
 
   <section id="teacher" hidden>
@@ -318,7 +360,11 @@ label{display:block;font-weight:600;font-size:17px}input{width:100%;font:400 18p
     <p>Make a link that opens the tasks you choose, at the right level. Paste it into Teams. Students don't need an account.</p>
     <div class="row fill" id="tlevels"></div>
     <div id="tlist" class="part"></div>
-    <details><summary>Tips for a lesson</summary><ul><li>Choose two or three tasks for half an hour.</li><li>Headphones help. For speaking, use Chrome or Edge and allow the microphone.</li><li>At Entry 2 and Entry 3, students only see one step at a time, and people sometimes say something unexpected at the end. You can turn both off in the Menu.</li><li>At the end, students can press "Your progress" in the Menu, copy the report and send it to you.</li><li>The scores show how much help a student used. They are not an assessment.</li></ul></details>
+    <details><summary>Tips for a lesson</summary><ul><li>Choose two or three tasks for half an hour.</li><li>Headphones help. For speaking, use Chrome or Edge and allow the microphone.</li><li>At Entry 2 and Entry 3, students only see one step at a time, and people sometimes say something unexpected at the end. You can turn both off in the Menu.</li><li>At the end, students open "Your passport" in the Menu. They can save it as a PDF, or save the passport file, and hand it in as a Teams assignment.</li><li>The scores show how much help a student used. They are not an assessment.</li></ul></details>
+    <h3>See your class</h3>
+    <p>Download your students' passport files from Teams, then open them all together here. Nothing is uploaded: the files stay on this computer.</p>
+    <div class="row"><button id="classopen">Open passport files</button><button id="classcopy" hidden>Copy the table for Excel</button></div><input type="file" id="classfiles" accept=".json,application/json" multiple hidden aria-label="Passport files">
+    <p id="classmsg" role="status"></p><div id="classbox" class="part"></div>
     <div class="row push"><p id="tcount" style="width:100%"></p><a id="tlink" target="_blank" rel="noopener" style="width:100%;overflow-wrap:anywhere" hidden></a><button id="tcopy" class="go" hidden>Copy the link</button><button id="tclear" hidden>Clear</button><button id="tback">Back to town</button><p id="tmsg" role="status" style="width:100%"></p></div>
   </section>
 
@@ -381,6 +427,7 @@ label{display:block;font-weight:600;font-size:17px}input{width:100%;font:400 18p
     <div class="row push"><button id="rnext" class="go"></button><button id="ragain"></button><button id="rall">All tasks</button></div>
   </section>
 </main>
+<div id="print" aria-hidden="true"></div>
 <script src="challenges.js"></script>
 <script src="cards-e1.js"></script>
 <script src="cards-e2.js"></script>
@@ -405,6 +452,7 @@ label{display:block;font-weight:600;font-size:17px}input{width:100%;font:400 18p
 <script src="play.js"></script>
 <script src="shopping.js"></script>
 <script src="extras.js"></script>
+<script src="passport.js"></script>
 <script>if (!window.claude) document.getElementById('claudelink').hidden = false; // only on the public page, not in Claude</script>
 <script src="game.js"></script>
 </body>
