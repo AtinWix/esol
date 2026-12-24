@@ -301,7 +301,7 @@ Reply with JSON only: {"understood": true if, taken together, a real ${person.jo
     }
   }
   const waitingMsgs = () => Life.PHONE.filter(m => m.level === mem.level && mem.inbox.includes(m.id));
-  function phoneCount() { const n = waitingMsgs().length; $('phonebtn').textContent = 'Phone' + (n ? `: ${n} new` : coarse ? '' : ' (P)'); $('phonebtn').classList.toggle('new', n > 0); }
+  function phoneCount() { const n = waitingMsgs().length; $('phonebtn').textContent = 'Phone' + (coarse ? '' : ' (P)') + (n ? `: ${n} new` : ''); $('phonebtn').classList.toggle('new', n > 0); }
   function openPhone() {
     show('phone', 'panel'); const list = $('phonelist'), wait = waitingMsgs(), old = Life.PHONE.filter(m => m.level === mem.level && mem.done[m.id] && !wait.includes(m)); list.textContent = ''; $('phoneempty').hidden = wait.length + old.length > 0;
     for (const m of [...wait, ...old]) { const d = el('div', undefined, 'msg'), a = el('div'), b = el('button', wait.includes(m) ? { call: 'Answer', voicemail: 'Listen', text: 'Read' }[m.kind] : 'Do it again', wait.includes(m) ? 'dark' : ''); a.append(el('b', m.title), el('span', wait.includes(m) ? m.story : 'Done', 'soft')); b.onclick = () => startTalk(m, Life.WHO[m.who]); d.append(a, b); list.append(d); }
