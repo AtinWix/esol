@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>ESOL Town</title>
+<meta name="claude:search" content="ESOL Town, a 3D English practice game set in a small British town. Take a challenge card, ask people in the street for directions, and find the chemist, the doctor's surgery, the corner shop, the council office, the school, the college or the sports centre. Talk to the people there by writing or speaking. Answer the phone, read signs, catch the bus, collect words, play quick games and make friends with the neighbours. Levels Entry 1 to Entry 3, with feedback on your English. The college campus has a reception, canteen, library, classrooms, staff room, manager's office, student services and an exam hall for ESB exam practice. Life simulation, role play, ESOL Skills for Life.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light;--panel:min(560px,44vw);--col:clamp(330px,30vw,520px);--maph:min(calc(var(--col)*.68),42vh);--ink:#14261f;--green:#0b4a3a;--deep:#07352a;--paper:#fff;--wash:#e8f3ee;--red:#c8202f;--sun:#ffd23c;--soft:#50635b}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:#a9d8ee;color:var(--ink);font:400 18px/1.5 Lexend,Verdana,sans-serif;overflow:hidden;overscroll-behavior:none}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+button{font:600 17px/1.2 Lexend,Verdana,sans-serif;color:var(--ink);background:var(--wash);border:0;border-radius:12px;min-height:46px;padding:8px 16px;cursor:pointer;touch-action:manipulation}
+button:hover{filter:brightness(.96)}
+h1:focus,h2:focus,#gcount:focus{outline:none}
+button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #1c6fd6;outline-offset:2px}
+button.go{background:var(--sun);min-height:54px;font-size:18px;font-weight:800;padding:8px 24px}
+button.dark{background:var(--green);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+button[aria-pressed=true]{background:var(--green);color:#fff}
+
+#hud{position:fixed;inset:0 0 auto;display:flex;gap:8px;align-items:flex-start;padding:calc(12px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) 0 calc(12px + env(safe-area-inset-left));pointer-events:none}
+#hud button{pointer-events:auto;background:#fff;box-shadow:0 2px 0 #14261f30}
+#hud>button{flex:none}
+#note{width:var(--col);max-height:calc(100dvh - var(--maph) - 36px);overflow-y:auto;background:#fff;border-radius:12px;box-shadow:0 2px 0 #14261f30;padding:12px 16px;font-size:18px;line-height:1.4;pointer-events:auto}
+#note small{display:block;font-size:16px;color:var(--soft)}#note>b{display:block;font-size:22px;line-height:1.2;color:var(--green)}
+#note ol{border-top:1px solid #d5e0db;margin-top:8px;padding:6px 0 0 1.5em}#note li{margin:2px 0}#note li.now{font-weight:600}#note li.past{color:var(--soft);text-decoration:line-through}
+#phonebtn.new{background:var(--sun)!important}
+.gap{flex:1}
+#minimap{position:fixed;left:calc(12px + env(safe-area-inset-left));bottom:calc(12px + env(safe-area-inset-bottom));width:var(--col);height:var(--maph);border-radius:12px;box-shadow:0 2px 0 #14261f30;border:3px solid #fff;background:#b9dba3}
+#talk{position:fixed;left:50%;bottom:calc(34px + env(safe-area-inset-bottom));transform:translateX(-50%);box-shadow:0 3px 0 #14261f40;max-width:88vw}
+#stick{position:fixed;width:116px;height:116px;margin:-58px;border-radius:50%;border:3px solid #ffffffaa;pointer-events:none}
+#stick i{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px;border-radius:50%;background:#ffffffdd}
+#toast{position:fixed;left:50%;top:calc(84px + env(safe-area-inset-top));transform:translateX(-50%);width:max-content;max-width:min(90vw,520px);background:#fff;border-radius:12px;padding:12px 18px;box-shadow:0 3px 0 #14261f30;transition:opacity .25s;pointer-events:none}
+#toast.off{opacity:0}
+#toast b{display:block;font-size:16px;color:var(--green)}
+
+#panel{position:fixed;inset:0 0 0 auto;width:var(--panel);background:var(--paper);overflow-y:auto;display:flex;flex-direction:column;padding:calc(26px + env(safe-area-inset-top)) calc(28px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) 28px}
+#panel section{display:flex;flex-direction:column;gap:14px;flex:1}
+h1{font-size:clamp(40px,5vw,58px);line-height:1;font-weight:800;letter-spacing:-.03em;margin:0;color:var(--green)}
+h2{font-size:30px;line-height:1.1;font-weight:800;letter-spacing:-.02em;margin:0;color:var(--green)}
+h3{font-size:17px;font-weight:800;margin:6px 0 0}
+p{margin:0}
+.soft{color:var(--soft);font-size:17px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row.fill>*{flex:1}
+.push{margin-top:auto;position:sticky;bottom:calc(-24px - env(safe-area-inset-bottom));background:var(--paper);padding:12px 0;margin-bottom:-12px;z-index:1}
+.swatch{width:46px;padding:0;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #cfdcd6}
+.swatch[aria-pressed=true]{box-shadow:0 0 0 3px var(--green)}
+ol,ul{margin:0;padding-left:1.4em}
+li{margin:5px 0}
+#card .face{background:var(--green);color:#fff;margin:-26px -28px 0;padding:calc(26px + env(safe-area-inset-top)) 28px 22px;display:flex;flex-direction:column;gap:10px}
+#card .face h2{color:#fff}
+#card .face .soft{color:#bfe3d4}
+#mapbox{overflow-x:auto;border-radius:12px;flex:none}#bigmap{display:block;width:max(100%,760px);height:600px}#claudelink a{display:block;width:fit-content;margin-top:8px;font-weight:600;color:var(--green)}.maker{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--green)}.part{display:flex;flex-direction:column;gap:14px}
+details{background:var(--wash);border-radius:12px;padding:10px 14px}
+summary{cursor:pointer;font-weight:600}
+details[open] summary{margin-bottom:8px}
+
+#talking,#exam{min-height:0;gap:10px!important}
+.who{display:flex;align-items:center;gap:10px}
+.who h2{font-size:24px;flex:1}
+#task,.tasknote{background:var(--wash);border-radius:12px;padding:10px 14px;font-size:17px}
+#task b,.tasknote b{display:block;font-size:17px}
+#bar{display:flex;gap:4px;margin-bottom:8px}
+#bar i{flex:1;height:7px;border-radius:4px;background:#c4d7ce}
+#bar i.alone{background:var(--green)}#bar i.help{background:#e0a400}#bar i.now{background:#fff;box-shadow:inset 0 0 0 2px var(--green)}
+#log,#xlog{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px 2px;min-height:90px}
+.line{max-width:88%;padding:10px 14px;border-radius:16px;overflow-wrap:anywhere;white-space:pre-wrap}
+.them{background:var(--wash);border-bottom-left-radius:4px;align-self:flex-start}
+.me{background:var(--green);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.note{align-self:stretch;max-width:none;background:#fff5d1;font-size:17px}
+.hideword{color:transparent;text-shadow:0 0 9px #14261f}
+textarea{width:100%;font:400 18px/1.45 Lexend,Verdana,sans-serif;color:var(--ink);background:#fff;border:2px solid #9fb5ab;border-radius:12px;padding:10px 12px;resize:none;height:80px}
+#mic,#xmic{min-height:72px;font-size:19px}
+#mic.on,#xmic.on{background:var(--red);color:#fff}
+#heard,#xheard{background:#fff;border:2px dashed #9fb5ab;border-radius:12px;padding:10px 12px;min-height:50px}
+.score{display:flex;gap:14px;align-items:center;background:var(--green);color:#fff;border-radius:14px;padding:16px 18px}
+.score b{flex:none;font-size:44px;line-height:1;font-weight:800;white-space:nowrap}
+.tip{border-top:1px solid #d5e0db;padding:10px 0 4px}
+.tip s{color:var(--red);text-decoration-thickness:2px}
+.tip strong{color:var(--green)}
+.photos{display:flex;gap:8px;flex:none}.photos figure{margin:0;flex:1}.photos img{width:100%;display:block;border-radius:10px}figcaption{font-size:16px;color:var(--soft)}
+#xlog>div:not(.line):not(.photos){display:contents}
+.offer{align-self:flex-start}
+#compare button{background:#fff;font-size:15px;margin:4px 0 8px}
+.photos{display:flex;gap:8px;flex:none}.photos figure{margin:0;flex:1}.photos img{width:100%;display:block;border-radius:10px}figcaption{font-size:14px;color:var(--soft)}
+.checks{list-style:none;padding:0}.checks li{padding:8px 0 8px 34px;margin:0;position:relative;border-top:1px solid #d5e0db}.checks li::before{content:'';position:absolute;left:2px;top:12px;width:18px;height:18px;border-radius:50%;border:3px solid #e0a400}.checks li.yes::before{background:var(--green);border-color:var(--green)}.checks li.yes::after{content:'';position:absolute;left:11px;top:16px;width:5px;height:10px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+label{display:block;font-weight:600;font-size:17px}input{width:100%;font:400 18px/1.4 Lexend,Verdana,sans-serif;color:var(--ink);background:#fff;border:2px solid #9fb5ab;border-radius:12px;padding:8px 12px;min-height:46px;margin-top:4px}input:focus-visible{outline:3px solid #1c6fd6;outline-offset:2px}
+#pform{display:flex;flex-direction:column;gap:10px}#pform textarea{height:190px;margin-top:4px}#ptext{height:min(300px,40vh);resize:vertical}#pplan{height:90px}.pre{white-space:pre-wrap}.stamps.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+#qsheet{background:var(--wash);border-radius:12px;padding:8px}#qtext{background:#fff;border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:10px}#qtext h3{font-size:20px;color:var(--green);margin:4px 0 0}#qtext table{border-collapse:collapse;width:100%}#qtext td{border-top:1px solid #d5e0db;border-bottom:1px solid #d5e0db;padding:6px 8px 6px 0;vertical-align:top}#qtext td:first-child{font-weight:600}.dot{padding-left:20px;position:relative}.dot::before{content:'';position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--green)}.pic svg{width:100%;display:block}
+#qlist{display:flex;flex-direction:column;gap:18px}.q{display:flex;flex-direction:column;gap:6px}.ask{font-weight:600}.opt{display:flex;align-items:center;gap:10px;font-weight:400;font-size:17px;background:var(--wash);border-radius:10px;padding:8px 12px;min-height:46px;cursor:pointer}.opt input{width:20px;height:20px;min-height:0;margin:0;flex:none;accent-color:var(--green)}.opt:has(input:checked){box-shadow:inset 0 0 0 2px var(--green)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}.side{display:flex;gap:10px;align-items:center}.sign svg{width:54px;height:54px;display:block}select{width:100%;font:400 17px/1.3 Lexend,Verdana,sans-serif;color:var(--ink);background:#fff;border:2px solid #9fb5ab;border-radius:12px;padding:8px;min-height:46px}select:focus-visible{outline:3px solid #1c6fd6;outline-offset:2px}
+#ridelog,#phonelist,#booklist,.choices,#gbody,#wdone{display:flex;flex-direction:column;gap:10px}.msg{display:flex;gap:10px;align-items:center;border-top:1px solid #d5e0db;padding-top:10px}.msg div{flex:1}.msg b,.msg span{display:block}
+.choice{text-align:left;font-weight:400;font-size:17px;min-height:52px;line-height:1.35}.choice.yes{background:var(--green);color:#fff;opacity:1}.choice.no{background:#fbe3e5;color:#8f1620;opacity:1;text-decoration:line-through}
+#wword{font-size:32px;font-weight:800;color:var(--green);line-height:1.2}#wword.hideword{color:transparent}#wdone>button{align-self:flex-start}
+.tiles{display:flex;flex-wrap:wrap;gap:8px}.tiles button{font-weight:400}.tiles.made{min-height:66px;border:2px dashed #9fb5ab;border-radius:12px;padding:8px;align-items:center}.tiles.made button{background:var(--green);color:#fff;opacity:1}
+#pause .fill{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.slip{border:2px solid #9fb5ab;border-radius:12px;padding:10px 14px;display:grid;grid-template-columns:1fr auto;gap:4px 14px;margin:0}.slip dd{margin:0;text-align:right;font-weight:600}
+.gmsg.yes{color:var(--green);font-weight:600}.gmsg.no{color:#8f1620}
+.stamps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stamp{border-radius:12px;padding:10px;font-size:16px;line-height:1.3;background:#eef2f0;color:var(--soft);text-align:left;min-height:74px;font-weight:400}
+.stamp b{display:block;color:var(--ink)}
+.stamp.got{background:var(--green);color:#cdebdf}.stamp.got b{color:#fff}
+@media(max-aspect-ratio:1/1){
+  #panel{inset:auto 0 0;width:auto;max-height:74dvh;border-radius:20px 20px 0 0;padding:20px 18px calc(16px + env(safe-area-inset-bottom))}
+  #card .face{margin:-20px -18px 0;padding:20px 18px 18px;border-radius:20px 20px 0 0}
+  #panel.talkmode{height:74dvh}
+  #hud{flex-wrap:wrap}#note{order:9;width:100%;padding:8px 12px;font-size:16px;max-height:22dvh}#note>b{font-size:19px}#note ol{display:none}#minimap{position:static;order:10;width:62vw;height:42vw;max-height:26dvh}
+  #hud.busy{padding-top:calc(6px + env(safe-area-inset-top))}#hud.busy:not(.talking){display:none}#hud.busy #note{flex:1 1 40%;width:0;height:23dvh;max-height:none}#hud.busy #minimap{flex:1 1 44%;width:0;height:23dvh}#hud.busy .gap{display:none}
+  #toast{top:auto;bottom:calc(104px + env(safe-area-inset-bottom))}
+  h2{font-size:26px}#talking h2{font-size:20px}textarea{height:62px}
+}
+@media(min-aspect-ratio:1001/1000){#mapbox{position:fixed;left:0;top:0;width:calc(100vw - var(--panel));height:100dvh;border-radius:0}#bigmap{width:100%;height:100%}.photos{position:fixed;inset:0 var(--panel) 0 0;flex-direction:column;justify-content:center;align-items:center;gap:14px;padding:20px;background:var(--deep)}.photos figure{flex:0 1 auto;display:flex;flex-direction:column;align-items:center}.photos img{width:auto;max-width:100%;max-height:42vh}.photos figure:only-child img{max-height:80vh}figcaption{color:#fff;margin-top:4px}
+  #qsheet{position:fixed;inset:0 var(--panel) 0 0;overflow-y:auto;background:var(--deep);border-radius:0;padding:28px;display:flex}#qtext{margin:auto;width:min(620px,100%);padding:30px 34px}#qup{display:none}}
+@media(max-width:400px){button{padding:8px 11px;font-size:16px}button.go{font-size:17px;padding:8px 14px}#hud{gap:6px}#panel.talkmode{height:76dvh}#hud.busy #note,#hud.busy #minimap{height:20dvh}}
+@media(min-aspect-ratio:1001/1000) and (max-height:480px){
+  :root{--panel:56vw;--col:36vw;--maph:44vh}body{font-size:16px}button{min-height:40px;padding:6px 12px;font-size:15px}button.go{min-height:44px;font-size:16px;padding:6px 18px}
+  #panel{padding:12px calc(14px + env(safe-area-inset-right)) 12px 14px}#panel section{gap:10px}#talking,#exam{gap:6px!important}
+  #card .face{margin:-12px -14px 0;padding:12px 14px}.push{bottom:-12px}h1{font-size:34px}h2{font-size:22px}.who h2{font-size:18px}
+  #task,.tasknote{padding:6px 10px}#task b,.tasknote b{font-size:15px}#bar{margin-bottom:4px}#log,#xlog{min-height:52px;gap:6px}.line{padding:7px 11px}textarea{height:46px;font-size:16px;padding:8px 10px}#mic,#xmic{min-height:50px}
+  #note{padding:8px 10px;font-size:16px}#note>b{font-size:18px}#note ol{display:none}#toast{top:auto;bottom:76px}#talk{bottom:16px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="The town"></canvas>
+<div id="hud" hidden>
+  <div id="note"><small id="notesmall"></small><b id="notetitle"></b><span id="notetext"></span><ol id="notetasks"></ol></div>
+  <span class="gap"></span>
+  <button id="cardchip">Card</button>
+  <button id="phonebtn">Phone</button>
+  <button id="menu">Menu</button>
+  <canvas id="minimap" aria-label="Map"></canvas>
+</div>
+<button id="talk" class="go" hidden></button>
+<div id="stick" hidden><i></i></div>
+<div id="toast" class="off" role="status"></div>
+
+<main id="panel">
+  <section id="start">
+    <div class="row" style="align-items:center;justify-content:space-between"><h1>ESOL Town</h1><div class="maker"><svg viewBox="0 0 92 48" width="69" height="36" aria-hidden="true"><text x="2" y="40" font-family="Lexend,Verdana,sans-serif" font-weight="800" font-size="42" fill="#0b4a3a">A</text><path d="M36 26h12" stroke="#0b4a3a" stroke-width="5"/><path d="M55 16v24c0 3 7 5 15 5s15-2 15-5V16" fill="#c5d0d4" stroke="#14261f" stroke-width="2.5"/><path d="M55 25c0 3 7 5 15 5s15-2 15-5M55 33c0 3 7 5 15 5s15-2 15-5" fill="none" stroke="#14261f" stroke-width="1.5"/><ellipse cx="70" cy="16" rx="15" ry="5" fill="#50635b" stroke="#14261f" stroke-width="2.5"/><ellipse cx="78" cy="7" rx="12" ry="4" transform="rotate(-24 78 7)" fill="#eef2f0" stroke="#14261f" stroke-width="2.5"/></svg><span>made by Atin</span></div></div>
+    <p id="intro">Take a challenge card. Ask people the way to the right place. Then talk to the people there in English. You can also visit the college and look round.</p>
+    <h3>Your level</h3>
+    <div class="row fill" id="levels"></div>
+    <h3>Your character</h3>
+    <div class="row" id="skins" aria-label="Skin colour"></div>
+    <div class="row" id="heads"></div>
+    <div class="row" id="tops" aria-label="Clothes colour"></div>
+    <div class="row push"><button id="begin" class="go" disabled>Loading the town</button></div>
+    <p class="soft" id="how"></p>
+    <div id="claudelink" class="tasknote" hidden><b>Have you got a Claude account?</b>In the Claude version, the people understand more of what you say, and Claude can read your exam answers. Sign in to Claude first. You must be 18 or over to have an account. <a href="https://claude.ai/artifact/8DZaSo7BVnPoeajuqDczga" target="_blank" rel="noopener">Play the Claude version</a></div>
+  </section>
+
+  <section id="card" hidden>
+    <div class="face"><p class="soft" id="cardlevel"></p><h2 id="cardtitle"></h2><p id="cardstory"></p></div>
+    <h3>What you need to do</h3>
+    <ol id="cardtasks"></ol>
+    <details id="wherebox"><summary>How do I find the place?</summary><p id="where"></p></details>
+    <div id="mapbox" tabindex="0" aria-label="Map"><canvas id="bigmap" aria-label="Map of the town"></canvas></div>
+    <h3>How do you want to answer?</h3>
+    <div class="row fill"><button id="bywrite">Writing</button><button id="byspeak">Speaking</button></div>
+    <p class="soft" id="nospeak" hidden></p>
+    <div class="row push"><button id="cardgo" class="go">Go into town</button><button id="cardnext">Different card</button></div>
+  </section>
+
+  <section id="talking" hidden>
+    <div class="who"><h2 id="who"></h2><button id="leave">Leave</button></div>
+    <div id="task"><div id="bar"></div><span id="tasklabel"></span><b id="tasktext"></b></div>
+    <div id="log" aria-live="polite"></div>
+    <div class="row"><button id="again">Hear it again</button><button id="words" aria-pressed="false">Hide the words</button></div>
+    <div id="writebox"><textarea id="answer" aria-label="Your answer" placeholder="Write your answer here" maxlength="500" autocomplete="off" spellcheck="false"></textarea></div>
+    <div id="speakbox" hidden><p id="heard" class="soft">Your words will appear here.</p></div>
+    <div class="row fill"><button id="mic" class="dark" hidden>Press and speak</button><button id="send" class="go">Say it</button></div>
+    <div class="row" id="helprow"><button id="hint">Help me</button><button id="chatbtn" class="dark" hidden>Have a chat</button><button id="carry" hidden>Move on</button><button id="swap"></button></div>
+  </section>
+
+  <section id="result" hidden>
+    <h2 id="resulttitle"></h2>
+    <div class="score"><b id="scorenum"></b><span id="scoretext"></span></div>
+    <div id="tipbox"></div>
+    <p id="fact"></p>
+    <details id="comparebox"><summary>See other ways to say it</summary><p class="soft">Your answers can be different and still be right.</p><div id="compare"></div></details>
+    <div class="row push"><button id="nextcard" class="go">Next card</button><button id="retry">Do it again</button><button id="other"></button></div>
+  </section>
+
+  <section id="pause" hidden>
+    <h2>Menu</h2>
+    <div class="row fill"><button id="menubook">Your words</button><button id="menugames">Quick games</button><button id="menujobs">Jobs</button><button id="menuhome">Your home</button><button id="menutrain">Catch a train</button></div>
+    <h3>Your challenges</h3>
+    <div class="stamps" id="stamps"></div>
+    <h3>Around the town</h3>
+    <p id="lifecount"></p>
+    <h3>Settings</h3>
+    <div class="row" id="settings"><button id="voice"></button><button id="surprise"></button><button id="picture"></button><button id="smart" hidden></button><button id="mouse"></button><button id="look">Change level or character</button><button id="newlearner">New learner</button></div>
+    <p class="soft" id="voicename"></p>
+    <p class="soft" id="smartnote" hidden>Claude can read your answers to understand you better. Your answers are sent to Claude when this is on, so please use made-up names and dates.</p>
+    <div class="maker"><svg viewBox="0 0 92 48" width="69" height="36" aria-hidden="true"><text x="2" y="40" font-family="Lexend,Verdana,sans-serif" font-weight="800" font-size="42" fill="#0b4a3a">A</text><path d="M36 26h12" stroke="#0b4a3a" stroke-width="5"/><path d="M55 16v24c0 3 7 5 15 5s15-2 15-5V16" fill="#c5d0d4" stroke="#14261f" stroke-width="2.5"/><path d="M55 25c0 3 7 5 15 5s15-2 15-5M55 33c0 3 7 5 15 5s15-2 15-5" fill="none" stroke="#14261f" stroke-width="1.5"/><ellipse cx="70" cy="16" rx="15" ry="5" fill="#50635b" stroke="#14261f" stroke-width="2.5"/><ellipse cx="78" cy="7" rx="12" ry="4" transform="rotate(-24 78 7)" fill="#eef2f0" stroke="#14261f" stroke-width="2.5"/></svg><span>made by Atin</span></div>
+    <div class="row push"><button id="resume" class="go">Back to town</button></div>
+  </section>
+  <section id="phone" hidden>
+    <h2>Your phone</h2>
+    <p id="phoneempty">No messages yet. Your phone will ring while you walk round the town.</p>
+    <div id="phonelist"></div>
+    <div class="row push"><button id="phoneback" class="go">Back to town</button></div>
+  </section>
+
+  <section id="word" hidden>
+    <h2>Which word is it?</h2>
+    <p id="wclue" class="line them"></p>
+    <div id="wopts" class="choices"></div>
+    <p id="wmsg" role="status"></p>
+    <div id="wdone" hidden>
+      <p id="wword"></p><p id="wexample"></p>
+      <button id="whear">Hear it</button>
+      <label>Now write the word. It hides while you write.<input id="wspell" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      <button id="wcheck">Check my spelling</button>
+      <p id="wresult" role="status"></p>
+    </div>
+    <div class="row push"><button id="wback" class="go">Back to town</button></div>
+  </section>
+
+  <section id="book" hidden>
+    <h2>Your words</h2>
+    <p id="bookcount"></p>
+    <div id="booklist"></div>
+    <div class="row push"><button id="bookback" class="go">Back to town</button><button id="bookquiz">Practise these words</button></div>
+  </section>
+
+  <section id="games" hidden>
+    <h2>Quick games</h2>
+    <p id="gamelevel"></p>
+    <div class="stamps two" id="gamelist"></div>
+    <div class="row push"><button id="gamesback" class="go">Back to town</button></div>
+  </section>
+
+  <section id="jobs" hidden>
+    <h2>Jobs</h2>
+    <p>Serve a customer, then read your payslip.</p>
+    <p id="wages"></p>
+    <div class="stamps two" id="joblist"></div>
+    <div class="row push"><button id="jobsback" class="go">Back to town</button></div>
+  </section>
+
+  <section id="home" hidden>
+    <h2>Your home</h2>
+    <p>You live at 31 Elm Road. Read your post, plan your money, and phone about things that need repairing.</p>
+    <h3>Your post</h3>
+    <div class="stamps two" id="homepost"></div>
+    <h3>Your money</h3>
+    <div class="stamps two" id="homemoney"></div>
+    <h3>Repairs</h3>
+    <div class="stamps two" id="homerepairs"></div>
+    <div class="row push"><button id="homeback" class="go">Back to town</button></div>
+  </section>
+
+  <section id="game" hidden>
+    <div class="who"><h2 id="gtitle"></h2><button id="gleave">Leave</button></div>
+    <p class="soft" id="gcount"></p>
+    <div id="gbody"></div>
+    <div class="score" id="gscore" hidden><b id="gnum"></b><span id="gwhat"></span></div>
+    <p id="gmsg" class="gmsg" role="status"></p>
+    <div class="row push"><button id="gagain">Hear it again</button><button id="gwords" hidden>Show the words</button><button id="gcheck" class="go">Check</button><button id="gnext" class="go"></button></div>
+  </section>
+
+  <section id="ride" hidden>
+    <h2>On the bus</h2>
+    <div class="tasknote"><b id="rideto"></b>Listen to the announcements. Press the bell when the next stop is yours.</div>
+    <div id="ridelog" aria-live="polite"></div>
+    <div class="row"><button id="rideagain">Hear it again</button><button id="ridewords">Show the words</button></div>
+    <div class="row fill push"><button id="bell" class="go">Press the bell</button><button id="stay">Stay on the bus</button></div>
+  </section>
+
+  <section id="exams" hidden>
+    <h2>In the exam hall</h2>
+    <p>Helen is the examiner, and Elena is another learner. Choose a task to practise. For a different exam, ask at reception again.</p>
+    <div class="row fill" id="xlevels"></div>
+    <div class="row fill" id="xsets"></div>
+    <div id="speakpart" class="part"><h3>Speaking and listening</h3><p class="soft" id="speaktotal"></p><div class="stamps two" id="speaklist"></div></div>
+    <div id="readpart" class="part"><h3>Reading</h3><p class="soft" id="readtotal"></p><div class="stamps two" id="readlist"></div></div>
+    <div id="writepart" class="part"><h3>Writing</h3><p class="soft" id="writetotal"></p><div class="stamps two" id="writelist"></div></div>
+    <p class="soft">The tasks and times follow ESB's exam guides (June 2025, and October 2026 for Entry 1 Reading). The questions are our own practice questions, not real ESB papers.</p>
+    <div class="row push"><button id="xback" class="go">Stand up and leave</button></div>
+  </section>
+
+  <section id="exam" hidden>
+    <div class="who"><h2>Exam practice</h2><button id="xleave">Leave</button></div>
+    <div class="tasknote"><b id="xtask"></b><span id="xtime"></span></div>
+    <div id="xlog" aria-live="polite"></div>
+    <div id="xwrite"><textarea id="xanswer" aria-label="Your answer" placeholder="Write your answer here" maxlength="1500" autocomplete="off" spellcheck="false"></textarea></div>
+    <div id="xspeak" hidden><p id="xheard" class="soft"></p></div>
+    <div class="row fill"><button id="xmic" class="dark" hidden></button><button id="xsend" class="go" hidden></button></div>
+    <div class="row"><button id="xhint">Help me</button><button id="xswap"></button><button id="xclear">Start again</button></div>
+  </section>
+
+  <section id="paper" hidden>
+    <div class="who"><p class="soft" id="ptask" style="flex:1"></p><button id="pleave">Leave</button></div>
+    <h2 id="ptitle"></h2><p id="pbrief"></p><ul id="ppoints"></ul>
+    <div id="pform"></div>
+    <div id="pplanbox"><label>Your plan (notes, a list or key words)<textarea id="pplan" maxlength="800" spellcheck="false"></textarea></label></div>
+    <div id="ptextbox"><label>Your writing<textarea id="ptext" maxlength="3000" autocomplete="off" spellcheck="false"></textarea></label></div>
+    <div class="row push"><p class="soft" id="pcount" style="width:100%"></p><button id="pcheck" class="go">Check my writing</button></div>
+  </section>
+
+  <section id="quiz" hidden>
+    <div class="who"><p class="soft" id="qtask" style="flex:1"></p><button id="qleave">Leave</button></div>
+    <h2 id="qtitle"></h2>
+    <div id="qsheet" tabindex="0" aria-label="The text to read"><div id="qtext"></div></div>
+    <div id="qlist"></div>
+    <div class="row push"><p class="soft" id="qcount" style="width:100%"></p><button id="qcheck" class="go">Check my answers</button><button id="qup">Back to the text</button></div>
+  </section>
+
+  <section id="report" hidden>
+    <h2 id="rtitle"></h2>
+    <div class="score"><b id="rnum"></b><span id="rwhat"></span></div>
+    <ul class="checks" id="rlist"></ul>
+    <div id="rtips"></div>
+    <div id="rclaude"></div>
+    <div id="raskbox"><button id="rask"></button><p class="soft">Your answers go to Claude, and this uses some of your Claude allowance.</p></div>
+    <details id="rmodelbox"><summary>See an example answer</summary><p id="rmodel" class="pre"></p></details>
+    <p class="soft" id="rfoot"></p>
+    <div class="row push"><button id="rnext" class="go"></button><button id="ragain"></button><button id="rall">All tasks</button></div>
+  </section>
+</main>
+<script src="challenges.js"></script>
+<script src="cards-e1.js"></script>
+<script src="cards-e2.js"></script>
+<script src="cards-e3.js"></script>
+<script src="talk.js"></script>
+<script src="exams.js"></script>
+<script src="reading.js"></script>
+<script src="exams2.js"></script>
+<script src="campus.js"></script>
+<script src="life.js"></script>
+<script src="friends.js"></script>
+<script src="words.js"></script>
+<script src="jobs.js"></script>
+<script src="home.js"></script>
+<script src="trains.js"></script>
+<script src="voice.js"></script>
+<script src="town.js"></script>
+<script src="exam.js"></script>
+<script src="play.js"></script>
+<script>if (!window.claude) document.getElementById('claudelink').hidden = false; // only on the public page, not in Claude</script>
+<script src="game.js"></script>
+</body>
+</html>
