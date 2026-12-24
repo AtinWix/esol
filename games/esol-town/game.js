@@ -13,7 +13,7 @@
   catch (e) { return fail('This browser cannot draw 3D graphics (WebGL is off or missing).'); }
   try { await Promise.race([Promise.all(['400 20px Lexend', '600 20px Lexend', '800 20px Lexend'].map(f => document.fonts.load(f))), new Promise(r => setTimeout(r, 3000))]); } catch (e) {}
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, coarse = matchMedia('(pointer:coarse)').matches;
-  $('how').textContent = coarse ? 'Drag on the left side to walk. Drag on the right side to look around.' : 'Move the mouse to look. Walk with W, A, S, D or the arrow keys, and hold Shift to run. Press E to talk or read, C for your card, P for your phone, Esc for the menu.';
+  $('how').textContent = coarse ? 'Drag on the left side to walk. Drag on the right side to look around.' : 'Move the mouse to look. Walk with W, A, S, D or the arrow keys, and hold Shift to run. Press E to talk or read, C for your card, P for your phone and M for the menu.';
 
   // ---------- what is remembered on this computer ----------
   const SKINS = [0xf4cdb0, 0xdba57c, 0xb97d50, 0x8d5a3b, 0x4f3324], TOPS = [0xc8202f, 0x2467a8, 0xf2a71b, 0x1f8a4c, 0x7a4a9a, 0x2aa198];
@@ -63,7 +63,7 @@
     $('notesmall').textContent = !a ? 'No card yet' : a.kind ? 'What is happening' : 'Your challenge card'; $('notetitle').textContent = a ? a.title : 'Take a card'; $('notetext').textContent = a ? a.story : '';
     $('notetasks').textContent = ''; if (a) a.steps.forEach((s, i) => $('notetasks').append(el('li', s.task, on && talk ? (i < talk.i ? 'past' : i === talk.i ? 'now' : '') : '')));
     const now = $('notetasks').querySelector('.now'); if (now) $('note').scrollTop = Math.max(0, now.offsetTop - $('note').clientHeight + now.offsetHeight + 16); else $('note').scrollTop = 0;
-    $('cardchip').textContent = coarse ? 'Card' : 'Card (C)';
+    $('cardchip').textContent = coarse ? 'Card' : 'Card (C)'; $('menu').textContent = coarse ? 'Menu' : 'Menu (M)';
   }
 
   // Start screen
@@ -172,6 +172,7 @@
     $('writebox').hidden = sp || over; $('speakbox').hidden = !sp || over; $('mic').hidden = !sp || over;
     $('mic').textContent = listening ? 'Stop' : heardText ? 'Try again' : 'Press and speak'; $('mic').classList.toggle('on', listening); $('mic').disabled = busy;
     $('send').textContent = over ? (k === 'desk' ? 'Finish' : k === 'way' ? 'Back to town' : k === 'bus' ? 'Get on the bus' : 'See how you did') : busy ? 'Please wait' : sp ? 'Send' : 'Say it'; $('send').disabled = busy || (sp && !over && !heardText); $('send').hidden = sp && !over && !heardText;
+    $('leave').textContent = coarse ? 'Leave' : 'Leave (Esc)'; $('byebtn').hidden = over || !free(k) || !talk.turns.length || busy || listening; // a big way out once you have your answer
     $('heard').textContent = heardText || (listening ? 'Listening…' : 'Your words will appear here.'); $('heard').classList.toggle('soft', !heardText);
     $('chatbtn').hidden = over || !act.friend; $('chatbtn').disabled = busy; $('swap').hidden = over || k === 'text' || (!sp && !Voice.canListen()); $('swap').textContent = sp ? 'Write instead' : 'Speak instead'; $('hint').hidden = over || (sp && !stuck); $('again').hidden = k === 'text' || !canHear(); $('again').textContent = k === 'voicemail' ? 'Play the message again' : 'Hear it again'; $('words').hidden = k === 'text' || !canHear() || (over ? !$('log').querySelector('.hideword') : (sp || k === 'voicemail') && !stuck); $('words').textContent = over || sp || k === 'voicemail' ? 'Show the words' : hideWords ? 'Show the words' : 'Hide the words'; $('hint').disabled = $('swap').disabled = $('carry').disabled = busy; if (over) $('carry').hidden = true;
   }
@@ -234,6 +235,7 @@ Reply with JSON only: {"understood": true if, taken together, a real ${person.jo
       fail: why => { if (panelId !== 'talking') return; listening = false; note(why === 'blocked' ? 'The microphone is blocked. Allow it in your browser, or write your answer instead.' : 'The microphone did not work. Try again, or write your answer instead.'); composer(); },
     }); composer();
   };
+  $('byebtn').onclick = () => $('leave').click();
   $('leave').onclick = () => { const a = act; turnNo++; clearTimeout(stuckAt); reveal(); Voice.drop(); listening = false; talk = null; walk(); if (a.kind === 'text') toast(`${a.steps[0].task}. Then open your phone again and write back.`, a.title); };
 
   // Result
@@ -359,10 +361,13 @@ Reply with JSON only: {"understood": true if, taken together, a real ${person.jo
   const use = () => { if (mode === 'play' && target) (target.street ? chat : target.kind ? useSpot : meet)(target); };
   addEventListener('keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.code === 'KeyM' && panelId === 'pause' && !e.repeat) { walk(); return; }
+    // Esc leaves a talk. In the middle of a task, the first press only moves to the Leave button, so that nobody loses their work by mistake.
+    if (e.code === 'Escape' && mode === 'talk') { if (e.repeat) return; if (free(act.kind) || document.activeElement === $('leave')) $('leave').click(); else $('leave').focus(); return; }
     if (e.code === 'Escape') { if (mode === 'play') openMenu(); else if (panelId === 'pause' || ['card', 'phone', 'word', 'book', 'games', 'jobs', 'home'].includes(panelId)) { Voice.stop(); walk(); }; return; }
     if (mode !== 'play') return;
     if (KEYS[e.code]) { e.preventDefault(); down.add(KEYS[e.code]); } else if (e.repeat) return;
-    else if (e.code === 'KeyE' || ((e.code === 'Enter' || e.code === 'Space') && e.target === document.body)) { e.preventDefault(); use(); } else if (e.code === 'KeyC') openCard(); else if (e.code === 'KeyP') openPhone();
+    else if (e.code === 'KeyE' || ((e.code === 'Enter' || e.code === 'Space') && e.target === document.body)) { e.preventDefault(); use(); } else if (e.code === 'KeyC') openCard(); else if (e.code === 'KeyP') openPhone(); else if (e.code === 'KeyM') openMenu();
   });
   addEventListener('keyup', e => KEYS[e.code] && down.delete(KEYS[e.code])); addEventListener('blur', letGo); $('talk').onclick = use;
   document.addEventListener('visibilitychange', () => { if (document.hidden) { letGo(); Voice.stop(); } });

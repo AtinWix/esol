@@ -18,6 +18,7 @@ button:hover{filter:brightness(.96)}
 h1:focus,h2:focus,#gcount:focus{outline:none}
 button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #1c6fd6;outline-offset:2px}
 button.go{background:var(--sun);min-height:54px;font-size:18px;font-weight:800;padding:8px 24px}
+button.leave{background:var(--red);color:#fff;font-weight:800;flex:none}#byebtn{min-height:54px;font-size:18px}
 button.dark{background:var(--green);color:#fff}
 button:disabled{opacity:.5;cursor:default}
 button[aria-pressed=true]{background:var(--green);color:#fff}
@@ -105,6 +106,7 @@ label{display:block;font-weight:600;font-size:17px}input{width:100%;font:400 18p
 .stamp b{display:block;color:var(--ink)}
 .stamp.got{background:var(--green);color:#cdebdf}.stamp.got b{color:#fff}
 @media(max-aspect-ratio:1/1){
+  #byebtn{display:none}
   #panel{inset:auto 0 0;width:auto;max-height:74dvh;border-radius:20px 20px 0 0;padding:20px 18px calc(16px + env(safe-area-inset-bottom))}
   #card .face{margin:-20px -18px 0;padding:20px 18px 18px;border-radius:20px 20px 0 0}
   #panel.talkmode{height:74dvh}
@@ -168,13 +170,14 @@ label{display:block;font-weight:600;font-size:17px}input{width:100%;font:400 18p
   </section>
 
   <section id="talking" hidden>
-    <div class="who"><h2 id="who"></h2><button id="leave">Leave</button></div>
+    <div class="who"><h2 id="who"></h2><button id="leave" class="leave">Leave</button></div>
     <div id="task"><div id="bar"></div><span id="tasklabel"></span><b id="tasktext"></b></div>
     <div id="log" aria-live="polite"></div>
     <div class="row"><button id="again">Hear it again</button><button id="words" aria-pressed="false">Hide the words</button></div>
     <div id="writebox"><textarea id="answer" aria-label="Your answer" placeholder="Write your answer here" maxlength="500" autocomplete="off" spellcheck="false"></textarea></div>
     <div id="speakbox" hidden><p id="heard" class="soft">Your words will appear here.</p></div>
     <div class="row fill"><button id="mic" class="dark" hidden>Press and speak</button><button id="send" class="go">Say it</button></div>
+    <button id="byebtn" class="leave" hidden>Finish and leave</button>
     <div class="row" id="helprow"><button id="hint">Help me</button><button id="chatbtn" class="dark" hidden>Have a chat</button><button id="carry" hidden>Move on</button><button id="swap"></button></div>
   </section>
 
@@ -258,7 +261,7 @@ label{display:block;font-weight:600;font-size:17px}input{width:100%;font:400 18p
   </section>
 
   <section id="game" hidden>
-    <div class="who"><h2 id="gtitle"></h2><button id="gleave">Leave</button></div>
+    <div class="who"><h2 id="gtitle"></h2><button id="gleave" class="leave">Leave</button></div>
     <p class="soft" id="gcount"></p>
     <div id="gbody"></div>
     <div class="score" id="gscore" hidden><b id="gnum"></b><span id="gwhat"></span></div>
@@ -287,7 +290,7 @@ label{display:block;font-weight:600;font-size:17px}input{width:100%;font:400 18p
   </section>
 
   <section id="exam" hidden>
-    <div class="who"><h2>Exam practice</h2><button id="xleave">Leave</button></div>
+    <div class="who"><h2>Exam practice</h2><button id="xleave" class="leave">Leave</button></div>
     <div class="tasknote"><b id="xtask"></b><span id="xtime"></span></div>
     <div id="xlog" aria-live="polite"></div>
     <div id="xwrite"><textarea id="xanswer" aria-label="Your answer" placeholder="Write your answer here" maxlength="1500" autocomplete="off" spellcheck="false"></textarea></div>
@@ -297,7 +300,7 @@ label{display:block;font-weight:600;font-size:17px}input{width:100%;font:400 18p
   </section>
 
   <section id="paper" hidden>
-    <div class="who"><p class="soft" id="ptask" style="flex:1"></p><button id="pleave">Leave</button></div>
+    <div class="who"><p class="soft" id="ptask" style="flex:1"></p><button id="pleave" class="leave">Leave</button></div>
     <h2 id="ptitle"></h2><p id="pbrief"></p><ul id="ppoints"></ul>
     <div id="pform"></div>
     <div id="pplanbox"><label>Your plan (notes, a list or key words)<textarea id="pplan" maxlength="800" spellcheck="false"></textarea></label></div>
@@ -306,7 +309,7 @@ label{display:block;font-weight:600;font-size:17px}input{width:100%;font:400 18p
   </section>
 
   <section id="quiz" hidden>
-    <div class="who"><p class="soft" id="qtask" style="flex:1"></p><button id="qleave">Leave</button></div>
+    <div class="who"><p class="soft" id="qtask" style="flex:1"></p><button id="qleave" class="leave">Leave</button></div>
     <h2 id="qtitle"></h2>
     <div id="qsheet" tabindex="0" aria-label="The text to read"><div id="qtext"></div></div>
     <div id="qlist"></div>
