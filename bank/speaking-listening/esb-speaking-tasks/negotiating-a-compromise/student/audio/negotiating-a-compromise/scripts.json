@@ -1,0 +1,43 @@
+{
+ "title": "L1 Speaking & Listening – Negotiating – Reaching a Compromise (Task 4) – Lesson Audio",
+ "voices": {
+  "Ola": "Kore",
+  "Ben": "Puck"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – The shared kitchen",
+   "lines": [
+    [
+     "Ola",
+     "Ben, can we talk about the kitchen? I think we need a cleaning rota – one of us cleans every day."
+    ],
+    [
+     "Ben",
+     "I see your point, but I work long shifts. Some days I’m out from seven till ten. I can’t clean every other day."
+    ],
+    [
+     "Ola",
+     "OK. But the dishes stay in the sink for days."
+    ],
+    [
+     "Ben",
+     "How about if we each clean up straight after we cook? Then nobody has to do the other person’s mess."
+    ],
+    [
+     "Ola",
+     "That could work, as long as we also do a deep clean together every Sunday. Just half an hour."
+    ],
+    [
+     "Ben",
+     "Sunday is fine for me. OK, let’s try that for a month and see how it goes."
+    ],
+    [
+     "Ola",
+     "Great. Thanks, Ben."
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "title": "L1 Speaking & Listening – Interviews – Giving Full Answers with Examples – Lesson Audio",
+ "voices": {
+  "Interviewer": "Puck",
+  "Rania": "Kore"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – Candidate 1 – library assistant",
+   "lines": [
+    [
+     "Interviewer",
+     "Thank you for coming, Rania. Why are you interested in the library assistant job?"
+    ],
+    [
+     "Rania",
+     "I love reading, and I enjoy helping people find information. I’d like to use those skills in a library."
+    ],
+    [
+     "Interviewer",
+     "Can you tell me about some relevant experience?"
+    ],
+    [
+     "Rania",
+     "Yes. For two years I’ve volunteered at Shoreditch Community Centre, where I organised a homework club for children. About fifteen children came each week."
+    ],
+    [
+     "Interviewer",
+     "Was there ever a problem?"
+    ],
+    [
+     "Rania",
+     "Yes. At first the children were very noisy, and nobody could work. So I made two groups: one quiet group for reading and one group for children who needed help. As a result, the noise stopped and more children started coming."
+    ],
+    [
+     "Interviewer",
+     "That’s very helpful. Do you have any questions for us?"
+    ],
+    [
+     "Rania",
+     "Yes. Could you tell me what training new staff receive?"
+    ]
+   ]
+  }
+ ]
+}

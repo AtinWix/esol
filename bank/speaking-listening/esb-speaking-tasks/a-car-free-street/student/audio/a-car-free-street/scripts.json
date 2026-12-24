@@ -1,0 +1,45 @@
+{
+ "title": "L1 Speaking & Listening – A Car-Free Street? – Radio Phone-In and Discussion (Task 4) – Lesson Audio",
+ "voices": {
+  "Presenter": "Puck",
+  "Yusuf": "Charon",
+  "Grace": "Kore",
+  "Peter": "Orus"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – Radio phone-in",
+   "lines": [
+    [
+     "Presenter",
+     "Good morning, and welcome to Hackney Talks. Today: should Chatsworth Road close to cars? Our first caller is Yusuf."
+    ],
+    [
+     "Yusuf",
+     "Morning. I own a bakery on the road. Most of my customers come by car, and my flour is delivered every morning. If the road closes, I’d lose half my customers."
+    ],
+    [
+     "Presenter",
+     "Thank you, Yusuf. Next we have Grace."
+    ],
+    [
+     "Grace",
+     "Hi. I support the plan. The air on that road is awful. My son has asthma, and he has to use his inhaler on the way to school."
+    ],
+    [
+     "Presenter",
+     "And finally, Peter."
+    ],
+    [
+     "Peter",
+     "I can see both sides. Why not try it at weekends first? Deliveries before ten would still be allowed, so the shops could get their stock."
+    ],
+    [
+     "Presenter",
+     "Interesting ideas. There’s a public meeting at the town hall on Thursday evening, so come and have your say."
+    ]
+   ]
+  }
+ ]
+}
