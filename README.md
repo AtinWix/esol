@@ -60,6 +60,21 @@ Word documents:
 - [Voices Past and Present (E2–E3) – Adjectives – teacher notes and answers](child-migrant-stories/voices-past-and-present/e2-e3-adjectives-teacher-notes-answers.pdf) (PDF) · [Word](child-migrant-stories/voices-past-and-present/e2-e3-adjectives-teacher-notes-answers.docx)
 - [Voices Past and Present (E2–E3) – Adjectives – student worksheet](child-migrant-stories/voices-past-and-present/e2-e3-adjectives-worksheet.pdf) (PDF) · [Word](child-migrant-stories/voices-past-and-present/e2-e3-adjectives-worksheet.docx)
 
+## e1/reading
+- [E1 Reading – Appointment Cards – Day, Time, Place – Projector Lesson](bank/reading/signs-and-notices/appointment-cards/student/appointment-cards-projector-lesson.html) – Three appointment cards (surgery, Jobcentre, college): words on a card, complete a table, True/False, which card, a–z order, check notes, read a new card.
+- [E1 Reading – Signs and Notices at the Library – Projector Lesson](bank/reading/signs-and-notices/library-signs-and-notices/student/library-signs-and-notices-projector-lesson.html) – Library signs, an opening-times notice and a club notice: what signs mean, True/False, short answers, find the word, a–z order, which notice.
+
+Word documents:
+- [E1 Reading – FIT Test Home Kit Leaflet – Practice Exam Paper](bank/reading/exam-practice-and-papers/fit-test-home-kit/student/e1-fit-test-reading-practice-exam-student-paper.pdf) (PDF) · [Word](bank/reading/exam-practice-and-papers/fit-test-home-kit/student/e1-fit-test-reading-practice-exam-student-paper.docx)
+- [E1 Reading – Appointment Cards – Day, Time, Place – Handout 1 – Student Handout](bank/reading/signs-and-notices/appointment-cards/student/appointment-cards-handout-1.pdf) (PDF) · [Word](bank/reading/signs-and-notices/appointment-cards/student/appointment-cards-handout-1.docx)
+- [E1 Reading – Appointment Cards – Day, Time, Place – Kahoot](bank/reading/signs-and-notices/appointment-cards/student/appointment-cards-kahoot.xlsx)
+- [E1 Reading – Appointment Cards – Day, Time, Place – SMART Notebook](bank/reading/signs-and-notices/appointment-cards/student/appointment-cards-projector-lesson.notebook)
+- [E1 Reading – Appointment Cards – Day, Time, Place – Day Plan and Answers (teacher)](bank/reading/signs-and-notices/appointment-cards/teacher/appointment-cards-day-plan-and-answers.pdf) (PDF) · [Word](bank/reading/signs-and-notices/appointment-cards/teacher/appointment-cards-day-plan-and-answers.docx)
+- [E1 Reading – Signs and Notices at the Library – Handout 1 – Student Handout](bank/reading/signs-and-notices/library-signs-and-notices/student/library-signs-and-notices-handout-1.pdf) (PDF) · [Word](bank/reading/signs-and-notices/library-signs-and-notices/student/library-signs-and-notices-handout-1.docx)
+- [E1 Reading – Signs and Notices at the Library – Kahoot](bank/reading/signs-and-notices/library-signs-and-notices/student/library-signs-and-notices-kahoot.xlsx)
+- [E1 Reading – Signs and Notices at the Library – SMART Notebook](bank/reading/signs-and-notices/library-signs-and-notices/student/library-signs-and-notices-projector-lesson.notebook)
+- [E1 Reading – Signs and Notices at the Library – Day Plan and Answers (teacher)](bank/reading/signs-and-notices/library-signs-and-notices/teacher/library-signs-and-notices-day-plan-and-answers.pdf) (PDF) · [Word](bank/reading/signs-and-notices/library-signs-and-notices/teacher/library-signs-and-notices-day-plan-and-answers.docx)
+
 ## e1/speaking-listening
 - [E1 & E2 Listening – Task 4 – Put It in Order](e1/speaking-listening/task4-listening-put-it-in-order.html)
 - [E1 & E2 Speaking – Task 1 Talk About You – Put It in Order](e1/speaking-listening/task1-talk-about-you-put-it-in-order.html)
@@ -198,6 +213,25 @@ Word documents:
 - [E1 Writing – An Answer to an Invitation (Task 3) – Day Plan and Answers (teacher)](bank/writing/esb-writing-tasks/yes-please-an-answer-to-an-invitation/teacher/yes-please-an-answer-to-an-invitation-day-plan-and-answers.pdf) (PDF) · [Word](bank/writing/esb-writing-tasks/yes-please-an-answer-to-an-invitation/teacher/yes-please-an-answer-to-an-invitation-day-plan-and-answers.docx)
 - [About me – model texts, questions and capital letters – answers (teacher)](e1/writing/docs/about-me-model-texts-questions-and-capital-letters-answers.pdf) (PDF) · [Word](e1/writing/docs/about-me-model-texts-questions-and-capital-letters-answers.docx)
 - [About me – model texts, questions and capital letters](e1/writing/docs/about-me-model-texts-questions-and-capital-letters.pdf) (PDF) · [Word](e1/writing/docs/about-me-model-texts-questions-and-capital-letters.docx)
+
+## e2/reading
+- [E2 Reading – A School Trip Letter and a Permission Slip – Projector Lesson](bank/reading/purpose-and-main-idea/a-school-trip-letter/student/a-school-trip-letter-projector-lesson.html) – A letter from a primary school about a class trip, with a permission slip: purpose, find the information, True/False, word meaning, a–z order, fill in the slip.
+- [E2 Reading – Notices for Residents – Bin Collections and a Lost Cat – Projector Lesson](bank/reading/purpose-and-main-idea/notices-for-residents/student/notices-for-residents-projector-lesson.html) – A housing newsletter about Christmas bin collections and a lost-cat notice: purpose, find the information, True/False, word meaning, a–z order, correct the mistakes.
+
+Word documents:
+- [E2 Reading – FIT Test Home Kit Leaflet – Practice Exam Paper](bank/reading/exam-practice-and-papers/fit-test-home-kit/student/e2-fit-test-reading-practice-exam-student-paper.pdf) (PDF) · [Word](bank/reading/exam-practice-and-papers/fit-test-home-kit/student/e2-fit-test-reading-practice-exam-student-paper.docx)
+- [E2 Reading – A School Trip Letter and a Permission Slip – Handout 1 – Student Handout](bank/reading/purpose-and-main-idea/a-school-trip-letter/student/a-school-trip-letter-handout-1.pdf) (PDF) · [Word](bank/reading/purpose-and-main-idea/a-school-trip-letter/student/a-school-trip-letter-handout-1.docx)
+- [E2 Reading – A School Trip Letter and a Permission Slip – Kahoot](bank/reading/purpose-and-main-idea/a-school-trip-letter/student/a-school-trip-letter-kahoot.xlsx)
+- [E2 Reading – A School Trip Letter and a Permission Slip – SMART Notebook](bank/reading/purpose-and-main-idea/a-school-trip-letter/student/a-school-trip-letter-projector-lesson.notebook)
+- [E2 Reading – A School Trip Letter and a Permission Slip – Day Plan and Answers (teacher)](bank/reading/purpose-and-main-idea/a-school-trip-letter/teacher/a-school-trip-letter-day-plan-and-answers.pdf) (PDF) · [Word](bank/reading/purpose-and-main-idea/a-school-trip-letter/teacher/a-school-trip-letter-day-plan-and-answers.docx)
+- [E2 Reading – Notices for Residents – Bin Collections and a Lost Cat – Handout 1 – Student Handout](bank/reading/purpose-and-main-idea/notices-for-residents/student/notices-for-residents-handout-1.pdf) (PDF) · [Word](bank/reading/purpose-and-main-idea/notices-for-residents/student/notices-for-residents-handout-1.docx)
+- [E2 Reading – Notices for Residents – Bin Collections and a Lost Cat – Kahoot](bank/reading/purpose-and-main-idea/notices-for-residents/student/notices-for-residents-kahoot.xlsx)
+- [E2 Reading – Notices for Residents – Bin Collections and a Lost Cat – SMART Notebook](bank/reading/purpose-and-main-idea/notices-for-residents/student/notices-for-residents-projector-lesson.notebook)
+- [E2 Reading – Notices for Residents – Bin Collections and a Lost Cat – Day Plan and Answers (teacher)](bank/reading/purpose-and-main-idea/notices-for-residents/teacher/notices-for-residents-day-plan-and-answers.pdf) (PDF) · [Word](bank/reading/purpose-and-main-idea/notices-for-residents/teacher/notices-for-residents-day-plan-and-answers.docx)
+- [E2 Reading – Daily Routine – Leila's Typical Day – Ordering Paragraphs – Answers (teacher)](e2/reading/docs/leila-typical-day-ordering-paragraphs-answers.pdf) (PDF) · [Word](e2/reading/docs/leila-typical-day-ordering-paragraphs-answers.docx)
+- [E2 Reading – Daily Routine – Leila's Typical Day – Ordering Paragraphs – Student Handout](e2/reading/docs/leila-typical-day-ordering-paragraphs.pdf) (PDF) · [Word](e2/reading/docs/leila-typical-day-ordering-paragraphs.docx)
+- [Personal hygiene at work – reading, conversation order and matching – answers (teacher)](e2/reading/docs/personal-hygiene-at-work-reading-answers.pdf) (PDF) · [Word](e2/reading/docs/personal-hygiene-at-work-reading-answers.docx)
+- [Personal hygiene at work – reading, conversation order and matching](e2/reading/docs/personal-hygiene-at-work-reading.pdf) (PDF) · [Word](e2/reading/docs/personal-hygiene-at-work-reading.docx)
 
 ## e2/speaking-listening
 - [E2 After the Exam and Winter Fortunes – Future Forms – Projector Lesson](bank/speaking-listening/esb-speaking-tasks/after-the-exam-and-winter-plans/student/after-the-exam-and-winter-fortunes-projector-lesson.html) – Classroom lesson: talk about how an exam went, a listening with eight questions, a Winter Fortunes team game and find someone who… holiday plans.
