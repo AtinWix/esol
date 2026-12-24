@@ -508,6 +508,12 @@ window.Town = (() => {
       arrow(me.x, me.z);
     }
 
+    // Which place with a name did they press on the big map? x, y = where, in CSS pixels. Places with a question mark give nothing: learners have to ask the way.
+    const NAMED = [...places.filter(b => b.land && !b.row && !b.info).map(b => ({ id: b.id, name: b.id === 'home' ? 'your home' : 'the ' + (b.id === 'cafe' ? 'café' : b.land.toLowerCase()), x0: b.x0, x1: b.x1, z0: b.z0, z1: b.z1, to: [b.door.x, b.rz + b.side * 7.4, b.side > 0 ? 0 : Math.PI] })), { id: 'park', name: 'the park', x0: -34, x1: -4, z0: 9.5, z1: 23.5, to: [-19, 7.6, 0] }, { id: 'market', name: 'the market', x0: 43, x1: 75, z0: -18, z1: -9, to: [47.4, -10.8, Math.PI] }];
+    function mapHit(cv, me, x, y) {
+      if (onCampus(me)) return null; const W = cv.clientWidth, H = cv.clientHeight, k = Math.min(W / 160, H / 150), X = (x - W / 2) / k, Z = (y - H / 2) / k + 10; return NAMED.find(b => X >= b.x0 && X <= b.x1 && Z >= b.z0 && Z <= b.z1) || null;
+    }
+
     // Set the town up for a photograph, and give back what puts it right again.
     function stage(kind) {
       const spots = { park: [[-22.35, 17.7, Math.PI, 1], [-17.6, 16.1, 1.9], [-21.65, 17.7, 2.8, 1], [-16.4, 16.3, -1.5], [-24.4, 17.7, 3.4, 1], [-19.2, 19.6, -1.2]], street: [[-13, -6.3, 0.6], [-6, -5.8, 1.6], [-4.7, -5.8, -1.5], [2, -7, 1.6], [5.5, -6.2, -1.5], [-16, -6.8, 1.2]],
@@ -544,7 +550,7 @@ window.Town = (() => {
       const u = m.userData; u.t += dt * (2 + speed * 1.75); u.go += (Math.min(1, speed / 1.5) - u.go) * Math.min(1, dt * 9);
       const s = Math.sin(u.t) * u.go * Math.min(0.75, 0.3 + speed * 0.09); u.legs[0].rotation.x = s; u.legs[1].rotation.x = -s; u.arms[0].rotation.x = -s * 0.9; u.arms[1].rotation.x = s * 0.9; u.body.position.y = Math.sin(u.t * (u.go > 0.5 ? 2 : 0.9)) * 0.012;
     }
-    return { onCampus, seats, places, spots, mark, within, walkers, boxes, makePerson, pose, push, drive, stroll, reveal, stage, drawMap, staff: [...places.flatMap(p => p.people), ...outside], LIMIT };
+    return { NAMED, mapHit, onCampus, seats, places, spots, mark, within, walkers, boxes, makePerson, pose, push, drive, stroll, reveal, stage, drawMap, staff: [...places.flatMap(p => p.people), ...outside], LIMIT };
   }
   return { build, PLOTS, CAMPUS, onCampus };
 })();

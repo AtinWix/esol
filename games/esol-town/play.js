@@ -64,7 +64,7 @@ window.Play = (() => {
   let shift = null;
   function jobs() {
     api.show('jobs', 'panel'); const m = api.mem; $('wages').textContent = m.wages ? `You have earned ${Jobs.money(m.wages)} so far.` : 'You have not earned any money yet.'; $('joblist').textContent = '';
-    for (const s of Jobs.SHIFTS.filter(x => x.level === level())) { const d = m.done[s.id], b = el('button', '', 'stamp' + (d ? ' got' : '')); b.append(el('b', s.title), `${LEVELS[s.level]}. ${d ? `Done: ${d.alone} of ${d.of} without help` : `${Jobs.money(s.pay.rate)} an hour`}`); b.onclick = () => work(s); $('joblist').append(b); }
+    for (const s of Jobs.SHIFTS.filter(x => x.level === level())) { const d = m.done[s.id], b = el('button', '', 'stamp' + (d ? ' got' : '')); b.append(el('b', s.title), `${LEVELS[s.level]}. ${d ? Save.text(d) : `${Jobs.money(s.pay.rate)} an hour`}`); b.onclick = () => work(s); $('joblist').append(b); }
   }
   function work(s) {
     leave(); const at = api.town.staff.find(p => p.id === s.staff), a = at.model.rotation.y, fx = Math.sin(a), fz = Math.cos(a), c = api.town.makePerson(s.who), x = at.x + fz * 1.1, z = at.z - fx * 1.1;
@@ -78,7 +78,7 @@ window.Play = (() => {
   function home(part) {
     api.show('home', 'panel'); const m = api.mem, own = x => x.level === level(), card = (box, x, note, go) => { const b = el('button', '', 'stamp' + (note ? ' got' : '')); b.append(el('b', x.title), note || 'Not done yet'); b.onclick = go; $(box).append(b); };
     for (const [box, what, list] of [['homepost', 'Read your post', Home.POST], ['homemoney', 'Plan your money', Home.MONEY]]) { $(box).textContent = ''; for (const x of list.filter(own)) { const d = m.exam[`${x.id}-${level()}`]; card(box, x, d ? 'Done' : '', () => api.read({ ...x, what, backTo: 'Back to your home', back: () => home(part) })); } }
-    $('homerepairs').textContent = ''; for (const x of Home.REPAIRS.filter(own)) { const d = m.done[x.id]; card('homerepairs', x, d ? `Done: ${d.alone} of ${d.of} without help` : '', () => api.startTalk(x, x.who)); }
+    $('homerepairs').textContent = ''; for (const x of Home.REPAIRS.filter(own)) { const d = m.done[x.id]; card('homerepairs', x, d ? Save.text(d) : '', () => api.startTalk(x, x.who)); }
     if (part) $('home' + part).previousElementSibling.scrollIntoView({ block: 'start' });
   }
 
@@ -90,20 +90,21 @@ window.Play = (() => {
     order: ['Word order', 'Put the words in order to make a sentence.', () => shuffle(ORDER[level()]).slice(0, 8)],
     reply: ['Best reply', 'Choose the best thing to say.', () => shuffle(REPLIES[level()]).slice(0, 8)],
     hear: ['Listen carefully', 'Listen to times, prices, days and numbers.', () => Array.from({ length: 8 }, () => hear(level(), rnd))],
+    slips: ['My corrections', 'Correct the mistakes that you made before.', () => shuffle(api.mem.slips).slice(0, 8)],
     words: ['My words', 'Remember the words that you found in the town.', () => shuffle(found()).slice(0, 8)],
   };
   let game = null;
   function games() {
     game = null; api.show('games', 'panel'); $('gamelevel').textContent = `These are ${LEVELS[level()]} games. Each game has up to eight questions.`; $('gamelist').textContent = '';
     for (const [id, [title, what]] of Object.entries(GAMES)) {
-      const best = api.mem.best[id + level()], off = id === 'hear' ? !Voice.canTalk() : id === 'words' && found().length < 4, b = el('button', '', 'stamp' + (best ? ' got' : '')); b.append(el('b', title), off ? (id === 'hear' ? 'This browser has no voices.' : 'Find four words in the town first.') : what + (best ? ` Best: ${best[0]} of ${best[1]}` : '')); b.disabled = off; b.onclick = () => start(id); $('gamelist').append(b);
+      const best = api.mem.best[id + level()], off = id === 'slips' ? !api.mem.slips.length : id === 'hear' ? !Voice.canTalk() : id === 'words' && found().length < 4, b = el('button', '', 'stamp' + (best ? ' got' : '')); b.append(el('b', title), off ? (id === 'slips' ? 'You have no mistakes to practise now.' : id === 'hear' ? 'This browser has no voices.' : 'Find four words in the town first.') : what + (best ? ` Best: ${best[0]} of ${best[1]}` : '')); b.disabled = off; b.onclick = () => start(id); $('gamelist').append(b);
     }
   }
-  function start(id) { game = { id, list: GAMES[id][2](), i: 0, good: 0 }; api.show('game', 'panel'); $('gtitle').textContent = GAMES[id][0]; ask(); }
+  function start(id) { game = { id, list: GAMES[id][2](), i: 0, good: 0 }; if (!game.list.length) { games(); return; } api.show('game', 'panel'); $('gtitle').textContent = GAMES[id][0]; ask(); }
   function ask() {
     const g = game, x = g.list[g.i]; $('gcount').textContent = `Question ${g.i + 1} of ${g.list.length}`; $('gbody').textContent = ''; $('gmsg').textContent = ''; $('gmsg').className = 'gmsg'; $('gnext').hidden = true; $('gcheck').hidden = true; $('gagain').hidden = $('gwords').hidden = true; $('gscore').hidden = true; $('panel').scrollTop = 0; $('gcount').tabIndex = -1; if (!api.coarse) $('gcount').focus({ preventScroll: true });
     if (g.id === 'pay') { const d = el('dl', undefined, 'slip'); for (const [k, v] of g.rows) d.append(el('dt', k), el('dd', v)); $('gbody').append(d, el('p', x.ask, 'ask')); options(x.o, x.a, '', true); }
-    else if (g.id === 'order') order(x);
+    else if (g.id === 'order') order(x); else if (g.id === 'slips') slip(x);
     else if (g.id === 'reply') { $('gbody').append(el('p', x[0], 'line them')); options([x[1], x[2], x[3]], 0, x[4], true); if (api.mem.voice && Voice.canTalk()) Voice.say(x[0], VOICE, rate()); }
     else if (g.id === 'hear' || g.id === 'train') { // the words stay hidden until the learner asks for them, or if there are no voices
       if (g.id === 'train') { const d = el('dl', undefined, 'slip'); d.append(el('dt', 'Your ticket'), el('dd', g.to), el('dt', 'Your train'), el('dd', g.time)); $('gbody').append(d); }
@@ -115,6 +116,14 @@ window.Play = (() => {
   function options(list, right, why, mix) {
     const box = el('div', undefined, 'choices'), all = list.map((t, i) => ({ t, ok: i === right })); for (const o of mix ? shuffle(all) : all) { const b = el('button', o.t, 'choice'); b.onclick = () => { box.querySelectorAll('button').forEach((k, i) => { k.disabled = true; }); b.classList.add(o.ok ? 'yes' : 'no'); if (!o.ok) [...box.children].find(k => k.textContent === list[right]).classList.add('yes'); mark(o.ok, (o.ok ? '' : `The answer is "${list[right]}". `) + why); }; box.append(b); } $('gbody').append(box);
   }
+  // A mistake from an earlier task. The learner writes it correctly. After two right answers, it does not come back.
+  function slip(x) {
+    const i = el('input'), l = el('label', 'Write it correctly.'); i.maxLength = 160; i.autocomplete = 'off'; i.spellcheck = false; l.append(i); $('gbody').append(el('p', 'You wrote this, but it has a mistake:'), el('p', x.said, 'line me'), l); $('gcheck').hidden = false; if (!api.coarse) i.focus({ preventScroll: true });
+    const flat = t => t.toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[^a-z0-9' ]/g, ' ').replace(/\s+/g, ' ').trim();
+    $('gcheck').onclick = () => { if (!i.value.trim()) return; const ok = flat(i.value) === flat(x.better); i.disabled = true; $('gcheck').hidden = true; x.n = ok ? (x.n || 0) + 1 : 0; if (x.n > 1) api.mem.slips = api.mem.slips.filter(s => s !== x); api.save(); mark(ok, `${ok ? '' : `It should be: "${x.better}". `}${x.why}${x.n > 1 ? ' You know this one now.' : ''}`); };
+    i.onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); e.stopPropagation(); $('gcheck').click(); } };
+  }
+  function addSlips(list) { for (const { said, better, why } of list) { const old = api.mem.slips.find(s => s.better === better); if (old) old.n = 0; else api.mem.slips.push({ said, better, why, n: 0 }); } api.mem.slips = api.mem.slips.slice(-30); }
   const bare = t => t.toLowerCase().replace(/[^a-z' ]/g, '').replace(/\s+/g, ' ').trim();
   const rightOrder = (x, said) => x.split('|').some(s => { const b = bare(s), t = bare(said); return b === t || (b.endsWith(' please') && t === 'please ' + b.slice(0, -7)); });
   function order(x) {
@@ -136,5 +145,5 @@ window.Play = (() => {
   function wire() {
     $('wback').onclick = $('bookback').onclick = $('gamesback').onclick = () => { Voice.stop(); api.walk(); }; $('jobsback').onclick = $('homeback').onclick = () => api.walk(); $('gleave').onclick = () => { Voice.stop(); if (game && (game.id === 'pay' || game.id === 'train')) api.walk(); else games(); }; $('bookquiz').onclick = () => start('words'); $('wspell').onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); $('wcheck').click(); } };
   }
-  return { home, train, jobs, work, leave, payslip, init, tick, hide, next, finished, word, book, games, start, rightOrder, found, count: () => PLACES.length };
+  return { addSlips, home, train, jobs, work, leave, payslip, init, tick, hide, next, finished, word, book, games, start, rightOrder, found, count: () => PLACES.length };
 })();

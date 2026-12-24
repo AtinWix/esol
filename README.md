@@ -468,7 +468,7 @@ Word documents:
 
 ## games
 - [All Levels – Who Wants to Be a Millionaire – Whole-Class Projector Game](games/millionaire-quiz.html) – Whole-class projector game, teacher-led: graded E1–E3 question sets, three lifelines, and a copy-and-paste prompt for any AI to make a new question set for every player
-- [Atin Town – 3D ESOL Speaking & Life Skills Game (E1–E3)](games/esol-town/index.html) – Walk round a British town, ask the way and talk to people by writing or speaking: supermarket, doctor, police, cinema, bank, market, 999 practice, jobs, trains and a college campus with exam practice. Students can copy a progress report for their teacher. Best on a PC in Chrome or Edge. Includes a link to the Claude version.
+- [Atin Town – 3D ESOL Speaking & Life Skills Game (E1–E3)](games/esol-town/index.html) – Walk round a British town, ask the way and talk to people by writing or speaking: supermarket, doctor, police, cinema, bank, market, 999 practice, jobs, trains and a college campus with exam practice. The teacher page in the Menu makes a link to the tasks you choose. Students can copy a progress report for you. Best on a PC in Chrome or Edge. Includes a link to the Claude version.
 - [Block Drop](games/block-drop.html)
 - [Blockbusters ABC Quiz](games/blockbusters-abc-quiz.html) – Projector team game
 - [E2–L1 Family Fortunes Game](games/family-fortunes.html) – Projector team game
