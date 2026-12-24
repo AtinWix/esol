@@ -18,7 +18,7 @@ window.Town = (() => {
     { id: 'fire', land: 'Fire station', rz: E, side: 1, x: 11.5, w: 14, wall: 0xa8483a, trim: 0xc8202f, sign: '#b81c2a', flat: true, top: 6.2 },
     { id: 'church', land: 'Church', rz: E, side: 1, x: -50, w: 13, wall: 0xb9b0a0, trim: 0x6b6458, sign: '#4d483f', top: 6.6 },
     { id: 'station', land: 'Train station', rz: S, side: -1, x: -19, w: 29, wall: 0xc98a5a, trim: 0x1f5f9f, sign: '#1f5f9f', top: 6.4 },
-    { id: 'hotel', land: 'Station Hotel', rz: S, side: -1, x: 11.5, w: 14, wall: 0xf3efe6, trim: 0x8a2b36, sign: '#8a2b36', flat: true, top: 10.6 },
+    { id: 'hotel', land: 'Hotel', rz: S, side: -1, x: 11.5, w: 14, wall: 0xf3efe6, trim: 0x8a2b36, sign: '#8a2b36', flat: true, top: 10.6 },
     { id: 'library', land: 'Library', rz: S, side: 1, x: -27, w: 14, wall: 0xe9dfc8, trim: 0x0b4a3a, sign: '#0b4a3a', flat: true, top: 6.4 },
     { id: 'cinema', land: 'Cinema', rz: S, side: 1, x: 11.5, w: 14, wall: 0xf0e2c0, trim: 0x14261f, sign: '#14261f', flat: true, top: 8 },
     { id: 'cafe', land: 'Café', rz: S, side: 1, x: 27, w: 12, wall: 0xdcc3a5, trim: 0x187a41, sign: '#187a41' },
@@ -26,8 +26,9 @@ window.Town = (() => {
     { id: 'theatre', land: 'Theatre', rz: M, side: -1, x: 11.5, w: 14, wall: 0xd8b0a0, trim: 0x8a1f4a, sign: '#8a1f4a', flat: true, top: 8.4 },
     { id: 'police', land: 'Police station', rz: M, side: 1, x: -27, w: 14, wall: 0xb9835f, trim: 0x1f3f8f, sign: '#1f3f8f', flat: true, top: 6.4 },
     { id: 'football', land: 'Football ground', rz: M, side: 1, x: 27, w: 13.5, wall: 0xdfe7ea, trim: 0x1f8a4c, sign: '#187a41', flat: true, top: 5.4 },
+    { id: 'super', land: 'Supermarket', map: 'Super- market', rz: M, side: -1, x: 27, w: 13, wall: 0xf3efe6, trim: 0x187a41, sign: '#187a41', flat: true, top: 5.4 },
     { id: 'home', land: 'Your home', rz: E, side: -1, x: -48, w: 11, wall: 0xdcc3a5, trim: 0xf3efe6, sign: '#1f6b3a', top: 5.4 }, // the learner's house, 31 Elm Road (home.js)
-    ...[[E, -1, -64.5, 22], [E, 1, -69, 20], [E, 1, 59, 33], [S, -1, -59, 33], [S, -1, 59, 33], [S, 1, -59, 33], [S, 1, 59, 33], [M, -1, 27, 13], [M, -1, -60, 33], [M, -1, 59, 33], [M, 1, -10.5, 15], [M, 1, -59, 33], [M, 1, 59, 33]].map(([rz, side, x, w], i) => ({ id: 'row' + i, row: true, rz, side, x, w, wall: [0xc9674b, 0xdcc3a5, 0xa8553f, 0xe9dfc8][i % 4], trim: [0xf3efe6, 0x2467a8, 0xe0a21b, 0x1f8a4c][i % 4], top: 5.4 })),
+    ...[[E, -1, -64.5, 22], [E, 1, -69, 20], [E, 1, 59, 33], [S, -1, -59, 33], [S, -1, 59, 33], [S, 1, -59, 33], [S, 1, 59, 33], [M, -1, -60, 33], [M, -1, 59, 33], [M, 1, -10.5, 15], [M, 1, -59, 33], [M, 1, 59, 33]].map(([rz, side, x, w], i) => ({ id: 'row' + i, row: true, rz, side, x, w, wall: [0xc9674b, 0xdcc3a5, 0xa8553f, 0xe9dfc8][i % 4], trim: [0xf3efe6, 0x2467a8, 0xe0a21b, 0x1f8a4c][i % 4], top: 5.4 })),
     { id: 'row13', row: true, rz: M, side: -1, x: -27, w: 15, wall: 0xa8553f, trim: 0xf3efe6, top: 5.4 },
     // The college campus, behind the police station. Its buildings only have letters. room = what is inside (Life.ROOMS).
     ...[['reception', 'A', -1, -16, 14, 0xe6ddcb, '#4a3572'], ['exam', 'B', -1, 16, 14, 0xc98a5a, '#1f5f9f'], ['library', 'C', 1, 0, 18, 0xe9dfc8, '#0b4a3a'], ['class', 'D', 1, 24, 14, 0xb8604a, '#8a2b36'], ['canteen', 'E', 1, -24, 14, 0xdcc3a5, '#9a4a12'], ['staff', 'F', -1, 56, 22, 0xd9b48c, '#2467a8'], ['services', 'G', 1, 56, 14, 0xcfe0da, '#15706a']].map(([room, block, side, x, w, wall, sign]) => ({ id: 'college-' + room, room, block, side, x: -38 + x, rz: 93, w, wall, trim: parseInt(sign.slice(1), 16), sign, flat: true, top: block === 'C' ? 8 : 6.4 })),
@@ -35,6 +36,8 @@ window.Town = (() => {
   // The campus: its edges, the gate (x), and the things that students use to give directions. The directions are in life.js.
   const CAMPUS = { x0: -82, x1: 40, z0: 69.2, z1: 132.4, gate: -38, rz: 93, land: { fountain: [-38, 93], bikes: [-73, 79], cars: [-2, 79], tennis: [0.5, 109], garden: [-76, 108] } };
   const onCampus = p => p.z > CAMPUS.z0 - 1.5;
+  // The name over the door: Atin Bank, Atin Post Office... The map and the people in the street just say "the bank".
+  const front = land => 'Atin ' + land.replace(/(^| )[a-z]/g, c => c.toUpperCase());
   const ROADS = [[S, 'Station Road'], [E, 'Elm Road'], [M, 'Mill Street']], LANES = [-38, 0, 38];
   // Where the buses stop (at = the landmark) and where the signs to read stand: [x, rz, side]
   const STOPS = { church: [-61, E, 1], fire: [19.4, E, 1], station: [-8, S, -1], cinema: [19.4, S, 1], police: [-18.6, M, 1], theatre: [19.4, M, -1] };
@@ -128,7 +131,7 @@ window.Town = (() => {
         for (let i = 0; i < k; i++) { const x = -w + step * (i + 0.5), c = [0xc8202f, 0x2467a8, 0x1f8a4c, 0xe0a21b, 0x4a3572][(i * 3 + n) % 5]; block(high, c, x - 1.9, x - 0.8, 0, 2.2, d - 0.05, d + 0.07); block(high, 0xe9c46a, x - 1, x - 0.93, 1, 1.12, d, d + 0.1); pane2(x + 1.1, 1.75, d, 1.6, 1.3); pane2(x + 1.1, 4.15, d, 1.4, 1.2); pane2(x - 1.35, 4.15, d, 1.1, 1.2); block(high, 0x9c5a44, x + step / 2 - 0.05, x + step / 2 + 0.05, 0, top, d, d + 0.04); }
       } else { // a landmark, with its real name on it. Some are open: they have a gap for the door.
         if (open) for (const s of [-1, 1]) { const a = s > 0 ? DOOR : -w, b = s > 0 ? w : -DOOR; wall(a, b, d - t, d); block(low, p.wall, a, b, 0, LOW, d - t, d); if (s > 0) block(high, p.wall, -DOOR, DOOR, 0, LOW, d - t, d); } else { wall(-w, w, d - t, d); block(low, p.wall, -w, w, 0, LOW, d - t, d); } block(high, p.wall, -w, w, LOW, top, d - t, d);
-        const mine = p.id === 'home'; if (!mine) block(high, p.trim, -w - 0.05, w + 0.05, 2.95, 4.1, d, d + 0.14); const sign = label(p.land, mine ? 2.4 : Math.min(9, p.w - 1), mine ? 0.5 : 1, p.sign); sign.position.set(0, mine ? 3.05 : 3.52, d + 0.17); high.add(sign);
+        const mine = p.id === 'home'; if (!mine) block(high, p.trim, -w - 0.05, w + 0.05, 2.95, 4.1, d, d + 0.14); const sign = label(mine ? p.land : front(p.land), mine ? 2.4 : Math.min(9, p.w - 1), mine ? 0.5 : 1, p.sign); sign.position.set(0, mine ? 3.05 : 3.52, d + 0.17); high.add(sign);
         const doors = c => { block(high, c, -1.1, 1.1, 0, 2.7, d - 0.05, d + 0.08); block(high, 0xf7f4ec, -0.03, 0.03, 0, 2.7, d, d + 0.1); }, shopfront = () => { for (const s of [-1, 1]) block(high, night, s > 0 ? 1.7 : -w + 0.5, s > 0 ? w - 0.5 : -1.7, 0.8, 2.7, d - 0.02, d + 0.06); };
         const pillars = list => { for (const x of list) put(high, cyl(0.28, 0.32, top - 0.2, 14), 0xf4eedd, x, (top - 0.2) / 2, d + 0.55); block(high, 0xf4eedd, -w, w, top - 0.35, top + 0.3, d - 0.1, d + 1); for (const x of list) wall(x - 0.3, x + 0.3, d + 0.25, d + 0.85); };
         if (p.id === 'fire') { for (const x of [-4.4, 0, 4.4]) { block(high, 0xc8202f, x - 1.8, x + 1.8, 0, 2.8, d - 0.03, d + 0.08); for (const y of [0.7, 1.4, 2.1]) block(high, 0x8f1620, x - 1.8, x + 1.8, y, y + 0.05, d, d + 0.1); } block(high, p.wall, w - 2.6, w - 0.4, top, top + 4.6, -2, 0.2); block(high, 0xc8202f, w - 2.8, w - 0.2, top + 4.6, top + 5, -2.2, 0.4); }
@@ -138,6 +141,11 @@ window.Town = (() => {
         else if (p.id === 'cinema' || p.id === 'theatre') { doors(p.id === 'cinema' ? 0xc8202f : 0x8a1f4a); shopfront(); block(high, p.id === 'cinema' ? 0xf2a71b : 0xe9c46a, -5, 5, 2.75, 2.95, d, d + 1.8); for (let i = 0; i < 12; i++) put(high, ball, bulb, -4.6 + i * 0.84, 2.72, d + 1.7, 0.1, 0.1, 0.1); if (p.id === 'cinema') block(high, 0xc8202f, -0.5, 0.5, 4.4, top + 2, d, d + 0.9); }
         else if (p.id === 'cafe') { doors(0x7a4f2c); shopfront(); for (let i = 0; i < 12; i++) { const a = put(high, box, i % 2 ? 0xffffff : 0x187a41, -w + 0.5 + i, 2.78, d + 0.75, 1, 0.07, 1.5); a.rotation.x = 0.32; } for (const x of [3.4]) { put(low, cyl(0.5, 0.5, 0.05, 18), 0xffffff, x, 0.75, d + 1.2); put(low, cyl(0.05, 0.05, 0.75), 0x2f3e46, x, 0.38, d + 1.2); wall(x - 0.5, x + 0.5, d + 0.7, d + 1.7); } }
         else if (p.id === 'football') { doors(0x1f8a4c); for (const x of [-w + 0.8, w - 0.8]) { put(high, cyl(0.12, 0.16, 8), 0x8b9297, x, top + 4, -2); block(high, bulb, x - 1, x + 1, top + 7.6, top + 8.8, -2.1, -1.8); } const b2 = put(high, ball, 0xf7f7f2, 0, top + 1.4, d - 1, 1, 1, 1); b2.castShadow = true; }
+        else if (p.id === 'super') { // big windows full of food, trolleys outside, and a notice, because nobody can go in yet
+          doors(0x187a41); shopfront(); const c = [0xc8202f, 0xf2a71b, 0x67a83a, 0xe9c46a, 0x7a4a9a]; for (const s of [-1, 1]) for (let i = 0; i < 7; i++) for (const y of [1, 1.75]) block(high, c[(i + (y > 1 ? 2 : 0)) % 5], s * (2.2 + i * 0.52) - 0.18, s * (2.2 + i * 0.52) + 0.18, y, y + 0.42, d + 0.05, d + 0.1);
+          const note = label('Opening soon', 2, 0.42, '#c8202f'); note.position.set(0, 1.7, d + 0.13); high.add(note);
+          for (let i = 0; i < 3; i++) { const x = 3.4 + i * 0.75; block(low, 0xaab4ba, x - 0.28, x + 0.28, 0.45, 0.95, d + 0.5, d + 1.3); block(low, 0xc8202f, x - 0.3, x + 0.3, 1, 1.06, d + 0.42, d + 0.5); for (const q of [-0.22, 0.22]) block(low, 0x22303a, x + q - 0.04, x + q + 0.04, 0, 0.45, d + 0.6, d + 1.2); } wall(3.1, 5.2, d + 0.45, d + 1.35);
+        }
         else if (p.id === 'police') { doors(0x1f3f8f); shopfront(); put(high, ball, std(0x3a78ff, { emissive: 0x1f4fd0, emissiveIntensity: 0.6 }), 1.7, 2.75, d + 0.35, 0.22, 0.28, 0.22); }
         else if (mine) { doors(0x1f8a4c); for (const x of [-3.4, 3.4]) { pane2(x, 1.8, d, 1.8, 1.3); pane2(x, 4.2, d, 1.5, 1.2); } }
         else { doors(p.trim); shopfront(); if (p.id === 'hotel') { block(high, p.trim, -2, 2, 2.75, 2.92, d, d + 1.7); for (const x of [-5, 5]) { put(high, cyl(0.04, 0.04, 2), 0xffffff, x, top + 1.3, d - 0.4); block(high, x > 0 ? 0x2467a8 : 0xc8202f, x, x + 1.1, top + 1.6, top + 2.2, d - 0.42, d - 0.38); } } }
@@ -252,7 +260,7 @@ window.Town = (() => {
           else { seat(3.6, 1.2); seat(3.6, 2.2); }
         }
         }
-      return { id: p.id, info, open: open || !!info, land: p.land, row: p.row, x: p.x, z: cz, rz: p.rz, side: p.side, w: p.w, block: p.block, room: p.room, x0: p.x - w, x1: p.x + w, z0: cz - d, z1: cz + d, top: p.id === 'church' ? 9 : top, root, high, low, inner, people, door: { x: p.x, z: p.rz + p.side * FRONT }, sign: p.sign || '#8b9297', wait: 0 };
+      return { id: p.id, info, open: open || !!info, land: p.land, map: p.map, row: p.row, x: p.x, z: cz, rz: p.rz, side: p.side, w: p.w, block: p.block, room: p.room, x0: p.x - w, x1: p.x + w, z0: cz - d, z1: cz + d, top: p.id === 'church' ? 9 : top, root, high, low, inner, people, door: { x: p.x, z: p.rz + p.side * FRONT }, sign: p.sign || '#8b9297', wait: 0 };
     });
 
     // ---------- park and market ----------
@@ -460,7 +468,7 @@ window.Town = (() => {
       }
       for (const [rz, name] of ROADS) { g.fillStyle = '#e6e0d3'; g.fillRect(0, Z(rz - 9), W, 18 * k); g.fillStyle = '#8b9297'; g.fillRect(0, Z(rz - 4), W, 8 * k); g.fillStyle = '#fff'; font(big); if (near) for (const q of [0.2, 0.8]) g.fillText(name, W * q, Z(rz)); else for (const x of [-57, 57]) g.fillText(name, X(x), Z(rz)); }
       g.fillStyle = '#5b9a40'; g.fillRect(X(-34), Z(9.5), 30 * k, 14 * k); g.fillStyle = '#5fb7d4'; g.beginPath(); g.ellipse(X(-13.2), Z(20), 3 * k, 1.8 * k, 0, 0, 7); g.fill(); g.fillStyle = '#d8b98a'; g.fillRect(X(43), Z(-18), 32 * k, 9 * k);
-      for (const b of places) { if (b.block && !there) continue; g.fillStyle = b.row ? '#c9b8a4' : b.info ? '#fff5d1' : b.sign; g.fillRect(X(b.x0), Z(b.z0), b.w * k, 9 * k); if (b.info) { g.strokeStyle = '#14261f'; g.lineWidth = 2 * dpr; g.strokeRect(X(b.x0), Z(b.z0), b.w * k, 9 * k); g.fillStyle = '#14261f'; font(big * 1.3); g.fillText(b.block || '?', X(b.x), Z(b.z)); } else if (b.land) { g.fillStyle = '#fff'; text(b.land, X(b.x), Z(b.z), (Math.min(b.w, 20) - 0.6) * k); } }
+      for (const b of places) { if (b.block && !there) continue; g.fillStyle = b.row ? '#c9b8a4' : b.info ? '#fff5d1' : b.sign; g.fillRect(X(b.x0), Z(b.z0), b.w * k, 9 * k); if (b.info) { g.strokeStyle = '#14261f'; g.lineWidth = 2 * dpr; g.strokeRect(X(b.x0), Z(b.z0), b.w * k, 9 * k); g.fillStyle = '#14261f'; font(big * 1.3); g.fillText(b.block || '?', X(b.x), Z(b.z)); } else if (b.land) { g.fillStyle = '#fff'; text(b.map || b.land, X(b.x), Z(b.z), (Math.min(b.w, 20) - 0.6) * k); } }
       g.fillStyle = '#fff'; text('Park', X(-24), Z(14), 20 * k); g.fillStyle = '#14261f'; text('Market', X(59), Z(-13.5), 30 * k);
       if (there) { g.fillStyle = '#fff'; text('Car park', X(-2), Z(77), 13 * k); text('Bikes', X(-73), Z(78.5), 9 * k); text('Tennis', X(0.5), Z(109), 9.6 * k); text('Field', X(-38), Z(123.4), 40 * k); g.fillStyle = '#14261f'; text('Garden', X(-76), Z(109), 9.6 * k); }
       else { g.fillStyle = '#fff5d1'; g.fillRect(X(CAMPUS.x0), Z(68), wide, 64 * k); g.strokeStyle = '#14261f'; g.lineWidth = 2 * dpr; g.strokeRect(X(CAMPUS.x0), Z(68), wide, 64 * k); g.fillStyle = '#14261f'; font(big * 1.6); g.fillText('?', X(CAMPUS.gate), Z(76)); }

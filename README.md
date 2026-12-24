@@ -468,13 +468,13 @@ Word documents:
 
 ## games
 - [All Levels – Who Wants to Be a Millionaire – Whole-Class Projector Game](games/millionaire-quiz.html) – Whole-class projector game, teacher-led: graded E1–E3 question sets, three lifelines, and a copy-and-paste prompt for any AI to make a new question set for every player
+- [Atin Town – 3D ESOL Speaking & Life Skills Game (E1–E3)](games/esol-town/index.html) – Walk round a British town, ask the way and talk to people by writing or speaking: shops, doctor, bank, jobs, trains and a college campus with exam practice. Best on a PC in Chrome or Edge. Includes a link to the Claude version.
 - [Block Drop](games/block-drop.html)
 - [Blockbusters ABC Quiz](games/blockbusters-abc-quiz.html) – Projector team game
 - [E2–L1 Family Fortunes Game](games/family-fortunes.html) – Projector team game
 - [ESOL All Levels – Classroom Tool – A–D / 1–4 Vote Card](games/classroom-tool-vote-card.html)
 - [ESOL All Levels – Classroom Tool – Memory Challenge Timer](games/memory-challenge-timer.html) – Show a picture for a set time, blank it automatically, then reveal it to check.
 - [ESOL All Levels – Classroom Wheel and Picker – Projector Tool](games/classroom-wheel-and-picker.html) – Wheel, tap-to-order and random picker, with presets for days, superlative questions, alphabetical order and Leila's day. Replaces the paper cut-out sheets.
-- [ESOL Town – 3D Speaking & Life Skills Game (E1–E3)](games/esol-town/index.html) – Walk round a British town, ask the way and talk to people by writing or speaking: shops, doctor, bank, jobs, trains and a college campus with exam practice. Best on a PC in Chrome or Edge. Includes a link to the Claude version.
 - [Grammar Blast](games/grammar-blast.html)
 - [Hangman – Word Guessing – Whole-Class Game](games/hangman-word-guessing.html) – Two teams, clues, ready-made word lists (ESOL courses, places, jobs) or paste your own words.
 - [Phone Games – Scan and Play (QR codes for early finishers)](games/phone-games-qr.html)

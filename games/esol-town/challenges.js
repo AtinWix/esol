@@ -1,4 +1,4 @@
-// All the English content of ESOL Town. To add a challenge, copy one and change the words.
+// All the English content of Atin Town. To add a challenge, copy one and change the words.
 //
 // A challenge is a list of steps. In each step the person says something (say) and the learner replies.
 //   task   what the learner has to do, as written on the challenge card
@@ -892,7 +892,7 @@
       story: "Your parents are going to visit you next month for three nights, from Friday to Monday. Your flat is too small. Your father can't walk up a lot of stairs. Book a room for them.",
       practise: "making a booking, explaining needs, comparing",
       steps: [
-        { say: "Good afternoon, and welcome to the Station Hotel. How can I help?", task: "Say what you need", polite: ['hello'],
+        { say: "Good afternoon, and welcome to the hotel. How can I help?", task: "Say what you need", polite: ['hello'],
           need: [{ ok: /room|book|stay|reserv/i, miss: "Would you like to book a room?", yes: true }],
           hint: "Good afternoon. I'd like to book…", model: "Good afternoon. I'd like to book a room for my parents, please." },
         { say: "Certainly. When are they coming, and how long are they going to stay?", task: "Say when they are coming and for how long",
