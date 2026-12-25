@@ -1,0 +1,105 @@
+{
+ "title": "E3 Speaking & Listening – Agree to Disagree – Phones at the Dinner Table (Task 4) – Lesson Audio",
+ "voices": {
+  "Helen": "Kore",
+  "Max": "Puck",
+  "George": "Charon",
+  "Presenter": "Aoede",
+  "Mrs Ali": "Leda",
+  "Mr Grant": "Orus"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – A family dinner",
+   "lines": [
+    [
+     "Helen",
+     "Max, please put your phone away. We’re having dinner."
+    ],
+    [
+     "Max",
+     "One minute, Mum. I’m answering my football team. It’s important."
+    ],
+    [
+     "Helen",
+     "It can wait. Dinner is our only time together. Dad, what do you think?"
+    ],
+    [
+     "George",
+     "Well, when I was a boy, we had the radio on every night at dinner. The whole family listened. So is a phone really so different?"
+    ],
+    [
+     "Helen",
+     "Yes, it is! You all listened together. Max is alone with his screen."
+    ],
+    [
+     "George",
+     "You’ve got a point. But a quick message is OK sometimes, in my opinion."
+    ],
+    [
+     "Max",
+     "Thank you, Grandad! And Mum, you looked at your phone at breakfast."
+    ],
+    [
+     "Helen",
+     "Did I? Oh. That was work … OK, you’re right. That wasn’t fair."
+    ],
+    [
+     "George",
+     "So, how about a new rule? Nobody uses a phone for the first thirty minutes."
+    ],
+    [
+     "Max",
+     "Even Mum?"
+    ],
+    [
+     "Helen",
+     "Even me. Half an hour. Agreed?"
+    ],
+    [
+     "Max",
+     "Agreed. Can I have some more potatoes?"
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – On the radio",
+   "lines": [
+    [
+     "Presenter",
+     "Good morning! A local school has a new rule. Students can’t use their phones at any time during the school day, even at lunchtime. I have two parents with me. Mrs Ali, what do you think?"
+    ],
+    [
+     "Mrs Ali",
+     "I think it’s wonderful. My son told me that children are playing football together again at lunchtime. Before, they just looked at their screens."
+    ],
+    [
+     "Presenter",
+     "Mr Grant?"
+    ],
+    [
+     "Mr Grant",
+     "I’m not so sure. My daughter takes two buses home. In winter, it’s dark. If something goes wrong, I want her to have a phone."
+    ],
+    [
+     "Mrs Ali",
+     "That’s true. In an emergency, a phone is useful. I agree with that."
+    ],
+    [
+     "Mr Grant",
+     "So why don’t the teachers collect the phones in the morning and give them back at half past three?"
+    ],
+    [
+     "Mrs Ali",
+     "Yes, that’s a good idea. They have a phone for the journey, but not for the lunch break."
+    ],
+    [
+     "Presenter",
+     "Well, that’s nice! You agree on something. Thank you both."
+    ]
+   ]
+  }
+ ]
+}
