@@ -1,0 +1,128 @@
+{
+ "title": "L1 Speaking & Listening – A Difficult Conversation – Staying Polite and Firm (Task 4) – Lesson Audio",
+ "voices": {
+  "Narrator": "Kore",
+  "Kate": "Aoede",
+  "Dean": "Puck",
+  "Assistant": "Leda",
+  "Mr Osman": "Charon"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – Two versions",
+   "lines": [
+    [
+     "Narrator",
+     "Version one."
+    ],
+    [
+     "Kate",
+     "Oi! Do you know what time it is? You’re so selfish!"
+    ],
+    [
+     "Dean",
+     "Excuse me? It’s my flat. I can do what I like in it."
+    ],
+    [
+     "Kate",
+     "You’re always drilling! Every single morning!"
+    ],
+    [
+     "Dean",
+     "That’s not true. It was three days. And your television isn’t exactly quiet."
+    ],
+    [
+     "Kate",
+     "Right. I’m calling the council!"
+    ],
+    [
+     "Dean",
+     "Go ahead!"
+    ],
+    [
+     "Narrator",
+     "Version two."
+    ],
+    [
+     "Kate",
+     "Hi, Dean. Have you got a minute?"
+    ],
+    [
+     "Dean",
+     "Sure. What’s up?"
+    ],
+    [
+     "Kate",
+     "I noticed that you’ve started drilling at about seven in the morning. The thing is, I’m a nurse and I’m on nights this month. When the drilling starts, I’ve only just got into bed."
+    ],
+    [
+     "Dean",
+     "Oh no. I had no idea. I’m sorry. I start work at noon, so the morning is the only time I’ve got."
+    ],
+    [
+     "Kate",
+     "I understand that, and I know the work has to be done. Would you mind doing the noisy jobs a bit later?"
+    ],
+    [
+     "Dean",
+     "Well, I could paint first and leave the drilling until after eleven. Would that help?"
+    ],
+    [
+     "Kate",
+     "That would be perfect. Thank you."
+    ],
+    [
+     "Dean",
+     "No problem. Thanks for telling me nicely!"
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – The phone company",
+   "lines": [
+    [
+     "Assistant",
+     "Good afternoon, customer services. How can I help?"
+    ],
+    [
+     "Mr Osman",
+     "Good afternoon. I’m afraid there’s a mistake with my bill. I cancelled my contract in March, but you took thirty-two pounds from my account in April."
+    ],
+    [
+     "Assistant",
+     "I’m sorry, but I can’t see a cancellation on the system."
+    ],
+    [
+     "Mr Osman",
+     "I understand. However, I have an email from your company, dated the fourth of March, with a reference number. Shall I read it to you?"
+    ],
+    [
+     "Assistant",
+     "Yes, please. … Oh, I see it now. I do apologise. I can offer you a voucher for forty pounds."
+    ],
+    [
+     "Mr Osman",
+     "That’s kind of you, but I’m no longer a customer, so I’d prefer a refund."
+    ],
+    [
+     "Assistant",
+     "Of course. It will be in your account within five working days."
+    ],
+    [
+     "Mr Osman",
+     "Thank you. Would you mind sending me an email to confirm that?"
+    ],
+    [
+     "Assistant",
+     "Not at all. I’m sending it now."
+    ],
+    [
+     "Mr Osman",
+     "I appreciate your help."
+    ]
+   ]
+  }
+ ]
+}
