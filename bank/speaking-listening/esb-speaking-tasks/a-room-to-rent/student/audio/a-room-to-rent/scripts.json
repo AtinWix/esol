@@ -1,0 +1,121 @@
+{
+ "title": "E1 Speaking & Listening – A Room to Rent – Is There a Desk? – Lesson Audio",
+ "voices": {
+  "Mrs Green": "Kore",
+  "Sami": "Puck"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – Asking about a room",
+   "lines": [
+    [
+     "Mrs Green",
+     "Hello?"
+    ],
+    [
+     "Sami",
+     "Hello. My name is Sami. Is the room free?"
+    ],
+    [
+     "Mrs Green",
+     "Yes, it is."
+    ],
+    [
+     "Sami",
+     "Great. How much is it?"
+    ],
+    [
+     "Mrs Green",
+     "It’s six hundred pounds a month."
+    ],
+    [
+     "Sami",
+     "OK. Is there a desk in the room?"
+    ],
+    [
+     "Mrs Green",
+     "No, there isn’t. There’s a bed and a big wardrobe."
+    ],
+    [
+     "Sami",
+     "How many people live in the house?"
+    ],
+    [
+     "Mrs Green",
+     "Three people."
+    ],
+    [
+     "Sami",
+     "And is there a washing machine?"
+    ],
+    [
+     "Mrs Green",
+     "Yes, there is. It’s in the kitchen."
+    ],
+    [
+     "Sami",
+     "Good. Is there a garden?"
+    ],
+    [
+     "Mrs Green",
+     "Yes, a small one. And the house is near the station."
+    ],
+    [
+     "Sami",
+     "That’s perfect. Can I see the room today?"
+    ],
+    [
+     "Mrs Green",
+     "Yes. Come at six o’clock."
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – Welcome to the house",
+   "lines": [
+    [
+     "Mrs Green",
+     "Come in, Sami! The kitchen is here, next to the front door."
+    ],
+    [
+     "Sami",
+     "It’s nice and clean!"
+    ],
+    [
+     "Mrs Green",
+     "Thank you. This is the fridge. The top shelf is for you."
+    ],
+    [
+     "Sami",
+     "OK. Where’s my room?"
+    ],
+    [
+     "Mrs Green",
+     "It’s on the first floor, next to the bathroom. Come and see."
+    ],
+    [
+     "Sami",
+     "Oh, I like it! There are two windows."
+    ],
+    [
+     "Mrs Green",
+     "Yes. Please don’t smoke in the house. Music is OK, but not at night."
+    ],
+    [
+     "Sami",
+     "That’s fine. I don’t smoke."
+    ],
+    [
+     "Mrs Green",
+     "And we put the bins out on Tuesdays."
+    ],
+    [
+     "Sami",
+     "No problem. I want the room, please!"
+    ]
+   ]
+  }
+ ]
+}

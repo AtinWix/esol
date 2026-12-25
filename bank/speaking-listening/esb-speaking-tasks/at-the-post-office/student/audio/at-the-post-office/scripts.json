@@ -1,0 +1,123 @@
+{
+ "title": "E1 Speaking & Listening – At the Post Office – Letters and Parcels – Lesson Audio",
+ "voices": {
+  "Man": "Puck",
+  "Lina": "Kore",
+  "Woman": "Aoede",
+  "Omar": "Charon"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – A parcel for my sister",
+   "lines": [
+    [
+     "Man",
+     "Good morning. Can I help you?"
+    ],
+    [
+     "Lina",
+     "Yes, please. I want to send this parcel to my sister in Italy."
+    ],
+    [
+     "Man",
+     "OK. What’s in the parcel?"
+    ],
+    [
+     "Lina",
+     "It’s a dress."
+    ],
+    [
+     "Man",
+     "Put it here, please. It’s two kilos. Do you want fast post or cheap post?"
+    ],
+    [
+     "Lina",
+     "How much is fast post?"
+    ],
+    [
+     "Man",
+     "It’s forty pounds. It takes two days."
+    ],
+    [
+     "Lina",
+     "Oh, that’s expensive! And cheap post?"
+    ],
+    [
+     "Man",
+     "Cheap post is fourteen pounds. It takes five days."
+    ],
+    [
+     "Lina",
+     "Cheap post, please."
+    ],
+    [
+     "Man",
+     "OK. Write your sister’s name and address on this form."
+    ],
+    [
+     "Lina",
+     "Here you are."
+    ],
+    [
+     "Man",
+     "Thank you. That’s fourteen pounds, please."
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – Where is my parcel?",
+   "lines": [
+    [
+     "Woman",
+     "Hello. Can I help you?"
+    ],
+    [
+     "Omar",
+     "Hi. I have this card. My parcel is here."
+    ],
+    [
+     "Woman",
+     "OK. Do you have a passport or a driving licence?"
+    ],
+    [
+     "Omar",
+     "Yes. Here’s my passport."
+    ],
+    [
+     "Woman",
+     "Thank you. What’s your address?"
+    ],
+    [
+     "Omar",
+     "It’s Flat sixteen, Hill House."
+    ],
+    [
+     "Woman",
+     "Sixty?"
+    ],
+    [
+     "Omar",
+     "No, sixteen. One, six."
+    ],
+    [
+     "Woman",
+     "OK, one minute. Is it a big brown box?"
+    ],
+    [
+     "Omar",
+     "Yes! It’s from my mother. She sends me coffee."
+    ],
+    [
+     "Woman",
+     "Here you are."
+    ],
+    [
+     "Omar",
+     "Thank you very much!"
+    ]
+   ]
+  }
+ ]
+}
