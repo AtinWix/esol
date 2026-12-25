@@ -1,0 +1,75 @@
+{
+ "title": "E3 Speaking & Listening – One Thousand Pounds to Spend – A Residents’ Meeting (Task 4) – Lesson Audio",
+ "voices": {
+  "Yusra": "Kore",
+  "Martin": "Puck",
+  "Dev": "Charon",
+  "Manager": "Aoede"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – The meeting",
+   "lines": [
+    [
+     "Yusra",
+     "OK, everyone. We’ve got one thousand pounds. What should we do with it? I think we should start with the garden."
+    ],
+    [
+     "Martin",
+     "What do you want to do there?"
+    ],
+    [
+     "Yusra",
+     "I’d like to buy a table and some chairs. It’s four hundred pounds. Then we can eat outside in the summer."
+    ],
+    [
+     "Martin",
+     "I’m afraid I don’t agree. People will sit there all night, and it’ll be really noisy."
+    ],
+    [
+     "Yusra",
+     "I see what you mean, Martin, but we can have a rule. Nobody can use the table after nine o’clock."
+    ],
+    [
+     "Martin",
+     "Hmm. OK, that’s a good point. What do you think, Dev?"
+    ],
+    [
+     "Dev",
+     "I like the table, but the path is a bigger problem. It’s very dark at night. My mother fell there last week. In my opinion, we need some lights."
+    ],
+    [
+     "Martin",
+     "You’re absolutely right, Dev. How much are they?"
+    ],
+    [
+     "Dev",
+     "About three hundred and fifty pounds."
+    ],
+    [
+     "Yusra",
+     "So that’s seven hundred and fifty for the table and the lights. What about the other two hundred and fifty?"
+    ],
+    [
+     "Martin",
+     "Why don’t we ask the other residents? They might have some good ideas."
+    ],
+    [
+     "Dev",
+     "I agree. Let’s put a notice in the hall."
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – A message from the manager",
+   "lines": [
+    [
+     "Manager",
+     "Hello, this is Tina Marsh, the manager of Alder Court. Thank you for your plan for the one thousand pounds. I think it’s excellent! I have some news. The benches are arriving first, on Monday. The workers are coming next Thursday morning to put in the bike rack, so please move your bikes from the hall before then. The lights will come at the end of the month. There’s one small problem. The price of the sandpit is higher now. We can still have it, but we’ll need to build it ourselves. So, who would like to help? There’s a list in the hall. Please write your name on it if you’re free. Thank you, and goodbye."
+    ]
+   ]
+  }
+ ]
+}
