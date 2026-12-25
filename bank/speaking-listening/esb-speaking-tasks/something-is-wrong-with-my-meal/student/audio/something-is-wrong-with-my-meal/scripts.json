@@ -1,0 +1,74 @@
+{
+ "title": "E2 Speaking & Listening – Something Is Wrong with My Meal – In a Restaurant (Task 4) – Lesson Audio",
+ "voices": {
+  "Waiter": "Puck",
+  "Marek": "Charon",
+  "Lucy": "Kore"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – At table nine",
+   "lines": [
+    [
+     "Waiter",
+     "Here you are. One fish with rice, and one tomato soup."
+    ],
+    [
+     "Marek",
+     "Excuse me. I’m sorry, but I ordered chicken with rice. This is fish."
+    ],
+    [
+     "Waiter",
+     "Oh! I’m very sorry. I’ll change it for you."
+    ],
+    [
+     "Lucy",
+     "Marek, this soup is terrible. It’s too salty."
+    ],
+    [
+     "Marek",
+     "Tell him, Lucy. We waited forty minutes for this!"
+    ],
+    [
+     "Lucy",
+     "Excuse me. This soup is too salty for me. Could I have something different, please?"
+    ],
+    [
+     "Waiter",
+     "Of course. Would you like the vegetable soup? It’s very good."
+    ],
+    [
+     "Lucy",
+     "Yes, please. Thank you."
+    ],
+    [
+     "Waiter",
+     "Is everything all right now?"
+    ],
+    [
+     "Marek",
+     "Yes, the chicken was lovely. Could we have the bill, please? … Hmm. There are three drinks on here, but we only had two."
+    ],
+    [
+     "Waiter",
+     "Let me see. Yes, you’re right. I’m so sorry about this evening. I’ll take off the extra drink, and five pounds for the long wait."
+    ],
+    [
+     "Lucy",
+     "That’s very kind. Thank you."
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – A phone review",
+   "lines": [
+    [
+     "Lucy",
+     "Hi, Ana, it’s Lucy. You’re going to the Olive Tree with your parents, right? We were there on Saturday, so here’s some advice. The waiter was lovely. He made some mistakes, but he was really kind. The problem is the time. We waited forty minutes, because there was only one cook and too many customers. So don’t go on a Saturday. Go on Tuesday. It’s quiet, and it’s cheaper too. And one more thing: don’t have the tomato soup! It was too salty. But Marek’s chicken was delicious, so try that. Have a nice time. Bye!"
+    ]
+   ]
+  }
+ ]
+}
