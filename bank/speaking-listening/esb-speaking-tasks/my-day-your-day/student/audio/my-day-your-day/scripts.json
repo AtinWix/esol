@@ -1,0 +1,63 @@
+{
+ "title": "E1 Speaking & Listening – My Day, Your Day – Talking About Routines (Task 1) – Lesson Audio",
+ "voices": {
+  "Sami": "Puck",
+  "Rob": "Charon"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – Two brothers",
+   "lines": [
+    [
+     "Sami",
+     "Hi, Rob! How is your new job?"
+    ],
+    [
+     "Rob",
+     "It’s good. I work in a hotel now. I work at night."
+    ],
+    [
+     "Sami",
+     "At night! What time do you start?"
+    ],
+    [
+     "Rob",
+     "I start at ten o’clock at night. I finish at six in the morning."
+    ],
+    [
+     "Sami",
+     "When do you eat?"
+    ],
+    [
+     "Rob",
+     "I have soup at midnight. It’s very quiet in the hotel."
+    ],
+    [
+     "Sami",
+     "And how do you go home?"
+    ],
+    [
+     "Rob",
+     "I go by bike. There aren’t any cars at six o’clock!"
+    ],
+    [
+     "Sami",
+     "Do you go to bed then?"
+    ],
+    [
+     "Rob",
+     "No, I have breakfast first. I usually go to bed at eight."
+    ],
+    [
+     "Sami",
+     "Eight in the morning! And do you work every day?"
+    ],
+    [
+     "Rob",
+     "No, I don’t work on Sundays. I always play football with my friends."
+    ]
+   ]
+  }
+ ]
+}
