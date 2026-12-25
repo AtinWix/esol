@@ -1,0 +1,55 @@
+{
+ "title": "L1 Speaking & Listening – A Short Presentation – Persuade Your Listeners – Lesson Audio",
+ "voices": {
+  "Dana": "Kore",
+  "Ruth": "Aoede",
+  "Ben": "Puck",
+  "Mr Hall": "Charon"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – A two-minute talk",
+   "lines": [
+    [
+     "Dana",
+     "Good morning, everyone. How many of you have clothes at home that you never wear? Yes, most of us! Today I’d like to explain why our college should open a swap shop. That’s a small room where you bring things you don’t need, and take something you do. No money at all. Firstly, it would help students to save money. Last month I needed a winter coat. In the shops, it was fifty pounds. In a swap shop, it would cost nothing. Secondly, it would reduce waste. A college in the next town opened a swap shop last year, and it saved two hundred bags of clothes from the rubbish. Two hundred! Now, some people may say, “Who’s going to look after it?” That’s a fair point. We would need volunteers, and ten students have already offered to help. To sum up, a swap shop is good for our pockets and good for the planet. If you like the idea, please sign the list by the door before you leave. Thank you for listening. Are there any questions?"
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – Questions after the talk",
+   "lines": [
+    [
+     "Ruth",
+     "Hi, Dana. I enjoyed that. But what will you do with the things that nobody takes?"
+    ],
+    [
+     "Dana",
+     "Thank you, Ruth. That’s a good question. Every three months, we’ll give them to a charity."
+    ],
+    [
+     "Ben",
+     "How many people used the swap shop at the other college?"
+    ],
+    [
+     "Dana",
+     "I’m afraid I don’t know the exact number, but I’ll find out and email you."
+    ],
+    [
+     "Mr Hall",
+     "I’m sorry, but I can see a problem. In a week, that room will be a terrible mess, with clothes all over the floor."
+    ],
+    [
+     "Dana",
+     "I take your point, Mr Hall. It could get messy. That’s why two volunteers will tidy it at the end of every day. Would you like to be one of them?"
+    ],
+    [
+     "Mr Hall",
+     "Ha! Well, perhaps I would."
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "title": "L1 Speaking & Listening – A Podcast About Sleep – Problems and Solutions – Lesson Audio",
+ "voices": {
+  "Grace": "Kore",
+  "Hassan": "Puck",
+  "Irina": "Aoede",
+  "Leo": "Charon",
+  "Doctor Osei": "Orus"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – Three callers",
+   "lines": [
+    [
+     "Grace",
+     "Welcome back to Better Days, the health podcast. Today we’re talking about sleep. Our first caller is Hassan. Hello, Hassan!"
+    ],
+    [
+     "Hassan",
+     "Hi, Grace. I’m a hospital porter. One week I work nights, and the next week I work days. My body never knows what time it is. Last Thursday I dozed off on the bus and woke up at the last stop, miles from home. That really scared me, because I drive to work sometimes."
+    ],
+    [
+     "Grace",
+     "I’m glad you were only a passenger! And now, Irina. What’s the problem?"
+    ],
+    [
+     "Irina",
+     "Well, I go to bed at eleven, and then I just lie there. I look at the clock. Midnight. I look again. Half past one. Then I think, “I’ve only got five hours left!” By the evening I’m dreading going to bed. My heart beats faster when I brush my teeth!"
+    ],
+    [
+     "Grace",
+     "A lot of listeners will know that feeling. Finally, Leo."
+    ],
+    [
+     "Leo",
+     "Hello. I sleep like a log, but my daughter doesn’t. She’s fourteen, and she’s on her phone until after midnight. I took the phone away for a week, but we just argued every evening. Now she isn’t speaking to me!"
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – The expert’s advice",
+   "lines": [
+    [
+     "Grace",
+     "With me is Doctor Osei, who runs a sleep clinic. Doctor, what would you say to Hassan?"
+    ],
+    [
+     "Doctor Osei",
+     "Shift work is hard on the body. Hassan, when you sleep in the day, wear an eye mask and make your room as dark as possible. And tell your family your sleeping hours. Put them on the fridge, so nobody wakes you up."
+    ],
+    [
+     "Grace",
+     "And Irina, who watches the clock?"
+    ],
+    [
+     "Doctor Osei",
+     "Irina, turn the clock around, so you can’t see it. And here’s something that surprises people. If you’re still awake after about twenty minutes, don’t stay in bed. Get up. Sit somewhere quiet, read a few pages, and go back when you feel sleepy."
+    ],
+    [
+     "Grace",
+     "Interesting! And what about Leo’s daughter?"
+    ],
+    [
+     "Doctor Osei",
+     "Leo, I understand why you took the phone, but teenagers hate unfair rules. So make one rule for the whole family. From nine o’clock, all the phones charge in the kitchen. Yes, Leo, yours too!"
+    ],
+    [
+     "Grace",
+     "Oh dear. I think my own phone needs to go in the kitchen as well!"
+    ]
+   ]
+  }
+ ]
+}
