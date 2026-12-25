@@ -1,0 +1,83 @@
+{
+ "title": "E2 Speaking & Listening – We Missed the Train! – Asking for Help at a Station – Lesson Audio",
+ "voices": {
+  "Dina": "Kore",
+  "Clerk": "Puck",
+  "Announcer 1": "Aoede",
+  "Announcer 2": "Charon"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – At the ticket office",
+   "lines": [
+    [
+     "Dina",
+     "Excuse me, could you help us? We missed our train to Brighton."
+    ],
+    [
+     "Clerk",
+     "Oh dear. Which train was it?"
+    ],
+    [
+     "Dina",
+     "The ten fifteen. We left home early, but our bus was late."
+    ],
+    [
+     "Clerk",
+     "Don’t worry. There’s another one at ten fifty."
+    ],
+    [
+     "Dina",
+     "Great. Do we have to buy new tickets?"
+    ],
+    [
+     "Clerk",
+     "Let me see. No, these are fine. You can use them all day."
+    ],
+    [
+     "Dina",
+     "Oh, good. Which platform is it?"
+    ],
+    [
+     "Clerk",
+     "Platform nine. It’s over there, behind the café."
+    ],
+    [
+     "Dina",
+     "And do we have to change?"
+    ],
+    [
+     "Clerk",
+     "No, it goes straight to Brighton. It stops at Gatwick, but you stay on the train."
+    ],
+    [
+     "Dina",
+     "Thank you so much. Come on, Sami. We’ve got half an hour. We’re going to have a hot chocolate!"
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – Station announcements",
+   "lines": [
+    [
+     "Announcer 1",
+     "One. This is a platform change. The three twenty-five train to Cambridge will now leave from platform six, not platform two. Platform six for the three twenty-five to Cambridge."
+    ],
+    [
+     "Announcer 2",
+     "Two. We are sorry that the four ten train to Norwich is thirty minutes late. This is because of heavy snow."
+    ],
+    [
+     "Announcer 1",
+     "Three. The train to Dover is ready to leave from platform one. The café on this train is closed today, so please buy your food and drinks in the station."
+    ],
+    [
+     "Announcer 2",
+     "Four. This is a message for Mr Khan. We have found your wallet. Please come to the information desk, next to platform four."
+    ]
+   ]
+  }
+ ]
+}

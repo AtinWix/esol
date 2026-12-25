@@ -1,0 +1,107 @@
+{
+ "title": "L1 Speaking & Listening – Who Gets the Job? – A Hiring Panel (Task 4) – Lesson Audio",
+ "voices": {
+  "Marta": "Kore",
+  "Neil": "Puck",
+  "Ms Hall": "Aoede",
+  "Raj": "Charon"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – Two good candidates",
+   "lines": [
+    [
+     "Marta",
+     "So, Neil, it’s between Ellen and Josef. What do you think?"
+    ],
+    [
+     "Neil",
+     "You go first."
+    ],
+    [
+     "Marta",
+     "Well, for me it’s Ellen. She’s been in the business for twelve years. She knows exactly how a busy kitchen works."
+    ],
+    [
+     "Neil",
+     "That’s true. But have you noticed that she’s had five jobs in six years? I’m not convinced that she’d stay."
+    ],
+    [
+     "Marta",
+     "Hmm. That’s a fair point. And Josef?"
+    ],
+    [
+     "Neil",
+     "What stood out for me was his questions. He asked how we deal with waste, and what our regular customers complain about. Nobody else asked anything like that."
+    ],
+    [
+     "Marta",
+     "I agree, he was impressive. The trouble is that he’s never been in charge of a team."
+    ],
+    [
+     "Neil",
+     "He’s a fast learner, though."
+    ],
+    [
+     "Marta",
+     "What if we trained him for a month before he took over?"
+    ],
+    [
+     "Neil",
+     "That’s possible. But training costs money. Look, why don’t we see them in action first? Each of them could do a trial shift next week."
+    ],
+    [
+     "Marta",
+     "Both of them? Actually, that’s fairer. Let’s do that, and then decide."
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – The phone call",
+   "lines": [
+    [
+     "Ms Hall",
+     "Hello, is that Raj? It’s Pauline Hall from Elm Road Health Centre."
+    ],
+    [
+     "Raj",
+     "Oh, hello! Yes, speaking."
+    ],
+    [
+     "Ms Hall",
+     "I’m calling about the receptionist job. I’m delighted to say that we’d like to offer it to you."
+    ],
+    [
+     "Raj",
+     "Really? Wow! I honestly didn’t expect that. Thank you so much!"
+    ],
+    [
+     "Ms Hall",
+     "The candidates were strong, but your manager told us how calm you were with angry customers. That’s exactly what we need here."
+    ],
+    [
+     "Raj",
+     "That’s very kind of him. Will there be any training?"
+    ],
+    [
+     "Ms Hall",
+     "Yes, you’ll spend the first week with our senior receptionist. Could you start on Monday the third?"
+    ],
+    [
+     "Raj",
+     "That’s perfect."
+    ],
+    [
+     "Ms Hall",
+     "Good. Please bring your passport on the first day, so that we can check your documents. You don’t need anything else. We’ll give you a uniform."
+    ],
+    [
+     "Raj",
+     "I’ll be there. Thank you again!"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+{
+ "title": "E1 Speaking & Listening – Is This Your Bag? – At Lost Property (Task 4) – Lesson Audio",
+ "voices": {
+  "Clerk": "Puck",
+  "Maryam": "Kore",
+  "Teacher": "Aoede",
+  "Lan": "Leda",
+  "Pedro": "Charon"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – I can’t find my bag",
+   "lines": [
+    [
+     "Clerk",
+     "Good afternoon. Can I help you?"
+    ],
+    [
+     "Maryam",
+     "Yes, please. I can’t find my bag."
+    ],
+    [
+     "Clerk",
+     "OK. What colour is it?"
+    ],
+    [
+     "Maryam",
+     "It’s green."
+    ],
+    [
+     "Clerk",
+     "And how big is it?"
+    ],
+    [
+     "Maryam",
+     "It’s small."
+    ],
+    [
+     "Clerk",
+     "What is it made of?"
+    ],
+    [
+     "Maryam",
+     "It’s made of leather."
+    ],
+    [
+     "Clerk",
+     "I have two small green bags here. What is in your bag?"
+    ],
+    [
+     "Maryam",
+     "My keys and my glasses. And there is a white star on it."
+    ],
+    [
+     "Clerk",
+     "A white star … Yes! Is this yours?"
+    ],
+    [
+     "Maryam",
+     "Yes, it’s mine! Thank you! Where is it from?"
+    ],
+    [
+     "Clerk",
+     "It’s from the number eighteen bus."
+    ],
+    [
+     "Maryam",
+     "Yes, I go to work on the number eighteen every morning. How much is it?"
+    ],
+    [
+     "Clerk",
+     "It’s five pounds, please."
+    ],
+    [
+     "Maryam",
+     "Here you are. Thank you!"
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – Whose is it?",
+   "lines": [
+    [
+     "Teacher",
+     "Excuse me, everyone! Look, there are three things on my table. Whose is this scarf?"
+    ],
+    [
+     "Lan",
+     "It’s mine! Thank you."
+    ],
+    [
+     "Teacher",
+     "You’re welcome, Lan. And these gloves? They’re brown. Pedro, are they yours?"
+    ],
+    [
+     "Pedro",
+     "No, my gloves are black. They’re in my bag."
+    ],
+    [
+     "Lan",
+     "They’re Sofia’s. She has brown gloves."
+    ],
+    [
+     "Teacher",
+     "Thank you. And the last thing … a cheese sandwich! Whose is this?"
+    ],
+    [
+     "Pedro",
+     "Oh no! That’s my lunch!"
+    ]
+   ]
+  }
+ ]
+}
