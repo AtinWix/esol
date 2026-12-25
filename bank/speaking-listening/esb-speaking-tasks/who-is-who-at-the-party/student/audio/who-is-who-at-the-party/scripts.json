@@ -1,0 +1,55 @@
+{
+ "title": "E1 Speaking & Listening – Who Is Who at the Party? – Clothes and Actions – Lesson Audio",
+ "voices": {
+  "Lucy": "Kore",
+  "Rosa": "Aoede"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – Maya’s party",
+   "lines": [
+    [
+     "Lucy",
+     "Hi, Rosa! It’s Lucy. Are you at Maya’s party?"
+    ],
+    [
+     "Rosa",
+     "Yes, I am! It’s great. I’m eating some cake."
+    ],
+    [
+     "Lucy",
+     "Lovely! I don’t know Maya. Who is she?"
+    ],
+    [
+     "Rosa",
+     "She’s the woman in the red dress. She’s opening her presents."
+    ],
+    [
+     "Lucy",
+     "And is Tom there?"
+    ],
+    [
+     "Rosa",
+     "Yes. He’s in the kitchen. He’s wearing a green jumper."
+    ],
+    [
+     "Lucy",
+     "Are there any children?"
+    ],
+    [
+     "Rosa",
+     "Yes, there are five. They’re playing a game in the garden. Where are you?"
+    ],
+    [
+     "Lucy",
+     "I’m waiting for the bus. What number is the house?"
+    ],
+    [
+     "Rosa",
+     "It’s number forty-two. See you soon!"
+    ]
+   ]
+  }
+ ]
+}

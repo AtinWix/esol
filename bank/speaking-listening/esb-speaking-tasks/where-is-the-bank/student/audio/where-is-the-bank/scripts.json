@@ -1,0 +1,72 @@
+{
+ "title": "E1 Speaking & Listening – Where Is the Bank? – Places and Directions – Lesson Audio",
+ "voices": {
+  "Man": "Puck",
+  "Woman": "Kore",
+  "Boy": "Charon"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – Three people ask the way",
+   "lines": [
+    [
+     "Man",
+     "One."
+    ],
+    [
+     "Woman",
+     "Excuse me. Where is the post office, please?"
+    ],
+    [
+     "Man",
+     "The post office? It’s opposite the park."
+    ],
+    [
+     "Woman",
+     "Opposite the park. Thank you."
+    ],
+    [
+     "Man",
+     "Two."
+    ],
+    [
+     "Boy",
+     "Excuse me. Is there a dentist near here?"
+    ],
+    [
+     "Woman",
+     "Yes, there is. Go straight on and turn right. The dentist is next to a café."
+    ],
+    [
+     "Boy",
+     "Straight on, turn right, next to a café. Thanks!"
+    ],
+    [
+     "Man",
+     "Three."
+    ],
+    [
+     "Woman",
+     "Hello. I want to buy some bread. Is there a bakery near here?"
+    ],
+    [
+     "Man",
+     "Yes. It’s between the bank and the library."
+    ],
+    [
+     "Woman",
+     "Is it far?"
+    ],
+    [
+     "Man",
+     "No, it’s only two minutes from here."
+    ],
+    [
+     "Woman",
+     "Great. Thank you."
+    ]
+   ]
+  }
+ ]
+}
