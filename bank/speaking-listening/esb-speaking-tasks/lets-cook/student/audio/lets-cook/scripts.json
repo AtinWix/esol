@@ -1,0 +1,97 @@
+{
+ "title": "E1 Speaking & Listening – Let’s Cook! – What Do We Need? (Task 4) – Lesson Audio",
+ "voices": {
+  "Nina": "Kore",
+  "Paul": "Puck"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – In the kitchen",
+   "lines": [
+    [
+     "Nina",
+     "I’m hungry! Let’s make an omelette."
+    ],
+    [
+     "Paul",
+     "Good idea. What do we need?"
+    ],
+    [
+     "Nina",
+     "We need four eggs, some milk, some butter, some cheese and two tomatoes."
+    ],
+    [
+     "Paul",
+     "OK. Look in the fridge. Do we have any milk?"
+    ],
+    [
+     "Nina",
+     "Yes, we have some milk. And we have some butter."
+    ],
+    [
+     "Paul",
+     "Do we have any eggs?"
+    ],
+    [
+     "Nina",
+     "No, we don’t have any eggs. And there isn’t any cheese."
+    ],
+    [
+     "Paul",
+     "How many tomatoes do we have?"
+    ],
+    [
+     "Nina",
+     "Three."
+    ],
+    [
+     "Paul",
+     "Great. And there’s an onion on the table."
+    ],
+    [
+     "Nina",
+     "Good! So we need eggs and cheese."
+    ],
+    [
+     "Paul",
+     "OK. I can go to the shop."
+    ],
+    [
+     "Nina",
+     "Thank you, Paul!"
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – At the shop",
+   "lines": [
+    [
+     "Paul",
+     "Hi, Nina. I’m in the shop. I have the eggs, but there isn’t any cheese!"
+    ],
+    [
+     "Nina",
+     "Oh no. Do they have any mushrooms?"
+    ],
+    [
+     "Paul",
+     "Yes, they do. They’re one pound fifty a bag."
+    ],
+    [
+     "Nina",
+     "Good. A mushroom omelette is nice. Buy one bag, please."
+    ],
+    [
+     "Paul",
+     "OK. And … can I buy some ice cream too?"
+    ],
+    [
+     "Nina",
+     "Yes! Good idea!"
+    ]
+   ]
+  }
+ ]
+}
