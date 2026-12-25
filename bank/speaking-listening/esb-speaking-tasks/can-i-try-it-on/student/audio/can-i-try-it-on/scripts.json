@@ -1,0 +1,130 @@
+{
+ "title": "E1 Speaking & Listening – Can I Try It On? – Buying Clothes (Task 4) – Lesson Audio",
+ "voices": {
+  "Assistant": "Kore",
+  "Omar": "Puck",
+  "Lina": "Aoede"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – In the shop",
+   "lines": [
+    [
+     "Assistant",
+     "Hello. Can I help you?"
+    ],
+    [
+     "Omar",
+     "Yes, please. I need a jacket."
+    ],
+    [
+     "Assistant",
+     "What colour would you like?"
+    ],
+    [
+     "Omar",
+     "Black, please."
+    ],
+    [
+     "Assistant",
+     "What size are you?"
+    ],
+    [
+     "Omar",
+     "I’m a large."
+    ],
+    [
+     "Assistant",
+     "OK. Here is a black jacket."
+    ],
+    [
+     "Omar",
+     "Thank you. Can I try it on?"
+    ],
+    [
+     "Assistant",
+     "Yes, of course. The changing room is next to the shoes."
+    ],
+    [
+     "Omar",
+     "Thanks. Oh, it’s too small."
+    ],
+    [
+     "Assistant",
+     "Sorry, that’s a medium! Here is a large."
+    ],
+    [
+     "Omar",
+     "That’s good. How much is it?"
+    ],
+    [
+     "Assistant",
+     "It’s thirty-five pounds."
+    ],
+    [
+     "Omar",
+     "OK, I’ll take it. Can I pay by card?"
+    ],
+    [
+     "Assistant",
+     "Yes, you can."
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – In the shoe shop",
+   "lines": [
+    [
+     "Assistant",
+     "Good morning. Can I help you?"
+    ],
+    [
+     "Lina",
+     "Yes, please. I need trainers for my son."
+    ],
+    [
+     "Assistant",
+     "How old is he?"
+    ],
+    [
+     "Lina",
+     "He’s seven."
+    ],
+    [
+     "Assistant",
+     "What colour does he like?"
+    ],
+    [
+     "Lina",
+     "He likes red."
+    ],
+    [
+     "Assistant",
+     "OK. These are red. Are they OK?"
+    ],
+    [
+     "Lina",
+     "No, they’re too big. Do you have size twelve?"
+    ],
+    [
+     "Assistant",
+     "Yes. Here you are."
+    ],
+    [
+     "Lina",
+     "Great. How much are they?"
+    ],
+    [
+     "Assistant",
+     "They’re twenty-two pounds."
+    ],
+    [
+     "Lina",
+     "OK, I’ll take them."
+    ]
+   ]
+  }
+ ]
+}

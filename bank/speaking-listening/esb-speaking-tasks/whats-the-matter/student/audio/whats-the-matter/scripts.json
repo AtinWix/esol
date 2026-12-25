@@ -1,0 +1,73 @@
+{
+ "title": "E1 Speaking & Listening – What’s the Matter? – At the Health Centre (Task 4) – Lesson Audio",
+ "voices": {
+  "Receptionist": "Kore",
+  "Mrs Ali": "Aoede"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – At reception",
+   "lines": [
+    [
+     "Receptionist",
+     "Good morning, Park Road Health Centre."
+    ],
+    [
+     "Mrs Ali",
+     "Hello. My son is ill. Can he see a doctor today, please?"
+    ],
+    [
+     "Receptionist",
+     "What’s the matter?"
+    ],
+    [
+     "Mrs Ali",
+     "He has a temperature. He’s very hot."
+    ],
+    [
+     "Receptionist",
+     "OK. What’s his name?"
+    ],
+    [
+     "Mrs Ali",
+     "Sami Ali."
+    ],
+    [
+     "Receptionist",
+     "And what’s his date of birth?"
+    ],
+    [
+     "Mrs Ali",
+     "The fourth of May, 2019."
+    ],
+    [
+     "Receptionist",
+     "Thank you. Can you come at half past ten?"
+    ],
+    [
+     "Mrs Ali",
+     "Yes, that’s fine."
+    ],
+    [
+     "Receptionist",
+     "Good. It’s with Dr Green. Give Sami a lot of water, please."
+    ],
+    [
+     "Mrs Ali",
+     "OK. Thank you. Bye."
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – A message for Mrs Ali",
+   "lines": [
+    [
+     "Receptionist",
+     "Hello, Mrs Ali. This is Park Road Health Centre. I’m sorry, Dr Green is ill today. Sami can see the nurse. The new time is quarter past eleven. Please go to room three. Do you have any medicine for Sami at home? Please bring it with you. Thank you. Goodbye."
+    ]
+   ]
+  }
+ ]
+}
