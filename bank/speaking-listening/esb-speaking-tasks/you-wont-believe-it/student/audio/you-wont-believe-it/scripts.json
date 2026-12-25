@@ -1,0 +1,59 @@
+{
+ "title": "E3 Speaking & Listening – You Won’t Believe It! – Telling a True Story (Task 2) – Lesson Audio",
+ "voices": {
+  "Marek": "Puck",
+  "Joy": "Kore"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – The wedding cake",
+   "lines": [
+    [
+     "Marek",
+     "You won’t believe what happened to me last summer."
+    ],
+    [
+     "Joy",
+     "Go on, tell me!"
+    ],
+    [
+     "Marek",
+     "Well, it was my cousin’s wedding, and I had one job. I had to bring the cake."
+    ],
+    [
+     "Joy",
+     "Oh no. I think I know where this is going."
+    ],
+    [
+     "Marek",
+     "I was driving really slowly, when suddenly I saw a dog. It was sitting in the middle of the road! I stopped, and the cake went straight onto the floor of the car."
+    ],
+    [
+     "Joy",
+     "No way! What did you do?"
+    ],
+    [
+     "Marek",
+     "I nearly cried. But luckily there was a baker’s shop on the corner. They didn’t have a wedding cake, so I bought twenty small cakes and put them on a big plate."
+    ],
+    [
+     "Joy",
+     "That’s so clever! What did the bride say?"
+    ],
+    [
+     "Marek",
+     "She loved it! In the end, she said it was better than a normal cake."
+    ],
+    [
+     "Joy",
+     "Ha ha! That’s brilliant. And was the dog OK?"
+    ],
+    [
+     "Marek",
+     "The dog was fine. It ate the first cake!"
+    ]
+   ]
+  }
+ ]
+}

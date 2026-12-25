@@ -1,0 +1,83 @@
+{
+ "title": "E3 Speaking & Listening – What’s It Called? – Explaining Words You Don’t Know – Lesson Audio",
+ "voices": {
+  "Assistant": "Kore",
+  "Dmitri": "Puck",
+  "Woman": "Aoede",
+  "Man": "Charon"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – In the hardware shop",
+   "lines": [
+    [
+     "Assistant",
+     "Hello there. Can I help you?"
+    ],
+    [
+     "Dmitri",
+     "I hope so. I need three things, but I don’t know the words in English."
+    ],
+    [
+     "Assistant",
+     "No problem. Tell me about them."
+    ],
+    [
+     "Dmitri",
+     "The first one is a thing which you use when the kitchen sink is blocked. It’s got a long stick, and rubber at the end. You push it up and down."
+    ],
+    [
+     "Assistant",
+     "Ah, you mean a plunger! They’re just here. What’s next?"
+    ],
+    [
+     "Dmitri",
+     "It’s very small. It’s used for putting a notice on the wall. You push it in with your thumb. It’s like a very short nail."
+    ],
+    [
+     "Assistant",
+     "A drawing pin. We sell them in boxes of a hundred."
+    ],
+    [
+     "Dmitri",
+     "Perfect. And the last one is a thing which people put in front of the door. You clean your shoes on it."
+    ],
+    [
+     "Assistant",
+     "A doormat! Would you like a big one or a small one?"
+    ],
+    [
+     "Dmitri",
+     "A big one, please. I’ve got three children!"
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – Which word?",
+   "lines": [
+    [
+     "Woman",
+     "One. I came back to my car, and there was a piece of paper on the window. It says I have to pay sixty pounds!"
+    ],
+    [
+     "Man",
+     "Two. It’s a kind of soft bag which you use when you go camping. You get inside it at night and it keeps you warm."
+    ],
+    [
+     "Woman",
+     "Three. What do you call a person who lives in the house next to yours?"
+    ],
+    [
+     "Man",
+     "Four. It’s the place at the doctor’s where you sit before the doctor calls your name."
+    ],
+    [
+     "Woman",
+     "Five. It’s a small machine which is used for adding numbers. I think there’s one on your phone, too."
+    ]
+   ]
+  }
+ ]
+}
