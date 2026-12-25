@@ -14,9 +14,36 @@
 
   // A clear request to repeat or explain. The person says it again, even if the words would also pass as an answer.
   const ASK = /^\W*(sorry|pardon|excuse me|what)\W*\?+\W*$|^\W*pardon( me)?\W*$|\b(can|could|would|will) you (please )?(repeat|say (that|it) (again|more)|speak (up|more|a (bit|little)|slow)|explain (that|it)|slow down)|^\W*(i'?m )?(sorry\W+)?(but )?i (don'?t|didn'?t|did not|do not) (quite )?(understand|hear|catch)( (you|that|it|this|the question|what you (said|mean)))?\W*(sorry|please)?\W*$|^\W*(sorry\W+)?what (does|do) .{1,30} mean\W*$/i;
+  // Does the reply mean no, or "I don't know"? "No problem" and "not at all" are not a no.
+  const LEAD = '^\\W*(?:(?:sorry|oh|oh dear|well|um|er|hmm|ah|actually|excuse me|i\'?m sorry|i\'?m afraid|hi|hello|thanks?|thank you)\\W+(?:but\\W+)?)*';
+  const calm = t => t.replace(/\b(no (problem|worries|trouble)|not at all|don'?t worry|why not|no need to worry)\b/gi, '');
+  const FIRST = new RegExp(LEAD + '(no|nope|nah|not (really|now|today|yet|me|sure|much|always|particularly)|never|none|nothing|nobody|neither)\\b', 'i'), CANT = new RegExp(LEAD + "(?:(?:i|we|it|he|she|they|there|you) )(?:do ?n'?t|does ?n'?t|did ?n'?t|have ?n'?t|has ?n'?t|had ?n'?t|can ?'?t|cannot|could ?n'?t|wo ?n'?t|would ?n'?t|was ?n'?t|is ?n'?t|are ?n'?t|(?:do|does|did|have|has|could|would|was|is|are|am) not|'?m not|'?ve never|have never)\\b", 'i');
+  const isNo = t => FIRST.test(calm(t)) || CANT.test(calm(t)); isNo.means = 'they say no, or answer with a negative';
+  const isUnsure = t => /\b(don'?t|do not) (really )?know\b|\bno idea\b|\bnot (really |quite )?sure\b|\bcan'?t (remember|say|think|decide)\b/i.test(t); isUnsure.means = 'they don\'t know';
+  const isYes = t => !isNo(t) && /\b(yes|yeah|yep|yup|sure|certainly|of course|definitely|absolutely|ok|okay|i do|i did|i have|i can|i would|please)\b/i.test(t); isYes.means = 'they say yes';
+  // A bare no or "I don't know" where the person needs information.
+  const isEmpty = t => (isNo(t) || isUnsure(t)) && (t.match(/[a-z']+/gi) || []).length <= 5;
+
+  // Two ways to make a conversation follow what the learner says:
+  //   ways   on a step: [[test, the line to say in place of the next one, { to, set }], ...]. to = go to that step number, or 'end'. set = remember a word, and { flag: word } is a test for it. A test alone means: ask again.
+  //   nodes  in place of steps: { start: {...}, name: {...} }. Each has say, task, hint, model, miss and ways: [[what it means, test, what the person answers, the next name | 'end' | 'same' | 'ask'], ...], and lost: [answer, next name] for a reply that nobody understands.
   class Talk {
     constructor(challenge) {
-      this.c = challenge; this.i = 0; this.turns = []; this.results = []; this.open();
+      const n = challenge.nodes; this.c = { ...challenge, steps: n ? [n.start] : [...challenge.steps] }; this.flags = new Set(); this.i = 0; this.turns = []; this.results = []; this.open();
+    }
+    // The ways on from here that Claude can choose between: [what the learner means, what the person says]
+    get choices() {
+      const s = this.step, n = this.c.nodes; if (n) return s.ways.map(([means, , says, to]) => [means, [says, n[to] ? n[to].say : to === 'end' ? this.c.end : ''].filter(Boolean).join(' ')]);
+      return (s.ways || []).some(w => w[1] && w[0].means) ? s.ways.map(w => [w[1] && w[0].means ? w[0].means : '', w[1] || '']) : [];
+    }
+    branch(text, t, smart, again) {
+      const s = this.step, nodes = this.c.nodes, chosen = smart && Number.isInteger(smart.way) ? s.ways[smart.way] : null, go = (says, to) => { this.results.push(this.helped ? 'help' : 'alone'); this.i++; this.open(); if (to !== 'end') { this.c.steps.push(nodes[to]); } return { ok: true, says: [says, to === 'end' ? this.c.end : nodes[to].say].filter(Boolean).join(' ') }; };
+      // Leaving is always possible: "Sorry, I have to go. Bye!"
+      if (!chosen && /^\W*((ok|okay|sorry|oh|well|thanks?|thank you|i'?m sorry|but|no)\W+)*(good ?bye|bye( bye)?|see you( later)?|(i('?ve| have)? (got to|have to|must|need to)|i'?m) (go|going|leave|leaving)( now)?)\b(?! to (?!work|home|college|school|class))[^?]{0,25}$/i.test(t) && !s.ways.some(x => x[3] === 'end')) { this.left = true; return go('', 'end'); }
+      const w = chosen || s.ways.find(x => matches(x[1], t));
+      if (w && w[3] !== 'ask') { if (w[3] === 'same') return { ok: false, says: w[2], fine: true }; return go(w[2], w[3]); }
+      if (!w && PARDON.test(t)) return { ok: false, says: this.asked < 0 ? s.say : s.miss };
+      this.misses++; this.asked = 0; if (this.misses >= 2 && !again && s.lost && sentence(text)) return go(...s.lost); return { ok: false, says: w ? w[2] : s.miss, stuck: this.misses >= 2 };
     }
     open() { this.got = new Set(); this.misses = 0; this.asked = -1; this.helped = false; this.last = ''; }
     get step() { return this.c.steps[this.i]; }
@@ -25,22 +52,27 @@
     reply(raw, smart) {
       const text = tidy(raw), step = this.step, t = plain(text), again = this.last === text; this.last = text;
       this.turns.push({ step: this.i, text, judged: !!smart });
-      if (ASK.test(text) && !ASK.test(step.model)) return { ok: false, says: this.asked < 0 ? step.say : step.need[this.asked].miss };
+      if (ASK.test(text) && !ASK.test(step.model)) return { ok: false, says: this.asked < 0 ? step.say : step.miss || step.need[this.asked].miss };
+      if (this.c.nodes) return this.branch(text, t, smart, again);
+      const w = this.asked < 0 || !isYes(t) ? (step.ways || []).find((x, k) => (x[0].flag ? this.flags.has(x[0].flag) : smart && Number.isInteger(smart.way) ? k === smart.way : matches(x[0], t))) : null;
+      if (w && w[1]) return { ok: true, says: this.next('', w) };
+      if (w && !(smart && smart.understood)) { this.misses++; this.asked = Math.max(0, step.need.findIndex((n, k) => !this.got.has(k))); return { ok: false, says: step.need[this.asked].miss, stuck: this.misses >= 2 }; }
       step.need.forEach((n, k) => { if (matches(n.ok, t) || (n.yes && this.asked === k && YES.test(t))) this.got.add(k); });
       const left = step.need.findIndex((n, k) => !this.got.has(k));
       if (left < 0 || (smart && smart.understood)) return { ok: true, says: this.next(smart && smart.understood && smart.reply) };
       if (PARDON.test(t)) return { ok: false, says: this.asked < 0 ? step.say : step.need[this.asked].miss }; // asking someone to say it again is good English, not a mistake
       this.misses++; this.asked = left;
       // A different answer can still be a good one. After a second real sentence the talk goes on, and it does not count as needing help.
-      if (this.misses >= 2 && !again && sentence(text) && !exact(this.c, step)) return { ok: true, says: this.next('OK.') };
+      if (this.misses >= 2 && !again && sentence(text) && !exact(this.c, step)) return { ok: true, says: this.next('Never mind.') };
       return { ok: false, says: (smart && smart.reply) || step.need[left].miss, stuck: this.misses >= 2 };
     }
     help() { this.helped = true; }
     skip() { this.helped = true; return this.next(); }
-    next(first) {
-      this.results.push(this.helped ? 'help' : 'alone');
-      this.i++; this.open();
-      return [first, this.done ? this.c.end : this.step.say].filter(Boolean).join(' ');
+    next(first, way) {
+      if (this.c.nodes) return this.branch('', '', { way: Math.max(0, this.step.ways.findIndex(w => matches(w[1], plain(this.step.model)))) }).says; // carry on without an answer
+      const [, line, { to, set } = {}] = way || []; if (set) this.flags.add(set); this.results.push(this.helped ? 'help' : 'alone');
+      if (to !== undefined) this.c.steps.splice(this.i + 1, to === 'end' ? 99 : to - this.i - 1); this.i++; this.open(); if (this.done) { const e = (this.c.ends || []).find(x => this.flags.has(x[0].flag)); return [first, line, to === 'end' && line ? '' : e ? e[1] : this.c.end].filter(Boolean).join(' '); }
+      return [first, line || this.step.say].filter(Boolean).join(' ');
     }
   }
 
@@ -114,5 +146,5 @@ Reply with JSON only: {"real": [the numbers of the real mistakes, or an empty li
     try { const r = await ask(checkPrompt(text, list)); return r && Array.isArray(r.real) ? list.filter((m, i) => r.real.includes(i + 1)) : []; } catch (e) { return []; }
   }
 
-  root.TalkRules = { Talk, mistakes, manners, tips, tidy, trusted, confirmed, checkPrompt };
+  root.TalkRules = { Talk, isNo, isUnsure, isYes, isEmpty, mistakes, manners, tips, tidy, trusted, confirmed, checkPrompt };
 })(typeof window === 'undefined' ? globalThis : window);
