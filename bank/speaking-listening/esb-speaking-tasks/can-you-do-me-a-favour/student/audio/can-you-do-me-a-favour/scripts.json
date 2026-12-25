@@ -1,0 +1,111 @@
+{
+ "title": "E2 Speaking & Listening – Can You Do Me a Favour? – Asking for and Offering Help – Lesson Audio",
+ "voices": {
+  "Pat": "Kore",
+  "Tom": "Puck",
+  "Woman": "Aoede",
+  "Man": "Charon"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – Two neighbours",
+   "lines": [
+    [
+     "Pat",
+     "Hi, Tom. Can you do me a favour?"
+    ],
+    [
+     "Tom",
+     "Sure, Pat. What is it?"
+    ],
+    [
+     "Pat",
+     "I’m going to visit my sister in Wales next week. Could you feed my fish?"
+    ],
+    [
+     "Tom",
+     "Fish? No problem. What do I have to do?"
+    ],
+    [
+     "Pat",
+     "Give them a little food every morning. Only once a day. They’re always hungry, but don’t listen to them!"
+    ],
+    [
+     "Tom",
+     "OK! And your plants?"
+    ],
+    [
+     "Pat",
+     "Oh yes, could you water the plants too? They need water on Monday and Friday."
+    ],
+    [
+     "Tom",
+     "Hmm. Friday is difficult. I’m working all day on Friday."
+    ],
+    [
+     "Pat",
+     "Oh dear."
+    ],
+    [
+     "Tom",
+     "Don’t worry. My daughter is at home on Fridays. Shall I ask her?"
+    ],
+    [
+     "Pat",
+     "That’s so kind of you! Can I make you a cake when I come back?"
+    ],
+    [
+     "Tom",
+     "A cake? Pat, you can go on holiday every week!"
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – Can you help?",
+   "lines": [
+    [
+     "Woman",
+     "One. Hi. Can I borrow your ladder, please?"
+    ],
+    [
+     "Man",
+     "Yes, sure. But I need it tomorrow afternoon. Can you bring it back before lunch?"
+    ],
+    [
+     "Woman",
+     "Of course. Thanks!"
+    ],
+    [
+     "Man",
+     "Two. Are you going past the post office?"
+    ],
+    [
+     "Woman",
+     "Yes, I am. Do you want me to post that letter for you?"
+    ],
+    [
+     "Man",
+     "Yes, please. It has a stamp on it."
+    ],
+    [
+     "Woman",
+     "Three. Those bags look heavy! Would you like a hand?"
+    ],
+    [
+     "Man",
+     "That’s kind of you, but I’m fine. My car is just here."
+    ],
+    [
+     "Man",
+     "Four. Could you take me to the station at five?"
+    ],
+    [
+     "Woman",
+     "Oh, I’m really sorry. I have a meeting at five. I can call a taxi for you."
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "title": "E1 Speaking & Listening – Where Are You? What Are You Doing? – Phone Calls (Task 4) – Lesson Audio",
+ "voices": {
+  "Narrator": "Kore",
+  "Sam": "Puck",
+  "Tina": "Aoede",
+  "Anna": "Leda"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – Three phone calls",
+   "lines": [
+    [
+     "Narrator",
+     "Call one."
+    ],
+    [
+     "Sam",
+     "Hi, Tina! It’s Sam. Where are you?"
+    ],
+    [
+     "Tina",
+     "Hi, Sam. I’m on the bus."
+    ],
+    [
+     "Sam",
+     "What are you doing?"
+    ],
+    [
+     "Tina",
+     "I’m reading a good book. Oh no! This is my stop! Bye!"
+    ],
+    [
+     "Narrator",
+     "Call two."
+    ],
+    [
+     "Tina",
+     "Hello, Joe? Are you OK?"
+    ],
+    [
+     "Anna",
+     "Hi. This isn’t Joe. This is his wife, Anna. Joe can’t talk now. He’s driving the car."
+    ],
+    [
+     "Tina",
+     "OK. I can call him later. Bye, Anna."
+    ],
+    [
+     "Narrator",
+     "Call three."
+    ],
+    [
+     "Anna",
+     "Hi, Sam. Are the children OK? What are they doing?"
+    ],
+    [
+     "Sam",
+     "Yes, they’re fine. They’re painting in the kitchen."
+    ],
+    [
+     "Anna",
+     "That’s nice. And what is the cat doing?"
+    ],
+    [
+     "Sam",
+     "The cat? She’s sitting on the table. Oh … Anna … the cat is blue!"
+    ],
+    [
+     "Anna",
+     "What? Blue? I’m coming home now!"
+    ]
+   ]
+  }
+ ]
+}
