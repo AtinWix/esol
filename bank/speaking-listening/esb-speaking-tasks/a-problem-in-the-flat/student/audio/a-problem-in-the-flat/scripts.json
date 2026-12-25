@@ -1,0 +1,110 @@
+{
+ "title": "E2 Speaking & Listening – A Problem in the Flat – Phoning the Landlord (Task 4) – Lesson Audio",
+ "voices": {
+  "Mr Shaw": "Puck",
+  "Dita": "Kore",
+  "Plumber": "Charon"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – No hot water",
+   "lines": [
+    [
+     "Mr Shaw",
+     "Hello, Peter Shaw speaking."
+    ],
+    [
+     "Dita",
+     "Hello, Mr Shaw. This is Dita from Flat fourteen."
+    ],
+    [
+     "Mr Shaw",
+     "Hello, Dita. Is everything OK?"
+    ],
+    [
+     "Dita",
+     "Not really. We don’t have any hot water. It stopped yesterday morning."
+    ],
+    [
+     "Mr Shaw",
+     "Oh dear. Is the heating working?"
+    ],
+    [
+     "Dita",
+     "Yes, the heating’s fine. It’s only the water. I turned the boiler off and on again, but it didn’t help."
+    ],
+    [
+     "Mr Shaw",
+     "I see. Well, the plumber is very busy this week."
+    ],
+    [
+     "Dita",
+     "I’m sorry, but it’s urgent. I have a small baby, and I can’t wash him in cold water."
+    ],
+    [
+     "Mr Shaw",
+     "Of course. I understand. I can ask him to come today. Are you at home after four?"
+    ],
+    [
+     "Dita",
+     "Yes, I am. That’s great."
+    ],
+    [
+     "Mr Shaw",
+     "Good. Please stay at home until he comes. He doesn’t have a key."
+    ],
+    [
+     "Dita",
+     "No problem. Thank you for your help."
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – The plumber’s visit",
+   "lines": [
+    [
+     "Plumber",
+     "Hello, I’m Greg, the plumber. Mr Shaw sent me."
+    ],
+    [
+     "Dita",
+     "Hi, come in! The boiler is in the kitchen, behind this door."
+    ],
+    [
+     "Plumber",
+     "Thanks. Let me have a look. Ah, yes. Here’s the problem. This small part is broken."
+    ],
+    [
+     "Dita",
+     "Is it a big job?"
+    ],
+    [
+     "Plumber",
+     "No, it isn’t. I have a new one in my van. Give me twenty minutes."
+    ],
+    [
+     "Dita",
+     "That’s fantastic."
+    ],
+    [
+     "Plumber",
+     "OK, all done. You can use the hot water now. But please don’t touch this red button. That’s only for me!"
+    ],
+    [
+     "Dita",
+     "OK, I won’t. How much is it?"
+    ],
+    [
+     "Plumber",
+     "You don’t pay anything. Mr Shaw pays for the work."
+    ],
+    [
+     "Dita",
+     "Wonderful. Thank you so much!"
+    ]
+   ]
+  }
+ ]
+}

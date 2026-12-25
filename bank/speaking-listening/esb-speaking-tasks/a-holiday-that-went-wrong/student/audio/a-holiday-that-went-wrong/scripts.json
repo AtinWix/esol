@@ -1,0 +1,111 @@
+{
+ "title": "E2 Speaking & Listening – A Holiday That Went Wrong – What Happened? – Lesson Audio",
+ "voices": {
+  "Nina": "Kore",
+  "Paul": "Puck",
+  "Man": "Charon",
+  "Elif": "Aoede"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – How was your holiday?",
+   "lines": [
+    [
+     "Nina",
+     "Hi, Paul! You’re back! How was Greece?"
+    ],
+    [
+     "Paul",
+     "Well, it was … interesting."
+    ],
+    [
+     "Nina",
+     "Oh dear. What happened?"
+    ],
+    [
+     "Paul",
+     "First, my suitcase didn’t arrive. It went to Spain! I wore the same clothes for two days."
+    ],
+    [
+     "Nina",
+     "Oh no! Was the hotel nice?"
+    ],
+    [
+     "Paul",
+     "The room was clean, but there was a noisy road outside. I didn’t sleep much."
+    ],
+    [
+     "Nina",
+     "And the food?"
+    ],
+    [
+     "Paul",
+     "On the second day, I ate some bad fish. I was in bed all the next day."
+    ],
+    [
+     "Nina",
+     "That’s terrible! Was there anything good?"
+    ],
+    [
+     "Paul",
+     "Yes, there was. The family in the next room were very kind. They brought me soup and bread. We talked for hours, and now they are my friends."
+    ],
+    [
+     "Nina",
+     "That’s lovely. And your suitcase?"
+    ],
+    [
+     "Paul",
+     "It arrived on the last day!"
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – At the hotel desk",
+   "lines": [
+    [
+     "Man",
+     "Good evening. Can I help you?"
+    ],
+    [
+     "Elif",
+     "Yes, please. I’m in room ten. There’s no hot water in the shower."
+    ],
+    [
+     "Man",
+     "Oh, I’m very sorry about that."
+    ],
+    [
+     "Elif",
+     "And I asked for more towels this morning, but nobody brought them."
+    ],
+    [
+     "Man",
+     "I’m so sorry. We were very busy today. Would you like a different room?"
+    ],
+    [
+     "Elif",
+     "Yes, please. Is there one with a hot shower?"
+    ],
+    [
+     "Man",
+     "Yes. Room thirty-two, on the third floor. It has a view of the garden."
+    ],
+    [
+     "Elif",
+     "That sounds great. Could somebody help me with my bags? They’re very heavy."
+    ],
+    [
+     "Man",
+     "Of course. I’ll bring them up for you now, with the towels."
+    ],
+    [
+     "Elif",
+     "Thank you very much."
+    ]
+   ]
+  }
+ ]
+}
