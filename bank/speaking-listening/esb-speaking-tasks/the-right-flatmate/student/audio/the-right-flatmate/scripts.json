@@ -1,0 +1,73 @@
+{
+ "title": "E2 Speaking & Listening – The Right Flatmate – I Love Cooking, I Hate Ironing – Lesson Audio",
+ "voices": {
+  "Ben": "Puck",
+  "Aisha": "Kore"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – A room to rent",
+   "lines": [
+    [
+     "Ben",
+     "Hello?"
+    ],
+    [
+     "Aisha",
+     "Hi, my name’s Aisha. I’m calling about the room. Is it still free?"
+    ],
+    [
+     "Ben",
+     "Yes, it is! Can I ask you some questions? What do you do?"
+    ],
+    [
+     "Aisha",
+     "I’m a nurse at the hospital."
+    ],
+    [
+     "Ben",
+     "Oh, so do you work at night?"
+    ],
+    [
+     "Aisha",
+     "No, only in the day."
+    ],
+    [
+     "Ben",
+     "Good, because I get up early. And what do you like doing at home?"
+    ],
+    [
+     "Aisha",
+     "I love cooking. I cook every evening. But I’m not keen on washing up!"
+    ],
+    [
+     "Ben",
+     "Ha! That’s perfect. I can’t cook, but I don’t mind washing up. One more thing. I have a cat. Is that a problem?"
+    ],
+    [
+     "Aisha",
+     "No, I love animals."
+    ],
+    [
+     "Ben",
+     "Great. Would you like to see the flat? How about Saturday at eleven?"
+    ],
+    [
+     "Aisha",
+     "Saturday is fine. See you then!"
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – Ben’s message",
+   "lines": [
+    [
+     "Ben",
+     "Hi, Aisha. It’s Ben. Thanks for coming on Saturday. Well, it’s good news. The room is yours, if you want it! And I think my cat loves you more than me. You can move in on the first of the month. The room has a bed, a desk and a big cupboard, but you need to bring a bed cover and some towels. I’m at home all that day, so I can help you with your boxes. Just call me when you arrive. See you soon!"
+    ]
+   ]
+  }
+ ]
+}

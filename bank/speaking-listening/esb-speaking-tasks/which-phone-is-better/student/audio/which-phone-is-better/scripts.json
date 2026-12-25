@@ -1,0 +1,66 @@
+{
+ "title": "E2 Speaking & Listening – Which Phone Is Better? – Comparing and Choosing – Lesson Audio",
+ "voices": {
+  "Assistant": "Puck",
+  "Nadia": "Kore",
+  "Mum": "Aoede"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – In the phone shop",
+   "lines": [
+    [
+     "Assistant",
+     "Hi there. Can I help you?"
+    ],
+    [
+     "Nadia",
+     "Yes, please. I’m looking for a phone for my mum. It’s her birthday on Friday."
+    ],
+    [
+     "Assistant",
+     "Lovely. How much would you like to spend?"
+    ],
+    [
+     "Nadia",
+     "Not more than a hundred and fifty pounds."
+    ],
+    [
+     "Assistant",
+     "OK. What about these two? This one is the Sola, and this one is the Pico. The Sola is bigger and faster."
+    ],
+    [
+     "Nadia",
+     "Mm. My mum only makes calls and sends messages. She doesn’t need a fast phone. Which one is easier to use?"
+    ],
+    [
+     "Assistant",
+     "The Pico. It’s much easier. It has big buttons, and the battery lasts for three days."
+    ],
+    [
+     "Nadia",
+     "Three days? That’s better than my phone! How much is it?"
+    ],
+    [
+     "Assistant",
+     "It’s a hundred and twenty pounds. The Sola is a hundred and eighty."
+    ],
+    [
+     "Nadia",
+     "Great, I’ll take the Pico. Oh, and a red case, please. She always drops her phone!"
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – A phone call",
+   "lines": [
+    [
+     "Mum",
+     "Hello, Nadia? It’s Mum. I’m calling you on my new phone! It’s wonderful, thank you. It’s so easy to use, and the sound is much better than on my old phone. I can hear you now! There’s only one thing. Your brother sent me a photo of the baby, and I want to send him a photo too, but I don’t know how. Can you show me on Sunday? Thank you, darling. Bye!"
+    ]
+   ]
+  }
+ ]
+}
