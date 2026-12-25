@@ -1,0 +1,128 @@
+{
+ "title": "L1 Speaking & Listening – Small Talk at Work – Start It, Keep It Going, End It (Task 1) – Lesson Audio",
+ "voices": {
+  "Narrator": "Kore",
+  "Glen": "Puck",
+  "Tara": "Aoede",
+  "Passenger": "Leda",
+  "Driver": "Charon"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – In the staff kitchen",
+   "lines": [
+    [
+     "Narrator",
+     "Conversation one. Tuesday."
+    ],
+    [
+     "Glen",
+     "Morning! It’s Tara, isn’t it? How’s your first week going?"
+    ],
+    [
+     "Tara",
+     "Fine."
+    ],
+    [
+     "Glen",
+     "Good. Did you have far to come this morning?"
+    ],
+    [
+     "Tara",
+     "No."
+    ],
+    [
+     "Glen",
+     "Right. Well … enjoy your tea."
+    ],
+    [
+     "Narrator",
+     "Conversation two. Wednesday."
+    ],
+    [
+     "Glen",
+     "Morning, Tara. Still raining, I see."
+    ],
+    [
+     "Tara",
+     "It is! I cycled in, so my shoes are swimming."
+    ],
+    [
+     "Glen",
+     "Did you? You’re brave! I cycle too, but only at weekends."
+    ],
+    [
+     "Tara",
+     "Do you? Where do you go?"
+    ],
+    [
+     "Glen",
+     "Along the canal, mostly. There’s a beautiful route past the old mill. No cars at all."
+    ],
+    [
+     "Tara",
+     "That sounds perfect. I’m always looking for quiet roads. Is it easy to find?"
+    ],
+    [
+     "Glen",
+     "Not really, but I’ve got a map on my computer. I’ll send it to you."
+    ],
+    [
+     "Tara",
+     "Would you? That’s really kind. Anyway, I’d better get back. I’ve got training at ten. Lovely to chat, Glen!"
+    ],
+    [
+     "Glen",
+     "You too!"
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – The taxi driver’s advice",
+   "lines": [
+    [
+     "Passenger",
+     "You’re very easy to talk to. Is it something you learn?"
+    ],
+    [
+     "Driver",
+     "Definitely. When I started, I was terrible. I asked everybody the same thing: “Busy day?” People hate that."
+    ],
+    [
+     "Passenger",
+     "So what do you do now?"
+    ],
+    [
+     "Driver",
+     "If somebody’s quiet, I say something about what we can both see. “They’ve finally opened that bridge.” It isn’t a question, so nobody feels any pressure."
+    ],
+    [
+     "Passenger",
+     "And then?"
+    ],
+    [
+     "Driver",
+     "Then I listen. Is it a short answer or a long one? Does the voice go up? If they don’t want to chat, I put the radio on."
+    ],
+    [
+     "Passenger",
+     "Have you had any surprises?"
+    ],
+    [
+     "Driver",
+     "Oh yes. Last month I had a very shy man in the back. Hardly said a word. We got talking about the rain, and it turned out he was a famous opera singer! He sang to me all the way to the airport."
+    ],
+    [
+     "Passenger",
+     "No! What’s your golden rule, then?"
+    ],
+    [
+     "Driver",
+     "Be more interested than interesting. It works every time."
+    ]
+   ]
+  }
+ ]
+}
