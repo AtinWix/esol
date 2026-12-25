@@ -1,0 +1,66 @@
+{
+ "title": "L1 Speaking & Listening – The Missing Money – A Logic Puzzle – Lesson Audio",
+ "voices": {
+  "Priya": "Kore",
+  "Sofia": "Aoede",
+  "Karl": "Puck"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – What happened?",
+   "lines": [
+    [
+     "Priya",
+     "Sofia, have you got a minute? Something awful has happened."
+    ],
+    [
+     "Sofia",
+     "Of course. Sit down. What’s the matter?"
+    ],
+    [
+     "Priya",
+     "You know the money for Tomas’s leaving party? Two hundred pounds. Everybody gave something. Well, it’s gone."
+    ],
+    [
+     "Sofia",
+     "Gone? Are you sure?"
+    ],
+    [
+     "Priya",
+     "Yes! It was in an envelope, in the drawer of my desk. I counted it before lunch. When I came back, the drawer was empty. I feel sick."
+    ],
+    [
+     "Sofia",
+     "OK, take a deep breath. Who’s working today?"
+    ],
+    [
+     "Priya",
+     "You, me, Mei, Jon and Karl. Somebody must have taken it. Should I call the police?"
+    ],
+    [
+     "Sofia",
+     "Not yet. First, let’s find out the facts. Where was everybody at lunchtime? Who’s got a key?"
+    ],
+    [
+     "Priya",
+     "But I think I know who …"
+    ],
+    [
+     "Sofia",
+     "Priya, please don’t accuse anyone. We haven’t got any proof, and it would be terrible if we were wrong."
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – Karl’s voicemail",
+   "lines": [
+    [
+     "Karl",
+     "Hi Priya, it’s Karl. I’ve just seen your message, and I’m so sorry! The money’s safe. Here’s what happened. At about half past one, I saw water coming through the ceiling above your desk. A pipe was leaking. My shoes got soaked! I was worried about the envelope, so I opened the drawer with my key and took it out before it got wet. I put it in the safe upstairs, and then I went to turn the water off. I did leave you a note on the desk, but it must have got wet, or someone must have thrown it away. I should have phoned you, really. Anyway, all two hundred pounds is there. See you tomorrow!"
+    ]
+   ]
+  }
+ ]
+}
