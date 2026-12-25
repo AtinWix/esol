@@ -1,0 +1,65 @@
+{
+ "title": "E2 Speaking & Listening – When Are You Free? – Making Arrangements (Task 4) – Lesson Audio",
+ "voices": {
+  "Grace": "Kore",
+  "Sami": "Puck"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – Grace and Sami",
+   "lines": [
+    [
+     "Grace",
+     "Hi, Sami. It’s Grace. Would you like to have lunch this week?"
+    ],
+    [
+     "Sami",
+     "Hi, Grace! That sounds great. When?"
+    ],
+    [
+     "Grace",
+     "How about Tuesday?"
+    ],
+    [
+     "Sami",
+     "Oh, sorry, I can’t on Tuesday. I’m working all day. Are you free on Wednesday?"
+    ],
+    [
+     "Grace",
+     "No, I’m taking my son to the dentist on Wednesday. What are you doing on Thursday?"
+    ],
+    [
+     "Sami",
+     "Nothing! Thursday is good. What time?"
+    ],
+    [
+     "Grace",
+     "Half past twelve?"
+    ],
+    [
+     "Sami",
+     "Perfect. Where shall we meet?"
+    ],
+    [
+     "Grace",
+     "Let’s meet outside the library. Then we can walk to the Blue Café. I’ll book a table."
+    ],
+    [
+     "Sami",
+     "Great. See you on Thursday!"
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – A change of plan",
+   "lines": [
+    [
+     "Sami",
+     "Hi, Grace. It’s Sami. I’m really sorry, but I can’t come on Thursday now. My manager called, and he needs me at work. Can we meet on Friday? I’m finishing at half past twelve, so how about one o’clock? And let’s not meet outside the library. I’ll come straight to the café. Can you send me a message to say yes or no? Thanks, and sorry again! Bye."
+    ]
+   ]
+  }
+ ]
+}

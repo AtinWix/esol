@@ -1,0 +1,63 @@
+{
+ "title": "E2 Speaking & Listening – The Street Then and Now – There Was, There Were – Lesson Audio",
+ "voices": {
+  "Daniel": "Puck",
+  "Mrs Bell": "Kore"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – Mrs Bell remembers",
+   "lines": [
+    [
+     "Daniel",
+     "Mrs Bell, when did you move to this street?"
+    ],
+    [
+     "Mrs Bell",
+     "Oh, a long time ago! I moved to Cedar Road in 1985."
+    ],
+    [
+     "Daniel",
+     "Was it very different?"
+    ],
+    [
+     "Mrs Bell",
+     "Yes, very. There was a small bakery next to my house. I bought fresh bread there every Friday."
+    ],
+    [
+     "Daniel",
+     "That sounds nice. Was there a supermarket?"
+    ],
+    [
+     "Mrs Bell",
+     "No, there wasn’t. But there was a cinema at the end of the road. A ticket was only two pounds!"
+    ],
+    [
+     "Daniel",
+     "Is that building still here?"
+    ],
+    [
+     "Mrs Bell",
+     "Yes, it is. It’s the gym now."
+    ],
+    [
+     "Daniel",
+     "Really? I go there every week! And was the street noisy?"
+    ],
+    [
+     "Mrs Bell",
+     "No, it was quiet. There weren’t many cars at that time."
+    ],
+    [
+     "Daniel",
+     "Is there anything you like about the street today?"
+    ],
+    [
+     "Mrs Bell",
+     "I love the new trees. They’re beautiful. But I miss the small shops. I knew all the people there."
+    ]
+   ]
+  }
+ ]
+}
