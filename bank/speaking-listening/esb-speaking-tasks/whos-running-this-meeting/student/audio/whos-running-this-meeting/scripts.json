@@ -1,0 +1,70 @@
+{
+ "title": "L1 Speaking & Listening – Who’s Running This Meeting? – Chairing and Taking Part (Task 4) – Lesson Audio",
+ "voices": {
+  "Grace": "Kore",
+  "Colin": "Puck",
+  "Hana": "Aoede"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – The residents’ meeting",
+   "lines": [
+    [
+     "Grace",
+     "Good evening, everyone. Let’s start. We’ve had apologies from Mr Petrov. There’s only one item tonight. We’ve got nine hundred pounds to spend on the building, and we need to decide what to do with it."
+    ],
+    [
+     "Colin",
+     "A security camera. It’s obvious. Two bikes were stolen last month, and my neighbour’s parcel disappeared, and another thing, the car park is …"
+    ],
+    [
+     "Grace",
+     "Thank you, Colin. That’s a clear suggestion. Can we come back to the car park another time? Hana, we haven’t heard from you yet. What’s your view?"
+    ],
+    [
+     "Hana",
+     "Well, I’m worried about the stairs. The lights are so weak that two people have fallen this winter. I think new lights are more urgent."
+    ],
+    [
+     "Colin",
+     "But a camera would …"
+    ],
+    [
+     "Grace",
+     "Just a moment, Colin. Let Hana finish."
+    ],
+    [
+     "Hana",
+     "I take Colin’s point about the bikes. But better lights might stop thieves as well."
+    ],
+    [
+     "Colin",
+     "Hmm. I hadn’t thought of that. That’s fair."
+    ],
+    [
+     "Grace",
+     "So, to recap, we’re in favour of new lights. We need some prices before we spend anything. Colin, would you mind phoning two electricians?"
+    ],
+    [
+     "Colin",
+     "No problem. I’ll do it this week."
+    ],
+    [
+     "Grace",
+     "Excellent. I’ll send the minutes tomorrow. Thank you, everyone."
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – After the meeting",
+   "lines": [
+    [
+     "Grace",
+     "Hello, Mr Petrov. It’s Grace from the residents’ group. I was sorry to hear that you’ve had flu, and I hope you’re feeling better. I’m ringing to tell you what we decided on Monday. We’ve got nine hundred pounds, and we agreed that new lights for the stairs are the first job. If there’s any money left, we’ll look at a camera. Colin is getting prices from two electricians. Could I ask you to do one small thing? You know the building better than anyone. Would you mind walking up the stairs and making a list of the darkest places? We need it by Thursday the fourteenth, because an electrician is coming on the Friday. Thank you so much. Goodbye."
+    ]
+   ]
+  }
+ ]
+}
