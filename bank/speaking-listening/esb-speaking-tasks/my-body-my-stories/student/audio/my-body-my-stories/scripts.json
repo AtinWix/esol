@@ -1,0 +1,43 @@
+{
+ "title": "E2 Speaking & Listening – My Body, My Stories – Past Tense Anecdotes – Lesson Audio",
+ "voices": {
+  "Dora": "Kore",
+  "Amir": "Puck"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – Two true stories",
+   "lines": [
+    [
+     "Dora",
+     "This happened to me when I was nine. I was at my grandmother’s house. She had a big apple tree in the garden."
+    ],
+    [
+     "Dora",
+     "I climbed up, because I wanted the apple at the top. And I got it! But then I fell and broke my wrist."
+    ],
+    [
+     "Dora",
+     "The funny thing is, the apple was still in my other hand! My grandmother made me a cake. And I couldn’t do any homework for a month."
+    ],
+    [
+     "Amir",
+     "My story is about my cousin Karim’s nose. Two years ago, we were at a wedding."
+    ],
+    [
+     "Amir",
+     "Karim was dancing, and he was looking at a girl. He didn’t see the glass door. He walked into it. Bang!"
+    ],
+    [
+     "Amir",
+     "His nose was red and very big. The girl brought him some ice. Her name was Lina."
+    ],
+    [
+     "Amir",
+     "They got married last summer. And at the party, there was a sign on the glass door: Careful, Karim!"
+    ]
+   ]
+  }
+ ]
+}

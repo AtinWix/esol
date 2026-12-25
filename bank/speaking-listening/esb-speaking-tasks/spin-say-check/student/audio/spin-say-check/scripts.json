@@ -1,0 +1,101 @@
+{
+ "title": "E1 Speaking & Listening – Spin, Say, Check – Questions, a/an and Plurals – Lesson Audio",
+ "voices": {
+  "Woman": "Kore",
+  "Man": "Puck"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – One or more?",
+   "lines": [
+    [
+     "Woman",
+     "One. The books are in my bag."
+    ],
+    [
+     "Man",
+     "Two. My key is on the table."
+    ],
+    [
+     "Woman",
+     "Three. The watches are old."
+    ],
+    [
+     "Man",
+     "Four. The orange is for you."
+    ],
+    [
+     "Woman",
+     "Five. The shop is open."
+    ],
+    [
+     "Man",
+     "Six. The boxes are in the kitchen."
+    ],
+    [
+     "Woman",
+     "Seven. My cats are hungry."
+    ],
+    [
+     "Man",
+     "Eight. The sandwich is very good."
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – The end of the word",
+   "lines": [
+    [
+     "Woman",
+     "One cat, two cats."
+    ],
+    [
+     "Woman",
+     "One shop, two shops."
+    ],
+    [
+     "Woman",
+     "One cup, two cups."
+    ],
+    [
+     "Woman",
+     "One sock, two socks."
+    ],
+    [
+     "Man",
+     "One key, two keys."
+    ],
+    [
+     "Man",
+     "One pen, two pens."
+    ],
+    [
+     "Man",
+     "One egg, two eggs."
+    ],
+    [
+     "Man",
+     "One phone, two phones."
+    ],
+    [
+     "Woman",
+     "One orange, two oranges."
+    ],
+    [
+     "Woman",
+     "One watch, two watches."
+    ],
+    [
+     "Woman",
+     "One sandwich, two sandwiches."
+    ],
+    [
+     "Woman",
+     "One dress, two dresses."
+    ]
+   ]
+  }
+ ]
+}
