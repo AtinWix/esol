@@ -1,0 +1,99 @@
+{
+ "title": "L1 Speaking & Listening – How Does It Work? – Explaining a Process Clearly – Lesson Audio",
+ "voices": {
+  "Visitor": "Kore",
+  "Imran": "Puck",
+  "Customer": "Charon",
+  "Bea": "Aoede"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – Where do letters go?",
+   "lines": [
+    [
+     "Visitor",
+     "So, Imran, I post a letter at five o’clock, and it arrives the next morning at the other end of the country. How?"
+    ],
+    [
+     "Imran",
+     "Well, first it’s brought here by van. The letters are separated from the parcels, because they go through different machines."
+    ],
+    [
+     "Visitor",
+     "And then?"
+    ],
+    [
+     "Imran",
+     "Then this machine turns every envelope the right way round. It does that by looking for the stamp."
+    ],
+    [
+     "Visitor",
+     "Clever! And how does it know where to send it?"
+    ],
+    [
+     "Imran",
+     "Another machine takes a photo of the address and prints a line of orange marks on the envelope. It’s a code. In other words, it’s the address in machine language, so that all the other machines can read it."
+    ],
+    [
+     "Visitor",
+     "What if the handwriting is terrible, like mine?"
+    ],
+    [
+     "Imran",
+     "Ha! Then the picture is sent to a person, who types in the address. But that’s rare. Each machine can sort about thirty thousand letters an hour."
+    ],
+    [
+     "Visitor",
+     "That’s incredible. Is there anything we can do to help?"
+    ],
+    [
+     "Imran",
+     "Yes. Please write the postcode clearly! That’s the part that matters most."
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – The self-checkout",
+   "lines": [
+    [
+     "Customer",
+     "Excuse me. I’ve always gone to the cash desk, but it’s closed. I’ve no idea how to use this thing."
+    ],
+    [
+     "Bea",
+     "No problem. It’s easier than it looks. See that red light? It’s a bit like a pair of eyes. It reads the black lines on your shopping. Hold the milk in front of it."
+    ],
+    [
+     "Customer",
+     "Oh! It made a noise."
+    ],
+    [
+     "Bea",
+     "That means it’s worked. Now put the milk in the bagging area."
+    ],
+    [
+     "Customer",
+     "It says there’s something unexpected."
+    ],
+    [
+     "Bea",
+     "That’s because you put your own bag down. The machine weighs everything, so it notices anything extra. Just press “own bag”. There."
+    ],
+    [
+     "Customer",
+     "I see. And my apples? They haven’t got any black lines."
+    ],
+    [
+     "Bea",
+     "For loose fruit, you touch the picture of an apple on the screen, and it’s weighed for you."
+    ],
+    [
+     "Customer",
+     "Done! Now I pay with my card. Well, look at that. I did it! Wait until I tell my grandson."
+    ]
+   ]
+  }
+ ]
+}
