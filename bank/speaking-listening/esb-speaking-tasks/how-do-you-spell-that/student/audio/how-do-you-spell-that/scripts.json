@@ -1,0 +1,103 @@
+{
+ "title": "E1 Speaking & Listening – How Do You Spell That? – Names, Numbers and Emails (Task 1) – Lesson Audio",
+ "voices": {
+  "Woman": "Kore",
+  "Dean": "Puck",
+  "Jill": "Aoede",
+  "Man": "Charon"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – At the library",
+   "lines": [
+    [
+     "Woman",
+     "Good morning. Can I help you?"
+    ],
+    [
+     "Dean",
+     "Hello. I’d like a library card, please."
+    ],
+    [
+     "Woman",
+     "OK. What’s your first name?"
+    ],
+    [
+     "Dean",
+     "Dean. D, E, A, N."
+    ],
+    [
+     "Woman",
+     "And your family name?"
+    ],
+    [
+     "Dean",
+     "Wood. W, double O, D."
+    ],
+    [
+     "Woman",
+     "Thank you. What’s your address?"
+    ],
+    [
+     "Dean",
+     "It’s thirty Hill Road."
+    ],
+    [
+     "Woman",
+     "Is that thirteen or thirty?"
+    ],
+    [
+     "Dean",
+     "Thirty. Three, zero."
+    ],
+    [
+     "Woman",
+     "And the postcode?"
+    ],
+    [
+     "Dean",
+     "E, eight. Four, P, B. P for pen. B for book."
+    ],
+    [
+     "Woman",
+     "What’s your phone number?"
+    ],
+    [
+     "Dean",
+     "It’s oh, double seven, double oh. Nine, double oh. Double five, two."
+    ],
+    [
+     "Woman",
+     "Great. Here’s your card. It’s free."
+    ],
+    [
+     "Dean",
+     "Thank you very much!"
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – Four messages",
+   "lines": [
+    [
+     "Jill",
+     "One. Hello. This is Jill, from the dentist. That’s J, I, double L. Please phone me. Thank you."
+    ],
+    [
+     "Man",
+     "Two. Hi. I have a box for you. I’m at flat sixteen. One, six. Come and get it!"
+    ],
+    [
+     "Jill",
+     "Three. Hello. This is the Green Café. Our email is info, at, green café, dot, example. Green café is one word. G, R, double E, N, C, A, F, E."
+    ],
+    [
+     "Man",
+     "Four. Good afternoon. This is the bike shop. Your bike is ready. Our number is oh, two, oh. Seven, nine, four, six. Oh, double one, eight."
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "title": "E3 Speaking & Listening – Two Truths and a Lie – Asking Good Questions (Task 1) – Lesson Audio",
+ "voices": {
+  "Lily": "Kore",
+  "Max": "Puck",
+  "Presenter": "Charon",
+  "Doctor Shaw": "Aoede"
+ },
+ "scripts": [
+  {
+   "id": "script-a",
+   "label": "Script A – Which one is the lie?",
+   "lines": [
+    [
+     "Lily",
+     "OK, Max. Three things. Number one: I met a film star on a train. Number two: I can drive a bus. Number three: I won a year of free cheese."
+    ],
+    [
+     "Max",
+     "Free cheese! Let’s start with the film star. When was that?"
+    ],
+    [
+     "Lily",
+     "Two years ago. I was going to Manchester."
+    ],
+    [
+     "Max",
+     "What was the film star doing?"
+    ],
+    [
+     "Lily",
+     "He was eating an egg sandwich. He gave me half of it!"
+    ],
+    [
+     "Max",
+     "Hmm. And the bus? Where did you learn to drive a bus?"
+    ],
+    [
+     "Lily",
+     "My uncle has a bus company. He taught me in the car park when I was twenty."
+    ],
+    [
+     "Max",
+     "Was it difficult?"
+    ],
+    [
+     "Lily",
+     "Turning was difficult. I hit a bin."
+    ],
+    [
+     "Max",
+     "And the cheese? What did you have to do?"
+    ],
+    [
+     "Lily",
+     "It was … um … a competition. In a magazine, I think. Or a shop."
+    ],
+    [
+     "Max",
+     "What kind of cheese was it?"
+    ],
+    [
+     "Lily",
+     "Er … yellow?"
+    ],
+    [
+     "Max",
+     "Yellow! You don’t know any details. The cheese is the lie!"
+    ],
+    [
+     "Lily",
+     "You’re right! There was no cheese. But I really can drive a bus."
+    ]
+   ]
+  },
+  {
+   "id": "script-b",
+   "label": "Script B – How to spot a lie",
+   "lines": [
+    [
+     "Presenter",
+     "My guest today studies lies. Doctor Shaw, a liar doesn’t look into your eyes. Is that right?"
+    ],
+    [
+     "Doctor Shaw",
+     "Many people believe that, but it isn’t true. Some honest people are shy, and some liars look straight at you!"
+    ],
+    [
+     "Presenter",
+     "So how can I catch a liar?"
+    ],
+    [
+     "Doctor Shaw",
+     "Listen to the words. Don’t watch the face. Ask for small details. What was the weather like? Who was sitting next to you?"
+    ],
+    [
+     "Presenter",
+     "And if I’m still not sure?"
+    ],
+    [
+     "Doctor Shaw",
+     "Ask the person to tell the story backwards, from the end to the beginning. It’s easy if you were really there. It’s very hard if you invented it."
+    ],
+    [
+     "Presenter",
+     "I’m going to try that on my children tonight!"
+    ]
+   ]
+  }
+ ]
+}
