@@ -526,6 +526,36 @@ window.Town = (() => {
       return () => { props.forEach(p => p.removeFromParent()); walkers.forEach((w, i) => { w.model.visible = true; w.model.userData.arms.forEach((a, k) => { a.rotation.x = arms[i][k]; }); }); places.forEach((p, i) => { p.high.visible = high[i]; p.root.visible = seen[i]; }); traffic.forEach(c => { c.g.position.x = c.x; }); };
     }
 
+    // ---------- a headscarf ----------
+    // Three pieces of cloth, made once and shared: a hood that frames the whole face, a soft rolled edge round the face, and a drape that falls over the shoulders.
+    var scarf; // var, because people are made before this line is reached
+    function scarfParts() {
+      if (scarf) return scarf; const smooth = (a, b, v) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+      // A sheet of cloth from a grid of points. It joins up all the way round. f(u, v): u goes round from 0 to 1, v goes from one edge to the other.
+      const cloth = (nu, nv, f) => { const pos = [], idx = []; for (let j = 0; j <= nv; j++) for (let i = 0; i < nu; i++) pos.push(...f(i / nu, j / nv)); for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = j * nu + i, b = j * nu + (i + 1) % nu, c = a + nu, d = b + nu; idx.push(a, c, b, b, c, d); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g; };
+      // The head is 0.215 wide and 0.235 high. The angle is measured from the nose, so the opening is an oval: the forehead, the cheeks and the chin all touch the cloth.
+      const open = p => 0.95 - 0.07 * Math.sin(p) + 0.03 * Math.cos(2 * p), at = (p, a, r) => { const q = Math.sin(a); return [0.215 * r * q * Math.cos(p), 0.235 * r * q * Math.sin(p), 0.215 * r * Math.cos(a)]; };
+      const hood = cloth(36, 14, (u, v) => { const p = u * Math.PI * 2, a = open(p) + (Math.PI - open(p)) * v, r = 1.02 + 0.13 * smooth(0, 0.3, v) + 0.012 * Math.sin(p * 2 + v * 9) * smooth(0.1, 0.4, v) * (1 - v); return at(p, a, r); });
+      const edge = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Array.from({ length: 28 }, (_, i) => { const p = i / 28 * Math.PI * 2; return new THREE.Vector3(...at(p, open(p), 1.03)); }), true), 56, 0.014, 7, true);
+      // The drape: close to the neck in front, straight down from the back of the head, wide enough for the shoulders, and longest in the middle of the chest.
+      const drape = cloth(44, 12, (u, v) => {
+        const p = u * Math.PI * 2, x = Math.cos(p), z = Math.sin(p), front = Math.max(0, z), back = Math.max(0, -z), hem = -0.36 - 0.2 * front ** 1.5 - 0.13 * back ** 1.5, top = -0.06 - 0.09 * front, y = top + (hem - top) * v;
+        const wide = smooth(-0.16, -0.36, y) , rx = 0.205 + 0.075 * wide, rz = (z > 0 ? 0.165 + 0.055 * smooth(-0.15, -0.34, y) : 0.232 - 0.006 * wide), fold = 1 + 0.035 * Math.sin(p * 9 + v * 2.2) * smooth(0.15, 0.9, v);
+        return [x * rx * fold, y, z * rz * fold];
+      });
+      // One end of the cloth goes under the chin and over the shoulder.
+      const wrap = new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[-0.2, -0.06, 0.02], [-0.135, -0.18, 0.1], [-0.02, -0.245, 0.145], [0.11, -0.285, 0.14], [0.205, -0.315, 0.06], [0.215, -0.32, -0.05]].map(q => new THREE.Vector3(...q))), 30, 0.05, 10);
+      return (scarf = { hood, edge, drape, wrap });
+    }
+
+    var beard; // a sheet that follows the jaw from ear to ear, below the mouth
+    function beardShape() {
+      if (beard) return beard; const nu = 26, nv = 8, pos = [], idx = [];
+      for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { const a = (i / nu - 0.5) * 3.5, v = j / nv, c = Math.cos(a), side = Math.min(1, Math.abs(a) / 1.75), top = -0.128 + 0.15 * side ** 2, y = top + (-0.272 + 0.09 * side ** 2 - top) * v, r = 0.215 * Math.sqrt(Math.max(0.02, 1 - (Math.max(-0.215, y) / 0.235) ** 2)), puff = 0.004 + (0.004 + 0.05 * Math.sin(Math.PI * Math.min(1, v * 1.05))) * (1 - side ** 3); pos.push(Math.sin(a) * (r + puff), y, c * (r + puff) + (v === 1 ? -0.01 : 0)); }
+      for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = j * (nu + 1) + i, b = a + 1, c = a + nu + 1, d = c + 1; idx.push(a, c, b, b, c, d); }
+      beard = new THREE.BufferGeometry(); beard.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); beard.setIndex(idx); beard.computeVertexNormals(); return beard;
+    }
+
     // ---------- making a person ----------
     function makePerson(o) {
       const g = new THREE.Group(), body = new THREE.Group(), skin = std(o.skin, { roughness: 0.6 }), hair = std(o.hair), top = std(o.top), legs = std(o.legs), dark = C(0x1c1512);
@@ -540,9 +570,15 @@ window.Town = (() => {
       for (const s of [-1, 1]) { put(h, ball, dark, s * 0.08, 0.035, 0.198, 0.024, 0.034, 0.018); if (o.head !== 'scarf' && o.head !== 'turban') put(h, ball, skin, s * 0.213, -0.01, 0, 0.03, 0.05, 0.04); }
       const smile = put(h, new THREE.TorusGeometry(0.055, 0.01, 5, 12, Math.PI), 0x8c3b3b, 0, -0.075, 0.2); smile.rotation.z = Math.PI;
       const dome = (r, tilt, y = 0.03, cut = 0.5) => { const m = put(h, new THREE.SphereGeometry(r, 20, 12, 0, Math.PI * 2, 0, Math.PI * cut), hair, 0, y, -0.015); m.rotation.x = tilt; return m; };
-      if (o.head === 'scarf') { const m = put(h, new THREE.SphereGeometry(0.262, 22, 16, 0, Math.PI * 2, 0, Math.PI * 0.74), hair, 0, 0, -0.03); m.rotation.x = -0.88; m.scale.set(1, 1.05, 1.05); put(h, new THREE.ConeGeometry(0.27, 0.34, 18), hair, 0, -0.27, -0.02); put(h, ball, hair, 0, -0.21, 0.09, 0.17, 0.07, 0.12); }
-      else if (o.head === 'turban') { dome(0.245, -0.25, 0.05); for (const [y, r] of [[0.09, 0.2], [0.16, 0.185], [0.22, 0.14]]) { const m = put(h, new THREE.TorusGeometry(r, 0.065, 8, 22), hair, 0, y, -0.02); m.rotation.x = Math.PI / 2 - 0.18; } put(h, ball, dark, 0, -0.13, 0.09, 0.17, 0.12, 0.125); }
-      else if (o.head === 'cap') { dome(0.24, -0.08, 0.05); put(h, cyl(0.17, 0.17, 0.025, 18), hair, 0, 0.07, 0.17); }
+      if (o.head === 'scarf') { const { hood, edge, drape, wrap } = scarfParts(), cloth = std(o.hair, { side: THREE.DoubleSide }), fold = std(new THREE.Color(o.hair).multiplyScalar(0.82).getHex()); put(h, hood, cloth, 0, 0, 0); put(h, drape, cloth, 0, 0, 0); put(h, edge, fold, 0, 0, 0); put(h, wrap, cloth, 0, 0, 0); }
+      else if (o.head === 'turban') { // cloth wound round the whole head, one layer over another, then a beard that follows the jaw
+        dome(0.25, -0.42, 0.03, 0.54); const w = new THREE.Group(); w.position.set(0, 0.035, -0.015); w.rotation.x = -0.42; h.add(w);
+        [[0.012, 0.212, 0.13], [0.068, 0.205, -0.2], [0.122, 0.178, 0.2], [0.172, 0.138, -0.16]].forEach(([y, r, roll]) => { const m = put(w, new THREE.TorusGeometry(r, 0.05, 10, 32), hair, 0, y, 0); m.rotation.set(Math.PI / 2, roll, 0); }); put(w, ball, hair, 0, 0.2, 0, 0.13, 0.055, 0.13);
+        put(h, beardShape(), dark, 0, 0, 0); for (const s of [-1, 1]) put(h, ball, dark, s * 0.034, -0.064, 0.205, 0.04, 0.014, 0.02).rotation.z = s * -0.3; smile.position.set(0, -0.088, 0.206); smile.scale.setScalar(0.8);
+      }
+      else if (o.head === 'cap') { // short hair underneath, and a peak that sits above the eyes
+        const m = put(h, new THREE.SphereGeometry(0.228, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.56), dark, 0, 0.02, -0.012); m.rotation.x = -0.42; dome(0.242, -0.3, 0.05); const peak = put(h, cyl(0.165, 0.165, 0.022, 26), hair, 0, 0.125, 0.185, 1, 1, 0.95); peak.rotation.x = 0.1; put(h, ball, hair, 0, 0.283, -0.085, 0.028, 0.016, 0.028);
+      }
       else { dome(0.24, -0.42); if (o.head === 'long') { put(h, new THREE.CapsuleGeometry(0.17, 0.24, 5, 14), hair, 0, -0.13, -0.09, 1.2, 1, 0.75); } if (o.head === 'bun') put(h, ball, hair, 0, 0.23, -0.12, 0.12, 0.11, 0.12); }
       g.add(body); g.userData = { arms, legs: lg, body, h, t: Math.random() * 6, go: 0 }; return g;
     }

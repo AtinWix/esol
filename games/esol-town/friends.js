@@ -7,7 +7,8 @@
   // Short things that people really say, on their own.
   const short = /\b(yes|yeah|no|not|sure|definitely|certainly|absolutely|never|sometimes|wow|great|good|lovely|nice|brilliant|fantastic|excellent|wonderful|amazing|incredible|terrible|awful|poor|lucky|fun|fingers crossed|safely|anytime|best|thanks?|sorry|congratulations|pie|nothing)\b/i;
   // A friendly chat has no wrong answers: any of these ideas, any short real reply, or any two words or more of ordinary English.
-  const open = re => t => re.test(t) || short.test(t) || ((t.match(/[a-z']+/gi) || []).length >= 2 && small.test(t));
+  // loose = it is ordinary English, but not one of the ideas, so it may be about something else. The next line then starts without "Good choice!" (see talk.js).
+  const open = re => { const ok = t => re.test(t) || short.test(t) || ((t.match(/[a-z']+/gi) || []).length >= 2 && small.test(t)); ok.loose = t => !re.test(t) && !(short.test(t) && (t.match(/[a-z']+/gi) || []).length <= 4); return ok; };
   const q = (say, task, ok, miss, hint, model, more) => ({ say, task, need: [{ ok, miss, yes: true }], hint, model, ...more });
   const bye = (say, model) => q(say, 'Say goodbye', open(/\b(thanks?|thank you|cheers|bye|goodbye|you too|see you|take care|have a \w+|enjoy|good luck|good luck|later|soon|look after yourself)\b/i), 'OK. See you soon!', 'Goodbye. See you…', model);
   const called = m => (m.name ? `, ${m.name}` : '');

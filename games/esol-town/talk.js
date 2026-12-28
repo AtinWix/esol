@@ -34,6 +34,15 @@
     if (said.some(w => near.has(w)) || TOPICS.some((re, i) => (re.test(`${s.say} ${s.task}`) || (!i && /\b(when|how old|age|dates?|day|time)\b/i.test(`${s.say} ${s.task}`))) && re.test(text))) return true; const w = said.find(x => story.has(x) && !used.has(x)); if (w) used.add(w); return !!w;
   };
 
+  // When a reply does not fit, the next line must not start with "Good choice!" or "That's great!". core() leaves out praise and thanks at the start of a line.
+  const OH = "(?:(?:oh|ah|ha|yes|ok|okay|well|then|so)\\W+)*", KIND = '(?:good|great|nice|lovely|wonderful|brilliant|excellent|perfect|fantastic|interesting|sensible|fair|useful|helpful|kind|true|right|fine|ok|okay|reasonable|exactly)';
+  const PRAISE = new RegExp(`^${OH}(?:(?:very |really |so )?${KIND}(?: (?:choice|idea|for you|answer|question|thinking|point|to meet you))?|it'?s (?:good|great|nice|lovely|a pleasure)(?: to (?:meet|see) you)?|(?:good|great|nice|lovely) to meet you|(?:that|this|it)(?:'?s| is| sounds| seems) (?:(?:a|an|such|very|really|so|much|quite|all) )*${KIND}\\b[^?\\d£]*|that sounds [^?\\d£]*|that would certainly [^?]*|that'?s (?:all right|no problem|exactly what)[^?]*|you'?re (?:probably |quite |so |very )?(?:right|kind|welcome)|(?:what|how) (?:(?:a|an) )?(?:good|great|nice|lovely|wonderful|kind|interesting|story)\\b[^?]*|thanks?(?: you)?(?: (?:so|very) much)?|me too|so do i|you too|i (?:see|understand|agree|think so too)|no problem|never mind|of course|congratulations|my mouth is watering|she loves that|you know, i hadn'?t thought of that|(?:then )?you know just how i feel|i love that)[.!]+$`, 'i');
+  const core = line => { const p = line.split(/(?<=[.!?…])\s+/); while (p.length && PRAISE.test(p[0].trim())) p.shift(); return p.join(' '); };
+  // The learner talks about the conversation itself: it is rude, or strange, or the other person did not listen. ODD needs an apology. SHY means "I don't want to answer that".
+  const SHY = /none of your business|mind your own business|\b(too|very|a bit|quite|so|rather) (personal|private|forward|nosy|direct)\b|\b(that'?s|it'?s|is) (personal|private)\b|\b(rather|prefer) not (to )?(say|tell|answer)|don'?t want to (say|tell you|answer|talk about (it|that|this))|why (do|did) you (ask|want to know)/i;
+  const ODD = /\b(mak(e|es|ing)|made) (no|any|much) sense|\b(doesn'?t|don'?t|didn'?t|not) mak(e|ing) sense|not what i (said|asked|meant)|\bi (didn'?t|never) (say|said|ask) (that|so|anything)|why (did|do|are|would) you (say|saying|tell|telling)|why you (said|say|are saying)|you('?re| are)( not| n'?t|n'?t) listening|you (didn'?t|don'?t|never) (listen|answer(ed)?|understand)|answer my question|what are you talking about|(conversation|question|answer) (is|was) (a |an )?((bit|very|so|really|quite) )*(rude|weird|strange|odd|stupid|silly|nonsense|rubbish|crazy|annoying|boring)|\b(rude|weird|strange|odd|stupid|silly|crazy|annoying|boring) (question|conversation|answer|thing to (say|ask))|^\W*(oh |well |wow |sorry )?((that|this)('?s| is| was)|you('?re| are)) (a )?((bit|very|so|really|quite) )*(rude|weird|strange|odd|stupid|silly|nonsense|rubbish|crazy|annoying)\W*$|are you (a )?(robot|computer|real|listening|ok in the head|crazy)/i;
+  const LEAVE = /^\W*((ok|okay|sorry|oh|well|thanks?|thank you|i'?m sorry|but|no)\W+)*(good ?bye|bye( bye)?|see you( later)?|(i('?ve| have)? (got to|have to|must|need to)|i'?m) (go|going|leave|leaving)( now)?)\W*((good ?)?bye|see you( later| soon)?|sorry|thanks?|thank you)?\W*$/i;
+
   // Two ways to make a conversation follow what the learner says:
   //   ways   on a step: [[test, the line to say in place of the next one, { to, set }], ...]. to = go to that step number, or 'end'. set = remember a word, and { flag: word } is a test for it. A test alone means: ask again.
   //   nodes  in place of steps: { start: {...}, name: {...} }. Each has say, task, hint, model, miss and ways: [[what it means, test, what the person answers, the next name | 'end' | 'same' | 'ask'], ...], and lost: [answer, next name] for a reply that nobody understands.
@@ -50,42 +59,65 @@
       const s = this.step, nodes = this.c.nodes, chosen = smart && Number.isInteger(smart.way) ? s.ways[smart.way] : null, go = (says, to) => { this.score(); this.i++; this.open(); if (to !== 'end') { this.c.steps.push(nodes[to]); } return { ok: true, says: [says, to === 'end' ? this.c.end : nodes[to].say].filter(Boolean).join(' ') }; };
       // Leaving is always possible: "Sorry, I have to go. Bye!"
       if (!chosen && /^\W*((ok|okay|sorry|oh|well|thanks?|thank you|i'?m sorry|but|no)\W+)*(good ?bye|bye( bye)?|see you( later)?|(i('?ve| have)? (got to|have to|must|need to)|i'?m) (go|going|leave|leaving)( now)?)\b(?! to (?!work|home|college|school|class))[^?]{0,25}$/i.test(t) && !s.ways.some(x => x[3] === 'end')) { this.left = true; return go('', 'end'); }
-      const w = chosen || s.ways.find(x => matches(x[1], t));
+      const w = chosen || (smart && smart.says && !smart.understood ? null : s.ways.find(x => matches(x[1], t)));
       if (w && w[3] !== 'ask') { if (w[3] === 'same') return { ok: false, says: w[2], fine: true }; return go(w[2], w[3]); }
       if (!w && PARDON.test(t)) return { ok: false, says: this.asked < 0 ? s.say : s.miss };
       this.misses++; this.asked = 0; if (this.misses >= 2 && !again && s.lost && sentence(text)) { this.fits(text, smart); return go(...s.lost); } return { ok: false, says: w ? w[2] : s.miss, stuck: this.misses >= 2 };
     }
-    open() { this.got = new Set(); this.misses = 0; this.asked = -1; this.helped = false; this.missed = false; this.last = ''; this.before = ''; }
+    open() { this.got = new Set(); this.misses = 0; this.asides = 0; this.now = ''; this.asked = -1; this.helped = false; this.missed = false; this.last = ''; this.before = ''; }
     get step() { return this.c.steps[this.i]; }
     get done() { return this.i >= this.c.steps.length; }
-    // smart is Claude's view of the reply, if there is one: { understood, reply }
+    // Will the talk go on after this reply, even if it does not fit? Claude needs to know, to choose the right words.
+    lastTry(raw) { const t = tidy(raw), s = this.step; return this.misses >= 1 && this.last !== t && sentence(t) && (this.c.nodes ? !!s.lost : !exact(this.c, s)); }
+    leave(says) { this.left = true; this.i = this.c.steps.length; return { ok: true, says }; }
+    // smart is Claude's view of the reply, if there is one: { understood, aside, leave, way, says }. says = Claude's own words, or '' if the line written here fits.
     reply(raw, smart) {
+      const at = this.i, r = this.answer(raw, smart); if (smart && smart.says && !r.own) r.says = smart.says;
+      if (!this.done && (r.ok ? this.i !== at : r.fine)) this.now = r.says; return r;
+    }
+    // The learner complains, or does not want to answer. Without Claude, the person says sorry and does not carry on as if nothing had happened.
+    odd(text, t) {
+      const s = this.step, nodes = this.c.nodes, shy = SHY.test(t), chat = this.c.kind === 'friend'; if (!shy && !ODD.test(t)) return null;
+      if (nodes ? !s.lost || s.lost[1] === 'end' : !chat && s.need.every(n => matches(n.ok, t))) return null;
+      const sorry = !shy ? 'Oh, sorry! I\'m not very clear today.' : chat || nodes ? 'Oh, sorry! You don\'t have to tell me.' : 'I\'m sorry, but I need to ask.', last = !nodes && this.i === this.c.steps.length - 1;
+      const rest = nodes ? '' : t.split(/[,.!?;]+|\bbut\b/).filter(x => !ODD.test(x) && !SHY.test(x)).join(', '), answered = rest.trim() && s.need.every(n => matches(n.ok, rest) && !(n.ok.loose && n.ok.loose(rest)));
+      if (nodes) { if (shy || this.asides++) { this.missed = true; const [, to] = s.lost; this.score(); this.i++; this.open(); this.c.steps.push(nodes[to]); return { ok: true, says: `${sorry} ${core(nodes[to].say)}`.trim() }; } return { ok: false, fine: true, says: `${sorry} ${s.miss}` }; }
+      if (answered || (chat && (shy || last)) || this.asides >= 1) { if (!answered && !last) this.missed = true; return { ok: true, says: this.next(sorry, null, true) }; }
+      this.asides++; return { ok: false, fine: true, says: `${sorry} ${(x => core(x) || x)((s.need.find((n, k) => !this.got.has(k)) || s.need[0] || { miss: s.say }).miss)}` };
+    }
+    answer(raw, smart) {
       const text = tidy(raw), step = this.step, t = plain(text), again = this.last === text; this.before = this.last; this.last = text;
       this.turns.push({ step: this.i, text, judged: !!smart });
-      if (ASK.test(text) && !ASK.test(step.model)) return { ok: false, says: this.asked < 0 ? step.say : step.miss || step.need[this.asked].miss };
+      if (ASK.test(text) && !ASK.test(step.model)) return { ok: false, says: this.asked < 0 ? this.now || step.say : step.miss || step.need[this.asked].miss };
+      if (smart && smart.leave && this.i < this.c.steps.length - (this.c.nodes ? 0 : 1)) return this.leave(this.c.end);
+      if (smart && !smart.understood && smart.aside && this.asides < 2) { this.asides++; return { ok: false, fine: true, says: step.miss || step.need[Math.max(0, step.need.findIndex((n, k) => !this.got.has(k)))]?.miss || step.say }; }
+      if (!smart) { const o = this.odd(text, t); if (o) return o; }
       if (this.c.nodes) return this.branch(text, t, smart, again);
+      if (!smart && this.i < this.c.steps.length - 1 && !exact(this.c, step) && LEAVE.test(t) && !LEAVE.test(step.model) && !(step.need.length && step.need.every(n => matches(n.ok, t) && !n.ok.loose))) return this.leave(this.c.kind === 'friend' ? this.c.end : 'OK. Goodbye!');
       const w = this.asked < 0 || !isYes(t) ? (step.ways || []).find((x, k) => (x[0].flag ? this.flags.has(x[0].flag) : smart && Number.isInteger(smart.way) ? k === smart.way : matches(x[0], t))) : null;
       if (w && w[1]) return { ok: true, says: this.next('', w) };
       if (w && !(smart && smart.understood)) { this.misses++; this.asked = Math.max(0, step.need.findIndex((n, k) => !this.got.has(k))); return { ok: false, says: step.need[this.asked].miss, stuck: this.misses >= 2 }; }
       step.need.forEach((n, k) => { if (matches(n.ok, t) || (n.yes && this.asked === k && YES.test(t))) this.got.add(k); });
       const left = step.need.findIndex((n, k) => !this.got.has(k));
-      if (left < 0 || (smart && smart.understood)) return { ok: true, says: this.next(smart && smart.understood && smart.reply) };
-      if (PARDON.test(t)) return { ok: false, says: this.asked < 0 ? step.say : step.need[this.asked].miss }; // asking someone to say it again is good English, not a mistake
-      this.misses++; this.asked = left;
+      if (smart && smart.understood) return { ok: true, says: this.next() };
+      const loose = step.need.some(n => n.ok.loose && n.ok.loose(t)) || (this.c.kind === 'friend' && /\b(do|would) you (do|like|want|play)\b/i.test(step.say) && /\b(hate|can'?t stand|boring|horrible|awful)\b/i.test(t)); // it is English, but it may be about something else
+      if (left < 0 && !(smart && step.need.some(n => n.ok.loose))) return { ok: true, own: true, says: loose && this.i < this.c.steps.length - 1 ? this.next(/\b(died|dead|death|passed away|funeral|cancer|divorced?|lost my (job|mother|father|mum|dad|wife|husband|son|daughter|friend))\b/i.test(t) ? 'Oh dear, I\'m sorry to hear that.' : 'Oh, I see.', null, true) : this.next() };
+      if (PARDON.test(t)) return { ok: false, says: this.asked < 0 ? this.now || step.say : step.need[this.asked].miss }; // asking someone to say it again is good English, not a mistake
+      this.misses++; this.asked = Math.max(0, left);
       // A different answer can still be a good one. After a second real sentence the talk goes on. If it is about the right thing, it does not count as needing help.
-      if (this.misses >= 2 && !again && sentence(text) && !exact(this.c, step)) { this.fits(text, smart); return { ok: true, says: this.next('Never mind.') }; }
-      return { ok: false, says: (smart && smart.reply) || step.need[left].miss, stuck: this.misses >= 2 };
+      if (this.misses >= 2 && !again && sentence(text) && !exact(this.c, step)) { this.fits(text, smart); return { ok: true, says: this.next('Never mind.', null, true) }; }
+      return { ok: false, says: step.need[this.asked].miss, stuck: this.misses >= 2 };
     }
     help() { this.helped = true; }
     skip() { this.missed = true; return this.next(); }
     // How each step went: alone, help, or moved = the talk went on, but the learner gave no answer that fits. A 'moved' step earns nothing.
     score() { this.results.push(this.missed ? 'moved' : this.helped ? 'help' : 'alone'); }
     fits(text, smart) { if ((smart && smart.understood === false) || !(this.got.size || [this.before, text].some(t => t && related(t, this.c, this.step, this.used)))) this.missed = true; }
-    next(first, way) {
+    next(first, way, bare) { // bare = leave out the praise, because the learner did not say what this line was written for
       if (this.c.nodes) return this.branch('', '', { way: Math.max(0, this.step.ways.findIndex(w => matches(w[1], plain(this.step.model)))) }).says; // carry on without an answer
       const [, line, { to, set } = {}] = way || []; if (set) this.flags.add(set); this.score();
-      if (to !== undefined) this.c.steps.splice(this.i + 1, to === 'end' ? 99 : to - this.i - 1); this.i++; this.open(); if (this.done) { const e = (this.c.ends || []).find(x => this.flags.has(x[0].flag)); return [first, line, to === 'end' && line ? '' : e ? e[1] : this.c.end].filter(Boolean).join(' '); }
-      return [first, line || this.step.say].filter(Boolean).join(' ');
+      if (to !== undefined) this.c.steps.splice(this.i + 1, to === 'end' ? 99 : to - this.i - 1); this.i++; this.open(); if (this.done) { const e = (this.c.ends || []).find(x => this.flags.has(x[0].flag)); return [first, line, to === 'end' && line ? '' : e ? e[1] : bare ? core(this.c.end) || this.c.end : this.c.end].filter(Boolean).join(' '); }
+      return [first, line || (bare ? core(this.step.say) : this.step.say)].filter(Boolean).join(' ');
     }
   }
 
@@ -195,5 +227,9 @@ Reply with JSON only: {"real": [the numbers of the real mistakes, or an empty li
     try { const r = await ask(checkPrompt(text, list)); return r && Array.isArray(r.real) ? list.filter((m, i) => r.real.includes(i + 1)) : []; } catch (e) { return []; }
   }
 
-  root.TalkRules = { Talk, isNo, isUnsure, isYes, isEmpty, mistakes, manners, tips, tidy, trusted, confirmed, checkPrompt };
+  // Claude's own line is used only if it keeps every price, time, day and number of the line it stands in for.
+  const FACT = /£?\d+(?:[.:]\d+)?|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|half past|quarter|monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|june|july|august|september|october|november|december)\b/gi;
+  const facts = t => (String(t).toLowerCase().match(FACT) || []), keeps = (says, line) => { const own = facts(says); return facts(line).every(x => own.includes(x)); };
+
+  root.TalkRules = { Talk, core, keeps, isNo, isUnsure, isYes, isEmpty, mistakes, manners, tips, tidy, trusted, confirmed, checkPrompt };
 })(typeof window === 'undefined' ? globalThis : window);
