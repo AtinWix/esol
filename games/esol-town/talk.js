@@ -24,12 +24,22 @@
   // A bare no or "I don't know" where the person needs information.
   const isEmpty = t => (isNo(t) || isUnsure(t)) && (t.match(/[a-z']+/gi) || []).length <= 5;
 
+  // Has the reply anything to do with the question? It shares a word with what was said, or with the card. Used only when the rules did not understand a reply.
+  const SMALL = new Set("the and are you your yours for but not can could would will with what when where who how why have has had was were does did doing this that these those they them their there here she her him his its from into about very too also some any all more much many please thank thanks yes sorry hello say tell ask give get got want need like then than out off one just really know think i'm it's don't i'd i'll i've my me".split(' '));
+  const stems = t => (t.toLowerCase().match(/[a-z']{3,}/g) || []).filter(w => !SMALL.has(w)).map(w => w.replace(/'s?$/, '').replace(/(ing|ed|es|s|e)$/, '')).filter(w => w.length > 1);
+  // Two different words can be about the same thing: "too much money" answers a question about the price.
+  const TOPICS = [/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|june|july|august|september|october|november|december|\d+|o'?clock|half past)\b/i, /\b(prices?|money|cheap\w*|expensive|costs?|pounds?|pay|paid|refund|discount|£\d*)/i, /\b(wrong|matter with|problem today|pain|hurts?|ill|sick|unwell|symptoms?|head(ache)?|stomach|back|throat|tooth|teeth|leg|arm|foot|feet|hand|eyes?|ears?|chest|fever|cough|temperature|dizzy|tired|vomit\w*)\b/i];
+  const related = (text, c, s, used) => { // a word from the card's story counts once in a conversation, or the same sentence would pass every time
+    const near = new Set(stems([s.say, s.task, s.hint, s.model, s.miss, ...(s.need || []).map(n => n.miss)].filter(Boolean).join(' '))), story = new Set(stems(`${c.title || ''} ${c.story || ''}`)), said = stems(text);
+    if (said.some(w => near.has(w)) || TOPICS.some((re, i) => (re.test(`${s.say} ${s.task}`) || (!i && /\b(when|how old|age|dates?|day|time)\b/i.test(`${s.say} ${s.task}`))) && re.test(text))) return true; const w = said.find(x => story.has(x) && !used.has(x)); if (w) used.add(w); return !!w;
+  };
+
   // Two ways to make a conversation follow what the learner says:
   //   ways   on a step: [[test, the line to say in place of the next one, { to, set }], ...]. to = go to that step number, or 'end'. set = remember a word, and { flag: word } is a test for it. A test alone means: ask again.
   //   nodes  in place of steps: { start: {...}, name: {...} }. Each has say, task, hint, model, miss and ways: [[what it means, test, what the person answers, the next name | 'end' | 'same' | 'ask'], ...], and lost: [answer, next name] for a reply that nobody understands.
   class Talk {
     constructor(challenge) {
-      const n = challenge.nodes; this.c = { ...challenge, steps: n ? [n.start] : [...challenge.steps] }; this.flags = new Set(); this.i = 0; this.turns = []; this.results = []; this.open();
+      const n = challenge.nodes; this.c = { ...challenge, steps: n ? [n.start] : [...challenge.steps] }; this.flags = new Set(); this.used = new Set(); this.i = 0; this.turns = []; this.results = []; this.open();
     }
     // The ways on from here that Claude can choose between: [what the learner means, what the person says]
     get choices() {
@@ -37,20 +47,20 @@
       return (s.ways || []).some(w => w[1] && w[0].means) ? s.ways.map(w => [w[1] && w[0].means ? w[0].means : '', w[1] || '']) : [];
     }
     branch(text, t, smart, again) {
-      const s = this.step, nodes = this.c.nodes, chosen = smart && Number.isInteger(smart.way) ? s.ways[smart.way] : null, go = (says, to) => { this.results.push(this.helped ? 'help' : 'alone'); this.i++; this.open(); if (to !== 'end') { this.c.steps.push(nodes[to]); } return { ok: true, says: [says, to === 'end' ? this.c.end : nodes[to].say].filter(Boolean).join(' ') }; };
+      const s = this.step, nodes = this.c.nodes, chosen = smart && Number.isInteger(smart.way) ? s.ways[smart.way] : null, go = (says, to) => { this.score(); this.i++; this.open(); if (to !== 'end') { this.c.steps.push(nodes[to]); } return { ok: true, says: [says, to === 'end' ? this.c.end : nodes[to].say].filter(Boolean).join(' ') }; };
       // Leaving is always possible: "Sorry, I have to go. Bye!"
       if (!chosen && /^\W*((ok|okay|sorry|oh|well|thanks?|thank you|i'?m sorry|but|no)\W+)*(good ?bye|bye( bye)?|see you( later)?|(i('?ve| have)? (got to|have to|must|need to)|i'?m) (go|going|leave|leaving)( now)?)\b(?! to (?!work|home|college|school|class))[^?]{0,25}$/i.test(t) && !s.ways.some(x => x[3] === 'end')) { this.left = true; return go('', 'end'); }
       const w = chosen || s.ways.find(x => matches(x[1], t));
       if (w && w[3] !== 'ask') { if (w[3] === 'same') return { ok: false, says: w[2], fine: true }; return go(w[2], w[3]); }
       if (!w && PARDON.test(t)) return { ok: false, says: this.asked < 0 ? s.say : s.miss };
-      this.misses++; this.asked = 0; if (this.misses >= 2 && !again && s.lost && sentence(text)) return go(...s.lost); return { ok: false, says: w ? w[2] : s.miss, stuck: this.misses >= 2 };
+      this.misses++; this.asked = 0; if (this.misses >= 2 && !again && s.lost && sentence(text)) { this.fits(text, smart); return go(...s.lost); } return { ok: false, says: w ? w[2] : s.miss, stuck: this.misses >= 2 };
     }
-    open() { this.got = new Set(); this.misses = 0; this.asked = -1; this.helped = false; this.last = ''; }
+    open() { this.got = new Set(); this.misses = 0; this.asked = -1; this.helped = false; this.missed = false; this.last = ''; this.before = ''; }
     get step() { return this.c.steps[this.i]; }
     get done() { return this.i >= this.c.steps.length; }
     // smart is Claude's view of the reply, if there is one: { understood, reply }
     reply(raw, smart) {
-      const text = tidy(raw), step = this.step, t = plain(text), again = this.last === text; this.last = text;
+      const text = tidy(raw), step = this.step, t = plain(text), again = this.last === text; this.before = this.last; this.last = text;
       this.turns.push({ step: this.i, text, judged: !!smart });
       if (ASK.test(text) && !ASK.test(step.model)) return { ok: false, says: this.asked < 0 ? step.say : step.miss || step.need[this.asked].miss };
       if (this.c.nodes) return this.branch(text, t, smart, again);
@@ -62,15 +72,18 @@
       if (left < 0 || (smart && smart.understood)) return { ok: true, says: this.next(smart && smart.understood && smart.reply) };
       if (PARDON.test(t)) return { ok: false, says: this.asked < 0 ? step.say : step.need[this.asked].miss }; // asking someone to say it again is good English, not a mistake
       this.misses++; this.asked = left;
-      // A different answer can still be a good one. After a second real sentence the talk goes on, and it does not count as needing help.
-      if (this.misses >= 2 && !again && sentence(text) && !exact(this.c, step)) return { ok: true, says: this.next('Never mind.') };
+      // A different answer can still be a good one. After a second real sentence the talk goes on. If it is about the right thing, it does not count as needing help.
+      if (this.misses >= 2 && !again && sentence(text) && !exact(this.c, step)) { this.fits(text, smart); return { ok: true, says: this.next('Never mind.') }; }
       return { ok: false, says: (smart && smart.reply) || step.need[left].miss, stuck: this.misses >= 2 };
     }
     help() { this.helped = true; }
-    skip() { this.helped = true; return this.next(); }
+    skip() { this.missed = true; return this.next(); }
+    // How each step went: alone, help, or moved = the talk went on, but the learner gave no answer that fits. A 'moved' step earns nothing.
+    score() { this.results.push(this.missed ? 'moved' : this.helped ? 'help' : 'alone'); }
+    fits(text, smart) { if ((smart && smart.understood === false) || !(this.got.size || [this.before, text].some(t => t && related(t, this.c, this.step, this.used)))) this.missed = true; }
     next(first, way) {
       if (this.c.nodes) return this.branch('', '', { way: Math.max(0, this.step.ways.findIndex(w => matches(w[1], plain(this.step.model)))) }).says; // carry on without an answer
-      const [, line, { to, set } = {}] = way || []; if (set) this.flags.add(set); this.results.push(this.helped ? 'help' : 'alone');
+      const [, line, { to, set } = {}] = way || []; if (set) this.flags.add(set); this.score();
       if (to !== undefined) this.c.steps.splice(this.i + 1, to === 'end' ? 99 : to - this.i - 1); this.i++; this.open(); if (this.done) { const e = (this.c.ends || []).find(x => this.flags.has(x[0].flag)); return [first, line, to === 'end' && line ? '' : e ? e[1] : this.c.end].filter(Boolean).join(' '); }
       return [first, line || this.step.say].filter(Boolean).join(' ');
     }
@@ -80,32 +93,68 @@
   // Only add a rule if the words are ALWAYS wrong. It is better to miss a mistake than to mark good English as wrong.
   // kind: none = a real mistake; 'idea' = correct, but there is a more polite way; 'check' = capitals and full stops.
   const N = '(?:\\d+|an?|one|two|three|four|five|six|seven|eight|nine|ten|few)';
+  const END = '(?=\\s*(?:[.,!?;]|$|(?:and|but|so|because|then|today|tomorrow|now|please)\\b))';
+  const many = (n, w) => (/^(an?|one|1)$/i.test(n) ? w : w.replace(/s?$/, 's'));
+  const ING = { live: 'living', come: 'coming', take: 'taking', use: 'using', make: 'making' }, ing = v => ING[v] || v + 'ing', es = v => ({ go: 'goes', study: 'studies', have: 'has' }[v] || v + 's');
+  const PEOPLE = { child: 'children', person: 'people', man: 'men', woman: 'women' }, BASE = { went: 'go', had: 'have', took: 'take', ate: 'eat', bought: 'buy', got: 'get', came: 'come', saw: 'see', slept: 'sleep', started: 'start', gave: 'give', tried: 'try', worked: 'work', knew: 'know', made: 'make', said: 'say', lost: 'lose', found: 'find', paid: 'pay', sent: 'send', told: 'tell', called: 'call', wanted: 'want', liked: 'like', understood: 'understand', spoke: 'speak', left: 'leave' };
+  const STEM = { has: 'have', goes: 'go', likes: 'like', wants: 'want', needs: 'need', works: 'work', knows: 'know', comes: 'come', costs: 'cost', speaks: 'speak', lives: 'live' }, PAST = { go: 'went', buy: 'bought', come: 'came', eat: 'ate', lose: 'lost' };
   const RULES = [
+    [new RegExp(`(?:^|[.,!?] ?|\\b(?:hello|hi|hey|morning|afternoon|evening|yes) )(my name) (?!(?:is|was|isn|and|or|on|in|at|has|for|please|here|too|first|last|changed|wrong|correct|again|badge|tag|card|down|there|sir|madam|now|then|today)\\b)([\\p{L}'-]+)(?=\\s*(?:[.,!?]|$|and\\b))`, 'iu'), m => `My name is ${m[2][0].toUpperCase() + m[2].slice(1)}`, 'We need "is" after "my name".', undefined, m => `${m[1]} ${m[2]}`],
+    [/(?<!\b(?:what|who|how|where|than|as) )\bi(?: am|'m) (live|work|go|come|speak|study|eat|sleep|know|understand|buy|take|wait|look|use)\b/i, m => `I ${m[1].toLowerCase()}`, m => (/^(know|understand)$/i.test(m[1]) ? 'We don\'t need "am" before this verb.' : `Say "I ${m[1].toLowerCase()}" for every day, or "I'm ${ing(m[1].toLowerCase())}" for now.`)],
+    [/\b(he|she)(?: is|'s) (live|work|go|come|speak|study|eat|sleep|know|want|need|like)\b(?! [a-z]+ (?:is|was)\b)/i, m => `${m[1].toLowerCase()} ${es(m[2].toLowerCase())}`, 'We don\'t need "is" before this verb, and with he and she the verb has -s.'],
+    [/(?<!\b(?:am|was|be|if) )\bi (looking|working|living|going|studying|learning|waiting|coming|calling|phoning|trying|staying)\b/i, m => `I'm ${m[1].toLowerCase()}`, 'Use "am" with an -ing verb: I am …ing.'],
+    [/\b(?:i|we|they|you) (need|want|would like) (buy|go|see|get|speak|know|eat|pay|learn|send|find|ask|tell|give|become|return|book|change|cancel|join)\b(?! (?:up|out|away|back)?\s*(?:me|you|us|them|him|her)\b)(?=\s+(?:a|an|the|my|your|to|some|this|that|it|with|for|about|in|at|home|now|english|more|new|how|what|where|one|two|milk|bread|there|here|and)\b|\s*[.,!?]|\s*$)/i, m => m[0].replace(new RegExp(` ${m[2]}$`, 'i'), ` to ${m[2].toLowerCase()}`).replace(/^i\b/, 'I'), m => `Use "to" between "${m[1].toLowerCase()}" and another verb.`],
+    [/(?:(?<=^\W*|[.!?] )|(?<=\b(?:hello|hi|excuse me|sorry|please),? ))(where|how|why|when|what time) (i|you|we|they|he|she|it) (can|could|should|will|is|are|am)\b(?=[^.!?,]*\?)/i, m => `${m[1][0].toUpperCase() + m[1].slice(1).toLowerCase()} ${m[3].toLowerCase()} ${m[2].toLowerCase() === 'i' ? 'I' : m[2].toLowerCase()}`, 'This is the word order for a question.'],
+    [/\bwhat time (open|close|start|finish|leave|arrive)s? (the|your|this|my) (\w+)/i, m => `what time does ${m[2].toLowerCase()} ${m[3]} ${m[1].toLowerCase()}`, 'Use "does" to make this question.'],
+    [/\bhow many (?:does (?:it|this|that) costs?|(?:it |this |that )?costs? (?:it|this|that)|(?:it|this|that) costs?)\b/i, () => 'How much does it cost?', 'Use "how much" to ask about a price.'],
+    [/\bi (go|buy|come|eat|lose)((?: (?!i\b|that\b|which\b|since\b|from\b|we\b|you\b|he\b|she\b|they\b|it was\b|before\b|because\b|and\b|but\b|every\b|\w+ed\b)[\w£']+){0,4}) (yesterday|last (?:night|week|month|year)|(?:\w+) (?:days?|weeks?|months?|years?) ago)\b/i, m => `I ${PAST[m[1].toLowerCase()]}${m[2]} ${m[3]}`, 'Use the past tense for finished time.', undefined, 0, /\b(?:did|didn't|not|do|to|should|could|can|will|would|if) $/i],
+    [/\b(we|they) was\b/i, m => `${m[1].toLowerCase()} were`, 'With we, you and they, use "were".', undefined, 0, /\b(?:of|with|to|and|for|before|after) $/i],
+    [/\bthere(?: is|'s) (many|several|a lot of (?:people|children|things|problems|mistakes))\b(?! an?\b)/i, m => `there are ${m[1].toLowerCase()}`, 'Use "there are" with more than one.'],
+    [/\b(childrens|peoples|womans)\b(?! (?:republic|choice))/i, m => ({ childrens: 'children', peoples: 'people', womans: 'women' }[m[1].toLowerCase()]), 'This is already the word for more than one.'],
+    [new RegExp(`\\b(two|three|four|five|six|seven|eight|nine|ten|many|[2-9]|\\d\\d+) (child|person|man|woman)${END}`, 'i'), m => `${m[1].toLowerCase()} ${PEOPLE[m[2].toLowerCase()]}`, 'This word changes when there is more than one.'],
+    [new RegExp(`\\b(two|three|four|five|six|seven|eight|nine|ten|many|[2-9]|\\d\\d+) (day|week|month|year|hour|minute|egg|apple|banana|ticket|bag|tablet|brother|sister|bedroom|friend)${END}`, 'i'), m => `${m[1].toLowerCase()} ${m[2].toLowerCase()}s`, 'Use -s when there is more than one.', undefined, 0, /\b(?:since|on|of|size|number|platform|room|bus|entry|level|class) $/i],
+    [new RegExp(`\\b(have|has|had|got) (headache|cough|temperature|sore throat)${END}`, 'i'), m => `${m[1].toLowerCase()} a ${m[2].toLowerCase()}`, m => `We say "a ${m[2].toLowerCase()}".`],
+    [new RegExp(`\\b(work|works|working|worked|job|live|lives) in (restaurant|shop|supermarket|hotel|factory|office|bank|school kitchen|warehouse|café|cafe|flat|house|hostel)${END}`, 'i'), m => `${m[1].toLowerCase()} in ${/^[aeiou]/i.test(m[2]) ? 'an' : 'a'} ${m[2].toLowerCase()}`, 'Use "a" or "an" with one thing.'],
+    [/\b(i am|i'm|we are|we're|she is|she's|he is|he's|they are|they're) ((?:very |really |so )?)interesting in\b/i, m => `${m[1].replace(/^i/i, 'I')} ${m[2]}interested in`, 'The person is interested. The thing is interesting.'],
+    [/\b(do|does|did)(n't| not) (has|goes|likes|wants|needs|works|knows|comes|costs|speaks|lives)\b/i, m => `${m[1].toLowerCase()}${m[2]} ${STEM[m[3].toLowerCase()]}`, 'After do, does and did, use the basic verb.'],
+    [/\b(does|did) (he|she|it|this|that) (has|goes|likes|wants|needs|works|knows|comes|costs|speaks|lives)\b/i, m => `${m[1].toLowerCase()} ${m[2].toLowerCase()} ${STEM[m[3].toLowerCase()]}`, 'After do, does and did, use the basic verb.'],
+    [/\bi (live|work|study)((?: (?:here|there|in \w+|at \w+))?) since\b/i, m => `I have ${m[1].toLowerCase() === 'study' ? 'studied' : m[1].toLowerCase().replace(/e?$/, 'ed')}${m[2]} since`, 'Use "have" and a past form for something that started in the past and is still true.', undefined, 0, /\b(?:where|that|place) $/i],
+    [/\blisten(ing)? (music|the|radio)\b/i, m => `listen${(m[1] || '').toLowerCase()} to ${m[2].toLowerCase()}`, 'We say "listen to" something.'],
+    [/\b(go|went|going|come|came) to home\b(?! (?:page|office|bargains))/i, m => `${m[1].toLowerCase()} home`, 'We don\'t use "to" before "home".'],
+    [/\b(say|said) (me|him|us)\b(?=\s+(?:the|that|what|how|where|when|your|my|to|about|it|he|she|i)\b|\s*[.!?]|\s*$)/i, m => `${m[1].toLowerCase() === 'say' ? 'tell' : 'told'} ${m[2].toLowerCase()}`, 'We "say something", but we "tell somebody".'],
+    [/\bexplain me\b/i, () => 'explain to me', 'We say "explain it to me".'],
+    [/\bdiscuss about\b/i, () => 'discuss', '"Discuss" does not need "about".'],
+    [/\bdepends? (?:of|from)\b/i, m => m[0].toLowerCase().replace(/of|from/, 'on'), 'We say "depend on".'],
+    [/\bin (monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/i, m => `on ${m[1][0].toUpperCase() + m[1].slice(1).toLowerCase()}`, 'Use "on" with days.'],
     [new RegExp(`\\bi have (\\d+|[a-z]+(?:ty|teen)(?:[- ][a-z]+)?) years?(?: old)?(?=\\s*(?:[.,!?]|$))`, 'i'), m => `I am ${m[1]} years old`, 'We use "be" for age, not "have".'],
-    [new RegExp(`\\bsince (${N} (?:hour|day|night|week|month|year)s?)\\b(?! ago)`, 'i'), m => `for ${m[1]}`, 'Use "for" with a length of time. Use "since" with a day or date.'],
+    [new RegExp(`\\bsince (${N} (?:hour|day|night|week|month|year)s?)\\b(?! ago)`, 'i'), m => { const [n, w] = [m[1].split(' ')[0], m[1].split(' ')[1]]; return `for ${n} ${many(n, w)}`; }, 'Use "for" with a length of time. Use "since" with a day or date.'],
     [/\bi am agree\b|\bi'm agree\b/i, () => 'I agree', '"Agree" is a verb, so we don\'t need "am".'],
     [/\bi(?: am|'m) have\b/i, () => 'I have', 'Use "I have", without "am".'],
     [/(?:(?<!(?:n't|\b(?:do|does|did|can|will|should|shall|could|would|must|may|might|let|make|makes|made|see|saw|watch|help|helps|helped|have|had|and|or|than|cannot|not|never|to|suggest|recommend|insist|that)) )\b(?:he|she)|(?<=^\W*|[.,!?;] |\b(?:because|but|when) )it) (have|don't|do|go|need|want)\b/i, m0 => { const m = [m0[0], ...m0[0].split(' ')]; return `${m[1].toLowerCase()} ${{ have: 'has', "don't": "doesn't", do: 'does', go: 'goes', need: 'needs', want: 'wants' }[m[2].toLowerCase()]}`; }, 'With he, she and it, the verb changes.'],
     [/\bi (has|needs|wants|doesn't)\b/i, m => `I ${{ has: 'have', needs: 'need', wants: 'want', "doesn't": "don't" }[m[1].toLowerCase()]}`, 'With I, the verb has no -s.'],
     [/\bi no (have|want|like|know|need|take|work|sleep|can)\b/i, m => (m[1].toLowerCase() === 'can' ? "I can't" : `I don't ${m[1].toLowerCase()}`), 'Use "don\'t" to make a negative.'],
     [/(?<!\b(?:all|best|everything|whatever|what|as|if|when|soon|much|that) (?:(?:i|you|we|they) )?)\b(can|could|must|should) (i |you |we )?to (\w+)/i, m => `${m[1].toLowerCase()} ${m[2] || ''}${m[3]}`, 'We don\'t use "to" after can, could, must, should or will.'],
-    [/\bdid(n't| not) (went|had|took|ate|bought|got|came|saw|slept|started|gave|tried|worked)\b/i, m => `did${m[1] || ''} ${{ went: 'go', had: 'have', took: 'take', ate: 'eat', bought: 'buy', got: 'get', came: 'come', saw: 'see', slept: 'sleep', started: 'start', gave: 'give', tried: 'try', worked: 'work' }[m[2].toLowerCase()]}`, 'After "did" or "didn\'t", use the basic verb.'],
+    [new RegExp(`\\bdid(n't| not) (${Object.keys(BASE).join('|')})\\b`, 'i'), m => `did${m[1] || ''} ${BASE[m[2].toLowerCase()]}`, 'After "did" or "didn\'t", use the basic verb.'],
     [/\byesterday,? i (go|buy|have|take|eat|come|see|start|try|use)\b/i, m => `yesterday I ${{ go: 'went', buy: 'bought', have: 'had', take: 'took', eat: 'ate', come: 'came', see: 'saw', start: 'started', try: 'tried', use: 'used' }[m[1].toLowerCase()]}`, 'Use the past tense for finished time.'],
     [/\bi (buy|buyed|buied) (it|this|the|a|one)\b(?=[^.!?]*\b(yesterday|last (night|week|month|year)|ago)\b)/i, m => `I bought ${m[2]}`, 'The past of "buy" is "bought".'],
     [/\bhow much (?:is )?costs?\b|(?<=^\W*|[.!?,] |\b(?:hello|hi|please|and) )how much it (?:costs?|is)\b/i, () => 'How much does it cost? / How much is it?', 'This is the word order for a question.'],
     [/\bmore (better|worse|bigger|smaller|cheaper|easier)\b/i, m => m[1], 'This word already means "more", so we only need one word.'],
     [/\bmuch (tablets|pills|times|days|hours|bags|eggs|people|children)\b/i, m => `many ${m[1]}`, 'Use "many" with things we can count.'],
-    [/\b(informations|advices|medicins)\b/i, m => ({ informations: 'information', advices: 'advice', medicins: 'medicine' }[m[1].toLowerCase()]), 'This word has no -s in English.'],
+    [/\b(informations|advices|medicins|furnitures|homeworks|equipments|luggages)\b/i, m => ({ informations: 'information', advices: 'advice', medicins: 'medicine', furnitures: 'furniture', homeworks: 'homework', equipments: 'equipment', luggages: 'luggage' }[m[1].toLowerCase()]), 'This word has no -s in English.'],
     [/\bmy (head|back|throat|stomach|tooth) (?:is|has) (?:pain|paining)\b/i, m => `my ${m[1]} hurts`, 'We say "My back hurts" or "I have a pain in my back".'],
-    [/\bi(?: am|'m) (?:feel|need|want|think)\b/i, m => `I ${m[0].split(' ').pop().toLowerCase()}`, 'We don\'t need "am" before this verb.'],
+    [/(?<!\b(?:what|who|how|where|than|as) )\bi(?: am|'m) (?:feel|need|want|think)\b/i, m => `I ${m[0].split(' ').pop().toLowerCase()}`, 'We don\'t need "am" before this verb.'],
     [/^(?:\W*(?:hello|hi|hey|yes|ok|okay|good \w+)\W+)?give me\b(?!.*\bplease\b)/i, () => 'Can I have…, please?', 'This is clear, but a question sounds more polite.', 'idea'],
     [/(?<=^\W*(?:(?:hello|hi|hey|good \w+)\W+)?)i want\b(?! to (?:know|be|become|find|get|learn|work|study|open|help)\b)(?!.*\bplease\b)/i, () => "I'd like…", '"I want" is correct, but "I\'d like" is more polite.', 'idea'],
   ];
-  const SPELL = { tommorow: 'tomorrow', tomorow: 'tomorrow', tommorrow: 'tomorrow', medecine: 'medicine', medicin: 'medicine', appoitment: 'appointment', apointment: 'appointment', appointement: 'appointment', becouse: 'because', becuase: 'because', becaus: 'because', docter: 'doctor', perscription: 'prescription', prescripton: 'prescription', stomac: 'stomach', caugh: 'cough', coff: 'cough', throath: 'throat', trought: 'throat', wensday: 'Wednesday', wedensday: 'Wednesday', thursay: 'Thursday', recipt: 'receipt', reciept: 'receipt', charjer: 'charger', plese: 'please', pleas: 'please', thankyou: 'thank you', goodby: 'goodbye', temprature: 'temperature', temperture: 'temperature', headake: 'headache', headach: 'headache', adress: 'address' };
+  const SPELL = { tommorow: 'tomorrow', tomorow: 'tomorrow', tommorrow: 'tomorrow', medecine: 'medicine', medicin: 'medicine', appoitment: 'appointment', apointment: 'appointment', appointement: 'appointment', becouse: 'because', becuase: 'because', becaus: 'because', docter: 'doctor', perscription: 'prescription', prescripton: 'prescription', stomac: 'stomach', caugh: 'cough', coff: 'cough', throath: 'throat', trought: 'throat', wensday: 'Wednesday', wedensday: 'Wednesday', thursay: 'Thursday', recipt: 'receipt', reciept: 'receipt', charjer: 'charger', plese: 'please', pleas: 'please', thankyou: 'thank you', goodby: 'goodbye', temprature: 'temperature', temperture: 'temperature', headake: 'headache', headach: 'headache', adress: 'address', restorant: 'restaurant', resturant: 'restaurant', restaurent: 'restaurant', diferent: 'different', beatiful: 'beautiful', beutiful: 'beautiful', freind: 'friend', frend: 'friend', wich: 'which', recieve: 'receive', langauge: 'language', languge: 'language', tuseday: 'Tuesday', teusday: 'Tuesday', saterday: 'Saturday', febuary: 'February', forteen: 'fourteen', fourty: 'forty', begining: 'beginning', writting: 'writing', studing: 'studying', togther: 'together', somthing: 'something', probelm: 'problem', problam: 'problem', importent: 'important', intresting: 'interesting', nesessary: 'necessary', necesary: 'necessary', vegtable: 'vegetable', vegetabel: 'vegetable', chiken: 'chicken', brekfast: 'breakfast', tabel: 'table', morining: 'morning', excus: 'excuse', broter: 'brother', dauther: 'daughter', doughter: 'daughter' };
 
   function mistakes(raw, writing) {
     const t = tidy(raw), out = [];
-    for (const [re, fix, why, kind] of RULES) { const m = t.match(re); if (m) out.push({ said: m[0], better: fix(m), why, ...(kind && { kind }) }); }
+    const real = []; // two rules about the same words would be confusing, so the first one wins
+    for (const [re, fix, why, kind, said, not] of RULES) {
+      const m = t.match(re); if (!m || (not && not.test(t.slice(0, m.index)))) continue; const a = m.index, z = a + m[0].length; if (!kind && real.some(([x, y]) => a < y && x < z)) continue; if (!kind) real.push([a, z]);
+      out.push({ said: said ? said(m) : m[0], better: fix(m), why: typeof why === 'function' ? why(m) : why, ...(kind && { kind }) });
+    }
     if (!writing) return out; // the computer chooses the spelling and full stops when you speak
     for (const w of t.toLowerCase().match(/[a-z']+/g) || []) if (Object.hasOwn(SPELL, w)) out.push({ said: w, better: SPELL[w], why: 'Check the spelling.' });
     if (/(^|\s)i(?=\s|'|$)/.test(t)) out.push({ said: 'i', better: 'I', why: 'The word "I" is always a capital letter.', kind: 'check' });
