@@ -145,6 +145,10 @@ label{display:block;font-weight:600;font-size:17px}input{width:100%;font:400 18p
 .touch #hud.busy .hide,.touch #minimap[hidden]+#maphide{display:none}
 @media(min-aspect-ratio:1001/1000){.touch #hud.busy #showmap{position:fixed;left:calc(12px + env(safe-area-inset-left));bottom:var(--mb)}.touch #talk{max-width:42vw}.touch.map #toast{max-width:42vw}}
 @media(max-aspect-ratio:1/1){.touch{--mw:min(44vw,300px);--mh:min(40vw,260px);--mb:calc(124px + env(safe-area-inset-bottom))}.touch.map #toast{bottom:calc(var(--mb) + var(--mh) + 12px)}}
+.hide{cursor:pointer}
+@media(min-aspect-ratio:1001/1000){body:not(.touch) :is(#shownote,#showmap):not([hidden]){display:block}body:not(.touch) .hide{display:block;float:right;margin-left:10px;padding:2px 10px;border-radius:99px;background:var(--wash);color:var(--green);font-size:15px;font-weight:600;line-height:1.5;pointer-events:auto}body:not(.touch) .hide:hover{filter:brightness(.95)}
+body:not(.touch) #maphide{position:fixed;float:none;margin:0;right:calc(100vw - var(--col) - 5px - env(safe-area-inset-left));bottom:calc(var(--maph) - 24px + env(safe-area-inset-bottom));background:#fff}body:not(.touch) #minimap[hidden]+#maphide{display:none}body:not(.touch) #showmap{position:fixed;left:calc(12px + env(safe-area-inset-left));bottom:calc(12px + env(safe-area-inset-bottom))}}
+@media(max-aspect-ratio:1/1){body:not(.touch) :is(#shownote,#showmap):not([hidden]){display:block}body:not(.touch) #hud:not(.busy) #maphide{display:block;order:10;align-self:flex-start;white-space:nowrap;margin:8px 0 0 -92px;z-index:1;padding:2px 10px;border-radius:99px;background:#fff;color:var(--green);font-size:15px;font-weight:600;pointer-events:auto}body:not(.touch) #hud:not(.busy) #notehide{display:block;float:right;margin-left:10px;padding:2px 10px;border-radius:99px;background:var(--wash);color:var(--green);font-size:15px;font-weight:600}body:not(.touch) #hud:not(.busy) #minimap[hidden]+#maphide{display:none}}
 .pstamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
 .pstamp{aspect-ratio:1;border:2px dashed #b9cac2;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:14px;line-height:1.25;color:var(--soft);padding:8px}.pstamp b{font-size:15px}
 .pstamp.got{border:4px double var(--red);color:var(--red);transform:rotate(var(--turn));font-weight:600}
@@ -165,7 +169,7 @@ label{display:block;font-weight:600;font-size:17px}input{width:100%;font:400 18p
 <body>
 <canvas id="view" aria-label="The town"></canvas>
 <div id="hud" hidden>
-  <div id="note"><span class="hide">Hide</span><small id="notesmall"></small><b id="notetitle"></b><span id="notetext"></span><ol id="notetasks"></ol></div>
+  <div id="note"><span class="hide" id="notehide">Hide</span><small id="notesmall"></small><b id="notetitle"></b><span id="notetext"></span><ol id="notetasks"></ol></div>
   <div id="guide" role="status" hidden><small id="guidestep"></small><b id="guidetitle"></b><span id="guidetext"></span><div class="row"><button id="guidego" class="go">Open my card</button><button id="guideskip">Skip</button></div></div>
   <button id="shownote" hidden>Show card</button>
   <span class="gap"></span>

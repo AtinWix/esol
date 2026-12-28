@@ -13,7 +13,7 @@
   catch (e) { return fail('This browser cannot draw 3D graphics (WebGL is off or missing).'); }
   try { await Promise.race([Promise.all(['400 20px Lexend', '600 20px Lexend', '800 20px Lexend'].map(f => document.fonts.load(f))), new Promise(r => setTimeout(r, 3000))]); } catch (e) {}
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, coarse = matchMedia('(pointer:coarse)').matches;
-  const howTo = () => { $('how').textContent = coarse ? 'Drag on the left side to walk. Drag on the right side to look around. Tap the card or the map to hide it.' : mem.easy ? 'Press the up arrow to walk, and the left and right arrows to turn. Hold Shift to run. Press E to talk or read, C for your card, P for your phone and M for the menu.' : 'Move the mouse to look. Walk with W, A, S, D or the arrow keys, and hold Shift to run. Press E to talk or read, C for your card, P for your phone and M for the menu.'; };
+  const howTo = () => { $('how').textContent = coarse ? 'Drag on the left side to walk. Drag on the right side to look around. Tap the card or the map to hide it.' : mem.easy ? 'Press the up arrow to walk, and the left and right arrows to turn. Hold Shift to run. Press E to talk or read, C for your card, P for your phone, H to hide the map and M for the menu.' : 'Move the mouse to look. Walk with W, A, S, D or the arrow keys, and hold Shift to run. Press E to talk or read, C for your card, P for your phone, H to hide the map and M for the menu.'; };
 
   // ---------- what is remembered on this computer ----------
   const SKINS = [0xf4cdb0, 0xdba57c, 0xb97d50, 0x8d5a3b, 0x4f3324], TOPS = [0xc8202f, 0x2467a8, 0xf2a71b, 0x1f8a4c, 0x7a4a9a, 0x2aa198];
@@ -61,10 +61,11 @@
   // At Entry 2 and Entry 3 the learner sees one step at a time, so they have to listen. At Entry 3 the step itself is only shown when they ask for help.
   const listens = a => a.level > 1 && !mem.steps && !/^(text|voicemail|bus|way|desk|list)$/.test(a.kind || ''); let shown = -1;
   const veiled = () => talk && !talk.done && act.level === 3 && listens(act) && shown !== talk.i;
-  // On a touch screen, a tap hides the card or the map, and a button brings it back. The choice is remembered.
-  function tucked() { if (!coarse) return; const h = mem.tuck || {}; $('note').hidden = !!h.note; $('shownote').hidden = !h.note; $('minimap').hidden = !!h.map; $('showmap').hidden = !h.map; document.body.classList.toggle('map', !h.map); mapAt = 0; }
+  // The card and the map can be hidden, and a button brings them back. On a touch screen a tap anywhere on them is enough. On a computer there is a Hide button, and H for the map. The choice is remembered.
+  function tucked() { const h = mem.tuck || {}; $('note').hidden = !!h.note; $('shownote').hidden = !h.note; $('minimap').hidden = !!h.map; $('showmap').hidden = !h.map; document.body.classList.toggle('map', !h.map); mapAt = 0; }
   function tuck(what, away) { mem.tuck = { ...mem.tuck, [what]: away }; save(); showNote(); }
   document.body.classList.toggle('touch', coarse); $('shownote').onclick = () => tuck('note', false); $('showmap').onclick = () => tuck('map', false); $('minimap').onclick = () => { if (coarse) tuck('map', true); };
+  if (!coarse) { $('maphide').textContent = 'Hide (H)'; $('showmap').textContent = 'Show map (H)'; $('maphide').onclick = () => tuck('map', true); $('notehide').onclick = e => { e.stopPropagation(); tuck('note', true); }; }
   // The card stays on the screen, in the street and during a conversation.
   function showNote() {
     tucked();
@@ -73,7 +74,7 @@
     $('notesmall').textContent = !a ? 'No card yet' : a.kind === 'list' ? 'At the supermarket' : a.kind ? 'What is happening' : 'Your challenge card'; $('notetitle').textContent = a ? a.title : 'Take a card'; $('notetext').textContent = a ? a.story : '';
     $('notetasks').textContent = ''; if (a) { const hide = listens(a); a.steps.forEach((s, i) => { if (hide && (!on || !talk || i > talk.i)) return; $('notetasks').append(el('li', hide && i === talk.i && veiled() ? 'Listen, then answer' : s.task, on && talk ? (i < talk.i ? 'past' : i === talk.i ? 'now' : '') : '')); }); } $('notetasks').hidden = !$('notetasks').children.length;
     const now = $('notetasks').querySelector('.now'); if (now) $('note').scrollTop = Math.max(0, now.offsetTop - $('note').clientHeight + now.offsetHeight + 16); else $('note').scrollTop = 0;
-    { const guiding = Guide.step > 0 && mode === 'play'; Guide.draw(guiding); $('hud').classList.toggle('guiding', guiding); if (guiding) $('note').hidden = $('shownote').hidden = true; else if (!coarse) $('note').hidden = false; }
+    { const guiding = Guide.step > 0 && mode === 'play'; Guide.draw(guiding); $('hud').classList.toggle('guiding', guiding); if (guiding) $('note').hidden = $('shownote').hidden = true; }
     $('cardchip').textContent = coarse ? (Shopping.note() ? 'List' : 'Card') : 'Card (C)'; $('menu').textContent = coarse ? 'Menu' : 'Menu (M)';
   }
 
@@ -427,7 +428,7 @@ Reply with JSON only: {"understood": true if, taken together, a real ${person.jo
     if (e.code === 'Escape') { if (mode === 'play') openMenu(); else if (panelId === 'pause' || ['card', 'phone', 'word', 'book', 'games', 'jobs', 'home', 'shopping', 'progress', 'code', 'teacher'].includes(panelId)) { Voice.stop(); walk(); }; return; }
     if (mode !== 'play') return;
     const key = mem.easy && { l: 'tl', r: 'tr' }[KEYS[e.code]] || KEYS[e.code]; if (key) { e.preventDefault(); down.add(key); } else if (e.repeat) return;
-    else if (e.code === 'KeyE' || ((e.code === 'Enter' || e.code === 'Space') && e.target === document.body)) { e.preventDefault(); use(); } else if (e.code === 'KeyC') openCard(); else if (e.code === 'KeyP') openPhone(); else if (e.code === 'KeyM') openMenu();
+    else if (e.code === 'KeyE' || ((e.code === 'Enter' || e.code === 'Space') && e.target === document.body)) { e.preventDefault(); use(); } else if (e.code === 'KeyH') tuck('map', !(mem.tuck || {}).map); else if (e.code === 'KeyC') openCard(); else if (e.code === 'KeyP') openPhone(); else if (e.code === 'KeyM') openMenu();
   });
   addEventListener('keyup', e => { const k = KEYS[e.code]; if (!k) return; down.delete(k); if (k === 'l') down.delete('tl'); if (k === 'r') down.delete('tr'); }); addEventListener('blur', letGo); $('talk').onclick = use;
   document.addEventListener('visibilitychange', () => { if (document.hidden) { letGo(); Voice.stop(); } });
