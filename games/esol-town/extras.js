@@ -34,22 +34,51 @@ window.Save = (() => {
 })();
 
 window.Teacher = (() => {
-  const $ = id => document.getElementById(id), { CHALLENGES, LEVELS, PLACES } = Content, HOME = 'https://atinwix.github.io/esol/games/esol-town/'; let api, picked = [], level = 1;
+  const $ = id => document.getElementById(id), { CHALLENGES, LEVELS, PLACES } = Content, HOME = 'https://atinwix.github.io/esol/games/esol-town/', MOST = 20; let api, picked = [], level = 1, open_ = new Set(['Challenge cards']);
   // Everything that a link can open: [group, id, title, a short note]
-  const list = l => { const own = x => x.level === l; return [
-    ...CHALLENGES.filter(own).map(c => ['Challenge cards', c.id, `${PLACES[c.place].short}: ${c.title}`, c.practise]), ['Shopping', 'list-' + l, 'Shopping trip in the supermarket', 'reading labels, adding up prices'], ...More.SOS.filter(own).map(x => ['999 practice', x.id, x.title.replace('Practise a ', ''), 'speaking in an emergency']),
-    ...Life.PHONE.filter(own).map(x => ['Phone tasks', x.id, x.title, { call: 'a phone call', voicemail: 'listening to a message', text: 'reading and writing messages' }[x.kind]]), ...Jobs.SHIFTS.filter(own).map(x => ['Jobs', x.id, x.title, 'serving a customer, then reading a payslip']), ...Life.EVENTS.filter(own).map(x => ['Street surprises', x.id, x.title, 'an unplanned conversation']), ...Home.REPAIRS.filter(own).map(x => ['Repairs at home', x.id, x.title, 'phoning about a problem'])]; };
-  const find = id => [1, 2, 3].map(l => list(l).find(x => x[1] === id)).find(Boolean), link = ids => HOME + '?tasks=' + ids.join(',');
+  const list = l => { const own = x => x.level === l, S = Exams.SPEAK[l], sets = Exams.SETS, b = n => (n ? 'b' : ''), set = n => `practice set ${n + 1}`; return [
+    ...CHALLENGES.filter(own).map(c => ['Challenge cards', c.id, `${PLACES[c.place].short}: ${c.title}`, c.practise]), ['Shopping, buses and trains', 'list-' + l, 'Shopping trip in the supermarket', 'reading labels, adding up prices'], ['Shopping, buses and trains', 'bus-' + l, 'Take the bus', 'buying a ticket, listening for a stop'], ['Shopping, buses and trains', 'train-' + l, 'Catch a train', 'listening to announcements'], ...More.SOS.filter(own).map(x => ['999 practice', x.id, x.title.replace('Practise a ', ''), 'speaking in an emergency']),
+    ...Life.PHONE.filter(own).map(x => ['Phone tasks', x.id, x.title, { call: 'a phone call', voicemail: 'listening to a message', text: 'reading and writing messages' }[x.kind]]), ...Jobs.SHIFTS.filter(own).map(x => ['Jobs', x.id, x.title, 'serving a customer, then reading a payslip']), ...Life.EVENTS.filter(own).map(x => ['Street surprises', x.id, x.title, 'an unplanned conversation']), ...Home.REPAIRS.filter(own).map(x => ['Repairs at home', x.id, x.title, 'phoning about a problem']),
+    ...Life.SIGNS.map(x => ['Signs to read', `${x.id}-${l}`, x.title, 'a sign or notice, with three questions']), ...[...Home.POST, ...Home.MONEY].filter(own).map(x => ['Letters, bills and money', `${x.id}-${l}`, x.title, 'reading, with questions']),
+    ...sets.flatMap((_, n) => S.names.map((t, i) => ['Exam practice: speaking and listening', `s${l}${i + 1}${b(n)}`, `Task ${i + 1}: ${t}`, set(n)])), ...sets.flatMap((s, n) => s.READ[l].tasks.map((t, i) => ['Exam practice: reading', `r${l}${i + 1}${b(n)}`, `Task ${i + 1}: ${t.title}`, set(n)])), ...sets.flatMap((s, n) => s.PAPERS[l].tasks.map((t, i) => ['Exam practice: writing', `w${l}${i + 1}${b(n)}`, `Task ${i + 1}: ${t.title}`, set(n)]))]; };
+  const all = {}, find = id => { for (const l of [1, 2, 3]) all[l] = all[l] || new Map(list(l).map(x => [x[1], x])); return [1, 2, 3].map(l => all[l].get(id)).find(Boolean); }, levelOf = id => (find(id), [1, 2, 3].find(l => all[l].has(id)));
+  // Settings that go in the link: [what is remembered, the word in the address, the label, [[the value in the address, what it means, what is remembered], ...]]. The first choice is the usual one, and it is left out of the address.
+  const RULES = [
+    ['voice', 'voices', 'Voices', [['', 'on'], ['off', 'off, for a room without headphones', false]]],
+    ['mode', 'answer', 'Answers', [['', 'students choose'], ['write', 'writing only', 'write'], ['speak', 'start with speaking', 'speak']]],
+    ['steps', 'steps', 'Steps', [['', 'one at a time at Entry 2 and 3'], ['all', 'show all of them', true]]],
+    ['twists', 'endings', 'Unexpected endings', [['', 'on'], ['off', 'off', false]]],
+    ['surprises', 'surprises', 'Surprises and phone calls', [['', 'on'], ['off', 'off', false]]],
+  ], chosen = Object.fromEntries(RULES.map(r => [r[0], 0]));
+  const link = (ids, rules = {}) => HOME + '?tasks=' + ids.join(',') + RULES.map(([k, word, , o]) => (rules[k] ? `&${word}=${o[rules[k]][0]}` : '')).join('');
+  // What the address of the page asks for: { set: { voice: false, ... }, writing: true if the microphone is off }
+  function rules(search) { const out = {}; let q; try { q = new URLSearchParams(search); } catch (e) { return { set: out, writing: false }; } for (const [k, word, , o] of RULES) { const hit = o.find(x => x[0] && x[0] === q.get(word)); if (hit) out[k] = hit[2]; } return { set: out, writing: out.mode === 'write' }; }
   function open() { level = api.mem.level; picked = []; draw(); api.show('teacher', 'panel'); }
   function draw() {
     $('tlevels').textContent = ''; for (const l of [1, 2, 3]) { const b = api.el('button', LEVELS[l]); b.setAttribute('aria-pressed', l === level); b.onclick = () => { level = l; draw(); $('tlevels').children[l - 1].focus(); }; $('tlevels').append(b); }
-    const box = $('tlist'); box.textContent = ''; let group = '';
-    for (const [g, id, title, note] of list(level)) { if (g !== group) { group = g; box.append(api.el('h3', g)); } const a = api.el('label', undefined, 'opt'), i = api.el('input'), t = api.el('span'); i.type = 'checkbox'; i.checked = picked.includes(id); i.onchange = () => { picked = i.checked ? [...picked, id] : picked.filter(x => x !== id); show(); }; t.append(api.el('b', title), ' ', api.el('span', note, 'soft')); a.append(i, t); box.append(a); }
+    const box = $('tlist'); box.textContent = ''; const groups = new Map(); for (const x of list(level)) groups.set(x[0], [...(groups.get(x[0]) || []), x]);
+    for (const [g, items] of groups) {
+      const d = api.el('details'), s = api.el('summary'), name = () => { const n = items.filter(x => picked.includes(x[1])).length; s.textContent = `${g} (${n ? `${n} of ${items.length} chosen` : items.length})`; }; name(); d.open = open_.has(g); d.ontoggle = () => { if (d.open) open_.add(g); else open_.delete(g); }; d.append(s);
+      for (const [, id, title, note] of items) { const a = api.el('label', undefined, 'opt'), i = api.el('input'), t = api.el('span'); i.type = 'checkbox'; i.checked = picked.includes(id); i.onchange = () => { if (i.checked && picked.length >= MOST) { i.checked = false; $('tmsg').textContent = `A link can hold ${MOST} tasks.`; return; } picked = i.checked ? [...picked, id] : picked.filter(x => x !== id); name(); show(); }; t.append(api.el('b', title), ' ', api.el('span', note, 'soft')); a.append(i, t); d.append(a); }
+      box.append(d);
+    }
+    const R = $('trules'); R.textContent = ''; for (const [k, , label, o] of RULES) { const b = api.el('button'), say = () => { b.textContent = `${label}: ${o[chosen[k]][1]}`; b.classList.toggle('dark', chosen[k] > 0); }; say(); b.onclick = () => { chosen[k] = (chosen[k] + 1) % o.length; say(); show(); }; R.append(b); }
     show();
   }
-  function show() { $('tcount').textContent = picked.length ? `${picked.length} ${picked.length === 1 ? 'task' : 'tasks'}, in this order: ${picked.map(id => find(id)[2]).join('; ')}` : 'Choose one or more tasks. Students will do them in the order that you choose them.'; $('tlink').hidden = $('tcopy').hidden = $('tclear').hidden = !picked.length; $('tlink').textContent = $('tlink').href = picked.length ? link(picked) : ''; $('tmsg').textContent = ''; }
+  const now = () => link(picked, chosen);
+  function show() {
+    const on = picked.length > 0; $('tcount').textContent = on ? `${picked.length} ${picked.length === 1 ? 'task' : 'tasks'}, in this order: ${picked.map(id => find(id)[2]).join('; ')}` : 'Choose one or more tasks. Students will do them in the order that you choose them.';
+    for (const id of ['tlink', 'tcopy', 'tclear', 'tboard']) $(id).hidden = !on; $('tlink').textContent = $('tlink').href = on ? now() : ''; $('tmsg').textContent = '';
+  }
+  // The QR code, for the board. Students point a phone at it. Black on white with a wide edge, so that phones can read it from the back of the room.
+  function qr(canvas, text) {
+    const q = qrcode(0, 'M'); q.addData(text); q.make(); const n = q.getModuleCount(), edge = 4, k = Math.max(4, Math.floor(1000 / (n + edge * 2))), c = canvas.getContext('2d'); canvas.width = canvas.height = (n + edge * 2) * k; c.fillStyle = '#fff'; c.fillRect(0, 0, canvas.width, canvas.height); c.fillStyle = '#000';
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) c.fillRect((x + edge) * k, (y + edge) * k, k, k);
+  }
+  function board() { qr($('bcode'), now()); $('blevel').textContent = [...new Set(picked.map(levelOf))].sort().map(l => LEVELS[l]).join(' and '); const L = $('btasks'); L.textContent = ''; picked.forEach(id => L.append(api.el('li', find(id)[2]))); L.classList.toggle('many', picked.length > 7); $('board').hidden = false; $('bclose').focus(); }
+  const close = () => { $('board').hidden = true; $('tboard').focus(); };
   // The tasks in the address of the page: ?tasks=police-2,sos-2
-  const fromLink = search => { try { return [...new Set((new URLSearchParams(search).get('tasks') || '').split(',').map(x => x.trim()).filter(id => find(id)))].slice(0, 12); } catch (e) { return []; } };
-  function init(a) { api = a; $('tback').onclick = api.walk; $('tcopy').onclick = async () => { $('tmsg').textContent = await Save.copy(link(picked)) ? 'Copied. Paste it into Teams or an email.' : 'Right-click the link, then choose "Copy link".'; }; $('tclear').onclick = () => { picked = []; draw(); }; }
-  return { init, open, list, find, link, fromLink };
+  const fromLink = search => { try { return [...new Set((new URLSearchParams(search).get('tasks') || '').split(',').map(x => x.trim()).filter(id => find(id)))].slice(0, MOST); } catch (e) { return []; } };
+  function init(a) { api = a; $('tback').onclick = api.walk; $('tcopy').onclick = async () => { $('tmsg').textContent = await Save.copy(now()) ? 'Copied. Paste it into Teams or an email.' : 'Right-click the link, then choose "Copy link".'; }; $('tclear').onclick = () => { picked = []; draw(); }; $('tboard').onclick = board; $('bclose').onclick = close; addEventListener('keydown', e => { if (!$('board').hidden && e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); close(); } }, true); }
+  return { init, open, list, find, link, fromLink, rules, levelOf };
 })();

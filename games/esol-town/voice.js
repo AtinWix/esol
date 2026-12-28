@@ -88,7 +88,8 @@ window.Voice = (() => {
     d.onFinal(({ text }) => { final = (final + ' ' + text).trim(); live(); });
     d.onState(({ state }) => { if (cb) cb.state(state === 'listening'); });
   }
-  const canListen = () => !!dictation || (!onClaude && !!Rec);
+  let noMic = false; // a teacher's link can ask for writing only
+  const canListen = () => !noMic && (!!dictation || (!onClaude && !!Rec));
   function listen(on) { // call straight from a click
     stop(); cb = on; final = '';
     if (dictation) { dictation.start().catch(e => { on.state(false); on.fail(e && e.code === 'not_granted' ? 'blocked' : 'failed'); }); return; }
@@ -102,5 +103,5 @@ window.Voice = (() => {
   async function hush() { try { if (dictation) await dictation.stop(); else if (rec) rec.stop(); } catch (e) {} }
   function drop() { cb = null; if (dictation) { try { Promise.resolve(dictation.stop()).catch(() => {}); } catch (e) {} } else if (rec) { const r = rec; rec = null; try { r.abort(); } catch (e) {} } }
 
-  return { say, stop, warm, using, canTalk, listen, hush, drop, canListen, set learner(n) { learner = n || ''; }, set onchange(f) { change = f; } };
+  return { say, stop, warm, using, canTalk, listen, hush, drop, canListen, set learner(n) { learner = n || ''; }, get noMic() { return noMic; }, set noMic(v) { noMic = v; }, set onchange(f) { change = f; } };
 })();

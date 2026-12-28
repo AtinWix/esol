@@ -128,7 +128,7 @@ window.Exam = (() => {
   async function speak(i) {
     stop(); const r = run, l = level(), S = SPEAK[l]; current = { type: 'speak', i, l }; turns = []; talking = Promise.resolve(); mode = Voice.canListen() ? 'speak' : 'write';
     api.toCollege(); api.show('exam', 'panel'); $('xlog').textContent = ''; $('xtask').textContent = `${LEVELS[l]}, Task ${i + 1}: ${S.names[i]}`; compose();
-    if (mode === 'write') note('Speaking is not available in this browser, so you will write what you would say. For real speaking practice, use Chrome or Edge on a computer.');
+    if (mode === 'write') note(Voice.noMic ? 'Your teacher has chosen writing for these tasks, so write what you would say.' : 'Speaking is not available in this browser, so you will write what you would say. For real speaking practice, use Chrome or Edge on a computer.');
     began = Date.now(); const tick = () => { $('xtime').textContent = `${mmss((Date.now() - began) / 1000)} (in the exam: about ${S.minutes[i]} minutes for two learners)`; }; tick(); clock = setInterval(tick, 1000);
     try {
       await RUN[i](r, set().TASKS[l]); await say(r, HELEN, 'Thank you. That is the end of this task.'); await wait(r, { kind: 'ready', label: 'See how you did' }); Voice.stop(); clearInterval(clock);
@@ -203,7 +203,7 @@ window.Exam = (() => {
   // ---------- feedback ----------
   function tipRow(t) { const d = el('div', undefined, 'tip'), p = el('p'); if (t.said) p.append(el('s', t.said), ' '); p.append(el('strong', t.better)); d.append(p, el('p', t.why, 'soft')); return d; }
   function report(o) {
-    stop(); const r = run; api.mem.exam[o.id] = 1; api.save(); api.show('report', 'panel'); const good = o.list.filter(x => x.ok).length;
+    stop(); const r = run; api.mem.exam[o.id] = 1; if (!o.score || o.score[0] * 2 >= o.score[1]) api.did(o.id); api.save(); api.show('report', 'panel'); const good = o.list.filter(x => x.ok).length;
     $('rtitle').textContent = o.title; $('rnum').textContent = o.score ? o.score.join('/') : `${good}/${o.list.length}`; $('rwhat').textContent = o.score ? current.sign ? 'questions right.' : 'questions right. This is practice, so it is not an exam mark.' : 'things that ESB looks for, found by a simple computer check. This is a guide, not a mark.'; const L = $('rlist'); L.textContent = '';
     o.list.forEach(x => { const d = el('li', undefined, x.ok ? 'yes' : 'no'); d.append(el('b', x.label)); if (x.more) d.append(el('p', x.more, 'soft')); L.append(d); });
     const seen = new Set(), tips = o.score ? o.tips : o.tips.filter(t => !seen.has(t.why + (/spelling/.test(t.why) ? t.said : '')) && seen.add(t.why + (/spelling/.test(t.why) ? t.said : ''))).slice(0, 5), T = $('rtips'); T.textContent = ''; if (tips.length) { T.append(el('h3', o.score ? 'Look at these again' : 'Check these')); tips.forEach(t => T.append(tipRow(t))); }
@@ -217,7 +217,7 @@ window.Exam = (() => {
       $('raskbox').hidden = true; C.append(el('h3', 'From Claude')); v.good.slice(0, 2).forEach(g => C.append(el('p', s(g)))); fix.forEach(f => C.append(tipRow({ said: s(f.said), better: s(f.better), why: s(f.why) }))); if (v.next) C.append(el('p', 'Practise next: ' + s(v.next)));
     };
     const { type, i, l, sign } = current, go = { speak, write, read }[type], last = i + 1 >= (type === 'speak' ? 4 : 3); $('rnext').textContent = last ? 'All exam tasks' : 'Next task'; $('rnext').onclick = () => (last ? open() : go(i + 1));
-    $('ragain').textContent = type === 'write' ? 'Change my writing' : 'Do it again'; $('ragain').onclick = () => go(i, sign); $('rall').hidden = !!sign; if (sign) { $('rnext').textContent = sign.backTo || 'Back to town'; $('rnext').onclick = leave; } $('rnext').focus({ preventScroll: true });
+    $('ragain').textContent = type === 'write' ? 'Change my writing' : 'Do it again'; $('ragain').onclick = () => go(i, sign); $('rall').hidden = !!sign; if (sign) { $('rnext').textContent = sign.backTo || 'Back to town'; $('rnext').onclick = leave; } { const more = api.after(o.id); if (more) { $('rnext').textContent = 'Next task'; $('rnext').onclick = () => { stop(); more(); }; } } $('rnext').focus({ preventScroll: true });
   }
 
   const leave = () => { stop(); if (current && current.sign && current.sign.back) current.sign.back(); else api.walk(); };
@@ -229,5 +229,7 @@ window.Exam = (() => {
     $('quiz').addEventListener('input', readTyped); $('qcheck').onclick = readMark; $('qup').onclick = () => { $('panel').scrollTop = 0; };
     $('qleave').onclick = () => (current.sign ? leave() : open()); $('xleave').onclick = $('pleave').onclick = $('rall').onclick = () => open(); $('xback').onclick = () => { stop(); api.walk(); }; $('paper').addEventListener('input', typed); $('pcheck').onclick = mark;
   }
-  return { init, open, sign: s => read(0, s), get turns() { return turns; }, get mode() { return mode; } };
+  // Open one task from a teacher's link: s11 = speaking, Entry 1, task 1. A b at the end is practice set 2.
+  function launch(id) { api.mem.examset = /b$/.test(id) ? 1 : 0; paper = { s: 'speak', r: 'read', w: 'write' }[id[0]]; ({ speak, read, write })[paper](id[2] - 1); }
+  return { init, open, launch, sign: s => read(0, s), get turns() { return turns; }, get mode() { return mode; } };
 })();

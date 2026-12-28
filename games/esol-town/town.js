@@ -417,7 +417,7 @@ window.Town = (() => {
     function stroll(dt, me, talking) {
       let called = null;
       for (const w of walkers) {
-        const dx = me.x - w.x, dz = me.z - w.z, far = Math.hypot(dx, dz), m = w.model; let near = far < 2.3 || talking === w, speed = Math.abs(w.v), yaw;
+        const dx = me.x - w.x, dz = me.z - w.z, far = Math.hypot(dx, dz), m = w.model; let near = far < 2.3 || talking === w || w.stay, speed = Math.abs(w.v), yaw;
         if (w.event && !near) { speed = 2.7; w.x += dx / far * speed * dt; w.z += dz / far * speed * dt; yaw = Math.atan2(dx, dz); } // coming to talk to you
         else if (near) yaw = Math.atan2(dx, dz);
         else if (Math.abs(w.z - w.home) > 0.06) { const s = Math.sign(w.home - w.z); w.z += s * Math.min(Math.abs(w.home - w.z), speed * dt); yaw = s > 0 ? 0 : Math.PI; }

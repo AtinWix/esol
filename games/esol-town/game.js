@@ -54,7 +54,7 @@
     mode = 'play'; panelId = ''; me.sit = false; letGo(); Voice.stop(); $('panel').hidden = true; hudIds.forEach(h => { $(h).hidden = false; });
     Play.leave(); act = card; buddy = null; showNote(); phoneCount(); const won = first ? [] : Passport.news(); if (won.length) toast(won.map(x => x.join(': ')).join('. '), 'In your passport');
     if (document.activeElement) document.activeElement.blur(); grab();
-    if (first) toast($('how').textContent, 'How to move');
+    if (first && !Guide.step) toast($('how').textContent, 'How to move');
   }
   const el = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
 
@@ -73,6 +73,7 @@
     $('notesmall').textContent = !a ? 'No card yet' : a.kind === 'list' ? 'At the supermarket' : a.kind ? 'What is happening' : 'Your challenge card'; $('notetitle').textContent = a ? a.title : 'Take a card'; $('notetext').textContent = a ? a.story : '';
     $('notetasks').textContent = ''; if (a) { const hide = listens(a); a.steps.forEach((s, i) => { if (hide && (!on || !talk || i > talk.i)) return; $('notetasks').append(el('li', hide && i === talk.i && veiled() ? 'Listen, then answer' : s.task, on && talk ? (i < talk.i ? 'past' : i === talk.i ? 'now' : '') : '')); }); } $('notetasks').hidden = !$('notetasks').children.length;
     const now = $('notetasks').querySelector('.now'); if (now) $('note').scrollTop = Math.max(0, now.offsetTop - $('note').clientHeight + now.offsetHeight + 16); else $('note').scrollTop = 0;
+    { const guiding = Guide.step > 0 && mode === 'play'; Guide.draw(guiding); $('hud').classList.toggle('guiding', guiding); if (guiding) $('note').hidden = $('shownote').hidden = true; else if (!coarse) $('note').hidden = false; }
     $('cardchip').textContent = coarse ? (Shopping.note() ? 'List' : 'Card') : 'Card (C)'; $('menu').textContent = coarse ? 'Menu' : 'Menu (M)';
   }
 
@@ -94,7 +95,7 @@
   }
   const inside = () => card && Life.ROOMS[Life.roomOf(card.person)]; // the building on the campus, if the card needs one
   function openCard() {
-    if (!card) deal();
+    if (!card) deal(); if (Guide.step === 3) Guide.finish();
     show('card', 'panel');
     { const n = set ? set.ids.indexOf(card.id) : -1; $('cardlevel').textContent = n >= 0 && !set.done.includes(card.id) ? `Task ${n + 1} of ${set.ids.length} from your teacher, ${LEVELS[card.level]}` : `Challenge card, ${LEVELS[card.level]}`; } $('cardtitle').textContent = card.title; $('cardstory').textContent = card.story;
     $('cardtasks').textContent = ''; if (listens(card)) $('cardtasks').append(el('li', 'Read what has happened.'), el('li', `Find ${PLACES[card.place].say}, and start the conversation.`), el('li', 'Listen carefully. You will see what to do one step at a time.')); else card.steps.forEach(s => $('cardtasks').append(el('li', s.task)));
@@ -104,7 +105,7 @@
   function skill() {
     const can = Voice.canListen(); if (!can && mem.mode === 'speak' && mode !== 'talk') mem.mode = 'write';
     $('bywrite').setAttribute('aria-pressed', mem.mode === 'write'); $('byspeak').setAttribute('aria-pressed', mem.mode === 'speak');
-    $('byspeak').disabled = !can; $('nospeak').hidden = can; $('nospeak').textContent = 'Speaking is not available in this browser. Try Chrome or Edge on a computer.';
+    $('byspeak').disabled = !can; $('nospeak').hidden = can; $('nospeak').textContent = Voice.noMic ? 'Your teacher has chosen writing for these tasks.' : 'Speaking is not available in this browser. Try Chrome or Edge on a computer.';
   }
   $('bywrite').onclick = () => { mem.mode = 'write'; save(); skill(); }; $('byspeak').onclick = () => { mem.mode = 'speak'; save(); skill(); };
   // Go straight to a place that has its name on the map. Learners still have to ask the way to the ones with a question mark.
@@ -112,7 +113,11 @@
   $('bigmap').addEventListener('click', e => { const q = $('bigmap').getBoundingClientRect(), b = town.mapHit($('bigmap'), me, e.clientX - q.left, e.clientY - q.top); if (b) goTo(b); });
   for (const b of town.NAMED) { const k = el('button', b.name.replace(/^(the|your) /, m => (m === 'your ' ? 'Your ' : '')).replace(/^./, c => c.toUpperCase())); k.onclick = () => goTo(b); $('golist').append(k); }
   $('cardgo').onclick = walk; $('cardnext').onclick = () => { deal(); openCard(); }; $('cardchip').onclick = () => (coarse && Shopping.note() ? Shopping.list : openCard)(); $('note').onclick = () => { if (coarse) tuck('note', true); else if (mode === 'play') (Shopping.note() ? Shopping.list : openCard)(); };
-  $('begin').onclick = () => { save(); if (setLeft().length) nextTask(); else openCard(); };
+  const startTasks = () => { if (setLeft().length) nextTask(); else openCard(); };
+  // Somebody who has never played learns to walk and talk first. A teacher's link with no walking in it goes straight to the tasks.
+  const firstCard = () => (setLeft().length ? CHALLENGES.find(c => setLeft().includes(c.id)) : (card || deal(), card)), isNew = () => !mem.guided && !Object.keys(mem.done).length;
+  $('begin').onclick = () => { save(); const c = isNew() && firstCard(); if (c) Guide.start(PLACES[c.place].say); else startTasks(); };
+  $('howto').onclick = () => Guide.start(PLACES[(firstCard() || CHALLENGES[0]).place].say);
 
   // Menu
   function openMenu() {
@@ -179,7 +184,8 @@
   // Sometimes the person has one more thing to say. The second time, they always do.
   const withTwist = c => { const own = c.plain || c; return mem.twists && !own.kind && own.level > 1 && (mem.done[own.id] || Math.random() < 0.6) ? Content.twist(own) : own; };
   function startTalk(a, p) {
-    act = a; person = p; talk = a.kind === 'way' ? new Way(a) : a.kind === 'desk' ? new Desk(a) : new Talk(a); if (talk instanceof Talk) a = act = talk.c; // the talk has its own copy, because the steps can change on the way Voice.warm(p, mem.level); fixes = []; hints = 0; shown = -1; busy = false; heardText = ''; intro = null; turnNo++; reveal();
+    act = a; person = p; talk = a.kind === 'way' ? new Way(a) : a.kind === 'desk' ? new Desk(a) : new Talk(a); if (talk instanceof Talk) a = act = talk.c; // the talk has its own copy, because the steps can change on the way
+    Voice.warm(p, mem.level); fixes = []; hints = 0; shown = -1; busy = false; heardText = ''; intro = null; turnNo++; reveal();
     show('talking', 'talk'); $('who').textContent = `${p.name}, ${p.job}`; $('log').textContent = ''; $('answer').value = '';
     if (a.kind === 'voicemail') { intro = line(a.intro, 'them'); if (canHear()) { intro.classList.add('hideword'); speakLine(a.intro, p); } }
     stuckLater(a.intro || talk.step.say); composer(); progress(); they(talk.step.say); ready();
@@ -265,7 +271,7 @@ Reply with JSON only: {"understood": true if, taken together, a real ${person.jo
     }); composer();
   };
   $('byebtn').onclick = () => $('leave').click();
-  $('leave').onclick = () => { const a = act; turnNo++; clearTimeout(stuckAt); reveal(); Voice.drop(); listening = false; talk = null; walk(); if (a.kind === 'text') toast(`${a.steps[0].task}. Then open your phone again and write back.`, a.title); };
+  $('leave').onclick = () => { const a = act; if (a.kind === 'way') Guide.talked(talk.turns.length); turnNo++; clearTimeout(stuckAt); reveal(); Voice.drop(); listening = false; talk = null; walk(); if (a.kind === 'text') toast(`${a.steps[0].task}. Then open your phone again and write back.`, a.title); };
 
   // ---------- tasks from a teacher's link ----------
   let set = mem.set || null; // { ids, done }
@@ -274,18 +280,23 @@ Reply with JSON only: {"understood": true if, taken together, a real ${person.jo
   function setLevel(l) { if (mem.level !== l) { mem.level = l; if (card && card.level !== l) card = null; phoneCount(); } choices(); }
   function launch(id) { // open any task by its name, as a link does
     const x = CHALLENGES.find(c => c.id === id); if (x) { setLevel(x.level); card = x; mem.card = id; save(); openCard(); return; }
+    if (/^[srw][123][1-4]b?$/.test(id)) { setLevel(+id[1]); save(); Exam.launch(id); return; }
+    if (/^(sg|post|money)-/.test(id)) { const l = +id.slice(-1), name = id.slice(0, -2), sign = Life.SIGNS.find(x => x.id === name), post = [...Home.POST, ...Home.MONEY].find(x => x.id === name); setLevel(l); save(); Exam.sign(sign ? Life.forLevel(sign, l) : { ...post, what: /^post/.test(id) ? 'Read your post' : 'Plan your money' }); return; }
+    if (/^train-/.test(id)) { setLevel(+id.slice(6)); save(); Play.train(); return; }
+    if (/^bus-/.test(id)) { setLevel(+id.slice(4)); save(); useSpot({ kind: 'stop', at: Life.STOPS[0].at }); return; }
     if (/^list-/.test(id)) { setLevel(+id.slice(5)); save(); Shopping.list(); return; }
     const own = l => l.find(y => y.id === id), job = own(Jobs.SHIFTS), sosTask = own(More.SOS), call = own(Life.PHONE), ev = own(Life.EVENTS), fix = own(Home.REPAIRS); setLevel((job || sosTask || call || ev || fix).level); save();
     if (job) Play.work(job); else if (sosTask) startTalk(sosTask, More.OPERATOR); else if (call) startTalk(call, Life.WHO[call.who]); else if (fix) startTalk(fix, fix.who); else { const w = town.walkers[id.length % 6]; startTalk({ ...ev, kind: 'event' }, { name: w.name, job: 'neighbour', voice: w.voice, cast: 'street-' + w.voice }); }
   }
   function nextTask(after) { const left = setLeft(); if (left.length) launch(left.find(id => id !== after) || left[0]); else { deal(); openCard(); } }
+  const after = id => (set && set.ids.includes(id) && setLeft().length ? () => nextTask(id) : null); // for screens with their own Next button
   function showSet() { $('setbox').hidden = !setLeft().length; $('setlist').textContent = ''; if (set) set.ids.forEach(id => { const t = Teacher.find(id); $('setlist').append(el('li', `${t[2]}${set.done.includes(id) ? ' (done)' : ''}`)); }); $('begin').textContent = setLeft().length ? 'Start the tasks' : 'Take a challenge card'; }
 
   // Result
   let paid = true;
   function finish() {
     if (act.kind === 'desk') { if (talk.book) booked = talk.book; const yes = talk.book; talk = null; walk(); if (yes) toast('Go to the exam hall, Block B, and sit down at an empty table.', 'Your exam'); return; }
-    if (act.kind === 'way' || talk.left) { talk = null; walk(); return; } // they left before the end, so there is nothing to score
+    if (act.kind === 'way' || talk.left) { if (act.kind === 'way') Guide.talked(talk.turns.length); talk = null; walk(); return; } // they left before the end, so there is nothing to score
     if (act.kind === 'bus') { ride(); return; }
     Voice.stop(); const alone = talk.results.filter(r => r === 'alone').length, of = talk.results.length, old = mem.done[act.id], missed = talk.results.filter(r => r === 'moved').length, pass = (of - missed) * 2 >= of; // a card counts only if at least half of the answers made sense
     const spoke = (by() === 'speak' && Voice.canListen()) || !!(old && old.spoke); if (pass) { if (!old || alone >= old.alone) mem.done[act.id] = { alone, of }; if (spoke) mem.done[act.id].spoke = 1; mem.inbox = mem.inbox.filter(x => x !== act.id); Play.finished(act, talk.turns); did(act.id); } save(); show('result', 'panel');
@@ -335,7 +346,7 @@ Reply with JSON only: {"understood": true if, taken together, a real ${person.jo
   let played = 0, eventAt = 45, eventEnd = 0, ringAt = 80;
   const calm2 = () => town.walkers.forEach(w => { w.event = null; });
   function happen(dt) { // called while walking
-    played += dt; if (!mem.surprises) return; const waiting = town.walkers.find(w => w.event);
+    played += dt; if (!mem.surprises || Guide.step) return; const waiting = town.walkers.find(w => w.event);
     if (waiting) { if (played > eventEnd) { waiting.event = null; eventAt = played + 60; } }
     else if (played > eventAt && !town.within(me, 1)) {
       const near = town.walkers.filter(w => { const d = Math.hypot(w.x - me.x, w.z - me.z); return Math.abs(w.z - me.z) < 14 && d > 5 && d < 28; }), all = Life.EVENTS.filter(e => e.level === mem.level), e = all.filter(x => !mem.done[x.id])[0] || all[number() % all.length];
@@ -371,8 +382,8 @@ Reply with JSON only: {"understood": true if, taken together, a real ${person.jo
   $('rideagain').onclick = () => Voice.say(trip.text, { name: 'Bus', voice: 'f' }, rate() * 0.9); $('ridewords').onclick = () => trip.line.classList.remove('hideword');
   $('stay').onclick = () => { if (Life.STOPS[trip.i] === trip.to) line(`That was your stop: ${trip.to.name}. Stay on, and the bus will come round again.`, 'note', 'ridelog'); nextStop(); };
   $('bell').onclick = () => {
-    const s = Life.STOPS[trip.i], at = town.spots.find(x => x.kind === 'stop' && x.at === s.at), right = s === trip.to; me.x = at.x; me.z = at.z - at.side * 1.2; yaw = at.side > 0 ? 0 : Math.PI; me.face = yaw; if (right) { mem.done['bus-' + mem.level] = 1; save(); }
-    walk(); toast(right ? `This is ${s.name}. You listened well!` : `This is ${s.name}. You wanted ${trip.to.name}. You can walk, or take another bus from here.`, right ? 'The right stop' : 'Not your stop');
+    const s = Life.STOPS[trip.i], at = town.spots.find(x => x.kind === 'stop' && x.at === s.at), right = s === trip.to; me.x = at.x; me.z = at.z - at.side * 1.2; yaw = at.side > 0 ? 0 : Math.PI; me.face = yaw; if (right) { mem.done['bus-' + mem.level] = 1; did('bus-' + mem.level); save(); }
+    walk(); toast(right ? `This is ${s.name}. You listened well!${after('bus-' + mem.level) ? ' Open the Menu for your next task.' : ''}` : `This is ${s.name}. You wanted ${trip.to.name}. You can walk, or take another bus from here.`, right ? 'The right stop' : 'Not your stop');
   };
 
   // ---------- exam practice (exam.js) ----------
@@ -393,10 +404,11 @@ Reply with JSON only: {"understood": true if, taken together, a real ${person.jo
   Exam.init({
     mem, save, show, walk, el, coarse, photo, claude: askClaude, hasClaude: () => !!sample && mem.smart && !smartOff,
     setLevel: l => { mem.level = l; if (card && card.level !== l) card = null; save(); choices(); },
-    toCollege: sitDown,
+    toCollege: sitDown, did, after,
   });
-  Play.init({ THREE, scene, town, mem, save, show, walk, el, coarse, startTalk, place, read: Exam.sign });
-  { const a = { mem, save, show, walk, el, coarse, did, launch, note: showNote, refresh() { if (card && card.level !== mem.level) card = null; choices(); dress(); phoneCount(); } }; Save.init(a); Teacher.init(a); Shopping.init(a); Passport.init(a); $('menushop').onclick = Shopping.list; $('menuprogress').onclick = () => Passport.open(); $('menusos').onclick = sos; }
+  Play.init({ THREE, scene, town, mem, save, show, walk, el, coarse, startTalk, place, read: Exam.sign, did, after });
+  Guide.init({ THREE, scene, town, me, mem, save, walk, coarse, calm, note: showNote, begin: startTasks, tasks: () => setLeft().length > 0, keys: () => (mem.easy ? 'e' : 'm') + setLeft().length, face: v => { yaw = me.face = v; } });
+  { const a = { mem, save, show, walk, el, coarse, did, launch, after, note: showNote, refresh() { if (card && card.level !== mem.level) card = null; choices(); dress(); phoneCount(); } }; Save.init(a); Teacher.init(a); Shopping.init(a); Passport.init(a); $('menushop').onclick = Shopping.list; $('menuprogress').onclick = () => Passport.open(); $('menusos').onclick = sos; }
   function place(x, z, turnTo) { const old = { x: me.x, z: me.z, face: me.face, yaw, pitch }; me.x = x; me.z = z; me.face = yaw = turnTo; pitch = Math.max(pitch, 0.72); return () => { me.x = old.x; me.z = old.z; me.face = old.face; yaw = old.yaw; pitch = old.pitch; }; }
   $('menujobs').onclick = Play.jobs; $('menuhome').onclick = () => Play.home(); $('menutrain').onclick = Play.train; $('menubook').onclick = Play.book; $('menugames').onclick = Play.games;
   // For a shared computer: clear everything and start again. It needs two presses.
@@ -487,8 +499,8 @@ Reply with JSON only: {"understood": true if, taken together, a real ${person.jo
     const gx = Math.round(me.x / 5) * 5, gz = Math.round(me.z / 5) * 5; sun.target.position.set(gx, 0, gz); sun.position.set(gx - 18, 38, gz + 24);
 
     if (mode === 'play') {
-      target = findTarget(); const b = $('talk'); b.hidden = !target; if (target) { const t = prompt(target); if (b.textContent !== t) { b.textContent = t; if (target.street || target.id) Voice.warm(target.street ? { cast: 'street-' + target.voice } : PEOPLE[target.id], mem.level); } }
-      happen(dt);
+      target = Guide.step === 1 ? null : findTarget(); const b = $('talk'); b.hidden = !target; if (target) { const t = prompt(target); if (b.textContent !== t) { b.textContent = t; if (target.street || target.id) Voice.warm(target.street ? { cast: 'street-' + target.voice } : PEOPLE[target.id], mem.level); } }
+      happen(dt); Guide.tick(me);
     }
     if (clock > mapAt && !$('hud').hidden) { mapAt = clock + 0.15; town.drawMap($('minimap'), me, true); }
     renderer.render(scene, camera);
@@ -503,8 +515,10 @@ Reply with JSON only: {"understood": true if, taken together, a real ${person.jo
   function simpler() { picture(Math.min(3, grade + 1)); if (grade === 3) { mem.picture = 'simple'; save(); } }
   function picture(n) { grade = n; sun.castShadow = n < 1; renderer.setPixelRatio(n > 2 ? 0.65 : n > 1 ? Math.min(sharp, 1) : sharp); resize(); }
   function loop(now) { requestAnimationFrame(loop); pace(now - before); before = now; if (!window.esol.hold) frame(now); }
+  // Settings in the teacher's link last as long as the link is open. The learner's own settings come back afterwards.
+  { if (mem.own) { Object.assign(mem, mem.own); delete mem.own; } const r = Teacher.rules(location.search); if (Object.keys(r.set).length) { mem.own = Object.fromEntries(Object.keys(r.set).map(k => [k, mem[k]])); Object.assign(mem, r.set); } Voice.noMic = r.writing; save(); }
   { const ids = Teacher.fromLink(location.search); if (ids.length && (!set || set.ids.join() !== ids.join() || !setLeft().length)) { set = mem.set = { ids, done: [] }; mem.level = Teacher.find(ids[0]) && [1, 2, 3].find(l => Teacher.list(l).some(x => x[1] === ids[0])); if (card && card.level !== mem.level) card = null; save(); } else if (!ids.length) { set = null; mem.set = null; } } // the address of the page is the teacher's list
-  resize(); choices(); $('begin').disabled = false; showSet();
+  if (isNew()) $('how').hidden = true; resize(); choices(); $('begin').disabled = false; showSet();
   window.esol = { me, town, down, mem, get mode() { return mode; }, get talk() { return talk; }, get card() { return card; }, set card(c) { card = c; }, get act() { return act; }, startTalk, chat, photo, pace, get grade() { return grade; }, useSpot, ride, openPhone, soon() { eventAt = ringAt = 0; }, launch, setLeft, goTo, withTwist, set yaw(v) { yaw = v; }, set pitch(v) { pitch = v; }, frame, info: renderer.info, camera, scene, hold: false }; // for testing in the console
   requestAnimationFrame(loop);
 })();

@@ -30,7 +30,13 @@ button[aria-pressed=true]{background:var(--green);color:#fff}
 #note{width:var(--col);max-height:calc(100dvh - var(--maph) - 36px);overflow-y:auto;background:#fff;border-radius:12px;box-shadow:0 2px 0 #14261f30;padding:12px 16px;font-size:18px;line-height:1.4;pointer-events:auto}
 #note small{display:block;font-size:16px;color:var(--soft)}#note>b{display:block;font-size:22px;line-height:1.2;color:var(--green)}
 #note ol{border-top:1px solid #d5e0db;margin-top:8px;padding:6px 0 0 1.5em}#note li{margin:2px 0}#note li.now{font-weight:600}#note li.past{color:var(--soft);text-decoration:line-through}
-#phonebtn.new{background:var(--sun)!important}
+#guide{width:var(--col);background:#fff;border-radius:12px;box-shadow:0 2px 0 #14261f30,0 0 0 4px var(--sun);padding:14px 18px;pointer-events:auto;font-size:19px;line-height:1.4}#guide small{display:block;font-size:16px;color:var(--soft)}#guide b{display:block;font-size:24px;line-height:1.2;color:var(--green);margin:2px 0 4px}#guide .row{margin-top:10px}#hud.guiding>button{display:none!important}
+.touch #guide{pointer-events:none}.touch #guide button{pointer-events:auto}
+.touch .guiding #minimap,.touch .guiding #maphide{display:none}
+@media(max-aspect-ratio:1/1){.touch #guide{position:fixed;left:12px;right:12px;bottom:calc(104px + env(safe-area-inset-bottom));width:auto}}
+#guide #guidego{background:var(--sun);box-shadow:none}#guide #guideskip{background:var(--wash);box-shadow:none}
+#board{position:fixed;inset:0;z-index:9;background:#fff;display:flex;align-items:center;justify-content:center;gap:4vw;padding:3vh 4vw;overflow:auto}#bcode{width:min(78vh,48vw);height:auto;flex:none}#board h2{font-size:clamp(30px,4vw,60px)}#btext{display:flex;flex-direction:column;gap:2.2vh;max-width:42vw;font-size:clamp(18px,2vw,32px);line-height:1.35}#btasks{font-weight:600}#btasks.many{font-size:.75em}#btext small{font-size:14px;color:var(--soft)}@media(max-aspect-ratio:1/1){#board{flex-direction:column;justify-content:flex-start}#bcode{width:min(86vw,60vh)}#btext{max-width:none}}
+#tlist details[open]>.opt{margin-top:8px}#phonebtn.new{background:var(--sun)!important}
 .gap{flex:1}
 #minimap{position:fixed;left:calc(12px + env(safe-area-inset-left));bottom:calc(12px + env(safe-area-inset-bottom));width:var(--col);height:var(--maph);border-radius:12px;box-shadow:0 2px 0 #14261f30;border:3px solid #fff;background:#b9dba3}
 #talk{position:fixed;left:50%;bottom:calc(34px + env(safe-area-inset-bottom));transform:translateX(-50%);box-shadow:0 3px 0 #14261f40;max-width:88vw}
@@ -160,6 +166,7 @@ label{display:block;font-weight:600;font-size:17px}input{width:100%;font:400 18p
 <canvas id="view" aria-label="The town"></canvas>
 <div id="hud" hidden>
   <div id="note"><span class="hide">Hide</span><small id="notesmall"></small><b id="notetitle"></b><span id="notetext"></span><ol id="notetasks"></ol></div>
+  <div id="guide" role="status" hidden><small id="guidestep"></small><b id="guidetitle"></b><span id="guidetext"></span><div class="row"><button id="guidego" class="go">Open my card</button><button id="guideskip">Skip</button></div></div>
   <button id="shownote" hidden>Show card</button>
   <span class="gap"></span>
   <button id="cardchip">Card</button>
@@ -240,7 +247,7 @@ label{display:block;font-weight:600;font-size:17px}input{width:100%;font:400 18p
     <h3>Your work</h3>
     <div class="row fill"><button id="menuprogress">Your passport</button><button id="menucode">Save code</button><button id="menuteacher">For teachers</button></div>
     <h3>Settings</h3>
-    <div class="row" id="settings"><button id="look">Change your character</button><button id="moving"></button><button id="mouse"></button><button id="voice"></button><button id="surprise"></button><button id="steps"></button><button id="twists"></button><button id="picture"></button><button id="smart" hidden></button><button id="newlearner">New learner</button></div>
+    <div class="row" id="settings"><button id="howto">Learn to play</button><button id="look">Change your character</button><button id="moving"></button><button id="mouse"></button><button id="voice"></button><button id="surprise"></button><button id="steps"></button><button id="twists"></button><button id="picture"></button><button id="smart" hidden></button><button id="newlearner">New learner</button></div>
     <p class="soft" id="voicename"></p>
     <p class="soft" id="smartnote" hidden>Claude can read your answers to understand you better. Your answers are sent to Claude when this is on, so please use made-up names and dates.</p>
     <div class="maker"><svg viewBox="0 0 92 48" width="69" height="36" aria-hidden="true"><text x="2" y="40" font-family="Lexend,Verdana,sans-serif" font-weight="800" font-size="42" fill="#0b4a3a">A</text><path d="M36 26h12" stroke="#0b4a3a" stroke-width="5"/><path d="M55 16v24c0 3 7 5 15 5s15-2 15-5V16" fill="#c5d0d4" stroke="#14261f" stroke-width="2.5"/><path d="M55 25c0 3 7 5 15 5s15-2 15-5M55 33c0 3 7 5 15 5s15-2 15-5" fill="none" stroke="#14261f" stroke-width="1.5"/><ellipse cx="70" cy="16" rx="15" ry="5" fill="#50635b" stroke="#14261f" stroke-width="2.5"/><ellipse cx="78" cy="7" rx="12" ry="4" transform="rotate(-24 78 7)" fill="#eef2f0" stroke="#14261f" stroke-width="2.5"/></svg><span>made by Atin</span></div>
@@ -358,15 +365,18 @@ label{display:block;font-weight:600;font-size:17px}input{width:100%;font:400 18p
 
   <section id="teacher" hidden>
     <h2>For teachers</h2>
-    <p>Make a link that opens the tasks you choose, at the right level. Paste it into Teams. Students don't need an account.</p>
+    <p>Make a link that opens the tasks you choose, at the right level. Paste it into Teams, or show the QR code on the board. Students don't need an account.</p>
     <div class="row fill" id="tlevels"></div>
     <div id="tlist" class="part"></div>
-    <details><summary>Tips for a lesson</summary><ul><li>Choose two or three tasks for half an hour.</li><li>Headphones help. For speaking, use Chrome or Edge and allow the microphone.</li><li>At Entry 2 and Entry 3, students only see one step at a time, and people sometimes say something unexpected at the end. You can turn both off in the Menu.</li><li>At the end, students open "Your passport" in the Menu. They can save it as a PDF, or save the passport file, and hand it in as a Teams assignment.</li><li>The scores show how much help a student used. They are not an assessment. A task counts only if at least half of the answers fit the questions.</li></ul></details>
+    <h3>Settings for this link</h3>
+    <p class="soft">Press a setting to change it. It only works while students use this link.</p>
+    <div class="row" id="trules"></div>
+    <details><summary>Tips for a lesson</summary><ul><li>Choose two or three tasks for half an hour.</li><li>No headphones? Turn the voices off for the link. Students read the words instead. Exam listening tasks still play sound.</li><li>For speaking, use Chrome or Edge and allow the microphone.</li><li>At Entry 2 and Entry 3, students only see one step at a time, and people sometimes say something unexpected at the end. You can change both for the link.</li><li>New students learn to walk and talk first. It takes about a minute, and they can skip it.</li><li>At the end, students open "Your passport" in the Menu. They can save it as a PDF, or save the passport file, and hand it in as a Teams assignment.</li><li>The scores show how much help a student used. They are not an assessment. A task counts only if at least half of the answers fit the questions.</li></ul></details>
     <h3>See your class</h3>
     <p>Download your students' passport files from Teams, then open them all together here. Nothing is uploaded: the files stay on this computer.</p>
     <div class="row"><button id="classopen">Open passport files</button><button id="classcopy" hidden>Copy the table for Excel</button></div><input type="file" id="classfiles" accept=".json,application/json" multiple hidden aria-label="Passport files">
     <p id="classmsg" role="status"></p><div id="classbox" class="part"></div>
-    <div class="row push"><p id="tcount" style="width:100%"></p><a id="tlink" target="_blank" rel="noopener" style="width:100%;overflow-wrap:anywhere" hidden></a><button id="tcopy" class="go" hidden>Copy the link</button><button id="tclear" hidden>Clear</button><button id="tback">Back to town</button><p id="tmsg" role="status" style="width:100%"></p></div>
+    <div class="row push"><p id="tcount" style="width:100%"></p><a id="tlink" target="_blank" rel="noopener" style="width:100%;overflow-wrap:anywhere" hidden></a><button id="tcopy" class="go" hidden>Copy the link</button><button id="tboard" class="dark" hidden>QR code for the board</button><button id="tclear" hidden>Clear</button><button id="tback">Back to town</button><p id="tmsg" role="status" style="width:100%"></p></div>
   </section>
 
   <section id="ride" hidden>
@@ -428,6 +438,7 @@ label{display:block;font-weight:600;font-size:17px}input{width:100%;font:400 18p
     <div class="row push"><button id="rnext" class="go"></button><button id="ragain"></button><button id="rall">All tasks</button></div>
   </section>
 </main>
+<div id="board" role="dialog" aria-label="QR code" hidden><canvas id="bcode" role="img" aria-label="QR code for the tasks"></canvas><div id="btext"><h2>Scan this code</h2><p>Point your phone camera at it, then tap the link.</p><p id="blevel"></p><ol id="btasks"></ol><div class="maker"><svg viewBox="0 0 92 48" width="69" height="36" aria-hidden="true"><text x="2" y="40" font-family="Lexend,Verdana,sans-serif" font-weight="800" font-size="42" fill="#0b4a3a">A</text><path d="M36 26h12" stroke="#0b4a3a" stroke-width="5"/><path d="M55 16v24c0 3 7 5 15 5s15-2 15-5V16" fill="#c5d0d4" stroke="#14261f" stroke-width="2.5"/><path d="M55 25c0 3 7 5 15 5s15-2 15-5M55 33c0 3 7 5 15 5s15-2 15-5" fill="none" stroke="#14261f" stroke-width="1.5"/><ellipse cx="70" cy="16" rx="15" ry="5" fill="#50635b" stroke="#14261f" stroke-width="2.5"/><ellipse cx="78" cy="7" rx="12" ry="4" transform="rotate(-24 78 7)" fill="#eef2f0" stroke="#14261f" stroke-width="2.5"/></svg><span>made by Atin</span></div><button id="bclose">Close</button><small>Teacher: students look at the board to scan, then at their own phones.</small></div></div>
 <div id="print" aria-hidden="true"></div>
 <script src="challenges.js"></script>
 <script src="cards-e1.js"></script>
@@ -454,8 +465,10 @@ label{display:block;font-weight:600;font-size:17px}input{width:100%;font:400 18p
 <script src="exam.js"></script>
 <script src="play.js"></script>
 <script src="shopping.js"></script>
+<script src="lib/qrcode.js"></script>
 <script src="extras.js"></script>
 <script src="passport.js"></script>
+<script src="guide.js"></script>
 <script>if (!window.claude) document.getElementById('claudelink').hidden = false; // only on the public page, not in Claude</script>
 <script src="game.js"></script>
 </body>
