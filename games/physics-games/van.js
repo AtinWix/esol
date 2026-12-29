@@ -48,7 +48,7 @@ step(){const s=this.s,v=s.van;s.t++;
   /* the notice, from the first hill until the fork is finished */
   if(!s.duel){const f=s.f[s.k],k=f&&!f.done&&v.position.x>this.fork(s.k)-HILL-120?s.k+1:0;if(k!==s.nb){s.nb=k;ui.board(k?`<b>${f.n}</b>${f.sit?`<em>${f.sit}</em>`:''}`:'',{share:.31,max:84,cls:'notice'})}}
   if(s.k<N&&s.mode==='drive'){const f=s.f[s.k],x1=this.fork(s.k),x=v.position.x;if(x>x1-430)ui.tipped('go');
-    if(!s.on&&x>x1-105){if(!s.lane){for(const q of[v,s.w1,s.w2,...s.eg]){M.Body.setPosition(q,{x:q.position.x-(x-(x1-105)),y:q.position.y});M.Body.setVelocity(q,{x:0,y:q.velocity.y})}if(!s.ask||s.t-s.ask>200){s.ask=s.t;ui.say('Choose a road: up or down?','',3000)}}
+    if(!s.on&&x>x1-105){if(!s.lane){for(const q of[v,s.w1,s.w2,...s.eg]){M.Body.setPosition(q,{x:q.position.x-(x-(x1-105)),y:q.position.y});M.Body.setVelocity(q,{x:0,y:q.velocity.y})}if(!s.ask||s.t-s.ask>200){s.ask=s.t;ui.say('Choose a road: high or low?','',3000)}}
       else{s.on=s.lane;this.lanes(1|2|(s.on>0?8:4));ui.hush()}}
     if(s.on&&!f.done&&x>x1+FORK*.47){f.done=s.on===f.good?1:2;if(f.done===1){if(!s.duel){snd.good();fx.pop('Right road!',x-s.cam,v.position.y-110,'#ffd23c',42);ui.say(f.why,'good',3200)}}else{ui.miss(`${f.n} ${f.sit?`(${f.sit}) `:''}→ ${f.a}. ${f.why}`);this.crack(`Wrong road! ${f.why}`,false,2);if(s.mode==='end')return}}
     if(s.on&&x>x1+FORK+130){s.k++;s.on=0;s.lane=0;this.lanes(3);this.pedals()}}

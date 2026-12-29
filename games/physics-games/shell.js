@@ -32,7 +32,7 @@ const ui={
   note(t){if(!quiet){keys=null;$('ctrl').innerHTML=`<p>${t}</p>`}},
   /* buttons for a choice; cb gets the option and its button. Number keys work too */
   choose(opts,cb,long){if(quiet)return;$('ctrl').innerHTML='';opts.forEach((o,i)=>{const b=document.createElement('button');b.innerHTML=`<kbd>${i+1}</kbd>`;b.append(o);if(long)b.className='long';b.onclick=()=>{if(!b.disabled)cb(o,b)};$('ctrl').append(b)});keys=[...$('ctrl').children]},
-  buttons(list){if(quiet)return[];keys=null;$('ctrl').innerHTML='';return list.map(([t,f,cls])=>{const b=document.createElement('button');b.textContent=t;b.className=cls||'';if(f)b.onclick=f;$('ctrl').append(b);return b})},
+  buttons(list){if(quiet)return[];keys=null;$('ctrl').innerHTML='';return list.map(([t,f,cls,rep])=>{const b=document.createElement('button');b.textContent=t;b.className=cls||'';if(f&&rep){/* hold the button to go on turning */let h=0;const stop=()=>{clearTimeout(h);h=0},go=n=>{if(!b.isConnected)return stop();f();h=setTimeout(()=>go(45),n)};b.addEventListener('pointerdown',e=>{e.preventDefault();stop();go(320)});for(const e of['pointerup','pointerleave','pointercancel'])b.addEventListener(e,stop);b.onclick=e=>{if(!e.detail)f()}}else if(f)b.onclick=f;$('ctrl').append(b);return b})},
   /* a tip for a new player: shown the first two times they play this game, until they have done it */
   tip(id,t){if(quiet)return;sv.tips=sv.tips||{};const k=G.id+id;if((sv.tips[k]||0)>=2||tips[k])return;tips[k]=1;const e=$('tip');e.textContent=t;e.hidden=false;e.dataset.k=k},
   tipped(id){const e=$('tip'),k=G.id+id;if(quiet||e.hidden||e.dataset.k!==k)return;e.hidden=true;sv.tips[k]=(sv.tips[k]||0)+1;mem.set(sv)},
@@ -68,10 +68,10 @@ const cv=$('cv'),c=cv.getContext('2d');
    screen first; the picture fills what is left. */
 let bd={},bh='',bk='';
 function fit(e,wide,tall,max){/* the largest text that fits */let lo=13,hi=max;e.style.fontSize=hi+'px';const ok=()=>e.offsetHeight<=tall+1&&e.scrollWidth<=e.clientWidth+1;if(ok())return;while(hi-lo>.6){const m=(lo+hi)/2;e.style.fontSize=m+'px';ok()?lo=m:hi=m}e.style.fontSize=lo+'px'}
-function layout(){const e=$('board'),st=$('stage').style,f={x:0,y:0,w:W,h:H-$('turn').offsetHeight};let l=0,t=0;if(!e.hidden){const dk=bd.dock==='left'&&(W<760||W<H*1.1)?'top':bd.dock,k=[W|0,H|0,dk,bh].join();
+function layout(){const e=$('board'),st=$('stage').style,tb=$('turn').offsetHeight,f={x:0,y:0,w:W,h:H-tb};let l=0,t=0;if(!e.hidden){const dk=bd.dock==='left'&&(W<760||W<H*1.1)?'top':bd.dock,k=[W|0,H|0,dk,bh].join();
     if(k!==bk){bk=k;e.dataset.dock=dk;const max=Math.min(bd.max,Math.max(20,W*.062));if(dk==='left'){e.style.width=Math.round(W*bd.share)-8+'px';fit(e,0,H-16,max)}else{e.style.width='';fit(e,0,H*(bd.dock==='left'?.46:bd.share),max)}}
-    if(dk==='left'){l=e.offsetWidth+10;f.x=l;f.w=W-l}else if(dk==='top'){t=e.offsetHeight+10;f.y=t;f.h=H-t}else if(dk==='over')t=e.offsetHeight+10}
-  const v=(typeof G?.view==='function'?G.view():G?.view)||[0,0,1200,640];sc=Math.min(f.w/(v[2]-v[0]),f.h/(v[3]-v[1]));ox=f.x+(f.w-(v[2]-v[0])*sc)/2-v[0]*sc;oy=f.y+(f.h-(v[3]-v[1])*sc)*(G?.va??1)-v[1]*sc;if(G?.tipAt)t=Math.max(t,oy+G.tipAt*sc);st.setProperty('--bl',l+'px');st.setProperty('--bt',t+'px')}
+    if(dk==='left'){l=e.offsetWidth+10;f.x=l;f.w=W-l}else if(dk==='top'){t=e.offsetHeight+10;f.y=t;f.h=H-t-tb}else if(dk==='over')t=e.offsetHeight+10;else if(dk==='under'&&W<H)f.h-=e.offsetHeight+14}
+  const v=(typeof G?.view==='function'?G.view():G?.view)||[0,0,1200,640];sc=Math.min(f.w/(v[2]-v[0]),f.h/(v[3]-v[1]));ox=f.x+(f.w-(v[2]-v[0])*sc)/2-v[0]*sc;oy=f.y+(f.h-(v[3]-v[1])*sc)*(G?.va??1)-v[1]*sc;if(G?.tipAt)t=Math.max(t,oy+G.tipAt*sc);st.setProperty('--sb',tb+14+'px');st.setProperty('--bl',l+'px');st.setProperty('--bt',t+'px')}
 document.fonts?.addEventListener?.('loadingdone',()=>{bk='';size()});
 function size(){const r=$('stage')?.getBoundingClientRect(),p=Math.min(2,devicePixelRatio||1);if(!r?.width)return;W=r.width;H=r.height;$('turn').hidden=W>H*1.05||W>700;cv.width=W*p;cv.height=H*p;layout()}
 const ro=new ResizeObserver(size);ro.observe($('stage'));

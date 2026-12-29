@@ -49,10 +49,10 @@ step(){const s=this.s,q=s.ship;s.t++;s.sm=s.sm.filter(p=>{p.x+=p.vx;p.y+=p.vy;re
   if(s.mode==='fly'){q.vy+=.0105;const f=q.f>0;const smoke=(dx,dy,vx,vy)=>s.sm.push({x:q.x+dx,y:q.y+dy,vx:q.vx+vx+(Math.random()-.5)*.5,vy:q.vy+vy,t:22,r:4+Math.random()*4});
     if(f&&s.in.u){q.vy-=.027;q.f-=.2;ui.tipped('fly');if(s.t%2===0)smoke(0,R+6,0,2.4);if(s.t%6===0)SG.noise(.1,.08,400)}if(f&&s.in.l){q.vx-=.013;q.f-=.07;if(s.t%3===0)smoke(R,0,1.8,0)}if(f&&s.in.r){q.vx+=.013;q.f-=.07;if(s.t%3===0)smoke(-R,0,-1.8,0)}
     if(q.f<=0&&!q.out){q.out=true;ui.say('No fuel!','bad',1500)}q.f=Math.max(0,q.f);q.a+=(((s.in.r?1:0)-(s.in.l?1:0))*.16+q.vx*.05-q.a)*.12;q.x+=q.vx;q.y+=q.vy;if(q.x<L+R+6){q.x=L+R+6;q.vx*=-.4}if(q.x>1200-R){q.x=1200-R;q.vx*=-.4}if(q.y<30){q.y=30;q.vy=Math.max(0,q.vy)}
-    const h=Math.min(this.ground(q.x-15),this.ground(q.x),this.ground(q.x+15));if(q.y+R>=h)this.touch()}
+    const on=s.pads.find(p=>Math.abs(q.x-p.x)<s.pw/2),h=on?on.y:Math.min(this.ground(q.x-15),this.ground(q.x),this.ground(q.x+15));if(q.y+R>=h)this.touch()}
   else if(s.mode==='down'&&--s.w<=0)this.next();else if(s.mode==='boom'&&--s.w<=0)this.ready()},
 soft(){const q=this.s.ship;return q.vy<1.15&&Math.abs(q.vx)<.75},
-touch(){const s=this.s,q=s.ship,p=s.pads.find(p=>Math.abs(q.x-p.x)<s.pw/2-8&&Math.abs(q.y+R-p.y)<14);
+touch(){const s=this.s,q=s.ship,p=s.pads.find(p=>Math.abs(q.x-p.x)<s.pw/2&&Math.abs(q.y+R-p.y)<14);
   if(p&&!p.off&&this.soft()){q.y=p.y-R;q.vx=q.vy=0;q.a=0;if(p.o===0){snd.good();fx.pop('Safe landing!',q.x,q.y-70,'#ffd23c',40);fx.burst(q.x,p.y,['#ffd23c','#fff','#8fd6ff'],40,8);ui.say(`${s.a[0]}: ${s.why}`,'good',3200);s.mode='down';s.w=190;ui.note('The right answer.');return}
     p.off=true;s.lives-=2;ui.lives(s.lives,LIVES,'▲');snd.bad();fx.shake(6);ui.miss(`${s.q} ${s.a[0]}. ${s.why}`);if(s.lives<=0)return this.over();ui.say(`Not “${s.a[p.o]}”. Read the text again.`,'bad',4200);s.mode='boom';s.w=100;ui.note('Wrong answer');return}
   s.lives--;ui.lives(s.lives,LIVES,'▲');snd.crash();fx.shake(16);fx.burst(q.x,q.y,['#ff9d2e','#ffd23c','#fff','#d62f35'],50,10);q.dead=true;ui.say(p&&!p.off?(q.vy>=1.15?'Too fast! Use the engine before you land.':'You were moving sideways. Slow down first.'):p?'That answer was wrong. Choose another pad.':'You missed the pad.','bad',3400);if(s.lives<=0)return this.over();s.mode='boom';s.w=100;ui.note('Crash!')},

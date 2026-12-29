@@ -20,7 +20,7 @@ next(){const s=this.s;s.k++;if(s.k>=N){const st=s.shots>=4?3:s.shots>=2?2:1;s.mo
   s.ball=null;s.trail=null;s.mode='aim';s.lock=20;ui.tip('aim','Pull the cabbage back and let go. The white dots show where it will go.');ui.task('Which verb is right? Hit that tower.');ui.board(`<b>${gapped(t)}</b>`,{share:.24,max:88});this.hud();
   M.Events.on(s.eng,'collisionStart',e=>{for(const p of e.pairs){const b=p.bodyA===s.ball?p.bodyB:p.bodyB===s.ball?p.bodyA:null;if(b&&s.mode==='fly'&&b.tw!==undefined&&!s.tow[b.tw].down){s.hit=b.tw;return}}})},
 hud(){const s=this.s;ui.lives(s.shots,SHOTS);ui.prog(`Sentence ${s.k+1} of ${N}`);
-  ui.buttons([['Lower',()=>this.nudge(-1.5,0)],['Higher',()=>this.nudge(1.5,0)],['Weaker',()=>this.nudge(0,-1.5)],['Stronger',()=>this.nudge(0,1.5)],['Fire!',()=>this.fire(),'go']])},
+  ui.buttons([['Lower',()=>this.nudge(-1.5,0),'nud',1],['Higher',()=>this.nudge(1.5,0),'nud',1],['Weaker',()=>this.nudge(0,-1.5),'nud',1],['Stronger',()=>this.nudge(0,1.5),'nud',1],['Fire!',()=>this.fire(),'go']])},
 nudge(a,p){const s=this.s;if(s.mode!=='aim')return;s.ang=clamp(s.ang+a,5,85);s.pow=clamp(s.pow+p,20,100)},
 vel(){const s=this.s,v=19.5*s.pow/100,a=s.ang*Math.PI/180;return{x:v*Math.cos(a),y:-v*Math.sin(a)}},
 fire(){const s=this.s;if(s.mode!=='aim'||s.lock>0||s.shots<1)return;ui.tipped('aim');s.shots--;ui.lives(s.shots,SHOTS);const v=this.vel();s.ball=M.Bodies.circle(SX,SY,19,{frictionAir:0,density:.006,restitution:.25,friction:.6});M.Body.setVelocity(s.ball,v);M.Composite.add(s.eng.world,s.ball);s.mode='fly';s.t=0;s.hit=null;s.path=[];snd.tap();SG.tone(220,.25,'sawtooth',.05,0,520);ui.hush()},
@@ -34,9 +34,10 @@ step(){const s=this.s;M.Engine.update(s.eng,1000/60);if(s.lock>0)s.lock--;s.bits
   else if(s.mode==='wait'){s.t++;if(s.t>(s.ok?120:55)){if(s.ball)M.Composite.remove(s.eng.world,s.ball);s.ball=null;if(s.ok&&(s.shots>0||s.k===N-1))return this.next();if(s.shots<1){s.mode='end';return ui.end(false,0,'No more cabbages',`You finished ${s.k+(s.ok?1:0)} of ${N} sentences. Use the dotted line from your last shot to correct your aim.`)}
       s.tow.forEach(T=>{if(T.down&&!T.gone){T.gone=true;T.bl.forEach(q=>M.Composite.remove(s.eng.world,q))}});s.mode='aim'}}
   if(s.held&&s.mode==='aim'){for(const k in s.held)this.nudge(k==='ArrowUp'?.5:k==='ArrowDown'?-.5:0,k==='ArrowRight'?.5:k==='ArrowLeft'?-.5:0)}},
-down(x,y){const s=this.s;if(s.mode==='aim'&&Math.hypot(x-SX,y-SY)<170){s.drag=1;this.move(x,y)}},
-move(x,y){const s=this.s;if(!s.drag)return;const dx=SX-x,dy=y-SY,r=Math.hypot(dx,dy);if(r<12)return;s.ang=clamp(Math.atan2(dy,Math.max(dx,1))*180/Math.PI,5,85);s.pow=clamp(r/1.5,20,100)},
-up(){if(this.s.drag){this.s.drag=null;this.fire()}},cancel(){this.s.drag=null},
+down(x,y){const s=this.s;if(s.mode==='aim'&&Math.hypot(x-SX,y-SY)<170){s.drag=[x,y,0]}},
+move(x,y){const s=this.s;if(!s.drag)return;s.drag[2]=Math.hypot(x-s.drag[0],y-s.drag[1]);if(s.drag[2]<8)return;const dx=SX-x,dy=y-SY,r=Math.hypot(dx,dy);if(r<12)return;s.ang=clamp(Math.atan2(dy,Math.max(dx,1))*180/Math.PI,5,85);s.pow=clamp(r/1.5,20,100)},
+/* a tap or a very small pull must not fire */
+up(){const g=this.s.drag;if(g){this.s.drag=null;g[2]>25?this.fire():ui.say('Pull the cabbage back, then let go.','',2200)}},cancel(){this.s.drag=null},
 key(k,dn){const s=this.s;s.held=s.held||{};if(k===' '){if(dn)this.fire()}else if(k.startsWith('Arrow')){if(dn)s.held[k]=1;else delete s.held[k]}},
 scene(c){d.sky(c,'#ff9d5c','#ffe6b0');d.circ(c,860,190,74,'#fff4d0');
   c.fillStyle='#e88a5a';c.beginPath();c.moveTo(-2000,2000);for(let x=-2000;x<=3200;x+=40)c.lineTo(x,455+Math.sin(x/170)*42+Math.sin(x/61)*12);c.lineTo(3200,2000);c.fill();
@@ -79,7 +80,7 @@ answer(w){const s=this.s;if(s.mode!=='answer')return;
   snd.bad();fx.shake(7);if(w)s.gone.push(w);s.tried.push(s.who);
   if(s.tried.length>1){ui.miss(s.q.replace('___',s.right)+' '+s.tip);ui.say(`The answer is “${s.right}”. ${s.tip}`,'bad',5000);s.mode='wait';s.t=0;s.wait=300;this.show();ui.note('Nobody fires this time.');return}
   ui.say(w?`Not “${w}”. Now the other team can try.`:'Too slow! Now the other team can try.','bad',2600);s.who=1-s.who;this.turn()},
-aimHud(){const s=this.s;this.show();ui.task(`<small>${TEAM[s.who].n} TEAM has the catapult</small>Hit the ${TEAM[1-s.who].n} castle!`);ui.tip('duel','Pull the cabbage back and let go, or use the buttons. You have one shot.');ui.buttons([['Lower',()=>this.nudge(-1.5,0)],['Higher',()=>this.nudge(1.5,0)],['Weaker',()=>this.nudge(0,-1.5)],['Stronger',()=>this.nudge(0,1.5)],['Fire!',()=>this.fire(),'go']])},
+aimHud(){const s=this.s;this.show();ui.task(`<small>${TEAM[s.who].n} TEAM has the catapult</small>Hit the ${TEAM[1-s.who].n} castle!`);ui.tip('duel','Pull the cabbage back and let go, or use the buttons. You have one shot.');ui.buttons([['Lower',()=>this.nudge(-1.5,0),'nud',1],['Higher',()=>this.nudge(1.5,0),'nud',1],['Weaker',()=>this.nudge(0,-1.5),'nud',1],['Stronger',()=>this.nudge(0,1.5),'nud',1],['Fire!',()=>this.fire(),'go']])},
 nudge(a,p){const s=this.s,q=s.aim[s.who];if(s.mode!=='aim')return;q.ang=clamp(q.ang+a,8,85);q.pow=clamp(q.pow+p,20,100)},
 vel(w){const q=this.s.aim[w],v=19.5*q.pow/100,a=q.ang*Math.PI/180;return{x:v*Math.cos(a)*(w?-1:1),y:-v*Math.sin(a)}},
 hy(x){const s=this.s,e=Math.abs(x-600);return GY-(e<92?s.hill*Math.cos(e/92*Math.PI/2):0)},
@@ -94,9 +95,10 @@ step(){const s=this.s;s.t++;if(s.mode==='buzz'||s.mode==='answer')ui.timer(1-s.t
       h.hit++;const down=h.hit>1,n0=h.n,left=down?0:Math.floor(h.n/2);if(down)h.up=false;s.trail[w]=s.path;snd.crash();fx.shake(16);fx.burst(b.x,b.y,['#7fb43c','#b9dd6b','#fff'],30,9);fx.pop(down?'Tower down!':'Half gone!',h.x+(T?-90:90),GY-BKH*h.n-60,'#ffd23c',56);for(let i=left;i<n0;i++)s.bits.push({x:h.x,y:GY-BKH*(i+.5),vx:(w?-1:1)*(1+Math.random()*3+i*.3),vy:-Math.random()*5-1,a:0,w:Math.random()*.2-.1,t:170,c:TEAM[T].l});if(down)s.bits.push({flag:1,x:h.x,y:GY-BKH*h.n-20,vx:(w?-1:1)*3,vy:-8,a:0,w:.12,t:170,c:TEAM[T].c});h.n=left||n0;this.prog();s.mode='wait';s.wait=170;s.t=0;ui.note(down?`${this.flags(T)} ${this.flags(T)===1?'tower':'towers'} left for ${TEAM[T].n}.`:'One more hit will bring that tower down.')}
     else if(b.y>this.hy(b.x)-14||b.x<-160||b.x>1360){s.trail[w]=s.path;snd.thud();fx.burst(b.x,Math.min(b.y,GY-10),['#7fb43c','#b9dd6b'],14,5);ui.say(b.x>1360||b.x<-160?'Too far!':Math.abs(b.x-600)<96?'It hit the hill. Aim higher.':'Missed! The dots show your shot for next time.','',2600);s.mode='wait';s.wait=140;s.t=0;ui.note('A miss.')}}
   else if(s.mode==='wait'&&s.t>s.wait){for(const T of[0,1])if(!this.flags(T)){s.mode='end';const W=TEAM[1-T];return ui.end(null,0,`${W.n} TEAM wins!`,`${W.n} knocked down all three ${TEAM[T].n} towers in ${s.round} questions.`)}this.ask()}},
-down(x,y){const s=this.s;if(s.mode==='aim'&&Math.hypot(x-CX[s.who],y-SY)<180){s.drag=1;this.move(x,y)}},
-move(x,y){const s=this.s;if(!s.drag)return;const w=s.who,dx=(CX[w]-x)*(w?-1:1),dy=y-SY,r=Math.hypot(dx,dy);if(r<12)return;s.aim[w].ang=clamp(Math.atan2(dy,Math.max(dx,1))*180/Math.PI,8,85);s.aim[w].pow=clamp(r/1.5,20,100)},
-up(){if(this.s.drag){this.s.drag=null;this.fire()}},cancel(){this.s.drag=null},
+down(x,y){const s=this.s;if(s.mode==='aim'&&Math.hypot(x-CX[s.who],y-SY)<180){s.drag=[x,y,0]}},
+move(x,y){const s=this.s;if(!s.drag)return;s.drag[2]=Math.hypot(x-s.drag[0],y-s.drag[1]);if(s.drag[2]<8)return;const w=s.who,dx=(CX[w]-x)*(w?-1:1),dy=y-SY,r=Math.hypot(dx,dy);if(r<12)return;s.aim[w].ang=clamp(Math.atan2(dy,Math.max(dx,1))*180/Math.PI,8,85);s.aim[w].pow=clamp(r/1.5,20,100)},
+/* a tap or a very small pull must not fire */
+up(){const g=this.s.drag;if(g){this.s.drag=null;g[2]>25?this.fire():ui.say('Pull the cabbage back, then let go.','',2200)}},cancel(){this.s.drag=null},
 key(k,dn){const s=this.s;s.held=s.held||{};if(dn&&s.mode==='buzz'){if(/^a$/i.test(k))this.buzz(0);if(/^l$/i.test(k))this.buzz(1)}if(k===' '){if(dn)this.fire()}else if(k.startsWith('Arrow')){if(dn)s.held[k]=1;else delete s.held[k]}},
 draw(c){const s=this.s;solo.scene(c);
   c.beginPath();c.moveTo(508,GY+2);for(let x=508;x<=692;x+=6)c.lineTo(x,this.hy(x));c.lineTo(692,GY+2);c.fillStyle='#5f9a48';c.fill();c.strokeStyle='#21182e';c.lineWidth=4;c.stroke();

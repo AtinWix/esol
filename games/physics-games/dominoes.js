@@ -34,20 +34,22 @@ next(){const s=this.s;s.k++;if(s.k>=3){s.mode='end';return ui.end(true,s.lives>=
   /* letters follow the cards; the dominoes start in card order, badly spaced */
   const f=o.map(()=>Math.random()-.5);s.dm=o.map((r,i)=>({r,l:'ABCDEF'[i],c:COL[i],x:s.x0+(i+1)*GAP+f[i]*46}));this.space();s.mode='set';s.sim=null;s.drag=null;s.good=0;ui.task(`<small>${s.lv<3?'The yellow arcs show what each domino can hit.':'Leave gaps that a falling domino can cross.'}</small>Drag the dominoes into story order.`);ui.board(s.txt.map((t,i)=>`<div><b style="background:${COL[i]}">${'ABCDEF'[i]}</b><span>${t}</span></div>`).join(''),{dock:'top',share:.66,max:66,cls:'cards n'+n});this.hud();0},
 hud(){const s=this.s;ui.lives(s.lives,LIVES);ui.prog(`Story ${s.k+1} of 3`);ui.buttons([...(s.lv>1?[]:[['Same gaps',()=>{if(s.mode==='set'){this.sort().forEach((q,i)=>q.x=s.x0+(i+1)*GAP);snd.tap()}}]]),['Push the first domino',()=>this.push(),'go']])},
+/* the bell stands where the last domino can always reach it, so only the order and the gaps between dominoes matter */
+bell(){const s=this.s;if(s.sim&&s.bell)return s.bell;return s.dm.length<s.n?s.x1:Math.min(s.x1,Math.max(...s.dm.map(q=>q.x))+130)},
 sort(){return this.s.dm.slice().sort((a,b)=>a.x-b.x)},
 space(){const s=this.s,a=this.sort();for(let k=0;k<30;k++){for(let i=0;i<a.length;i++){a[i].x=clamp(a[i].x,s.x0+38+i*36,s.x1-38-(a.length-1-i)*36);if(i&&a[i].x-a[i-1].x<36){const m=(36-(a[i].x-a[i-1].x))/2;a[i-1].x-=m;a[i].x+=m}}}},
-push(){const s=this.s;if(s.mode!=='set')return;ui.tipped('drag');s.mode='fall';s.t=0;s.ring=false;s.drag=null;const a=this.sort();s.ord=a;s.bad=a.findIndex((q,i)=>q.r!==i);
+push(){const s=this.s;if(s.mode!=='set')return;ui.tipped('drag');s.bell=0;s.bell=this.bell();s.mode='fall';s.t=0;s.ring=false;s.drag=null;const a=this.sort();s.ord=a;s.bad=a.findIndex((q,i)=>q.r!==i);
   /* each domino turns on its front bottom corner: a = angle, w = speed of turning, x = that corner */
   s.sim=[{x:s.x0+DW/2,a:0,w:.026},...a.map((q,i)=>({x:q.x+DW/2,a:0,w:0,q,fix:i===s.bad}))];s.hits=new Set();s.still=0;ui.hush();ui.note('Watch them fall…')},
 /* the back face of domino j at height y */
 face(j,y){const n=(y-DW*Math.sin(j.a))/Math.cos(j.a);return j.x-DW*Math.cos(j.a)+n*Math.sin(j.a)},
 move1(){const s=this.s,D=s.sim,I=(DW*DW+DH*DH)/3,G=.42;
   for(const b of D){if(b.fix)continue;b.w+=G*(DH/2*Math.sin(b.a)-DW/2*Math.cos(b.a))/I;b.w*=.999;b.a+=b.w;if(b.a<0){b.a=0;b.w=0}if(b.a>1.5){b.a=1.5;b.w=0}}
-  for(let i=D.length-1;i>=0;i--){const b=D[i],n=D[i+1];if(!n){/* the last one can reach the bell */const lim=s.x1-6;if(b.x+DH*Math.sin(b.a)>=lim){if(!s.ring&&s.bad<0&&i===D.length-1){s.ring=true;s.rt=0}b.a=Math.asin(clamp((lim-b.x)/DH,0,1));b.w=0;b.stop=true}continue}
+  for(let i=D.length-1;i>=0;i--){const b=D[i],n=D[i+1];if(!n){/* the last one can reach the bell */const lim=s.bell-6;if(b.x+DH*Math.sin(b.a)>=lim){if(!s.ring&&s.bad<0&&i===D.length-1){s.ring=true;s.rt=0}b.a=Math.asin(clamp((lim-b.x)/DH,0,1));b.w=0;b.stop=true}continue}
     let k=0;const over=()=>b.x+DH*Math.sin(b.a)-this.face(n,DH*Math.cos(b.a));if(over()>0){if(!s.hits.has(i)&&!n.fix||n.fix&&!s.hits.has(i)){s.hits.add(i);SG.tone(300+i*70,.09,'square',.05);SG.noise(.05,.2,1500);fx.burst(n.x-DW,556-DH*Math.cos(b.a),['#fff','#ffd23c'],6,3)}
       if(n.fix||n.stop){while(over()>0&&b.a>0&&k++<400)b.a-=.002;b.w=0;b.stop=true}else{const w=(b.w+n.w)/2;if(b.w>n.w){b.w=w*.98;n.w=w*1.02}while(over()>0&&n.a<1.5&&k++<800)n.a+=.002;if(over()>0){while(over()>0&&b.a>0&&k++<1200)b.a-=.002;b.w=0}}}}},
 step(){const s=this.s;if(s.mode==='fall'){s.t++;for(let i=0;i<2;i++)this.move1();
-    if(s.ring){if(s.rt++===0){[0,1,2].forEach(i=>SG.tone(1568,.5,'sine',.14,i*.16));fx.burst(s.x1+20,FY-150,['#ffd23c','#fff','#e4572e','#2fa08c'],60,11);fx.pop('Ding!',s.x1,FY-190,'#ffd23c',56)}if(s.rt>110)return this.next();return}
+    if(s.ring){if(s.rt++===0){[0,1,2].forEach(i=>SG.tone(1568,.5,'sine',.14,i*.16));fx.burst(s.bell+20,FY-150,['#ffd23c','#fff','#e4572e','#2fa08c'],60,11);fx.pop('Ding!',s.bell,FY-190,'#ffd23c',56)}if(s.rt>110)return this.next();return}
     s.still=s.sim.every(b=>Math.abs(b.w)<.0006)?s.still+1:0;if((s.t>50&&s.still>12)||s.t>420)this.fail()}},
 fail(){const s=this.s;s.lives--;ui.lives(s.lives,LIVES);snd.bad();fx.shake(7);
   /* how far did it get? */
@@ -64,9 +66,9 @@ draw(c){const s=this.s;d.sky(c,'#f6d9c0','#fbead9');c.fillStyle='#efc9a8';for(le
   c.fillStyle='#7a4a2e';c.fillRect(-2000,FY,5200,26);c.fillStyle='#21182e';c.fillRect(-2000,FY+26,5200,4);c.fillStyle='#5b3522';c.fillRect(-2000,FY+30,5200,1500);
   if(!s.txt)return;
   /* bell and start */
-  const bx=s.x1+10;d.line(c,bx,FY,bx,FY-112,'#21182e',9);const sw=s.ring?Math.sin(s.rt*.6)*Math.max(0,1-s.rt/90)*.6:0;c.save();c.translate(bx,FY-112);c.rotate(sw);c.beginPath();c.moveTo(-34,30);c.quadraticCurveTo(-26,24,-24,0);c.arc(0,0,24,Math.PI,0);c.quadraticCurveTo(26,24,34,30);c.closePath();c.fillStyle='#ffd23c';c.fill();c.lineWidth=4;c.strokeStyle='#21182e';c.stroke();d.circ(c,0,34,8,'#d62f35','#21182e',3);c.restore();
+  const bx=this.bell()+10;d.line(c,bx,FY,bx,FY-112,'#21182e',9);const sw=s.ring?Math.sin(s.rt*.6)*Math.max(0,1-s.rt/90)*.6:0;c.save();c.translate(bx,FY-112);c.rotate(sw);c.beginPath();c.moveTo(-34,30);c.quadraticCurveTo(-26,24,-24,0);c.arc(0,0,24,Math.PI,0);c.quadraticCurveTo(26,24,34,30);c.closePath();c.fillStyle='#ffd23c';c.fill();c.lineWidth=4;c.strokeStyle='#21182e';c.stroke();d.circ(c,0,34,8,'#d62f35','#21182e',3);c.restore();
   if(s.sim)s.sim.forEach(b=>{c.save();c.translate(b.x,FY);c.rotate(b.a);d.rr(c,-DW,-DH,DW,DH,4,b.q?(b.fix?'#8d87a0':b.q.c):'#fff','#21182e',4);c.restore();if(b.q){d.circ(c,b.x-DW/2,FY+58,24,b.q.c,'#fff',3);d.txt(c,b.q.l,b.x-DW/2,FY+59,32,'#fff',40,'center',900)}});
-  else{const a=this.sort();this.tile(c,s.x0,FY-DH/2,0,null);if(s.lv<3&&!s.duel)[{x:s.x0},...a].forEach((q,i)=>{const nx=i<a.length?a[i].x:s.x1,ok=nx-q.x<LIM;c.beginPath();c.arc(q.x+DW/2,FY,DH,-Math.PI/2,-.35);c.strokeStyle=ok?'#e0a100':'#d62f35';c.lineWidth=3;c.setLineDash([6,8]);c.stroke();c.setLineDash([])});
+  else{const a=this.sort();this.tile(c,s.x0,FY-DH/2,0,null);if(s.lv<3&&!s.duel)[{x:s.x0},...a].forEach((q,i)=>{const nx=i<a.length?a[i].x:this.bell(),ok=nx-q.x<LIM;c.beginPath();c.arc(q.x+DW/2,FY,DH,-Math.PI/2,-.35);c.strokeStyle=ok?'#e0a100':'#d62f35';c.lineWidth=3;c.setLineDash([6,8]);c.stroke();c.setLineDash([])});
     a.forEach(q=>{this.tile(c,q.x,FY-DH/2,0,q);d.circ(c,q.x,FY+58,s.drag===q?28:24,q.c,'#fff',3);d.txt(c,q.l,q.x,FY+59,32,'#fff',40,'center',900);if(q.ok)d.txt(c,'✓',q.x,FY-DH-16,34,'#1f8a4c')})}
   d.txt(c,'START',s.x0,FY+58,28,'#fff')}
 };return g})());

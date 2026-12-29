@@ -120,7 +120,7 @@ ready(){const s=this.s;solo.ready.call(this);if(s.fl){s.msg=`${TEAM[s.who].n}: l
 show(){const s=this.s;ui.board(`<p>${s.T.t}</p>${s.ph==='buzz'||s.ph==='answer'?this.timerBar:''}`,{dock:'left',share:.45,max:66,cls:'read'})},
 won(){const s=this.s;this.give(1);ui.say(`${s.a[0]}: ${s.why}`,'good',2600);s.fl=true;this.ready()},
 nobody(){ui.note('Nobody wins this one.');this.later(260,this.next)},
-touch(){const s=this.s,q=s.ship,p=s.pads.find(p=>Math.abs(q.x-p.x)<s.pw/2-8&&Math.abs(q.y+solo.K.R-p.y)<14);
+touch(){const s=this.s,q=s.ship,p=s.pads.find(p=>Math.abs(q.x-p.x)<s.pw/2&&Math.abs(q.y+solo.K.R-p.y)<14);
   if(p&&!p.off&&this.soft()){q.y=p.y-solo.K.R;q.vx=q.vy=0;q.a=0;snd.good();fx.pop('Safe landing! +1',clamp(q.x,640,1010),q.y-70,'#ffd23c',40);fx.burst(q.x,p.y,['#ffd23c','#fff','#8fd6ff'],40,8);this.give(1);s.mode='quiz';ui.note('A safe landing!');return this.later(130,this.next)}
   snd.crash();fx.shake(16);fx.burst(q.x,q.y,['#ff9d2e','#ffd23c','#fff','#d62f35'],50,10);q.dead=true;s.mode='boom';s.w=1e9;ui.note('Crash!');const m=p&&!p.off?(q.vy>=1.15?'Too fast!':'You were moving sideways.'):'You missed the pad.';
   if(this.steal()){ui.say(`${m} ${TEAM[s.who].n} can try to land.`,'bad',2800);return this.later(110,this.ready)}ui.say(m,'bad',2000);this.later(110,this.next)},
