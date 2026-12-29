@@ -1052,8 +1052,11 @@ Word documents:
 - [ESOL All Levels – Classroom Tool – Memory Challenge Timer](games/memory-challenge-timer.html) – Show a picture for a set time, blank it automatically, then reveal it to check.
 - [ESOL All Levels – Classroom Wheel and Picker – Projector Tool](games/classroom-wheel-and-picker.html) – Wheel, tap-to-order and random picker, with presets for days, superlative questions, alphabetical order and Leila's day. Replaces the paper cut-out sheets.
 - [Grammar Blast](games/grammar-blast.html)
+- [Hangman Paragraphs – Word-Guessing Game](games/hangman-paragraphs.html) – Paste in any paragraph. Every word is hidden and the class guesses them one at a time. Students can also hear the text read aloud.
 - [Hangman – Word Guessing – Whole-Class Game](games/hangman-word-guessing.html) – Two teams, clues, ready-made word lists (ESOL courses, places, jobs) or paste your own words.
 - [Phone Games – Scan and Play (QR codes for early finishers)](games/phone-games-qr.html)
+- [Physics Games – Eight Grammar, Vocabulary and Reading Games (E1–L2)](games/physics-games/index.html) – Crane Stacker, Cabbage Catapult, Domino Story, Spelling Balloon, Moon Landing, Phrasal Pool, Bumpy Delivery and Sentence Bridge. Choose a level, then play as two teams on the projector or as one player.
+- [Sentence Bridge – Grammar and Word Order Game (E1–L2)](games/sentence-bridge/index.html) – Win wood and steel in a quick grammar quiz, build a bridge from a sentence, then send the lorry over it. If the grammar is wrong, the road breaks. Four bridges at each level.
 - [Verb Catcher](games/verb-catcher.html)
 
 ## l1/reading

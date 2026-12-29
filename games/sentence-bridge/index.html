@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Sentence Bridge – ESOL grammar game (E1–L2)</title>
+<meta name="claude:search" content="A physics bridge-building game for ESOL learners, Entry 1 to Level 2. The player first chooses a level. The player wins wood and steel in a quickfire grammar quiz, makes a sentence from word tiles, which become the road, and draws beams to hold it up. A tin-can lorry then drives across: wrong grammar breaks the road at the mistake, and weak beams snap. Similar to Poly Bridge, with grammar, word order and sentence building.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--plum:#351a35;--plum2:#4d2a4b;--line:#7b5176;--white:#fff;--soft:#ecd8e6;--yellow:#ffd23c;--red:#e5383b;--teal:#0f6a72}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--plum);color:var(--white);font:500 17px/1.4 Overpass,Verdana,Arial,sans-serif;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+button{font:700 16px/1.1 Overpass,Verdana,Arial,sans-serif;color:var(--white);background:var(--plum2);border:2px solid var(--line);border-radius:8px;min-height:44px;padding:6px 14px;cursor:pointer}
+button:hover:not(:disabled){border-color:#fff}
+button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+button.on{background:#fff;color:var(--plum);border-color:#fff}
+button.go{background:var(--yellow);border-color:var(--yellow);color:#2a1229}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;align-items:center;gap:10px 14px;padding:8px 14px;flex:none}
+h1{font-size:23px;line-height:1.05;margin:0;font-weight:900;white-space:nowrap}
+#task{flex:1;font-size:18px;line-height:1.25;margin:0}
+#task b{color:var(--yellow)}
+#here{font-weight:700;white-space:nowrap}
+.logo{display:flex;align-items:center;gap:5px;font-size:13px;line-height:1;white-space:nowrap}
+.logo svg{height:34px;width:auto;display:block}
+@media(max-width:760px){header{flex-wrap:wrap;padding:6px 10px}#task{order:9;flex:1 0 100%;font-size:16px}h1{font-size:17px;white-space:normal}#levels{white-space:nowrap}#levels,#here{font-size:14px;padding:6px 8px}#here{padding:0}#sound{padding:6px 8px;font-size:14px;margin-left:auto}header{gap:6px 8px}.logo span{display:none}}
+@media(max-height:480px){header{padding:3px 10px;flex-wrap:nowrap}#task{order:0;flex:1;font-size:14px}h1{display:none}.logo svg{height:24px}}
+</style>
+<header>
+  <h1>Sentence Bridge</h1>
+  <span id="here"></span><button id="levels" aria-haspopup="dialog">Change level</button>
+  <p id="task"></p>
+  <button id="sound" aria-pressed="true">Sound on</button>
+  <div class="logo" role="img" aria-label="made by Atin"><span>made by</span>
+    <svg viewBox="0 0 74 44" aria-hidden="true"><text x="0" y="36" font-family="Overpass,Arial,sans-serif" font-weight="900" font-size="38" fill="#fff">A</text><path d="M28 24h9" stroke="#fff" stroke-width="5"/><path d="M43 14v22c0 7 26 7 26 0V14z" fill="#c9d3d8"/><path d="M43 19h26v13H43z" fill="#e5383b"/><path d="M44 23c6 3 18 3 24 0M44 29c6 3 18 3 24 0" stroke="#fff" stroke-width="1.5" fill="none"/><ellipse cx="56" cy="14" rx="13" ry="4" fill="#59666c" stroke="#eef3f5" stroke-width="2"/><path d="M45 12C44 3 58-1 66 5c3 3 1 7-3 7z" fill="#eef3f5" stroke="#8d9aa0"/></svg>
+  </div>
+</header>
+
+<style>
+#stage{flex:1;position:relative;min-height:120px;background:#f59a86}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#toast{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:var(--plum);padding:9px 16px;border-radius:8px;font-weight:700;width:max-content;max-width:92%;text-align:center;pointer-events:none}
+.card{position:absolute;left:50%;top:14px;transform:translateX(-50%);width:min(560px,calc(100% - 20px));max-height:calc(100% - 20px);overflow:auto;background:var(--plum);border-radius:12px;padding:16px 20px;box-shadow:0 10px 40px #35102f88}
+.card h2{margin:0 0 6px;font-size:25px;line-height:1.1;font-weight:900}
+.card p{margin:0 0 10px}
+.card .row{display:flex;flex-wrap:wrap;gap:8px}
+#yard{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);background:#ffd9a8;color:#2a1229;overflow:auto}
+#ask{background:var(--plum);color:#fff;padding:clamp(14px,4vh,44px) clamp(16px,4vw,60px);display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,2vh,18px)}
+#ask h2{margin:0;font-size:clamp(26px,4vw,42px);line-height:1.05;font-weight:900}#ask p{margin:0;font-size:18px;max-width:60ch}
+#ask .top{display:flex;justify-content:space-between;gap:12px;font-weight:700;color:var(--soft)}
+#ask .q{font-size:clamp(23px,3.3vw,40px);line-height:1.2;font-weight:700;max-width:none;min-height:2.4em;display:flex;align-items:center}
+#bar{display:flex;align-items:center;gap:12px;font-weight:900;font-size:22px;white-space:nowrap}#bar>div{flex:1;height:18px;background:var(--plum2);border-radius:5px;overflow:hidden}#bar i{display:block;height:100%;width:100%;background:var(--yellow)}
+#opts{display:grid;gap:10px}#opts button{font-size:clamp(19px,2.2vw,26px);min-height:56px;text-align:left;background:#fff;color:#2a1229;border-color:#fff;display:flex;gap:14px;align-items:center;padding:8px 18px}
+#opts button:disabled{opacity:1}#opts button.dim{opacity:.35}#opts button.yes{background:#bff0c6;border-color:#2c9c48}#opts button.no{background:#ffc2bd;border-color:var(--red)}#opts small{font-size:16px;color:#7b5176}
+#say{min-height:56px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-size:19px;font-weight:700}#say button{margin-left:auto}
+#ask>.go{align-self:flex-start;font-size:20px;min-height:52px;padding:8px 24px}
+#pile{display:flex;flex-direction:column;justify-content:flex-end;padding:16px clamp(10px,2vw,28px);background:linear-gradient(#f08a80,#ffd9a8 82%,#6d2f4d 82%)}
+#planks{display:flex;flex-wrap:wrap-reverse;gap:4px;align-content:flex-start}#planks i{height:clamp(12px,2.6vh,20px);width:calc(33.33% - 4px);background:linear-gradient(#c17a32 30%,#a65a1a 30%);border-radius:2px;animation:drop .3s}#planks i.s{background:linear-gradient(#334e6b 35%,#a9bccf 35% 60%,#334e6b 60%)}
+@keyframes drop{from{transform:translateY(-60px);opacity:0}}
+#tot{margin:10px 0 0;font-size:20px;font-weight:900;color:#fff}
+@media(max-width:760px){#yard{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto}#pile{padding:10px 12px;background:#6d2f4d}#planks{max-height:64px;overflow:hidden}#planks i{height:9px;width:calc(12.5% - 4px)}#tot{margin-top:6px;font-size:17px}}
+@media(max-height:480px){#ask{padding:6px 16px;gap:5px}#ask .q{min-height:0;font-size:20px}#opts{grid-template-columns:repeat(3,minmax(0,1fr))}#opts button{min-height:44px;font-size:17px;padding:4px 10px;gap:8px}#say{min-height:44px;font-size:16px}#ask h2{font-size:22px}#ask p{font-size:15px}}
+.stars{display:grid;gap:3px;margin:0 0 12px;padding:0;list-style:none}
+.stars li::before{content:"★";color:var(--yellow);margin-right:8px;font-size:20px}
+.stars li.no{color:var(--soft)}.stars li.no::before{content:"☆";color:var(--soft)}
+</style>
+<main id="stage">
+  <canvas id="cv" aria-label="Bridge building area. Drag from a round joint to draw a beam."></canvas>
+  <div id="toast" role="status" hidden></div>
+  <section class="card" id="result" role="dialog" aria-labelledby="rh" hidden><h2 id="rh"></h2><p id="rp"></p><ul class="stars" id="rs"></ul><div class="row" id="rb"></div></section>
+  <section id="yard" aria-labelledby="yh" hidden>
+    <div id="ask"></div>
+    <div id="pile"><div id="planks" aria-hidden="true"></div><p id="tot" role="status"></p></div>
+  </section>
+</main>
+
+<style>
+footer{flex:none;padding:8px 14px 10px;display:grid;gap:8px}
+#strip{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+#strip button{min-height:34px;padding:3px 9px;background:#fff;color:#2a1229;border-color:#fff}
+#strip button.empty{background:none;color:var(--soft);border:2px dashed var(--line);min-width:34px}
+#strip button.sel{border-color:var(--yellow)}
+#strip button.bad{background:#ffd5d2;border-color:var(--red)}
+#tray{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:46px}
+#tray button{background:#fff;color:#2a1229;border-color:#fff;font-size:19px;touch-action:none;user-select:none;-webkit-user-select:none}
+#tray button.used{visibility:hidden}
+#tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+#tools b{display:inline-block;min-width:1.3em;font-weight:900}
+#tools .none b{color:#ffb0a8}#tools .none.on b{color:#c1121f}
+.sw{display:inline-block;width:20px;height:8px;border-radius:2px;margin-right:7px;vertical-align:2px}
+#ghost{position:fixed;z-index:9;pointer-events:none;background:#fff;color:#2a1229;font-weight:700;font-size:19px;padding:8px 14px;border-radius:8px;transform:translate(-50%,-70%);box-shadow:0 6px 18px #0006}
+@media(max-width:760px){footer{padding:6px 8px 8px;gap:6px}#tray{gap:5px}#tray button{font-size:17px;padding:5px 10px}#tools{gap:5px}#tools button{padding:5px 9px;font-size:15px}}
+@media(max-height:480px){footer{padding:3px 8px;gap:3px}#tray button,#tools button{min-height:34px;padding:2px 9px;font-size:15px}#tray{min-height:34px}#clear,#strip{display:none}}
+</style>
+<footer>
+  <div id="strip" aria-label="Your sentence"></div>
+  <div id="tray" aria-label="Word tiles"></div>
+  <div id="tools">
+    <button id="t-wood" class="on"><span class="sw" style="background:#b5651d"></span>Wood <b id="nw"></b></button>
+    <button id="t-steel"><span class="sw" style="background:#3f5b78;outline:1px solid #fff"></span>Steel <b id="ns"></b></button>
+    <button id="t-erase">Erase</button>
+    <button id="undo">Undo</button>
+    <button id="clear">Clear beams</button>
+    <button id="yardb">Back to the yard</button>
+    <button id="auto" hidden>Teacher: build beams</button>
+    <button id="go" class="go">Send the lorry</button>
+  </div>
+</footer>
+
+<style>
+dialog{border:0;border-radius:14px;background:var(--plum);color:#fff;width:min(860px,calc(100% - 20px));max-height:calc(100% - 20px);padding:20px 24px}
+dialog::backdrop{background:#1d0b1ccc}
+dialog h2{margin:0 0 10px;font-size:28px;line-height:1.05;font-weight:900}
+dialog h3{margin:16px 0 8px;font-size:19px;color:var(--yellow)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.grid button{text-align:left;padding:10px 12px;display:grid;gap:5px}
+.grid small{font-size:17px;color:var(--yellow);letter-spacing:2px}
+.grid button.on small{color:#8a5a00}
+dialog ol{margin:0 0 16px;padding-left:24px;font-size:18px}dialog li{margin:7px 0}
+</style>
+<dialog id="dlev" aria-labelledby="dl"><h2 id="dl">Choose a bridge</h2><div id="lv"></div><p style="display:flex;gap:8px;margin:18px 0 0"><button id="howb">How to play</button><button class="go" id="lx">Close</button></p></dialog>
+<style>
+#dstart{width:min(980px,calc(100% - 20px));padding:clamp(18px,3vw,36px)}#dstart h2{font-size:clamp(28px,4vw,44px)}#dstart p{font-size:18px;margin:0 0 18px}
+#pick{display:grid;gap:10px;grid-template-columns:repeat(5,minmax(0,1fr))}#pick button{background:#fff;color:#2a1229;border-color:#fff;display:grid;gap:6px;align-content:start;text-align:left;padding:14px;min-height:150px}
+#pick button:hover{background:var(--yellow);border-color:var(--yellow)}#pick b{font-size:25px;font-weight:900}#pick span{font-size:16px;line-height:1.3;font-weight:500}#pick small{font-size:16px;font-weight:700;color:#8a3a10}
+#dstart .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+@media(max-width:760px){#pick{grid-template-columns:minmax(0,1fr)}#pick button{min-height:0;padding:9px 12px;gap:2px}#pick b{font-size:21px}#dstart p{margin-bottom:12px}}
+@media(max-height:480px){#pick button{min-height:0;padding:8px}#pick b{font-size:19px}#pick span{font-size:14px}#dstart{padding:12px 16px}#dstart h2{font-size:24px;margin:0}#dstart p{font-size:15px;margin:0 0 8px}#dstart .row{margin-top:8px}}
+</style>
+<dialog id="dstart" aria-labelledby="ds"><h2 id="ds">What level are you studying?</h2><p>Choose your level. There are four bridges in each one.</p><div id="pick"></div><div class="row"><button id="all">See all the bridges</button><button id="how2">How to play</button><button id="sx">Close</button></div></dialog>
+<dialog id="dhow" aria-labelledby="dh"><h2 id="dh">Win wood. Build a sentence. Build a bridge.</h2>
+  <ol>
+    <li><b>Win your wood.</b> Answer the questions quickly. Fast, correct answers win more wood. Five correct answers in a row win steel.</li>
+    <li><b>Make the road.</b> Choose words to make a correct sentence. Be careful: some words are wrong.</li>
+    <li><b>Hold it up.</b> Drag from a round joint to draw a beam. Triangles are strong. Steel is stronger and longer than wood.</li>
+    <li><b>Send the lorry.</b> If the grammar is wrong, the road breaks at the mistake. If the beams are weak, they snap.</li>
+  </ol><button class="go" id="hx">Start</button></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+/* ---------- LEVELS ----------
+ ok: every accepted sentence (all the same number of words; commas are shown only after success)
+ x: wrong tiles, each with a hint that does not give the answer. piers:[bay,depth]. ship:[from bay,to bay] = no beams underneath */
+const LV=[
+{e:'E1',g:'Present simple: he / she',t:"Fatima has a job. Say where.",ok:["she works in a café"],x:{work:"Who is the sentence about? Check the end of the verb.",on:"Check the preposition. She is inside the building."}},
+{e:'E1',g:'Negatives',t:"It is January in London. You are not happy! Tell a friend.",ok:["I don't like cold weather"],x:{"doesn't":"Look at the subject. Is this the right negative for it?",no:"How do we make a verb negative in English?",likes:"Check the verb after the negative."}},
+{e:'E1',g:'Questions with do / does',t:"You are at the bus stop. Ask the driver a question.",p:'?',ok:["what time does the bus leave"],x:{do:"One bus, not two. Check the helping verb.",leaves:"Look at the helping verb. What happens to the main verb after it?",is:"'Leave' is an action. Which helping verb do we need?"}},
+{e:'E1',g:'There is / there are',t:"A friend asks about green places in your area.",ok:["there are two parks near my house","near my house there are two parks"],x:{is:"One park or more than one?",park:"Look at the number. Check the noun."},piers:[[3,3]]},
+{e:'E2',g:'Past simple',t:"A friend asks about your last weekend. You had a day at the seaside.",ok:["we went to Brighton by train last Saturday","last Saturday we went to Brighton by train","last Saturday, we went to Brighton by train","we went by train to Brighton last Saturday","last Saturday we went by train to Brighton"],x:{goed:"This verb is irregular. Do you know its past form?",go:"When did it happen? Check the tense.",with:"Which preposition do we use for transport?"},piers:[[4,3]]},
+{e:'E2',g:'Comparatives',t:"Compare the capital city with the place you come from.",ok:["London is more expensive than my home town","my home town is more expensive than London"],x:{most:"You are comparing two places, not three or more.",then:"This word is about time. Check the spelling.",expensiver:"This is a long adjective. How do we compare with long adjectives?"},ship:[3,5],piers:[[3,3],[5,3]]},
+{e:'E2',g:'Present continuous',t:"Your phone rings. Someone wants your brother, but he is busy in the kitchen.",ok:["my brother is cooking dinner at the moment","at the moment, my brother is cooking dinner","my brother at the moment is cooking dinner"],x:{cooks:"Is it a habit, or is it happening now?",cook:"Look at the word before it. What form do we need?",are:"One brother or two?"},piers:[[2,3],[6,3]]},
+{e:'E2',g:'Advice with should',t:"Your friend has had a bad back for two weeks. Give some advice.",ok:["you should see a doctor about your back"],x:{to:"Do we need this word after 'should'?",seeing:"What form of the verb comes after 'should'?",sees:"What form of the verb comes after 'should'?"},piers:[[3,3]]},
+{e:'E3',g:'Present perfect: for / since',t:"You moved to Hackney in 2019 and you are still here.",ok:["I have lived in Hackney since 2019","since 2019, I have lived in Hackney"],x:{for:"Is 2019 a length of time, or the time when it started?",am:"It started in the past and it is still true. Which tense?",living:"Check the form of the main verb after the helping verb."},ship:[2,5],piers:[[2,3],[5,3]]},
+{e:'E3',g:'First conditional',t:"You are planning a picnic, but the weather forecast is not good.",ok:["if it rains tomorrow, we will stay at home","we will stay at home if it rains tomorrow","we will stay at home tomorrow if it rains","if it rains, we will stay at home tomorrow","tomorrow we will stay at home if it rains","tomorrow, if it rains, we will stay at home","if tomorrow it rains, we will stay at home"],x:{will:"Do we use 'will' in the 'if' part of the sentence?",rain:"Check the verb after 'it'.",would:"This is a real possibility, not an imaginary one."},piers:[[4,3],[5,3]]},
+{e:'E3',g:'Relative clauses',t:"Tell a visitor about your neighbour and her job.",ok:["the woman who lives next door is a nurse","a woman who lives next door is the nurse","the nurse who lives next door is a woman","a nurse who lives next door is the woman"],x:{which:"Is it a person or a thing?",live:"One person. Check the verb.",she:"You already have a subject. Do you need another one?"},ship:[3,6],piers:[[3,3],[6,3]]},
+{e:'E3',g:'The passive: past simple',t:"A tourist points at Tower Bridge and asks how old it is.",ok:["Tower Bridge was built over a hundred years ago","over a hundred years ago, Tower Bridge was built"],x:{build:"In the passive we need the past participle.",did:"Did the bridge do the action, or did people do it?",were:"One bridge or two?"},ship:[4,6],piers:[[4,3],[6,3]]},
+{e:'L1',g:'Second conditional',t:"Your flat is too small, but you cannot afford a bigger one. Imagine a different life.",ok:["if I had more money, I would move house","I would move house if I had more money"],x:{have:"This is imaginary. Which tense do we use in the 'if' part?",will:"This is imaginary, not a real plan. Check this word.",moved:"What form of the verb comes after the helping verb?"},ship:[2,4],piers:[[2,3],[4,3]]},
+{e:'L1',g:'Past perfect',t:"You got to work at 9.30 instead of 9.00. Give your boss the reason.",ok:["I was late because I had missed the bus","because I had missed the bus, I was late","I had missed the bus because I was late","because I was late, I had missed the bus"],x:{have:"Which action happened first? Check the helping verb.",miss:"We need the past participle here.",being:"This part needs a full verb in the past."},piers:[[5,3]]},
+{e:'L1',g:'Reported speech',t:"Your cousin rang with some happy news about her boyfriend. Tell your family.",ok:["she told me that she was getting married"],x:{said:"Look at the word after it. Which reporting verb takes a person?",were:"One person. Check the verb.",marry:"Check the form of this word after 'getting'."},ship:[3,5],piers:[[3,3],[5,3]]},
+{e:'L1',g:'Used to',t:"You are a taxi driver now. Ten years ago your job was very different.",ok:["I used to work in a bank"],x:{use:"This is about the past, and it is not a question. Check the ending.",working:"This is a past habit. What form of the verb follows 'to'?",worked:"This is a past habit. What form of the verb follows 'to'?"},ship:[3,6],piers:[[3,3],[6,3]]},
+{e:'L2',g:'Third conditional',t:"Your friend was in hospital last week, but nobody told you.",ok:["if I had known, I would have called you","I would have called you if I had known","if I had called you, I would have known","I would have known if I had called you"],x:{knew:"We need the past participle here, not the past simple.",call:"We need the past participle here.",will:"This is an unreal past. Check the modal verb."},ship:[3,6],piers:[[3,3],[6,3]]},
+{e:'L2',g:'Inversion for emphasis',t:"Your department is always busy. Write one formal, emphatic sentence about it.",ok:["rarely do we get a chance to relax","we rarely do get a chance to relax","we do rarely get a chance to relax"],x:{does:"Look at the subject. Is this the right helping verb?",are:"The main verb is 'get'. Which helping verb does it need?",getting:"Check the form of the verb after the helping verb."},piers:[[5,3]]},
+{e:'L2',g:'Past modals',t:"A colleague forgot to pass on some news, so you missed an event. Complain politely.",ok:["you should have told me about the meeting"],x:{of:"This sounds right when we speak, but how do we write it?",tell:"We need the past participle here.",had:"What form comes straight after a modal verb?"},ship:[4,7],piers:[[4,3],[7,3]]},
+{e:'L2',g:'Causative: have something done',t:"You have paid a decorator. Tell a neighbour about your plans.",ok:["we are having the kitchen painted next week","next week we are having the kitchen painted","next week, we are having the kitchen painted"],x:{paint:"Somebody else will do the work. Which form of the verb do we need?",painting:"Somebody else will do the work. Which form of the verb do we need?",has:"Check the verb after 'are'."},ship:[1,4],piers:[[1,3],[4,3]]}
+];
+const strip=s=>s.replace(/,/g,'').split(' ');
+LV.forEach((L,i)=>{L.i=i;L.n=strip(L.ok[0]).length;L.p=L.p||'.';L.piers=L.piers||[]});
+/* fix each level's tile order: mixed, but the same for the whole class */
+const mix=(a,s)=>{a=a.slice();for(let i=a.length-1;i>0;i--){s=(s*16807)%2147483647;const j=s%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+LV.forEach(L=>{L.tiles=mix([...strip(L.ok[0]),...Object.keys(L.x)],91+L.i*37)});
+
+/* ---------- QUICKFIRE QUESTIONS ----------
+ One bank per bridge, in the same order as LV. Each group is [rule shown after a wrong answer, [questions]].
+ In each question the FIRST answer is the correct one; the game mixes them. */
+const BANK=[
+[["With he, she and it, the verb ends in -s.",["My sister ___ in a shop.|works|work|working","He ___ English at home.|speaks|speak|speaking","Amina ___ two children.|has|have|having","My brother ___ football on Sundays.|plays|play|playing","The shop ___ at nine o'clock.|opens|open|opening","My mother ___ dinner every evening.|cooks|cook|cooking","Yusuf ___ TV after dinner.|watches|watch|watchs","She ___ to work at seven.|goes|go|gos","The bus ___ here every ten minutes.|stops|stop|stopping"]],
+["With I, you, we and they, there is no -s.",["They ___ in Hackney.|live|lives|living","We ___ to college by bus.|go|goes|going","I ___ tea in the morning.|drink|drinks|drinking","My parents ___ in Turkey.|live|lives|living"]],
+["In a room, on a day, at a time.",["My teacher is ___ the classroom.|in|on|to","He starts work ___ eight o'clock.|at|in|on","She cleans the house ___ Saturday.|on|in|at"]]],
+[["Use don't with I, you, we, they. Use doesn't with he, she, it.",["He ___ like fish.|doesn't|don't|isn't","They ___ work on Sundays.|don't|doesn't|aren't","My sister ___ eat meat.|doesn't|don't|isn't","We ___ have a car.|don't|doesn't|aren't","You ___ need a ticket.|don't|doesn't|aren't","The bus ___ stop here.|doesn't|don't|isn't","I ___ drink coffee.|don't|doesn't|am not","My children ___ go to school on Saturday.|don't|doesn't|aren't"]],
+["After don't or doesn't, the main verb has no -s and no -ing.",["She doesn't ___ English.|speak|speaks|speaking","I don't ___ the answer.|know|knows|knowing","He doesn't ___ a passport.|have|has|having","They don't ___ near the station.|live|lives|living","My son doesn't ___ milk.|drink|drinks|drinking"]],
+["There is no action here, so use am, is or are with not.",["I ___ from London.|am not|don't|not","She ___ at home today.|isn't|doesn't|don't","They ___ hungry.|aren't|don't|doesn't"]]],
+[["Use do with I, you, we, they. Use does with he, she, it.",["___ you like tea?|Do|Does|Are","___ he work here?|Does|Do|Is","___ they live in London?|Do|Does|Are","___ your sister drive?|Does|Do|Is","Where ___ you live?|do|does|are","How much ___ it cost?|does|do|is","What time ___ the shops close?|do|does|are","Where ___ your brother work?|does|do|is"]],
+["After do or does, the main verb has no -s and no -ing.",["Does she ___ children?|have|has|having","What does he ___ for lunch?|eat|eats|eating","Does this train ___ to Stratford?|go|goes|going","When does the lesson ___?|start|starts|starting"]],
+["There is no action here, so use am, is or are.",["Where ___ the toilet?|is|does|do","How old ___ you?|are|do|is","___ you tired?|Are|Do|Is","What ___ your name?|is|does|are"]]],
+[["Use is for one thing. Use are for two or more.",["There ___ a bank in my street.|is|are|be","There ___ three bedrooms in the flat.|are|is|be","There ___ some eggs in the fridge.|are|is|be","There ___ a problem with the lift.|is|are|have","There ___ twenty students in my class.|are|is|have","___ there a doctor here?|Is|Are|Does","___ there any shops near you?|Are|Is|Do","There ___ a cat in the garden.|is|are|has","There ___ lots of people at the market.|are|is|have"]],
+["Look at the number. Is the noun for one, or more than one?",["There are two ___ in the kitchen.|chairs|chair|a chair","There are four ___ in the family.|children|child|childs","There are six ___ in the office.|women|woman|womans","There is one ___ on the table.|cup|cups|a cup"]],
+["For negatives: there isn't a (one thing), there aren't any (more things).",["There ___ any buses today.|aren't|isn't|don't","There ___ a garden.|isn't|aren't|doesn't","There aren't ___ shops here.|any|a|no"]]],
+[["This verb is irregular. Its past form does not end in -ed.",["I ___ a new coat yesterday.|bought|buyed|buy","She ___ a letter last night.|wrote|writed|write","We ___ a good film last Friday.|saw|seed|see","He ___ his keys yesterday.|lost|losed|lose","They ___ home late last night.|came|comed|come","I ___ fish for lunch yesterday.|had|haved|have","She ___ me a present last week.|gave|gived|give","We ___ a taxi yesterday.|took|taked|take"]],
+["It is finished, and the verb is regular: add -ed.",["He ___ in a hotel in 2020.|worked|works|working","I ___ my aunt last week.|visited|visit|visiting","They ___ football yesterday.|played|play|playing"]],
+["Use did for past questions and negatives. The main verb does not change.",["I didn't ___ him.|see|saw|seeing","Did you ___ the dinner?|cook|cooked|cooking","Where did you ___ on holiday?|go|went|going","She didn't ___ to work yesterday.|come|came|coming","What ___ you do last night?|did|do|were"]]],
+[["With a short adjective, add -er.",["My flat is ___ than your flat.|smaller|more small|small","The train is ___ than the bus.|faster|more fast|fast","Today is ___ than yesterday.|colder|more cold|cold","My sister is ___ than me.|taller|more tall|tall","Summer is ___ than winter.|hotter|hoter|more hot"]],
+["With a long adjective, use more. Do not add -er.",["This book is ___ than the film.|more interesting|interestinger|interesting","The park is ___ than the car park.|more beautiful|beautifuller|beautiful","Driving is ___ than walking.|more dangerous|dangerouser|dangerous","Maths is ___ than art for me.|more difficult|difficulter|difficult"]],
+["Good and bad are irregular. Adjectives with -y change to -ier.",["My English is ___ than last year.|better|gooder|more good","The traffic is ___ than yesterday.|worse|badder|more bad","This question is ___ than that one.|easier|easyer|more easy","The market is ___ than the museum.|busier|busyer|more busy"]],
+["Which word do we use to compare two things? Check the spelling.",["He is older ___ me.|than|then|that","A car is bigger ___ a bike.|than|that|from","My new job is better ___ my old job.|than|as|that"]]],
+[["It is happening now: am, is or are, and a verb with -ing.",["I ___ a book at the moment.|am reading|reading|reads","She ___ on the phone now.|is talking|talking|talk","They ___ for the bus now.|are waiting|is waiting|waiting","The baby ___ now.|is sleeping|sleeping|sleep","Look! It ___.|is raining|raining|rain","We ___ English now.|are studying|is studying|studying","He is ___ his car now.|washing|wash|washes","You are ___ too fast!|driving|drive|drives","What ___ you doing?|are|do|is","The children are ___ in the park.|playing|play|plays","Listen! Someone ___.|is singing|sings|sing"]],
+["Always and usually tell us it is a habit, not now.",["She usually ___ the bus.|takes|is taking|taking","I always ___ up at six.|get|am getting|getting"]],
+["Use is for one person. Use are for two or more.",["My parents ___ watching TV.|are|is|am","My sister ___ making a cake.|is|are|am"]],
+["The verb ends in -e. Take off the -e, then add -ing.",["She is ___ a letter.|writing|writeing|writting"]]],
+[["After should, the verb does not change. Do not use to.",["You should ___ more water.|drink|to drink|drinking","She should ___ at home today.|stay|stays|to stay","He should ___ the police.|call|calls|to call","We should ___ early.|leave|leaving|to leave","They should ___ a map.|use|to use|using","You shouldn't ___ so late.|work|to work|working","Where should we ___?|go|to go|going"]],
+["Good idea: should. Bad idea: shouldn't.",["You have toothache. You ___ see a dentist.|should|shouldn't|are","You ___ smoke. It is bad for you.|shouldn't|should|aren't","He is tired. He ___ go to bed.|should|shouldn't|is","You ___ drive when you are tired.|shouldn't|should|aren't","It is cold. You ___ wear a coat.|should|shouldn't|are","Children ___ eat too many sweets.|shouldn't|should|aren't"]],
+["Use should for advice. It is the same for every person.",["___ I phone them?|Should|Am|Shoulds","What ___ I do?|should|am|shoulds","He ___ rest.|should|shoulds|is"]]],
+[["For + a length of time. Since + the time when it started.",["I have worked here ___ two years.|for|since|from","She has been ill ___ Monday.|since|for|at","We have known him ___ ten years.|for|since|from","He has had a car ___ 2022.|since|for|in","They have been married ___ a long time.|for|since|from","I have studied English ___ September.|since|for|in","She has been here ___ three hours.|for|since|from"]],
+["It started in the past and it is still true: have or has, and the past participle.",["She ___ in this flat since May.|has lived|lives|is living","I ___ him for five years.|have known|know|am knowing","He ___ a cold since Friday.|has had|has|is having","We ___ here since 2020.|have been|are|were"]],
+["Use has with he, she, it. Use have with I, you, we, they.",["My brother ___ worked there for a year.|has|have|is","They ___ lived here since June.|have|has|are","How long ___ you been here?|have|has|are"]],
+["After have or has, use the past participle.",["I have ___ my keys.|lost|lose|losing","She has ___ to Paris three times.|been|be|being"]]],
+[["In the 'if' part, use the present simple.",["If you ___ hard, you will pass.|study|will study|studied","If she ___ late, we will start without her.|is|will be|was","If I ___ time, I will call you.|have|will have|had","If they ___ the train, they will be late.|miss|will miss|missed","If it ___, we will make a snowman.|snows|will snow|snowed","If he ___ me, I will help him.|asks|will ask|asked","If you ___ now, you will catch the bus.|leave|will leave|left"]],
+["In the result part, use will and the main verb.",["If you eat too much, you ___ ill.|will feel|felt|feeling","If we are hungry, we ___ a pizza.|will order|ordered|ordering","If I see Ali, I ___ him.|will tell|told|telling","If the shop is closed, I ___ tomorrow.|will go back|went back|going back","If you don't hurry, you ___ the start.|will miss|missed|missing","If she comes, we ___ be happy.|will|are|were"]],
+["Use don't or doesn't in the 'if' part. The main verb does not change.",["If it ___ stop raining, we will get wet.|doesn't|don't|didn't","If he doesn't ___, he will be tired.|sleep|sleeps|slept"]],
+["Which word shows that something is possible?",["___ I pass the exam, I will be happy.|If|Will|Do"]]],
+[["Who is for people. Which is for things. Where is for places.",["The man ___ lives upstairs is a chef.|who|which|where","The bus ___ goes to Dalston is late.|which|who|where","The café ___ we met is closed.|where|which|who","The teacher ___ helped me is very kind.|who|which|where","The phone ___ I bought is broken.|which|who|where","The people ___ work here are friendly.|who|which|where","The school ___ my son studies is near.|where|which|who","The key ___ opens this door is red.|which|who|where"]],
+["Who and which already do the job. Do not add he, she or it.",["The boy who ___ next to me is Omar.|sits|he sits|sit","The film which ___ last night was good.|I saw|I saw it|saw I","The woman who ___ this shop is Turkish.|owns|she owns|own","The bag which ___ is mine.|is on the chair|it is on the chair|on the chair is"]],
+["Look at the noun before who or which. One, or more than one?",["The man who ___ the bus is my uncle.|drives|drive|driving","People who ___ in cities walk a lot.|live|lives|living","The shops which ___ fruit are cheap.|sell|sells|selling","The girl who ___ glasses is my niece.|wears|wear|wearing"]]],
+[["The passive needs was or were, and the past participle.",["The letter ___ yesterday.|was sent|sent|was send","My bike ___ last week.|was stolen|stole|was stole","The windows ___ on Monday.|were cleaned|cleaned|was cleaned","This book ___ in 1950.|was written|wrote|was wrote","The cakes ___ by my aunt.|were made|made|was made","Two people ___ in the accident.|were hurt|was hurt|hurted","The film ___ in London.|was made|made|were made","The school ___ in 1902.|was opened|were opened|was opening"]],
+["Use was for one thing. Use were for two or more.",["The house ___ sold last year.|was|were|did","The tickets ___ checked at the door.|were|was|did","The roads ___ closed all day.|were|was|did","The food ___ cooked by my father.|was|were|did"]],
+["After was or were, use the past participle.",["The car was ___ in Japan.|made|make|making","The walls were ___ white.|painted|paint|painting","The money was ___ in a drawer.|found|find|finding"]],
+["Which word tells us who did the action?",["The song was sung ___ my sister.|by|from|of"]]],
+[["This is imaginary: use the past simple in the 'if' part.",["If I ___ rich, I would travel more.|were|am|would be","If she ___ more time, she would study.|had|has|would have","If we ___ nearer, we would visit you more.|lived|live|would live","If he ___ harder, he would pass.|worked|works|would work","If they ___ a car, they would drive there.|had|have|would have","If I ___ the answer, I would tell you.|knew|know|would know","If you ___ less coffee, you would sleep better.|drank|drink|would drink","If I ___ you, I would apologise.|were|am|be"]],
+["This is imaginary: use would or could, and the main verb, in the result part.",["If I won the lottery, I ___ a house.|would buy|will buy|bought","If he were taller, he ___ basketball.|would play|will play|played","If we had a garden, we ___ vegetables.|would grow|will grow|grew","If it were cheaper, they ___ it.|would buy|will buy|bought","What would you ___ if you lost your job?|do|did|doing","If she spoke English, she ___ get a better job.|could|can|will","If I were you, I ___ see a doctor.|would|will|am","She ___ be happier if she changed jobs.|would|will|is"]]],
+[["There are two past actions. Use had and the past participle for the first one.",["The film ___ when we sat down.|had started|has started|starts","I was hungry because I ___ lunch.|hadn't eaten|haven't eaten|don't eat","She couldn't get in because she ___ her key.|had lost|has lost|loses","When I got home, my son ___ to bed.|had gone|has gone|goes","He was tired because he ___ all night.|had worked|has worked|works","We were late because the car ___ down.|had broken|has broken|breaks","I ___ him before, so I said hello.|had met|have met|meet","The shop ___ by the time we arrived.|had closed|has closed|closes","She ___ the book, so she knew the ending.|had read|has read|reads"]],
+["After had, use the past participle.",["They had ___ the tickets online.|bought|buy|buying","I had never ___ snow before 2015.|seen|saw|see","He had ___ his phone on the bus.|left|leave|leaving","We had ___ all the food.|eaten|ate|eat"]],
+["The helping verb is had or hadn't for every person.",["___ you finished before the teacher came?|Had|Did|Were","They ___ been to London before last year.|hadn't|haven't|weren't","She ___ already left when I rang.|had|has|was"]]],
+[["She said it in the past, so the verb moves one step into the past.",["Last year he said he ___ call me the next day.|would|will|can","In 2010 she told me she ___ a new job then.|had|has|have","When we met, he said he ___ in a bank at that time.|worked|works|work","That morning, she said she ___ ill.|felt|feels|feel","Years ago, they told us they ___ swim.|couldn't|can't|don't","On that day, Ali said he ___ waiting for a bus.|was|is|were","They said they ___ moved the year before.|had|have|has"]],
+["Tell needs a person after it: tell me. Say does not.",["She ___ me that she was busy.|told|said|spoke","He ___ that he was busy.|said|told|talked","They ___ us to wait.|told|said|explained","I ___ to him that it was late.|said|told|asked","Did she ___ you the news?|tell|say|speak"]],
+["In a reported question, the subject comes before the verb. Do not use do or did.",["He asked me where ___.|I lived|did I live|do I live","She asked if ___ hungry.|I was|was I|am I","They asked what time ___.|it was|was it|is it","He asked ___ I could drive.|if|that|do"]]],
+[["Used to and the main verb: true in the past, but not now.",["I ___ live in Leeds, but I moved.|used to|use to|am used to","She used to ___ long hair.|have|had|having","We used to ___ in the river.|swim|swam|swimming","He used to ___ a lot, but he stopped.|smoke|smoked|smoking","They used to ___ next door.|live|lived|living","There used to ___ a cinema here.|be|was|being","My father ___ to drive a taxi.|used|use|uses","I used to ___ football every day.|play|played|playing"]],
+["After did or didn't, write use to, without the -d.",["Did you ___ to play here?|use|used|using","I didn't ___ to like fish.|use|used|using","___ she use to work here?|Did|Was|Does","What did you ___ to do at weekends?|use|used|using"]],
+["Be used to means it is normal for you now. Use a noun or -ing after it.",["I am used to ___ up early.|getting|get|got","She is used to ___ on the left.|driving|drive|drove","He is not ___ the cold.|used to|use to|used","We are ___ to living in a city.|used|use|using"]]],
+[["An unreal past: use had and the past participle in the 'if' part.",["If I ___ earlier, I would have caught the train.|had left|have left|would leave","If she ___ me, I would have helped.|had asked|has asked|would ask","If we ___ the map, we wouldn't have got lost.|had checked|have checked|would check","If they ___ harder, they would have won.|had trained|have trained|would train","If it ___, we would have stayed in.|had rained|has rained|would rain","If you ___ the email, you would have known.|had read|have read|would read"]],
+["An unreal past: use would have and the past participle in the result part.",["If I had seen you, I ___ hello.|would have said|will have said|had said","If he had studied, he ___ the exam.|would have passed|will have passed|had passed","If you had told us, we ___ dinner.|would have cooked|will cook|had cooked","If the bus had come, I ___ late.|wouldn't have been|won't have been|hadn't been","If they had booked, they ___ a table.|would have got|will get|had got","If she had run, she ___ him.|would have caught|will catch|had caught"]],
+["After would, could or might, write have. Never write of.",["I would ___ helped you.|have|of|had","They might ___ died without the doctor.|have|of|had","If he had slept, he could ___ driven.|have|of|has","She wouldn't ___ come if she had known.|have|of|has"]]],
+[["A negative or limiting phrase at the front: put the helping verb before the subject.",["Never ___ such a terrible film.|have I seen|I have seen|I saw","Rarely ___ late.|is she|she is|she be","Not only ___ late, but he was also rude.|was he|he was|he is","Seldom ___ the chance to travel.|do we get|we get|we do get","Under no circumstances ___ this door.|should you open|you should open|you open","Hardly ___ down when the phone rang.|had I sat|I had sat|I sat","No sooner ___ than it began to rain.|had we left|we had left|we left","Only then ___ the truth.|did she realise|she realised|she did realise","At no time ___ in danger.|were they|they were|they are","Little ___ what was waiting for him.|did he know|he knew|he did know","Nowhere ___ better food.|will you find|you will find|you find","Only after the exam ___ relax.|could I|I could|I can"]],
+["After neither and so, the helping verb comes before the subject.",["“I can't swim.” “Neither ___.”|can I|I can|I can't","“She has finished.” “So ___.”|have I|I have|I has"]],
+["A formal conditional can drop 'if' and start with the helping verb.",["___ I known, I would have come.|Had|If|Have","___ you need help, please call us.|Should|Would|Had"]]],
+[["Criticism or regret: should have or shouldn't have, and the past participle.",["You should have ___ me.|called|call|calling","She shouldn't have ___ that.|said|say|saying","You ___ have shouted at him. It was rude.|shouldn't|mustn't|can't","I ___ have brought an umbrella. Now I'm wet!|should|must|can","They should have ___ a taxi.|taken|took|take"]],
+["Must have: you are sure. Can't have: you are sure it is impossible. Might have: maybe.",["The lights are off. They ___ have gone out.|must|can't|mustn't","He was with me all day. He ___ have stolen it.|can't|must|should","I'm not sure, but she ___ have missed the bus.|might|can't|must","The ground is wet. It ___ have rained.|must|can't|shouldn't","I ___ have left my keys at work, but I'm not sure.|might|can't|mustn't","She got full marks. She ___ have studied hard.|must|can't|shouldn't"]],
+["After a modal verb, write have. Never write of, has or had.",["We should ___ left earlier.|have|of|had","He must ___ forgotten.|have|of|has","They could ___ helped us.|have|of|had","She might ___ taken the wrong train.|have|of|has"]],
+["You did it, but it was not necessary. Which modal says this?",["You ___ have bought milk. We had plenty.|needn't|mustn't|can't"]]],
+[["Somebody else does the job: have, the thing, then the past participle.",["I had my hair ___ yesterday.|cut|cutting|to cut","We are having the roof ___.|repaired|repair|repairing","She had her car ___ last week.|serviced|service|to service","They had a new boiler ___.|installed|install|installing","He has his suits ___ every month.|cleaned|clean|cleaning","I need to have my eyes ___.|tested|test|testing","You should have that tooth ___.|looked at|look at|looking at","We had our passports ___ at the airport.|checked|check|checking","She is having a dress ___.|made|make|making"]],
+["The thing goes between have and the past participle.",["That barber is good. I ___ there.|had my hair cut|cut had my hair|had my cut hair","We ___ by a professional.|had the photos taken|took had the photos|had taken photos the"]],
+["Get works in the same way: get, the thing, then the past participle.",["I must get my watch ___.|mended|mend|mending","Where did you get your ears ___?|pierced|pierce|piercing","We got the lock ___.|changed|change|changing"]],
+["Have changes with the person and the tense.",["She ___ her nails done every Friday.|has|have|having","We will ___ the windows cleaned tomorrow.|have|has|having"]]]
+];
+LV.forEach((L,i)=>L.q=BANK[i].flatMap(([tip,qs])=>qs.map(s=>{const[t,...a]=s.split('|');return{t,a,tip}})));
+
+/* ---------- MATERIALS ---------- */
+const BX=1.5,TOP=-2,BOT=3,WATER=3.3;
+const MAT={wood:{max:2.2,lim:62,mass:.08,col:'#a65a1a',w:.13},steel:{max:3.2,lim:160,mass:.14,col:'#334e6b',w:.13}};
+const ROAD={ten:66,com:150,mass:.16};
+const key=p=>p[0]+','+p[1],len=(a,b)=>Math.hypot((a[0]-b[0])*BX,a[1]-b[1]);
+const count=(b,m)=>b.filter(q=>q.m===m).length;
+const anchor=(L,x,y)=>((x===0||x===L.n)&&y>=0)||L.piers.some(p=>p[0]===x&&p[1]===y);
+function hitsShip(L,a,b){if(!L.ship)return false;for(let i=0;i<=20;i++){const x=a[0]+(b[0]-a[0])*i/20,y=a[1]+(b[1]-a[1])*i/20;if(y>.02&&x>L.ship[0]+.01&&x<L.ship[1]-.01)return true}return false}
+function autoBeams(L){
+  const o=[],n=L.n,add=(ax,ay,bx,by,m)=>o.push({a:[ax,ay],b:[bx,by],m});
+  const big=n>7&&!L.piers.length;
+  if(L.ship){const c='wood';
+    for(let i=1;i<n;i++){add(i,0,i,-1,'wood');if(i<n-1)add(i,-1,i+1,-1,c)}
+    add(0,0,1,-1,c);add(n,0,n-1,-1,c);
+    for(let i=1;i<n-1;i++)i<n/2-.5?add(i,-1,i+1,0,'wood'):add(i,0,i+1,-1,'wood');
+    L.piers.forEach(p=>{add(p[0],3,p[0],1,'wood');add(p[0],1,p[0],0,'wood');add(p[0]===L.ship[0]?p[0]-1:p[0]+1,0,p[0],1,'wood')});
+  }else{
+    for(let i=0;i<n;i++){add(i,1,i+1,1,big?'steel':'wood');if(i)add(i,0,i,1,'wood');const d=big?'steel':'wood';i<n/2-.5?add(i,1,i+1,0,d):add(i,0,i+1,1,d)}
+    L.piers.forEach(p=>add(p[0],p[1],p[0],1,'wood'));
+  }
+  return o}
+/* a full truss needs L.need pieces. A perfect round wins only 1 or 2 more than that:
+   L.ask questions at 2 pieces each, plus a small gift on long bridges */
+LV.forEach(L=>{L.need=autoBeams(L).length;L.ask=Math.min(10,Math.ceil(L.need/2));L.gift=Math.max(0,L.need-20)});
+
+/* ---------- GRAMMAR ---------- */
+function check(L,words){
+  let best=null;
+  for(const s of L.ok){const w=strip(s);let p=0;while(p<w.length&&w[p]===words[p])p++;
+    if(p===w.length)return{ok:true,text:s};
+    const m=w.filter((q,i)=>q===words[i]).length;if(!best||p>best.p||(p===best.p&&m>best.m))best={p,m}}
+  const w=words[best.p];
+  return{ok:false,at:best.p,word:w,hint:L.x[w]||"This word is in the wrong place. Check the word order."}}
+
+/* ---------- PHYSICS: stiff springs, small fixed steps, so beam forces are real truss forces ---------- */
+const K=7000,G=10,AXLE=8,DT=1/2400,SUB=40,WB=1.5,SPEED=1.9;
+function makeSim(L,beams,bad){
+  const nodes=[],map={},S={L,nodes,beams:[],t:0,truck:{x:-2.6,y:0,a:0,mode:'drive'},snaps:[],bad,cause:null,done:null,peak:0};
+  const N=p=>{const k=key(p);if(map[k]===undefined){map[k]=nodes.length;nodes.push({x:p[0]*BX,y:p[1],vx:0,vy:0,m:.05,fix:anchor(L,p[0],p[1])})}return map[k]};
+  for(let i=0;i<=L.n;i++)N([i,0]);
+  const mk=(a,b,o)=>{const A=nodes[a],B=nodes[b],l=Math.hypot(A.x-B.x,A.y-B.y);A.m+=o.mass*l/2;B.m+=o.mass*l/2;S.beams.push({a,b,l,s:0,...o})};
+  for(let i=0;i<L.n;i++)mk(i,i+1,{road:i,ten:ROAD.ten,com:ROAD.com,mass:ROAD.mass});
+  beams.forEach((q,i)=>mk(N(q.a),N(q.b),{mat:q.m,i,ten:MAT[q.m].lim,com:MAT[q.m].lim,mass:MAT[q.m].mass}));
+  return S}
+function snap(S,b,why){
+  if(b.dead)return;b.dead=true;b.at=S.t;const A=S.nodes[b.a],B=S.nodes[b.b],mx=(A.x+B.x)/2,my=(A.y+B.y)/2;
+  S.snaps.push({x:mx,y:my,road:b.road!==undefined});if(!S.cause)S.cause=why;
+  if(b.road!==undefined&&S.roadWhy===undefined)S.roadWhy=why;
+  if(b.half)return;
+  for(const h of[0,1]){const id=S.nodes.length,o=h?b.b:b.a;S.nodes.push({x:mx,y:my,vx:(A.vx+B.vx)/2+(h?.4:-.4),vy:(A.vy+B.vy)/2,m:.12,fx:0,fy:0,fix:false});
+    S.beams.push({a:h?id:o,b:h?o:id,l:b.l/2,s:0,mat:b.mat,half:h+1,part:b.road,ten:200,com:200,mass:b.mass})}}
+function deckAt(S,x){ // height and segment under a wheel
+  if(x<=0||x>=S.L.n*BX)return{y:0};
+  for(const b of S.beams)if(b.road!==undefined&&!b.dead){const A=S.nodes[b.a],B=S.nodes[b.b];if(x>=A.x&&x<=B.x){const f=(x-A.x)/(B.x-A.x);return{y:A.y+(B.y-A.y)*f,b,f,A,B}}}
+  const i=Math.floor(x/BX);return S.beams.some(b=>b.road===i&&!b.dead)?{y:S.nodes[i].y}:{gap:true}}
+function fall(S){const T=S.truck;if(T.mode!=='drive')return;T.mode='fall';T.vx=SPEED*.7;T.vy=.3;T.va=.9;if(!S.done)S.done={ok:false,at:S.t}}
+function frame(S){
+  const T=S.truck,ramp=Math.min(1,S.t/.8),nd=S.nodes;
+  let rear=null,front=null;
+  if(T.mode==='drive'){
+    rear=deckAt(S,T.x);front=deckAt(S,T.x+WB);
+    const fb=front.b;if(fb&&S.bad&&fb.road===S.bad.at){fb.crack=front.f;if(front.f>.5){snap(S,fb,'grammar');front=deckAt(S,T.x+WB)}}
+    if(front.gap||rear.gap||front.y>1.5||rear.y>1.5)fall(S);
+    else{T.y=rear.y;T.a=Math.atan2(front.y-rear.y,WB)}}
+  for(let k=0;k<SUB;k++){
+    for(const n of nd){n.fx=0;n.fy=n.m*G*ramp;const c=(n.y>WATER?3:.25)*n.m;n.fx-=c*n.vx;n.fy-=c*n.vy;if(n.y>WATER)n.fy-=n.m*G*.75}
+    if(T.mode==='drive')for(const w of[rear,front])if(w&&w.b&&!w.b.dead){w.A.fy+=AXLE*(1-w.f);w.B.fy+=AXLE*w.f}
+    for(const b of S.beams){if(b.dead)continue;const A=nd[b.a],B=nd[b.b],dx=B.x-A.x,dy=B.y-A.y,l=Math.hypot(dx,dy)||1e-6,ux=dx/l,uy=dy/l;
+      const e=K*(l-b.l)/b.l,f=e+9*((B.vx-A.vx)*ux+(B.vy-A.vy)*uy);A.fx+=f*ux;A.fy+=f*uy;B.fx-=f*ux;B.fy-=f*uy;
+      b.s=e>0?e/b.ten:-e/b.com;b.pull=e>0;
+      if(b.s>1)snap(S,b,'beams');else if(!b.half&&b.s>S.peak)S.peak=b.s}
+    for(const n of nd){if(n.fix)continue;n.vx+=n.fx/n.m*DT;n.vy+=n.fy/n.m*DT;n.x+=n.vx*DT;n.y+=n.vy*DT;if(n.y>4.6){n.y=4.6;n.vy=0;n.vx*=.9}}}
+  S.t+=1/60;
+  if(T.mode==='drive'){if(S.t>1)T.x+=SPEED/60*(T.x>S.L.n*BX?1.6:1);if(T.x>S.L.n*BX+.1&&!S.done)S.done={ok:true,at:S.t}}
+  else{const wet=T.y>WATER-.1;if(wet&&!T.wet){T.wet=true;S.splash=true;T.vy*=.35;T.vx*=.3;T.va*=.3}
+    T.vy+=(wet?.6:G)/60;if(wet)T.vy*=.94;T.x+=T.vx/60;T.y=Math.min(T.y+T.vy/60,5.2);T.a+=T.va/60;
+    const lim=S.L.n*BX-1.9;if(T.x>lim){T.x=lim;T.vx=0}if(T.x<.4&&T.y>.6)T.x+=.03}
+}
+/* ---------- STATE ---------- */
+let L=LV[0],slots=[],beams=[],hist=[],cur=-1,tool='wood',S=null,flag=-1,slips=0,helped=false,drag=null,scale=60,ox=0,oy=0,W=0,H=0,bits=[],smoke=[],over=null,own={w:0,s:0},trips=0,asked=[],Q=null,teach=/teacher/.test(location.hash+location.search);
+const left=m=>own[m==='wood'?'w':'s']-count(beams,m);
+const mem={get(){try{return JSON.parse(localStorage.getItem('sentenceBridge')||'{}')}catch{return{}}},set(v){try{localStorage.setItem('sentenceBridge',JSON.stringify(v))}catch{}}};
+let sv=mem.get();sv.stars=sv.stars||{};
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const show=i=>{const w=L.tiles[slots[i]];return(i===0?cap(w):w)+(i===L.n-1?L.p:'')};
+const full=()=>slots.every(s=>s!==null);
+function push(){hist.push(JSON.stringify([slots,beams,helped]));if(hist.length>80)hist.shift()}
+function load(i,d){L=LV[i];slots=d?.slots?.length===L.n?d.slots:Array(L.n).fill(null);beams=d?.beams||[];slips=d?.slips||0;helped=!!d?.helped;own=d?.own||{w:0,s:0};trips=d?.trips||0;asked=d?.asked||[];Q=d?.Q||null;hist=[];cur=-1;S=null;flag=-1;bits=[];smoke=[];$('result').hidden=true;sv.last=i;mem.set(sv);if(!trips&&!Q)gate();else if(Q)Q.on?(Q.done!==undefined?next():ask()):Q.end?sum():gate();yardOn(!!Q);ui();size()}
+let tt;function toast(m){$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,2600)}
+
+/* ---------- SOUND ---------- */
+let ac=null,mute=!!sv.mute;
+function tone(f,d=.12,type='triangle',v=.12,at=0,to){if(mute)return;try{ac=ac||new AudioContext();const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch{}}
+function noise(d,v,fr){if(mute)return;try{ac=ac||new AudioContext();const n=ac.sampleRate*d,b=ac.createBuffer(1,n,ac.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n)**2;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;f.type='lowpass';f.frequency.value=fr;g.gain.value=v;s.connect(f).connect(g).connect(ac.destination);s.start()}catch{}}
+const snd={tile:()=>tone(520,.07),beam:()=>{tone(180,.09,'square',.06);noise(.06,.15,1800)},snap:()=>{noise(.16,.5,2600);tone(140,.18,'sawtooth',.08,0,50)},splash:()=>noise(.9,.5,900),horn:()=>{tone(311,.35,'sawtooth',.06);tone(392,.35,'sawtooth',.06)},win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.22,'triangle',.13,.4+i*.12))};
+
+/* ---------- INTERFACE ---------- */
+function ui(){
+  $('here').textContent=`${L.e}, bridge ${L.i%4+1} of 4`;
+  $('task').innerHTML=`${L.t} <b>${L.n} words.</b>`;
+  const run=!!S;
+  $('tray').innerHTML=L.tiles.map((w,i)=>`<button data-i="${i}" class="${slots.includes(i)?'used':''}" ${run?'disabled':''}>${w}</button>`).join('');
+  $('strip').innerHTML=slots.map((s,i)=>s===null?`<button class="empty ${cur===i?'sel':''}" data-i="${i}" aria-label="Empty space ${i+1}">&nbsp;</button>`:`<button data-i="${i}" class="${flag===i?'bad':''}">${show(i)}</button>`).join('');
+  for(const[t,n]of[['wood','nw'],['steel','ns']]){$(n).textContent=left(t);$('t-'+t).classList.toggle('none',left(t)<=0)}
+  $('auto').hidden=!teach;if(Q)$('task').innerHTML=`Builders' yard: <b>${L.g}</b>`;
+  for(const t of['wood','steel','erase']){$('t-'+t).classList.toggle('on',tool===t);$('t-'+t).setAttribute('aria-pressed',tool===t)}
+  for(const b of['t-wood','t-steel','t-erase','clear','auto','yardb'])$(b).disabled=run;
+  $('undo').disabled=run||!hist.length;
+  $('go').textContent=run?'Stop':'Send the lorry';
+}
+function place(t,i){if(S||slots.includes(t))return;if(i===undefined)i=cur>=0&&slots[cur]===null?cur:slots.indexOf(null);if(i<0)return toast('The road is full. Tap a word on the road to take it off.');push();slots[i]=t;cur=-1;flag=-1;snd.tile();ui()}
+function lift(i){push();slots[i]=null;cur=i;if(flag===i)flag=-1;snd.tile();ui()}
+$('strip').onclick=e=>{const b=e.target.closest('button');if(!b||S)return;const i=+b.dataset.i;if(slots[i]!==null)lift(i);else{cur=i;ui()}};
+/* tray: tap to place, or drag to a space */
+let td=null;
+$('tray').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||S)return;td={i:+b.dataset.i,x:e.clientX,y:e.clientY,w:b.textContent,g:null}});
+addEventListener('pointermove',e=>{if(!td)return;if(!td.g&&Math.hypot(e.clientX-td.x,e.clientY-td.y)>9){td.g=document.createElement('div');td.g.id='ghost';td.g.textContent=td.w;document.body.append(td.g)}if(td.g){td.g.style.left=e.clientX+'px';td.g.style.top=e.clientY+'px';over=slotAt(world(e),1)}});
+let skip=false;
+const endT=e=>{if(!td)return;if(td.g){td.g.remove();skip=true;setTimeout(()=>skip=false,60);const i=e.type==='pointerup'?slotAt(world(e),1):null;if(i!==null){if(slots[i]!==null){push();slots[i]=null}place(td.i,i)}}td=null;over=null};
+addEventListener('pointerup',endT);addEventListener('pointercancel',endT);
+$('tray').onclick=e=>{const b=e.target.closest('button');if(b&&!skip)place(+b.dataset.i)};
+for(const t of['wood','steel','erase'])$('t-'+t).onclick=()=>{tool=t;ui()};
+$('undo').onclick=()=>{if(!hist.length)return;[slots,beams,helped]=JSON.parse(hist.pop());flag=-1;ui()};
+$('clear').onclick=()=>{if(beams.length){push();beams=[];helped=false;ui()}};
+$('auto').onclick=()=>{push();beams=autoBeams(L);own.w=Math.max(own.w,count(beams,'wood'));own.s=Math.max(own.s,count(beams,'steel'));helped=true;snd.beam();ui();toast('Teacher: beams built.')};
+$('sound').onclick=()=>{mute=!mute;sv.mute=mute;mem.set(sv);sl()};const sl=()=>{$('sound').textContent=mute?'Sound off':'Sound on';$('sound').setAttribute('aria-pressed',!mute)};sl();
+$('go').onclick=()=>{if(S){back();return}const k=slots.filter(s=>s===null).length;if(k)return toast(k===1?'Your road needs one more word.':`Your road needs ${k} more words.`);
+  const c=check(L,slots.map(s=>L.tiles[s]));S=makeSim(L,beams,c.ok?null:c);S.res=c;S.seen=0;flag=-1;$('result').hidden=true;snd.horn();ui()};
+/* weak beams that snapped are gone; after a grammar mistake every piece comes back */
+function lost(){if(!S||S.res.kept||S.roadWhy==='grammar'||S.done?.ok)return[];const end=S.done?S.done.at+.02:1e9;return S.beams.filter(b=>b.i!==undefined&&b.dead&&b.at<=end).map(b=>b.i)}
+function back(){const gone=lost();if(gone.length){for(const i of gone)own[beams[i].m==='wood'?'w':'s']--;beams=beams.filter((b,i)=>!gone.includes(i));hist=[]}
+  S=null;bits=[];smoke=[];$('result').hidden=true;ui()}
+function finish(){
+  S.shown=true;const r=S.res,btn=(t,f,go)=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;if(go)b.className='go';$('rb').append(b);return b};
+  $('rb').textContent='';$('rs').innerHTML='';
+  if(S.done.ok){
+    const st=[1,slips===0?1:0,!helped&&trips<2?1:0],n=st.reduce((a,b)=>a+b);
+    sv.stars[L.i]=Math.max(sv.stars[L.i]||0,n);mem.set(sv);snd.win();
+    $('rh').textContent='The bridge holds!';$('rp').textContent=cap(r.text)+L.p;
+    $('rs').innerHTML=[['The lorry crossed the bridge'],['No grammar mistakes on the way','You had a grammar mistake first'],['Built with one trip to the yard',helped?'The beams were built for you':'You went back to the yard for more']].map((q,i)=>`<li class="${st[i]?'':'no'}">${st[i]?q[0]:q[1]}</li>`).join('');
+    if(L.i<LV.length-1)btn('Next bridge',()=>load(L.i+1),1);else btn('Choose a bridge',()=>openL(),1);
+    btn('Improve this one',()=>{slips=0;back()});
+  }else if(S.roadWhy==='grammar'){
+    slips++;flag=r.at;$('rh').textContent=`The road broke at “${show(r.at).replace(/[.?]$/,'')}”`;$('rp').textContent=r.hint+' You keep all your beams.';btn('Fix the sentence',back,1);
+  }else{
+    const g=lost().length;$('rh').textContent=beams.length?(g?'The beams were too weak':'The road needs more beams'):'Nothing is holding the road up';
+    $('rp').textContent=(beams.length?(g?'Beams turn red before they snap. Add triangles there, or use steel. ':'The road broke because parts of it had no support. Join more joints together with triangles. '):'Drag from a round joint to draw beams. Join them to the bank and make triangles. ')+(r.ok?'Your sentence is correct, so keep it.':'The lorry did not test the whole sentence, so check it again.')+(g?` You lost ${g} ${g===1?'piece':'pieces'}.`:'');
+    btn('Fix the bridge',back,1);btn('Back to the yard',()=>{back();gate();yardOn(true)})}
+  $('result').hidden=false;$('rb').firstChild.focus()}
+/* ---------- BUILDERS' YARD: quickfire round ---------- */
+function yardOn(v){$('yard').hidden=!v;document.querySelector('footer').hidden=v;if(!v)Q=null;ui()}
+const pcs=n=>`${n} ${n===1?'piece':'pieces'} of wood`;
+function pile(){$('planks').innerHTML='<i class="s"></i>'.repeat(own.s)+'<i></i>'.repeat(own.w);$('tot').textContent=`Wood ${own.w}, steel ${own.s}`}
+/* redraw only the new planks, so the old ones do not jump */
+function add(w,st){const p=$('planks');own.w=Math.max(Q.from.w,own.w+w);own.s+=st;const now=p.querySelectorAll('i:not(.s)').length;for(let i=now;i<own.w;i++)p.append(document.createElement('i'));for(let i=now;i>own.w;i--)[...p.querySelectorAll('i:not(.s)')].pop().remove();for(let i=0;i<st;i++){const e=document.createElement('i');e.className='s';p.append(e)}$('tot').textContent=`Wood ${own.w}, steel ${own.s}`}
+function gate(){const again=trips>0,n=again?5:L.ask;Q={n,on:false};
+  $('ask').innerHTML=`<h2>${again?'Win some more wood':'First, win your wood'}</h2><p>${n} quick questions. Click the correct answer.</p><p><b>Fast: 2 pieces. After the clock runs out: 1.</b><br>A wrong answer loses 1 of the pieces you win. Five correct answers in a row win a steel beam.</p>${again?'<p>If you go back to the yard, you cannot win the third star.</p>':L.gift?`<p>This is a long bridge, so you start with ${L.gift} pieces.</p>`:''}<div class="row" style="display:flex;gap:10px;flex-wrap:wrap"><button class="go" id="yg">Start the clock</button>${again?'<button id="yn">No, go to my bridge</button>':''}${teach?'<button id="ys">Teacher: skip and take 30 pieces</button>':''}</div>`;
+  $('yg').onclick=()=>{trips++;if(trips===1)own.w+=L.gift;let pool=L.q.map((q,i)=>i).filter(i=>!asked.includes(i));if(pool.length<n){asked=[];pool=L.q.map((q,i)=>i)}
+    Q={n,on:true,list:mix(pool,1+Math.floor(Math.random()*2e9)).slice(0,n),k:0,run:0,right:0,from:{...own}};asked.push(...Q.list);pile();ask()};
+  if(again)$('yn').onclick=()=>yardOn(false);
+  if(teach)$('ys').onclick=()=>{trips=Math.max(1,trips);own.w+=30;own.s+=4;yardOn(false);size()};
+  pile()}
+const words=q=>(q.t+' '+q.a.join(' ')).split(' ').length;
+/* more thinking time as the grammar gets harder */
+const CLOCK={E1:1.25,E2:1.3,E3:1.35,L1:1.4,L2:1.5};
+function ask(){const q=L.q[Q.list[Q.k]],ord=mix([0,1,2],1+Math.floor(Math.random()*2e9));Q.done=undefined;Q.t=0;Q.fast=(1+.2*words(q))*CLOCK[L.e];
+  $('ask').innerHTML=`<div class="top"><span>${Q.k<Q.n?`Question ${Q.k+1} of ${Q.n}`:'Second chance: 1 piece'}</span><span>${Q.run%5?`${Q.run%5} correct in a row`:''}</span></div><p class="q">${q.t.replace('___','<span style="display:inline">_____</span>').replace(/^(.*)$/,'<span>$1</span>')}</p><div id="bar"><div><i></i></div><span id="worth"></span></div><div id="opts">${ord.map((o,i)=>`<button data-o="${o}"><small>${i+1}</small>${q.a[o]}</button>`).join('')}</div><div id="say" role="status"></div>`;
+  tick(0)}
+const worth=()=>Q.k>=Q.n?1:Q.t<Q.fast?2:1;
+function tick(dt){if(!Q?.on||Q.done!==undefined||document.querySelector('dialog[open]'))return;Q.t+=dt;const w=worth(),e=$('bar');if(!e)return;e.querySelector('i').style.width=Q.k>=Q.n?'100%':Math.max(0,100-Q.t/Q.fast*100)+'%';const m=`+${w} wood`;if($('worth').textContent!==m)$('worth').textContent=m}
+function answer(b){if(!Q?.on||Q.done!==undefined||Q.t<.25)return;const q=L.q[Q.list[Q.k]],o=+b.dataset.o,ok=o===0,w=worth();Q.done=ok;
+  document.querySelectorAll('#opts button').forEach(x=>{x.disabled=true;x.className=x===b?(ok?'yes':'no'):'dim'});
+  if(ok){Q.run++;Q.right++;const st=Q.run%5===0?1:0;add(w,st);tone(660,.1);tone(880,.14,'triangle',.12,.08);if(st)tone(1320,.3,'square',.05,.2);
+    $('say').textContent=(Q.k>=Q.n?'Correct!':w===2?'Fast!':'Correct!')+` +${w} wood`+(st?' and a steel beam!':'');const at=Q;setTimeout(()=>{if(Q===at)next()},st?1300:850)}
+  else{Q.run=0;add(-1,0);tone(170,.25,'sawtooth',.07,0,90);if(Q.k<Q.n)Q.list.push(Q.list[Q.k]);
+    $('say').innerHTML=`<span>${q.tip}</span><button class="go">Next</button>`;const n=$('say').lastChild;n.onclick=next;n.focus()}}
+function next(){Q.k++;if(Q.k<Q.list.length)ask();else sum()}
+function sum(){Q.on=false;Q.end=true;const enough=own.w+own.s>=L.need;snd.win();
+  $('ask').innerHTML=`<h2>${enough?'Your lorry is full of wood!':own.w+own.s>=L.need*.7?'Good. Now build carefully.':'You do not have much wood'}</h2><p>You have <b>${pcs(own.w)}</b> and <b>${own.s} steel</b>. ${enough?'That is enough for a strong bridge.':'A strong bridge needs about '+L.need+' pieces. Put them where the road needs them most.'}</p><button class="go" id="yb">Build the bridge</button>`;
+  $('yb').onclick=()=>{yardOn(false);size()};$('yb').focus()}
+$('ask').addEventListener('click',e=>{const b=e.target.closest('#opts button');if(b)answer(b)});
+addEventListener('keydown',e=>{if(e.shiftKey&&e.key==='T'){teach=!teach;toast(teach?'Teacher tools on':'Teacher tools off');if(Q&&!Q.on&&!Q.end)gate();ui()}
+  if(Q?.on&&'123'.includes(e.key)&&!document.querySelector('dialog[open]')){const b=$('opts')?.children[e.key-1];if(b)answer(b)}});
+$('yardb').onclick=()=>{gate();yardOn(true)};
+/* dialogs */
+function openL(){$('lv').innerHTML=LEVELS.map(([e,name])=>`<h3>${name}</h3><div class="grid">${LV.filter(l=>l.e===e).map(l=>{const n=sv.stars[l.i]||0;return`<button data-i="${l.i}" class="${l===L?'on':''}">${l.i%4+1}. ${l.g}<small aria-label="${n} of 3 stars">${'★'.repeat(n)}${'☆'.repeat(3-n)}</small></button>`}).join('')}</div>`).join('');$('dlev').showModal()}
+const LEVELS=[['E1','Entry 1','Present simple, negatives, questions, there is / are'],['E2','Entry 2','Past simple, present continuous, comparatives, advice'],['E3','Entry 3','Present perfect, first conditional, relative clauses, passive'],['L1','Level 1','Second conditional, past perfect, reported speech, used to'],['L2','Level 2','Third conditional, inversion, past modals, causative']];
+let playing=false;
+function openS(){$('pick').innerHTML=LEVELS.map(([e,name,eg])=>{const n=LV.filter(l=>l.e===e&&sv.stars[l.i]).length;return`<button data-e="${e}"><b>${name}</b><span>${eg}</span><small>${n?`${n} of 4 bridges built`:''}</small></button>`}).join('');$('sx').hidden=!playing;$('dstart').showModal()}
+/* go to the first bridge of that level without a star, or the first one if all are built */
+$('pick').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=LV.filter(l=>l.e===b.dataset.e),l=a.find(l=>!sv.stars[l.i])||a[0];playing=true;$('dstart').close();load(l.i);if(!sv.seen)$('dhow').showModal()};
+/* a level must be chosen before play: some browsers let a second Escape close a dialog, so open it again */
+$('dstart').addEventListener('close',()=>setTimeout(()=>{if(!playing&&!document.querySelector('dialog[open]'))openS()},0));$('sx').onclick=()=>$('dstart').close();
+$('all').onclick=()=>{$('dstart').close();openL()};$('how2').onclick=()=>{$('dstart').close();$('dhow').showModal()};
+for(const i of['dlev','dhow'])$(i).addEventListener('close',()=>{if(!playing)openS()});
+$('levels').onclick=openS;$('lx').onclick=()=>$('dlev').close();
+$('lv').onclick=e=>{const b=e.target.closest('button');if(b){playing=true;$('dlev').close();load(+b.dataset.i)}};
+$('howb').onclick=()=>{$('dlev').close();$('dhow').showModal()};$('hx').onclick=()=>$('dhow').close();
+$('dhow').addEventListener('close',()=>{sv.seen=1;mem.set(sv)});
+
+/* ---------- POINTER ON THE BRIDGE ---------- */
+const cv=$('cv'),c=cv.getContext('2d');
+const world=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left-ox)/scale,(e.clientY-r.top-oy)/scale]};
+const slotAt=(p,loose)=>{const i=Math.floor(p[0]/BX);return i>=0&&i<L.n&&Math.abs(p[1])<(loose?.75:Math.max(.24,16/scale))?i:null};
+function joints(){const m=new Map();for(let i=0;i<=L.n;i++)m.set(i+',0',[i,0]);for(const x of[0,L.n])for(let y=1;y<=BOT;y++)m.set(x+','+y,[x,y]);L.piers.forEach(p=>m.set(key(p),p));beams.forEach(b=>{m.set(key(b.a),b.a);m.set(key(b.b),b.b)});return[...m.values()]}
+const dist=(p,j)=>Math.hypot(p[0]-j[0]*BX,p[1]-j[1]);
+function nearJoint(p){let b=null,d=Math.max(.3,20/scale);for(const j of joints()){const q=dist(p,j);if(q<d){d=q;b=j}}return b}
+function nearBeam(p){let r=-1,d=Math.max(.2,14/scale);beams.forEach((b,i)=>{const ax=b.a[0]*BX,ay=b.a[1],dx=b.b[0]*BX-ax,dy=b.b[1]-ay,t=Math.max(0,Math.min(1,((p[0]-ax)*dx+(p[1]-ay)*dy)/(dx*dx+dy*dy))),q=Math.hypot(p[0]-ax-dx*t,p[1]-ay-dy*t);if(q<d){d=q;r=i}});return r}
+function reach(from,p){let b=null,d=1e9;for(let x=0;x<=L.n;x++)for(let y=TOP;y<=BOT;y++){const q=[x,y],l=len(from,q);if(l>MAT[tool].max+.001)continue;const e=dist(p,q);if(e<d){d=e;b=q}}return b}
+cv.addEventListener('pointerdown',e=>{if(S)return;const p=world(e);
+  if(tool==='erase'||e.button===2){const i=nearBeam(p);if(i>=0){push();beams.splice(i,1);snd.beam();ui()}return}
+  const j=nearJoint(p),s=slotAt(p);
+  if(j&&(s===null||dist(p,j)<.3)){drag={k:'beam',from:j,to:j}}
+  else if(s!==null)drag={k:'word',s,p,at:p};else return;
+  try{cv.setPointerCapture(e.pointerId)}catch{}});
+cv.addEventListener('pointermove',e=>{const p=world(e);if(!drag){cv.style.cursor=S?'default':nearJoint(p)&&tool!=='erase'?'crosshair':slotAt(p)!==null||(tool==='erase'&&nearBeam(p)>=0)?'pointer':'default';return}
+  if(drag.k==='beam')drag.to=reach(drag.from,p);else{drag.at=p;if(Math.hypot(p[0]-drag.p[0],p[1]-drag.p[1])*scale>9)drag.moved=true;over=drag.moved?slotAt(p,1):null}});
+cv.addEventListener('pointercancel',()=>{drag=null;over=null});
+cv.addEventListener('pointerup',()=>{const d=drag;drag=null;over=null;if(!d||S)return;
+  if(d.k==='beam'){const{from:a,to:b}=d;if(key(a)===key(b))return;
+    if(a[1]===0&&b[1]===0&&Math.abs(a[0]-b[0])===1)return toast('The road is already here. Build above or below it.');
+    if(anchor(L,...a)&&anchor(L,...b))return toast('Both ends are in the bank. Join one end to the road.');
+    if(hitsShip(L,a,b))return toast('Keep this space clear for the boat. Build above the road.');
+    const same=beams.findIndex(q=>(key(q.a)===key(a)&&key(q.b)===key(b))||(key(q.a)===key(b)&&key(q.b)===key(a)));
+    if(same>=0&&beams[same].m===tool)return;if(left(tool)<=0)return toast(`No ${tool} left. Erase a beam, or go back to the yard.`);push();if(same>=0)beams[same]={...beams[same],m:tool};else beams.push({a,b,m:tool});snd.beam();ui();return}
+  if(!d.moved){if(slots[d.s]!==null)lift(d.s);else{cur=d.s;ui()}return}
+  if(slots[d.s]===null)return;const t=slotAt(d.at,1);if(t===null)lift(d.s);else if(t!==d.s){push();[slots[d.s],slots[t]]=[slots[t],slots[d.s]];flag=-1;snd.tile();ui()}});
+cv.oncontextmenu=e=>e.preventDefault();
+
+/* ---------- DRAWING ---------- */
+function size(){const r=$('stage').getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);
+  const w=L.n*BX;scale=Math.min(W/(w+(W<600?.9:2.6)),H/6.35);ox=(W-w*scale)/2;oy=H-3.85*scale-(H-6.35*scale)*.45;$('strip').hidden=scale>=62}
+const ro=new ResizeObserver(size);ro.observe($('stage'));
+const X=x=>ox+x*scale,Y=y=>oy+y*scale;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const poly=(p,f)=>{c.fillStyle=f;c.beginPath();p.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();c.fill()};
+function skyline(){
+  const g=c.createLinearGradient(0,0,0,Y(2.5));g.addColorStop(0,'#ee7f78');g.addColorStop(1,'#ffd9a8');c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.fillStyle='#fff0cf';c.beginPath();c.arc(W*.72,Y(-.7),scale*1.1,0,7);c.fill();
+  const base=Y(2.6),u=Math.max(W/26,scale*.42);
+  c.fillStyle='#e58d86';for(let i=-1;i<27;i++){const h=(1.6+((i*37+50)%11)/6)*u;c.fillRect(i*u,base-h,u*.93,h+scale*3)}
+  c.fillStyle='#c4657a';
+  for(let i=-1;i<27;i++){const h=(.7+((i*53+90)%13)/9)*u;c.fillRect(i*u+u*.3,base-h,u*1.02,h+scale*3)}
+  const t=(k,h)=>[k*W,base-h*u];let q;
+  q=t(.2,6);poly([[q[0]-u*.1,q[1]],[q[0]+u*.1,q[1]+u*.3],[q[0]+u*.95,base],[q[0]-u*.95,base]],'#c4657a');
+  q=t(.36,4.1);c.fillStyle='#c4657a';c.beginPath();c.moveTo(q[0]-u*.6,base);c.bezierCurveTo(q[0]-u*1.1,q[1]+u*1.4,q[0]-u*.3,q[1],q[0],q[1]);c.bezierCurveTo(q[0]+u*.3,q[1],q[0]+u*1.1,q[1]+u*1.4,q[0]+u*.6,base);c.fill();
+  q=t(.86,4.4);c.fillRect(q[0]-u*.32,q[1]+u*.8,u*.64,u*5);poly([[q[0]-u*.36,q[1]+u*.8],[q[0]+u*.36,q[1]+u*.8],[q[0],q[1]-u*.3]],'#c4657a');c.fillStyle='#ffd9a8';c.beginPath();c.arc(q[0],q[1]+u*1.25,u*.2,0,7);c.fill();
+}
+function rock(x0,x1,y0,flip){ // brick bank
+  const a=X(x0),b=X(x1),t=Y(y0);c.fillStyle='#6d2f4d';c.fillRect(a,t,b-a,H-t);
+  c.save();c.beginPath();c.rect(a,t,b-a,H-t);c.clip();c.strokeStyle='#874264';c.lineWidth=Math.max(1,scale*.022);
+  const h=scale*.25;for(let r=0;r*h<H-t;r++){const y=t+r*h;c.beginPath();c.moveTo(a,y);c.lineTo(b,y);const e=flip?a:b,w=scale*.6;for(let k=0;k<30;k++){const xx=e+(flip?1:-1)*(k*w+(r%2?w/2:0));c.moveTo(xx,y);c.lineTo(xx,y+h)}c.stroke()}c.restore()}
+function boat(t){const m=(L.ship[0]+L.ship[1])/2*BX,b=calm?0:Math.sin(t*1.3)*.03;c.save();c.translate(X(m),Y(WATER+b));c.scale(scale,scale);
+  c.fillStyle='#fff';c.beginPath();c.moveTo(.06,-2.75);c.lineTo(.06,-.45);c.lineTo(1.1,-.45);c.fill();c.fillStyle='#ffd23c';c.beginPath();c.moveTo(-.06,-2.45);c.lineTo(-.06,-.45);c.lineTo(-.8,-.45);c.fill();
+  c.fillStyle='#351a35';c.fillRect(-.04,-2.85,.08,2.6);c.fillStyle='#e5383b';c.beginPath();c.moveTo(-1.1,-.32);c.lineTo(1.25,-.32);c.lineTo(.85,.22);c.lineTo(-.8,.22);c.fill();c.restore()}
+function water(t){c.fillStyle='#0f6a72e8';c.beginPath();c.moveTo(0,H);for(let x=0;x<=W+8;x+=8)c.lineTo(x,Y(WATER)+(calm?0:Math.sin(x/38+t*1.4)*scale*.03));c.lineTo(W,H);c.fill();
+  c.strokeStyle='#5fb5b4';c.lineWidth=Math.max(1.5,scale*.03);for(let i=0;i<14;i++){const x=((i*197+(calm?0:t*9))%(W+80))-40,y=Y(WATER+.17+(i%3)*.14);c.beginPath();c.moveTo(x,y);c.lineTo(x+scale*(.3+(i%4)*.12),y);c.stroke()}}
+function beam(ax,ay,bx,by,m,s,al){const l=Math.hypot(bx-ax,by-ay);c.save();c.translate(X(ax),Y(ay));c.rotate(Math.atan2(by-ay,bx-ax));c.globalAlpha=al??1;const w=MAT[m].w*scale,z=l*scale;
+  c.fillStyle='#2a122966';c.fillRect(0,-w/2+scale*.03,z,w);c.fillStyle=s===undefined?MAT[m].col:s>.8?'#e5383b':s>.5?'#f08a24':MAT[m].col;c.fillRect(0,-w/2,z,w);
+  if(m==='steel'){c.fillStyle='#ffffff55';c.fillRect(0,-w*.12,z,w*.24)}else{c.fillStyle='#ffffff2e';c.fillRect(0,-w/2,z,w*.3)}c.restore()}
+function tile(ax,ay,bx,by,o){const l=Math.hypot(bx-ax,by-ay)*scale,h=Math.max(.36*scale,13);c.save();c.translate(X(ax),Y(ay));c.rotate(Math.atan2(by-ay,bx-ax));
+  if(o.empty){c.setLineDash([6,5]);c.lineWidth=2;c.strokeStyle=o.sel?'#fff':'#5b2a4a';c.fillStyle=o.sel?'#ffffffcc':'#ffffff66';c.beginPath();c.rect(3,-h/2,l-6,h);c.fill();c.stroke();c.restore();return}
+  c.fillStyle='#351a35';c.fillRect(0,-h/2,l,h+scale*.07);c.fillStyle=o.bad?'#ffc2bd':o.s>.8?'#ffc2bd':'#fff';c.fillRect(1.5,-h/2+1.5,l-3,h-3);
+  c.fillStyle='#2a1229';let f=scale*.29;const font=()=>c.font=`700 ${f}px Overpass,Verdana,Arial,sans-serif`;font();const w=c.measureText(o.text).width;if(w>l*(o.half?1.7:.9)){f*=l*(o.half?1.7:.9)/w;font()}
+  c.textBaseline='middle';c.textAlign='center';if(o.half){c.beginPath();c.rect(0,-h,l,h*2);c.clip();c.fillText(o.text,o.half===1?l:0,f*.07)}else c.fillText(o.text,l/2,f*.07);
+  if(o.crack){c.strokeStyle='#e5383b';c.lineWidth=Math.max(2,scale*.035);c.beginPath();c.moveTo(l*.5,-h/2);c.lineTo(l*.46,-h*.15);c.lineTo(l*.55,h*.12);c.lineTo(l*.5,h/2);c.stroke()}
+  c.restore()}
+function lorry(T,t){c.save();c.translate(X(T.x),Y(T.y)-Math.max(.18*scale,6.5));c.rotate(T.a);c.scale(scale,scale);
+  c.fillStyle='#351a35';c.fillRect(-.42,-.3,2.35,.13);
+  /* tin-can tank */
+  c.fillStyle='#c9d3d8';c.fillRect(-.42,-1.05,1.5,.76);c.fillStyle='#e5383b';c.fillRect(-.2,-1.05,1.06,.76);c.fillStyle='#ffffff50';c.fillRect(-.42,-.97,1.5,.12);c.fillStyle='#00000022';c.fillRect(-.42,-.44,1.5,.15);
+  c.strokeStyle='#8d9aa0';c.lineWidth=.035;for(const x of[-.42,-.31,.97,1.08]){c.beginPath();c.moveTo(x,-1.07);c.lineTo(x,-.27);c.stroke()}
+  c.fillStyle='#fff';c.font='900 .42px Overpass,Arial,sans-serif';c.textAlign='center';c.textBaseline='middle';c.save();c.translate(.33,-.65);c.scale(.01,.01);c.font='900 40px Overpass,Arial,sans-serif';c.fillText('A-TIN',0,2);c.restore();
+  /* cab */
+  c.fillStyle='#ffd23c';c.beginPath();c.moveTo(1.18,-.2);c.lineTo(1.18,-.98);c.lineTo(1.66,-.98);c.lineTo(1.9,-.56);c.lineTo(1.95,-.2);c.fill();c.fillStyle='#8fdcea';c.beginPath();c.moveTo(1.36,-.86);c.lineTo(1.6,-.86);c.lineTo(1.77,-.56);c.lineTo(1.36,-.56);c.fill();c.fillStyle='#fff';c.fillRect(1.86,-.42,.09,.11);
+  for(const x of[0,WB]){c.fillStyle='#1d0b1c';c.beginPath();c.arc(x,-.21,.21,0,7);c.fill();c.fillStyle='#ecd8e6';c.beginPath();c.arc(x,-.21,.09,0,7);c.fill();c.strokeStyle='#1d0b1c';c.lineWidth=.03;const a=T.x/.21;c.beginPath();c.moveTo(x-Math.cos(a)*.09,-.21-Math.sin(a)*.09);c.lineTo(x+Math.cos(a)*.09,-.21+Math.sin(a)*.09);c.stroke()}
+  c.restore()}
+function dot(x,y,fix,big){const r=Math.max(scale*(big?.12:.085),big?6:4.5);c.beginPath();c.arc(X(x),Y(y),r,0,7);c.fillStyle=fix?'#ffd23c':'#fff';c.fill();c.lineWidth=2;c.strokeStyle='#351a35';c.stroke()}
+function draw(t){
+  skyline();const w=L.n*BX;if(L.ship)boat(t);
+  L.piers.forEach(p=>rock(p[0]*BX-.4,p[0]*BX+.4,p[1]));
+  if(!S){
+    c.fillStyle='#5b2a4a70';for(let x=0;x<=L.n;x++)for(let y=TOP;y<=BOT;y++){if(L.ship&&y>0&&x>L.ship[0]&&x<L.ship[1])continue;c.beginPath();c.arc(X(x*BX),Y(y),Math.max(1.6,scale*.028),0,7);c.fill()}
+    if(L.ship){c.strokeStyle='#fff';c.lineWidth=2;c.setLineDash([4,6]);for(const x of L.ship){c.beginPath();c.moveTo(X(x*BX),Y(.3));c.lineTo(X(x*BX),Y(WATER));c.stroke()}c.setLineDash([])}
+    beams.forEach(b=>beam(b.a[0]*BX,b.a[1],b.b[0]*BX,b.b[1],b.m));
+    for(let i=0;i<L.n;i++){const mv=drag?.k==='word'&&drag.moved&&drag.s===i&&slots[i]!==null;tile(i*BX,0,(i+1)*BX,0,slots[i]===null||mv?{empty:true,sel:cur===i||over===i}:{text:show(i),bad:flag===i||(over===i)})}
+  }
+  rock(-W/scale-2,0,0);rock(w,w+W/scale+2,0,true);
+  c.fillStyle='#2a1229';c.fillRect(0,Y(0)-Math.max(.18*scale,6.5),X(0),Math.max(.36*scale,13));c.fillRect(X(w),Y(0)-Math.max(.18*scale,6.5),W,Math.max(.36*scale,13));
+  c.strokeStyle='#ffd23c';c.lineWidth=Math.max(2,scale*.04);c.setLineDash([scale*.3,scale*.2]);c.beginPath();c.moveTo(X(0),Y(0));c.lineTo(0,Y(0));c.moveTo(X(w),Y(0));c.lineTo(W,Y(0));c.stroke();c.setLineDash([]);
+  if(!S){joints().forEach(j=>dot(j[0]*BX,j[1],anchor(L,...j)));
+    if(drag?.k==='beam'){const{from:a,to:b}=drag;if(key(a)!==key(b)){beam(a[0]*BX,a[1],b[0]*BX,b[1],tool,undefined,.75)}dot(a[0]*BX,a[1],anchor(L,...a),1);dot(b[0]*BX,b[1],anchor(L,...b),1)}
+    if(drag?.k==='word'&&drag.moved&&slots[drag.s]!==null)tile(drag.at[0]-BX/2,drag.at[1],drag.at[0]+BX/2,drag.at[1],{text:show(drag.s)});
+    lorry({x:W<600?-2.3:-2.05,y:0,a:0},t)
+  }else{
+    const n=S.nodes;
+    for(const b of S.beams)if(!b.dead&&b.mat)beam(n[b.a].x,n[b.a].y,n[b.b].x,n[b.b].y,b.mat,b.half?undefined:b.s);
+    for(const b of S.beams){if(b.dead||b.mat)continue;const A=n[b.a],B=n[b.b];if(b.half)tile(A.x,A.y,B.x,B.y,{text:show(b.part),half:b.half});else tile(A.x,A.y,B.x,B.y,{text:show(b.road),s:b.s,crack:b.crack})}
+    n.forEach(q=>dot(q.x,q.y,q.fix));lorry(S.truck,t)}
+  water(t);
+  for(const p of bits){c.fillStyle=p.c;c.globalAlpha=Math.min(1,p.life*2);c.beginPath();c.arc(X(p.x),Y(p.y),p.r*scale,0,7);c.fill()}c.globalAlpha=1}
+function burst(x,y,n,col,v){for(let i=0;i<n;i++)bits.push({x,y,vx:(Math.random()-.5)*v,vy:-Math.random()*v,r:.03+Math.random()*.07,c:col[i%col.length],life:.6+Math.random()*.7})}
+let last=0,acc=0;
+function loop(ms){const t=ms/1000,dt=Math.min(.05,t-last);last=t;
+  if(S){acc+=dt;while(acc>=1/60){acc-=1/60;frame(S)}
+    while(S.seen<S.snaps.length){const q=S.snaps[S.seen++];if(S.seen<9)snd.snap();burst(q.x,q.y,10,q.road?['#fff','#e5383b']:['#a65a1a','#ffd23c'],4)}
+    if(S.splash){S.splash=false;snd.splash();burst(S.truck.x+.7,WATER,46,['#bfeceb','#fff','#5fb5b4'],8)}
+    if(S.done&&!S.shown&&S.t>S.done.at+(S.done.ok?.7:1.7)){if(S.done.ok&&!calm)burst(L.n*BX/2,-1.2,90,['#ffd23c','#fff','#e5383b','#0f6a72'],9);finish()}}
+  bits=bits.filter(p=>{p.life-=dt;p.vy+=9*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;return p.life>0});
+  if(Q)tick(dt);else draw(t);requestAnimationFrame(loop)}
+window.SB={LV,autoBeams,check,makeSim,frame,strip,hitsShip};
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({i:L.i,slots,beams,slips,helped,own,trips,asked,Q}));
+function start(d){d=d||{};load(LV[d.i]?d.i:LV[sv.last]?sv.last:0,d);requestAnimationFrame(loop);if(d.slots)playing=true;else openS()}
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+}
+</script>
+</body>
+</html>
