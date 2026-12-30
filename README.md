@@ -1055,7 +1055,7 @@ Word documents:
 - [Hangman Paragraphs – Word-Guessing Game](games/hangman-paragraphs.html) – Paste in any paragraph. Every word is hidden and the class guesses them one at a time. Students can also hear the text read aloud.
 - [Hangman – Word Guessing – Whole-Class Game](games/hangman-word-guessing.html) – Two teams, clues, ready-made word lists (ESOL courses, places, jobs) or paste your own words.
 - [Phone Games – Scan and Play (QR codes for early finishers)](games/phone-games-qr.html)
-- [Physics Games – Eight Grammar, Vocabulary and Reading Games (E1–L2)](games/physics-games/index.html) – Crane Stacker, Cabbage Catapult, Domino Story, Spelling Balloon, Moon Landing, Phrasal Pool, Bumpy Delivery and Sentence Bridge. Choose a level, then play as two teams on the projector or as one player.
+- [Physics Games – Eight Grammar, Vocabulary and Reading Games (E1–L2)](games/physics-games/index.html) – Crane Stacker, Cabbage Catapult, Domino Story, Spelling Balloon, Moon Landing, Phrasal Pool, Bumpy Delivery and Sentence Bridge. Choose a level, then play as one player or as two teams, with phone buzzers or taking turns.
 - [Sentence Bridge – Grammar and Word Order Game (E1–L2)](games/sentence-bridge/index.html) – Win wood and steel in a quick grammar quiz, build a bridge from a sentence, then send the lorry over it. If the grammar is wrong, the road breaks. Four bridges at each level.
 - [Verb Catcher](games/verb-catcher.html)
 
