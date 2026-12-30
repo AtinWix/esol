@@ -150,7 +150,7 @@ dialog{width:min(1500px,calc(100% - 40px))}dialog h2{font-size:clamp(34px,3.6vw,
 <dialog id="dstart" aria-labelledby="ds"><h2 id="ds">What level are you studying?</h2><p>Choose your level. There are four bridges in each one.</p><div id="pick"></div><div class="row"><button id="all">See all the bridges</button><button id="how2">How to play</button><button id="sx">Close</button><a href="../physics-games/">All the physics games</a></div></dialog>
 <dialog id="dhow" aria-labelledby="dh"><h2 id="dh">Win wood. Build a sentence. Build a bridge.</h2>
   <ol>
-    <li><b>Win your wood.</b> Answer the questions quickly. Fast, correct answers win more wood. Five correct answers in a row win steel.</li>
+    <li><b>Win your wood.</b> Answer the questions quickly. Fast, correct answers win more wood. Five correct answers in a row win 2 steel beams.</li>
     <li><b>Make the road.</b> Choose words to make a correct sentence. Be careful: some words are wrong.</li>
     <li><b>Hold it up.</b> Drag from a round joint to draw a beam. Triangles are strong. Steel is stronger and longer than wood.</li>
     <li><b>Send the lorry.</b> If the grammar is wrong, the road breaks at the mistake. If the beams are weak, they snap.</li>
@@ -419,7 +419,7 @@ function pile(){$('planks').innerHTML='<i class="s"></i>'.repeat(own.s)+'<i></i>
 /* redraw only the new planks, so the old ones do not jump */
 function add(w,st){const p=$('planks');own.w=Math.max(Q.from.w,own.w+w);own.s+=st;const now=p.querySelectorAll('i:not(.s)').length;for(let i=now;i<own.w;i++)p.append(document.createElement('i'));for(let i=now;i>own.w;i--)[...p.querySelectorAll('i:not(.s)')].pop().remove();for(let i=0;i<st;i++){const e=document.createElement('i');e.className='s';p.append(e)}$('tot').textContent=`Wood ${own.w}, steel ${own.s}`}
 function gate(){const again=trips>0,n=again?5:L.ask;Q={n,on:false};
-  $('ask').innerHTML=`<h2>${again?'Win some more wood':'First, win your wood'}</h2><p>${n} quick questions. Click the correct answer.</p><p><b>Fast: 2 pieces. After the clock runs out: 1.</b><br>A wrong answer loses 1 of the pieces you win. Five correct answers in a row win a steel beam.</p>${again?'<p>If you go back to the yard, you cannot win the third star.</p>':L.gift?`<p>This is a long bridge, so you start with ${L.gift} pieces.</p>`:''}<div class="row" style="display:flex;gap:10px;flex-wrap:wrap"><button class="go" id="yg">Start the clock</button>${again?'<button id="yn">No, go to my bridge</button>':''}${teach?'<button id="ys">Teacher: skip and take 30 pieces</button>':''}</div>`;
+  $('ask').innerHTML=`<h2>${again?'Win some more wood':'First, win your wood'}</h2><p>${n} quick questions. Click the correct answer.</p><p><b>Fast: 2 pieces. After the clock runs out: 1.</b><br>A wrong answer loses 1 of the pieces you win. Five correct answers in a row win 2 steel beams.</p>${again?'<p>If you go back to the yard, you cannot win the third star.</p>':L.gift?`<p>This is a long bridge, so you start with ${L.gift} pieces.</p>`:''}<div class="row" style="display:flex;gap:10px;flex-wrap:wrap"><button class="go" id="yg">Start the clock</button>${again?'<button id="yn">No, go to my bridge</button>':''}${teach?'<button id="ys">Teacher: skip and take 30 pieces</button>':''}</div>`;
   $('yg').onclick=()=>{trips++;if(trips===1)own.w+=L.gift;let pool=L.q.map((q,i)=>i).filter(i=>!asked.includes(i));if(pool.length<n){asked=[];pool=L.q.map((q,i)=>i)}
     Q={n,on:true,list:mix(pool,1+Math.floor(Math.random()*2e9)).slice(0,n),k:0,run:0,right:0,from:{...own}};asked.push(...Q.list);pile();ask()};
   if(again)$('yn').onclick=()=>yardOn(false);
@@ -435,8 +435,8 @@ const worth=()=>Q.k>=Q.n?1:Q.t<Q.fast?2:1;
 function tick(dt){if(!Q?.on||Q.done!==undefined||document.querySelector('dialog[open]'))return;Q.t+=dt;const w=worth(),e=$('bar');if(!e)return;e.querySelector('i').style.width=Q.k>=Q.n?'100%':Math.max(0,100-Q.t/Q.fast*100)+'%';const m=`+${w} wood`;if($('worth').textContent!==m)$('worth').textContent=m}
 function answer(b){if(!Q?.on||Q.done!==undefined||Q.t<.25)return;const q=L.q[Q.list[Q.k]],o=+b.dataset.o,ok=o===0,w=worth();Q.done=ok;
   document.querySelectorAll('#opts button').forEach(x=>{x.disabled=true;x.className=x===b?(ok?'yes':'no'):'dim'});
-  if(ok){Q.run++;Q.right++;const st=Q.run%5===0?1:0;add(w,st);tone(660,.1);tone(880,.14,'triangle',.12,.08);if(st)tone(1320,.3,'square',.05,.2);
-    $('say').textContent=(Q.k>=Q.n?'Correct!':w===2?'Fast!':'Correct!')+` +${w} wood`+(st?' and a steel beam!':'');const at=Q;setTimeout(()=>{if(Q===at)next()},st?1300:850)}
+  if(ok){Q.run++;Q.right++;const st=Q.run%5===0?2:0;add(w,st);tone(660,.1);tone(880,.14,'triangle',.12,.08);if(st)tone(1320,.3,'square',.05,.2);
+    $('say').textContent=(Q.k>=Q.n?'Correct!':w===2?'Fast!':'Correct!')+` +${w} wood`+(st?' and 2 steel beams!':'');const at=Q;setTimeout(()=>{if(Q===at)next()},st?1300:850)}
   else{Q.run=0;add(-1,0);tone(170,.25,'sawtooth',.07,0,90);if(Q.k<Q.n)Q.list.push(Q.list[Q.k]);
     $('say').innerHTML=`<span>${q.tip}</span><button class="go">Next</button>`;const n=$('say').lastChild;n.onclick=next;n.focus()}}
 function next(){Q.k++;if(Q.k<Q.list.length)ask();else sum()}
