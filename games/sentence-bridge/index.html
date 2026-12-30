@@ -76,7 +76,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 <main id="stage">
   <canvas id="cv" aria-label="Bridge building area. Drag from a round joint to draw a beam."></canvas>
   <div id="toast" role="status" hidden></div>
-  <section class="card" id="result" role="dialog" aria-labelledby="rh" hidden><h2 id="rh"></h2><p id="rp"></p><ul class="stars" id="rs"></ul><div class="row" id="rb"></div></section>
+  <section class="card" id="result" role="dialog" aria-labelledby="rh" hidden><h2 id="rh"></h2><p id="rp"></p><p id="rt"></p><ul class="stars" id="rs"></ul><div class="row" id="rb"></div></section>
   <section id="yard" aria-labelledby="yh" hidden>
     <div id="ask"></div>
     <div id="pile"><div id="planks" aria-hidden="true"></div><p id="tot" role="status"></p></div>
@@ -143,11 +143,13 @@ dialog ol{margin:0 0 16px;padding-left:24px;font-size:18px}dialog li{margin:7px 
 #tray button{font-size:clamp(21px,1.8vw,40px);padding:8px 14px}#tools button{font-size:clamp(17px,1.4vw,27px);padding:8px 16px}
 dialog{width:min(1500px,calc(100% - 40px))}dialog h2{font-size:clamp(34px,3.6vw,64px)}dialog p,dialog ol{font-size:clamp(20px,1.8vw,34px)}dialog button,dialog .row a{font-size:clamp(18px,1.5vw,28px)}#pick b{font-size:clamp(28px,2.4vw,44px)}#pick span{font-size:clamp(18px,1.45vw,27px)}
 #result{max-width:min(900px,60vw)}#result h2,#rh{font-size:clamp(28px,2.6vw,48px)}#rp,#rs,#rb button{font-size:clamp(19px,1.6vw,30px)}#toast{font-size:clamp(19px,1.6vw,30px)}}
+#mode{border:0;padding:0;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:10px}#mode legend{font-weight:700;margin-bottom:8px;font-size:clamp(18px,1.6vw,28px)}#mode label{display:flex;gap:8px;align-items:center;border:2px solid var(--line);border-radius:8px;min-height:46px;padding:6px 14px;font-weight:700;cursor:pointer;font-size:clamp(16px,1.4vw,26px)}#mode label:has(:checked){background:#fff;color:#2a1229;border-color:#fff}#mode input{width:20px;height:20px;accent-color:#e5383b;margin:0}
+.tc{display:inline-block;padding:.08em .45em 0;border-radius:.3em;color:#fff!important;font-weight:900}.t0{background:#d62f35!important}.t1{background:#2f6fd6!important}.ts{white-space:nowrap;margin-right:.6em}.tw{white-space:nowrap}#tl{font-weight:700}#tl button{color:#fff;border-color:#fff;min-height:44px}#tl small{font-size:.7em}#rt{margin:8px 0;font-weight:700}
 @media(max-width:480px){header h1{display:none}#here{font-size:14px;flex:1}}
 .row a{display:inline-flex;align-items:center;font-weight:700;color:#fff;background:var(--plum2);border:2px solid var(--line);border-radius:8px;min-height:44px;padding:6px 14px;text-decoration:none}.row a:hover{border-color:#fff}
 #tray button,#opts button{touch-action:manipulation}#tray button{touch-action:none}
 </style>
-<dialog id="dstart" aria-labelledby="ds"><h2 id="ds">What level are you studying?</h2><p>Choose your level. There are four bridges in each one.</p><div id="pick"></div><div class="row"><button id="all">See all the bridges</button><button id="how2">How to play</button><button id="sx">Close</button><a href="../physics-games/">All the physics games</a></div></dialog>
+<dialog id="dstart" aria-labelledby="ds"><h2 id="ds">What level are you studying?</h2><fieldset id="mode"><legend>Who is playing?</legend><label><input type="radio" name="who" value="1" checked> One player</label><label><input type="radio" name="who" value="p"> Two teams with phones</label><label><input type="radio" name="who" value="t"> Two teams, taking turns</label></fieldset><p>Then choose your level. There are four bridges in each one.</p><div id="pick"></div><div class="row"><button id="all">See all the bridges</button><button id="how2">How to play</button><button id="sx">Close</button><a href="../physics-games/">All the physics games</a></div></dialog>
 <dialog id="dhow" aria-labelledby="dh"><h2 id="dh">Win wood. Build a sentence. Build a bridge.</h2>
   <ol>
     <li><b>Win your wood.</b> Answer the questions quickly. Fast, correct answers win more wood. Five correct answers in a row win 2 steel beams.</li>
@@ -156,6 +158,7 @@ dialog{width:min(1500px,calc(100% - 40px))}dialog h2{font-size:clamp(34px,3.6vw,
     <li><b>Send the lorry.</b> If the grammar is wrong, the road breaks at the mistake. If the beams are weak, they snap.</li>
   </ol><button class="go" id="hx">Start</button></dialog>
 
+<script src="../physics-games/qrcode.js"></script><script src="../physics-games/link.js"></script><script src="../physics-games/phones.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -350,7 +353,7 @@ const cap=s=>s[0].toUpperCase()+s.slice(1);
 const show=i=>{const w=L.tiles[slots[i]];return(i===0?cap(w):w)+(i===L.n-1?L.p:'')};
 const full=()=>slots.every(s=>s!==null);
 function push(){hist.push(JSON.stringify([slots,beams,helped]));if(hist.length>80)hist.shift()}
-function load(i,d){L=LV[i];slots=d?.slots?.length===L.n?d.slots:Array(L.n).fill(null);beams=d?.beams||[];slips=d?.slips||0;helped=!!d?.helped;own=d?.own||{w:0,s:0};trips=d?.trips||0;asked=d?.asked||[];Q=d?.Q||null;hist=[];cur=-1;S=null;flag=-1;bits=[];smoke=[];$('result').hidden=true;sv.last=i;mem.set(sv);if(!trips&&!Q)gate();else if(Q)Q.on?(Q.done!==undefined?next():ask()):Q.end?sum():gate();yardOn(!!Q);ui();size()}
+function load(i,d){TM.own={};TM.paid=false;TM.w=null;L=LV[i];slots=d?.slots?.length===L.n?d.slots:Array(L.n).fill(null);beams=d?.beams||[];slips=d?.slips||0;helped=!!d?.helped;own=d?.own||{w:0,s:0};trips=d?.trips||0;asked=d?.asked||[];Q=d?.Q||null;hist=[];cur=-1;S=null;flag=-1;bits=[];smoke=[];$('result').hidden=true;sv.last=i;mem.set(sv);if(!trips&&!Q)gate();else if(Q)Q.on?(Q.done!==undefined?next():ask()):Q.end?sum():gate();yardOn(!!Q);ui();size()}
 let tt;function toast(m){$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,2600)}
 
 /* ---------- SOUND ---------- */
@@ -362,7 +365,7 @@ const snd={tile:()=>tone(520,.07),beam:()=>{tone(180,.09,'square',.06);noise(.06
 /* ---------- INTERFACE ---------- */
 function ui(){
   $('here').textContent=`${L.e}, bridge ${L.i%4+1} of 4`;
-  $('task').innerHTML=`${L.t} <b>${L.n} words.</b>`;
+  $('task').innerHTML=`${tscore()}${L.t} <b>${L.n} words.</b>${TM.on&&TM.w&&!Q&&!S&&!full()?` <span class="tw">${chip(TM.w.who)} ${TM.w.name?TM.w.name+': choose':'choose'} word ${slots.indexOf(null)+1}</span>`:''}`;
   const run=!!S;
   $('tray').innerHTML=L.tiles.map((w,i)=>`<button data-i="${i}" class="${slots.includes(i)?'used':''}" ${run?'disabled':''}>${w}</button>`).join('');
   $('strip').innerHTML=slots.map((s,i)=>s===null?`<button class="empty ${cur===i?'sel':''}" data-i="${i}" aria-label="Empty space ${i+1}">&nbsp;</button>`:`<button data-i="${i}" class="${flag===i?'bad':''}">${show(i)}</button>`).join('');
@@ -373,8 +376,8 @@ function ui(){
   $('undo').disabled=run||!hist.length;
   $('go').textContent=run?'Stop':'Send the lorry';
 }
-function place(t,i){if(S||slots.includes(t))return;if(i===undefined)i=cur>=0&&slots[cur]===null?cur:slots.indexOf(null);if(i<0)return toast('The road is full. Tap a word on the road to take it off.');push();slots[i]=t;cur=-1;flag=-1;snd.tile();ui()}
-function lift(i){push();slots[i]=null;cur=i;if(flag===i)flag=-1;snd.tile();ui()}
+function place(t,i){if(S||slots.includes(t))return;if(i===undefined)i=cur>=0&&slots[cur]===null?cur:slots.indexOf(null);if(i<0)return toast('The road is full. Tap a word on the road to take it off.');push();slots[i]=t;cur=-1;flag=-1;if(TM.on){TM.own[i]=TM.w?TM.w.who:-1;TM.w=null}snd.tile();ui()}
+function lift(i){if(TM.on){delete TM.own[i];TM.w=null}push();slots[i]=null;cur=i;if(flag===i)flag=-1;snd.tile();ui()}
 $('strip').onclick=e=>{const b=e.target.closest('button');if(!b||S)return;const i=+b.dataset.i;if(slots[i]!==null)lift(i);else{cur=i;ui()}};
 /* tray: tap to place, or drag to a space */
 let td=null;
@@ -390,14 +393,15 @@ $('clear').onclick=()=>{if(beams.length){push();beams=[];helped=false;ui()}};
 $('auto').onclick=()=>{push();beams=autoBeams(L);own.w=Math.max(own.w,count(beams,'wood'));own.s=Math.max(own.s,count(beams,'steel'));helped=true;snd.beam();ui();toast('Teacher: beams built.')};
 $('sound').onclick=()=>{mute=!mute;sv.mute=mute;mem.set(sv);sl()};const sl=()=>{$('sound').textContent=mute?'Sound off':'Sound on';$('sound').setAttribute('aria-pressed',!mute)};sl();
 $('go').onclick=()=>{if(S){back();return}const k=slots.filter(s=>s===null).length;if(k)return toast(k===1?'Your road needs one more word.':`Your road needs ${k} more words.`);
-  const c=check(L,slots.map(s=>L.tiles[s]));S=makeSim(L,beams,c.ok?null:c);S.res=c;S.seen=0;flag=-1;$('result').hidden=true;snd.horn();ui()};
+  const c=check(L,slots.map(s=>L.tiles[s]));if(TM.on&&!TM.paid){/* the first time the lorry goes, every word in the right place wins a point for the team that chose it */TM.paid=true;for(let i=0;i<L.n;i++)if((c.ok||i<c.at)&&TM.own[i]>=0)TM.pts[TM.own[i]]++}
+  S=makeSim(L,beams,c.ok?null:c);S.res=c;S.seen=0;flag=-1;$('result').hidden=true;snd.horn();ui()};
 /* weak beams that snapped are gone; after a grammar mistake every piece comes back */
 function lost(){if(!S||S.res.kept||S.roadWhy==='grammar'||S.done?.ok)return[];const end=S.done?S.done.at+.02:1e9;return S.beams.filter(b=>b.i!==undefined&&b.dead&&b.at<=end).map(b=>b.i)}
 function back(){const gone=lost();if(gone.length){for(const i of gone)own[beams[i].m==='wood'?'w':'s']--;beams=beams.filter((b,i)=>!gone.includes(i));hist=[]}
   S=null;bits=[];smoke=[];$('result').hidden=true;ui()}
 function finish(){
   S.shown=true;const r=S.res,btn=(t,f,go)=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;if(go)b.className='go';$('rb').append(b);return b};
-  $('rb').textContent='';$('rs').innerHTML='';
+  $('rb').textContent='';$('rs').innerHTML='';$('rt').innerHTML=TM.on?`${tscore()} ${TM.pts[0]===TM.pts[1]?'It’s a draw!':TN[TM.pts[0]>TM.pts[1]?0:1]+' team is winning!'}`:'';
   if(S.done.ok){
     const st=[1,slips===0?1:0,!helped&&trips<2?1:0],n=st.reduce((a,b)=>a+b);
     sv.stars[L.i]=Math.max(sv.stars[L.i]||0,n);mem.set(sv);snd.win();
@@ -418,6 +422,25 @@ const pcs=n=>`${n} ${n===1?'piece':'pieces'} of wood`;
 function pile(){$('planks').innerHTML='<i class="s"></i>'.repeat(own.s)+'<i></i>'.repeat(own.w);$('tot').textContent=`Wood ${own.w}, steel ${own.s}`}
 /* redraw only the new planks, so the old ones do not jump */
 function add(w,st){const p=$('planks');own.w=Math.max(Q.from.w,own.w+w);own.s+=st;const now=p.querySelectorAll('i:not(.s)').length;for(let i=now;i<own.w;i++)p.append(document.createElement('i'));for(let i=now;i>own.w;i--)[...p.querySelectorAll('i:not(.s)')].pop().remove();for(let i=0;i<st;i++){const e=document.createElement('i');e.className='s';p.append(e)}$('tot').textContent=`Wood ${own.w}, steel ${own.s}`}
+/* TWO TEAMS. TM.on: the teams answer the quickfire questions and then choose the words of the road, one word each.
+   With phones they press first; without phones they take turns. The wood is for one shared bridge. */
+const TM={on:false,pts:[0,0],first:1,own:{},paid:false},TN=['Red','Blue'],chip=w=>`<b class="tc t${w}">${TN[w]}</b>`,phones=()=>TM.on&&Phones.live;
+const tscore=()=>TM.on?`<span class="ts"><b class="tc t0">Red ${TM.pts[0]}</b> <b class="tc t1">Blue ${TM.pts[1]}</b></span>`:'';
+const tpilot=o=>{if(o.pid||!phones())return;const p=Phones.pilot(o.who);if(p){o.pid=p.id;o.name=p.n}};
+function setTeams(on){TM.on=on;TM.pts=[0,0];TM.own={};TM.paid=false;TM.first=1;TM.w=null;document.body.classList.toggle('team',on)}
+/* whose question is it? */
+function tturn(who,second){Q.who=who;Q.ph='answer';Q.pid='';Q.name='';Q.second=!!second;tline()}
+function tline(){const e=$('tl');if(!e||!TM.on)return;const c=Q.who>=0?chip(Q.who):'';e.innerHTML=Q.ph==='buzz'?`Press the button on your phone! <small>New phones: code ${Phones.code}</small> <button data-z="0" class="t0">Red</button> <button data-z="1" class="t1">Blue</button>`:Q.done!==undefined?'':phones()?`${c} ${Q.name?Q.name+': choose':'choose'} on your phone.${Q.second?' You can win it!':''}`:`${c} ${Q.second?'you can win it! Say the number.':'talk together. Then say the number.'}`;document.querySelectorAll('#opts button').forEach(b=>{if(Q.done===undefined)b.disabled=Q.ph==='buzz'||Q.gone?.includes(+b.dataset.o)})}
+/* the road: Red chooses a word, then Blue */
+function road(){if(!TM.on||Q||S||full()||document.querySelector('dialog[open]')){TM.w=null;return}if(!TM.w){TM.first=1-TM.first;TM.w={who:TM.first,pid:'',name:''};tpilot(TM.w);ui()}else if(TM.w.pid&&!Phones.here(TM.w.who).some(p=>p.id===TM.w.pid)){TM.w.pid=TM.w.name='';tpilot(TM.w);ui()}}
+setInterval(()=>{road();if(TM.on&&Q?.on&&Q.done===undefined&&Q.ph==='buzz'&&!phones())tturn(TM.first)},300);
+Phones.see=()=>{if(!TM.on)return{k:'wait'};if(!$('result').hidden)return{k:'end',t:$('rh').textContent,s:`Red ${TM.pts[0]}, Blue ${TM.pts[1]}`};if(document.querySelector('dialog[open]')||S)return{k:'wait'};
+  if(Q?.on&&Q.done===undefined){if(Q.ph==='buzz')return{k:'buzz',w:[0,0]};return{k:'ctl',w:Q.who,id:Q.pid,n:Q.name,ans:1,t:'Which answer is right?',b:Phones.buttons()}}
+  if(!Q&&TM.w)return{k:'ctl',w:TM.w.who,id:TM.w.pid,n:TM.w.name,ans:0,t:`Choose word ${slots.indexOf(null)+1} of the sentence.`,b:Phones.buttons()};return{k:'wait'}};
+Phones.controls=()=>Q?[...document.querySelectorAll('#opts button')]:[...document.querySelectorAll('#tray button:not(.used)')];
+const tbuzz=(w,p)=>{if(!Q?.on||Q.ph!=='buzz'||Q.done!==undefined)return;Q.who=w;Q.ph='answer';Q.pid=p?.id||'';Q.name=p?.n||'';tone(w?660:520,.25,'square',.08);tline()};
+Phones.buzz=p=>tbuzz(p.w,p);Phones.take=p=>{if(Q?.ph==='answer'&&!Q.pid){Q.pid=p.id;Q.name=p.n}};
+$('ask').addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(b)tbuzz(+b.dataset.z)});
 function gate(){const again=trips>0,n=again?5:L.ask;Q={n,on:false};
   $('ask').innerHTML=`<h2>${again?'Win some more wood':'First, win your wood'}</h2><p>${n} quick questions. Click the correct answer.</p><p><b>Fast: 2 pieces. After the clock runs out: 1.</b><br>A wrong answer loses 1 of the pieces you win. Five correct answers in a row win 2 steel beams.</p>${again?'<p>If you go back to the yard, you cannot win the third star.</p>':L.gift?`<p>This is a long bridge, so you start with ${L.gift} pieces.</p>`:''}<div class="row" style="display:flex;gap:10px;flex-wrap:wrap"><button class="go" id="yg">Start the clock</button>${again?'<button id="yn">No, go to my bridge</button>':''}${teach?'<button id="ys">Teacher: skip and take 30 pieces</button>':''}</div>`;
   $('yg').onclick=()=>{trips++;if(trips===1)own.w+=L.gift;let pool=L.q.map((q,i)=>i).filter(i=>!asked.includes(i));if(pool.length<n){asked=[];pool=L.q.map((q,i)=>i)}
@@ -428,16 +451,19 @@ function gate(){const again=trips>0,n=again?5:L.ask;Q={n,on:false};
 const words=q=>(q.t+' '+q.a.join(' ')).split(' ').length;
 /* more thinking time as the grammar gets harder */
 const CLOCK={E1:1.25,E2:1.3,E3:1.35,L1:1.4,L2:1.5};
-function ask(){const q=L.q[Q.list[Q.k]],ord=mix([0,1,2],1+Math.floor(Math.random()*2e9));Q.done=undefined;Q.t=0;Q.fast=(1+.2*words(q))*CLOCK[L.e];
-  $('ask').innerHTML=`<div class="top"><span>${Q.k<Q.n?`Question ${Q.k+1} of ${Q.n}`:'Second chance: 1 piece'}</span><span>${Q.run%5?`${Q.run%5} correct in a row`:''}</span></div><p class="q">${q.t.replace('___','<span style="display:inline">_____</span>').replace(/^(.*)$/,'<span>$1</span>')}</p><div id="bar"><div><i></i></div><span id="worth"></span></div><div id="opts">${ord.map((o,i)=>`<button data-o="${o}"><small>${i+1}</small>${q.a[o]}</button>`).join('')}</div><div id="say" role="status"></div>`;
+function ask(){const q=L.q[Q.list[Q.k]],ord=mix([0,1,2],1+Math.floor(Math.random()*2e9));Q.done=undefined;Q.gone=[];Q.t=0;Q.fast=(1+.2*words(q))*CLOCK[L.e];
+  $('ask').innerHTML=`<div class="top">${tscore()}<span>${Q.k<Q.n?`Question ${Q.k+1} of ${Q.n}`:'Second chance: 1 piece'}</span><span>${Q.run%5?`${Q.run%5} correct in a row`:''}</span></div><p class="q">${q.t.replace('___','<span style="display:inline">_____</span>').replace(/^(.*)$/,'<span>$1</span>')}</p><div id="bar"><div><i></i></div><span id="worth"></span></div>${TM.on?'<p id="tl"></p>':''}<div id="opts">${ord.map((o,i)=>`<button data-o="${o}"><small>${i+1}</small>${q.a[o]}</button>`).join('')}</div><div id="say" role="status"></div>`;
+  if(TM.on){TM.first=1-TM.first;if(phones()){Q.ph='buzz';Q.who=-1;Q.pid=Q.name='';Q.second=false;tline()}else tturn(TM.first)}
   tick(0)}
-const worth=()=>Q.k>=Q.n?1:Q.t<Q.fast?2:1;
-function tick(dt){if(!Q?.on||Q.done!==undefined||document.querySelector('dialog[open]'))return;Q.t+=dt;const w=worth(),e=$('bar');if(!e)return;e.querySelector('i').style.width=Q.k>=Q.n?'100%':Math.max(0,100-Q.t/Q.fast*100)+'%';const m=`+${w} wood`;if($('worth').textContent!==m)$('worth').textContent=m}
-function answer(b){if(!Q?.on||Q.done!==undefined||Q.t<.25)return;const q=L.q[Q.list[Q.k]],o=+b.dataset.o,ok=o===0,w=worth();Q.done=ok;
+const worth=()=>Q.second?1:TM.on&&!phones()?2:Q.k>=Q.n?1:Q.t<Q.fast?2:1;
+function tick(dt){if(!Q?.on||Q.done!==undefined||document.querySelector('dialog[open]'))return;Q.t+=dt;const w=worth(),e=$('bar');if(!e)return;e.querySelector('i').style.width=Q.k>=Q.n||(TM.on&&!phones())?'100%':Math.max(0,100-Q.t/Q.fast*100)+'%';const m=`+${w} wood`;if($('worth').textContent!==m)$('worth').textContent=m}
+function answer(b){if(!Q?.on||Q.done!==undefined||Q.t<.25||(TM.on&&(Q.ph!=='answer'||b.disabled)))return;const q=L.q[Q.list[Q.k]],o=+b.dataset.o,ok=o===0,w=worth();
+  if(TM.on){if(ok){TM.pts[Q.who]++;document.querySelector('#ask .ts').outerHTML=tscore()}else if(!Q.second){Q.gone.push(o);b.className='no';tone(170,.25,'sawtooth',.07,0,90);return tturn(1-Q.who,true)}}
+  Q.done=ok;if(TM.on)$('tl').textContent='';
   document.querySelectorAll('#opts button').forEach(x=>{x.disabled=true;x.className=x===b?(ok?'yes':'no'):'dim'});
   if(ok){Q.run++;Q.right++;const st=Q.run%5===0?2:0;add(w,st);tone(660,.1);tone(880,.14,'triangle',.12,.08);if(st)tone(1320,.3,'square',.05,.2);
     $('say').textContent=(Q.k>=Q.n?'Correct!':w===2?'Fast!':'Correct!')+` +${w} wood`+(st?' and 2 steel beams!':'');const at=Q;setTimeout(()=>{if(Q===at)next()},st?1300:850)}
-  else{Q.run=0;add(-1,0);tone(170,.25,'sawtooth',.07,0,90);if(Q.k<Q.n)Q.list.push(Q.list[Q.k]);
+  else{Q.run=0;if(!TM.on)add(-1,0);tone(170,.25,'sawtooth',.07,0,90);if(Q.k<Q.n&&!TM.on)Q.list.push(Q.list[Q.k]);
     $('say').innerHTML=`<span>${q.tip}</span><button class="go">Next</button>`;const n=$('say').lastChild;n.onclick=next;n.focus()}}
 function next(){Q.k++;if(Q.k<Q.list.length)ask();else sum()}
 function sum(){Q.on=false;Q.end=true;const enough=own.w+own.s>=L.need;snd.win();
@@ -453,7 +479,7 @@ const LEVELS=[['E1','Entry 1','Present simple, negatives, questions, there is / 
 let playing=false;
 function openS(){$('pick').innerHTML=LEVELS.map(([e,name,eg])=>{const n=LV.filter(l=>l.e===e&&sv.stars[l.i]).length;return`<button data-e="${e}"><b>${name}</b><span>${eg}</span><small>${n?`${n} of 4 bridges built`:''}</small></button>`}).join('');$('sx').hidden=!playing;$('dstart').showModal()}
 /* go to the first bridge of that level without a star, or the first one if all are built */
-$('pick').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=LV.filter(l=>l.e===b.dataset.e),l=a.find(l=>!sv.stars[l.i])||a[0];playing=true;$('dstart').close();load(l.i);if(!sv.seen)$('dhow').showModal()};
+$('pick').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=LV.filter(l=>l.e===b.dataset.e),l=a.find(l=>!sv.stars[l.i])||a[0];playing=true;$('dstart').close();const go=on=>{setTeams(on);load(l.i);if(!sv.seen)$('dhow').showModal()};const m=document.querySelector('input[name=who]:checked')?.value;Phones.stop();if(m==='p')Phones.lobby(()=>go(true));else go(m==='t')};
 /* a level must be chosen before play: some browsers let a second Escape close a dialog, so open it again */
 $('dstart').addEventListener('close',()=>setTimeout(()=>{if(!playing&&!document.querySelector('dialog[open]'))openS()},0));$('sx').onclick=()=>$('dstart').close();
 $('all').onclick=()=>{$('dstart').close();openL()};$('how2').onclick=()=>{$('dstart').close();$('dhow').showModal()};

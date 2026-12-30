@@ -31,7 +31,7 @@ pick(w,b){const s=this.s;if(s.mode!=='pick')return;const o=s.steps[s.step][0],ok
 hoist(){const s=this.s;s.mode='swing';s.hook={th:Math.random()<.5?.92:-.92,om:0,t:0};s.speed=s.w0*(1+.03*s.landed.length);ui.tip('drop',s.guide?'Drop it when the shadow is on the tower: press the space bar or click.':'Drop it just before it is above the tower.');ui.buttons([['Drop the crate',()=>this.drop(),'go']])},
 top(){return PY-CH*this.s.landed.length},
 pos(){const h=this.s.hook,py=this.top()-342;return{px:PX,py,x:PX+L*Math.sin(h.th),y:py+L*Math.cos(h.th)+CH/2,vx:L*h.om*Math.cos(h.th)}},
-drop(){const s=this.s;if(s.mode!=='swing'||s.hook.t<15)return;const p=this.pos();const b=M.Bodies.rectangle(p.x,p.y,CW,CH,{friction:.95,frictionStatic:2,restitution:0,density:.002});M.Body.setVelocity(b,{x:p.vx/60*.35,y:0});M.Composite.add(s.eng.world,b);ui.tipped('drop');s.cur=b;b.word=this.word(s.step);s.hook=null;s.mode='fall';s.t=0;s.still=0;snd.tap();ui.note('…')},
+drop(){const s=this.s;if(s.mode!=='swing'||s.hook.t<15)return;/* a press on a phone arrives a little late: use the place where the student saw the crate */const g=SG.phones?.lag||0;if(g&&s.trace?.length)s.hook.th=s.trace[Math.max(0,s.trace.length-1-g)];const p=this.pos();const b=M.Bodies.rectangle(p.x,p.y,CW,CH,{friction:.95,frictionStatic:2,restitution:0,density:.002});M.Body.setVelocity(b,{x:p.vx/60*.35,y:0});M.Composite.add(s.eng.world,b);ui.tipped('drop');s.cur=b;b.word=this.word(s.step);s.hook=null;s.mode='fall';s.t=0;s.still=0;snd.tap();ui.note('…')},
 lose(){this.s.mode='end';ui.end(false,0,'The tower is down',`You finished ${this.s.k} of 2 sentences. Drop each crate when it is above the middle of the tower.`)},
 judge(){const s=this.s,all=[...s.landed,s.cur].filter(Boolean);const bad=all.findIndex((b,i)=>b.position.y>PY-CH*(i+.5)+CH*.5||Math.abs(b.angle)>.5);
   if(bad<0){if(s.cur){s.landed.push(s.cur);{const off=Math.abs(s.cur.position.x-(s.landed.at(-2)?.position.x??PX)),y=s.cur.position.y+s.cam;fx.burst(s.cur.position.x-60,y+30,['#fff','#d9c9a0'],8,3);fx.burst(s.cur.position.x+60,y+30,['#fff','#d9c9a0'],8,3);if(off<9){fx.pop('Perfect!',s.cur.position.x,y-50,'#ffd23c');SG.tone(1047,.18,'triangle',.1,.05)}}s.cur=null;s.step++;snd.thud()}return this.offer()}
@@ -39,7 +39,7 @@ judge(){const s=this.s,all=[...s.landed,s.cur].filter(Boolean);const bad=all.fin
   const lost=all.length-bad;s.landed=all.slice(0,bad);s.cur=null;s.step=bad;if(s.lives<=0)return this.lose();
   ui.say(lost>1?`${lost} crates fell. Build again from “${this.word(bad)}”.`:'It missed! Wait until the crate is above the tower.','bad');this.offer()},
 step(){const s=this.s;M.Engine.update(s.eng,1000/60);if(s.shake)s.shake--;s.cam+=(Math.max(0,CH*s.landed.length-150)-s.cam)*.06;
-  if(s.hook){const h=s.hook;h.t++;h.om-=s.speed*s.speed*Math.sin(h.th)/60;h.th+=h.om/60}
+  if(s.hook){const h=s.hook;h.t++;h.om-=s.speed*s.speed*Math.sin(h.th)/60;h.th+=h.om/60;(s.trace=h.t<2?[]:s.trace||[]).push(h.th)}
   if(s.mode==='fall'){s.t++;const b=s.cur;s.still=b.speed<.12&&Math.abs(b.angularVelocity)<.004?s.still+1:0;if((s.t>25&&s.still>14)||s.t>200||b.position.y>560)this.judge()}
   else if(s.mode==='hold'&&--s.t<=0){const bad=s.landed.findIndex((b,i)=>b.position.y>PY-CH*(i+.5)+CH*.5);if(bad>=0)return this.judge();snd.win();if(s.k<1&&s.lives<LIVES){s.lives++;ui.lives(s.lives,LIVES)}s.mode='cheer';s.t=130;fx.burst(PX,200,['#f2b134','#2f9bb3','#e4572e','#8cb84a','#fff'],70,12);ui.say(s.steps.map((x,i)=>this.word(i)).join(' '),'good',2100)}
   else if(s.mode==='cheer'&&--s.t<=0)this.next();

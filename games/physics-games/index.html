@@ -113,6 +113,9 @@ h1{margin:0 0 6px;font-size:clamp(30px,4.4vw,50px);line-height:1.04;font-weight:
 @media(max-width:480px){#bar{gap:4px 6px;padding:5px 8px}#bar button{padding:3px 7px;font-size:14px}#stat{flex-direction:column;align-items:flex-end;gap:1px;line-height:1.1}#stat .sc{margin-left:3px;padding:.1em .35em 0}#ctrl button.nud{font-size:14px;padding:4px 1px}}
 @media(max-height:480px) and (min-aspect-ratio:11/10){#play.side #aim{gap:4px!important}#play.side #aim button{min-width:38px;padding:2px 6px}#play.side #aim .go{min-width:70px!important}#play.side #ctrl{gap:4px;padding:0 6px 6px}#play.side #ctrl .long{font-size:13px;min-height:0;flex:1 1 0}#play.side #ctrl .mean{display:inline!important;margin-left:6px}}
 #say{bottom:var(--sb,14px)}#say.top{bottom:auto}
+#board .ops span{display:flex;align-items:center;justify-content:center}.spl{display:inline-flex;align-items:center;gap:8px;font-weight:700}.spin{width:72px;height:72px;flex:none;border-radius:50%;background:#fff;border:3px solid #21182e;outline:2px solid #fff;display:grid;place-content:center;cursor:crosshair;touch-action:none}.spin i{width:16px;height:16px;border-radius:50%;background:#d62f35;display:block}#aim .lift{font-size:clamp(14px,1.15vw,22px);min-height:52px;flex:1 1 140px;padding:4px 10px;font-weight:700}
+.arw{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}#play.side #aim .arw button{min-width:44px;padding:4px 8px}@media(min-width:600px) and (max-height:900px){#play.side #ctrl .mean{display:inline!important;margin-left:6px}}@media(max-width:480px){#stat{max-width:118px}#prog{white-space:normal;text-align:right}}
+.num{font-style:normal;flex:none;display:inline-block;min-width:1.25em;margin-right:.35em;padding:.04em .2em 0;border-radius:.25em;background:#21182e;color:#fff;font-weight:900;font-size:.82em;text-align:center}#ctrl kbd{opacity:1!important;font-size:.8em!important;background:#21182e;color:#fff;border-radius:.25em;padding:.05em .35em 0}
 #ctrl button{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 </style>
 <section id="play" hidden>
@@ -144,6 +147,9 @@ dialog{width:min(1500px,calc(100% - 20px));padding:clamp(14px,2.2vw,32px)}dialog
 <dialog id="dl" aria-labelledby="dlh"><h2 id="dlh"></h2><ol id="how"></ol><h3>What level are you studying?</h3><div id="pick"></div><div class="row"><button id="dlx">Back to the menu</button></div></dialog>
 <dialog id="de" aria-labelledby="deh"><div id="stars" aria-hidden="true"></div><h2 id="deh"></h2><p id="dep"></p><p id="best"></p><div id="rev"></div><div class="row"><button class="go" id="again">Play again</button><button id="up">Next level</button><button id="deh2">Change level</button><button id="dem">Menu</button></div></dialog>
 
+<script src="qrcode.js"></script>
+<script src="link.js"></script>
+<script src="phones.js"></script>
 <script src="matter.min.js"></script>
 <script src="bank.js"></script>
 <script src="shell.js"></script>
@@ -155,6 +161,7 @@ dialog{width:min(1500px,calc(100% - 20px));padding:clamp(14px,2.2vw,32px)}dialog
 <script src="pool.js"></script>
 <script src="van.js"></script>
 <script src="teams.js"></script>
+<script src="host.js"></script>
 <script>SG.boot()</script>
 </body>
 </html>
