@@ -1458,6 +1458,7 @@
           before: "The bagpiper is standing with his bagpipes",
           after: "the table.",
           answer: "next to",
+          alsoCorrect: ["near", "by"],
           spoken: "The bagpiper is standing with his bagpipes next to the table."
         },
         {
@@ -1864,7 +1865,7 @@
           const chosen = state.chooseChosen[idx] || "";
           const isChecked = state.chooseChecked[idx];
           const isRevealed = state.chooseRevealed[idx];
-          const isRight = chosen.trim().toLowerCase() === item.answer.toLowerCase();
+          const isRight = [item.answer, ...(item.alsoCorrect || [])].includes(chosen.trim().toLowerCase());
 
           const card = document.createElement("div");
           card.className = isActive
@@ -3699,6 +3700,9 @@
       if (audioStatusP4) audioStatusP4.textContent = label;
     }
 
+    // Ask for the voice list early so the British voice is ready for the first Listen
+    if ("speechSynthesis" in window) window.speechSynthesis.getVoices();
+
     function fallbackBrowserSpeak(text, reqId) {
       if (reqId !== state.speechRequestId) return;
       if (!("speechSynthesis" in window)) {
@@ -3730,6 +3734,12 @@
     async function speakSentence(text) {
       stopCurrentPlayback();
       const reqId = state.speechRequestId;
+      const apiKey = "";
+      if (!apiKey) {
+        // No online voice key: use the browser voice straight away
+        fallbackBrowserSpeak(text, reqId);
+        return;
+      }
       setAudioStatusLabel("Loading voice...");
 
       const pacePrompt =
@@ -3750,7 +3760,6 @@
         model: "gemini-2.5-flash-preview-tts"
       };
 
-      const apiKey = "";
       const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
 
       let delay = 1000;
