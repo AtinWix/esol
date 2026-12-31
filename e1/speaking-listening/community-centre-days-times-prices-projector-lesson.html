@@ -134,9 +134,10 @@ function makePlayer(id,btn,stat){let a=new Audio('audio/community-centre/'+id+'.
  return{toggle(){if(!active){stopAudio();cur=this;active=true;paused=false;round=1;stat.textContent='First time';playOnce();setBtn();return;}
    if(paused){paused=false;if(useTTS){speechSynthesis.resume();if(!speechSynthesis.speaking)speakNext();}else a.play();}else{paused=true;clearTimeout(gapT);if(useTTS)speechSynthesis.pause();else a.pause();}setBtn();},
   stop(){active=false;paused=false;round=0;clearTimeout(gapT);a.pause();speechSynthesis.cancel();stat.textContent='';setBtn();}};}
+function hgSay(t){const m=$('hgMsg');if(m)m.textContent=t;}
 function wire(){$('stage').querySelectorAll('[data-play]').forEach(b=>{const p=makePlayer(b.dataset.play,b,b.parentElement.querySelector('.pstat'));b.onclick=()=>p.toggle();});
  const r=$('hgRead');if(r){let on=false;r.onclick=()=>{if(on){speechSynthesis.cancel();on=false;r.textContent='▶ Read the text aloud';return;}stopAudio();on=true;r.textContent='⏹ Stop';let n=0;const say=()=>{const u=new SpeechSynthesisUtterance(HANG);const v=voices();if(v.Ann)u.voice=v.Ann;u.lang='en-GB';u.rate=0.85;u.onend=()=>{n++;if(on&&n<2)setTimeout(say,2500);else{on=false;r.textContent='▶ Read the text aloud';}};speechSynthesis.speak(u);};speechSynthesis.cancel();say();};
-  $('hgCopy').onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(HANG):Promise.reject()).then(()=>$('hgMsg').textContent='Copied ✓',()=>$('hgMsg').textContent='Copy not allowed here – use the read-aloud page');};}}
+  $('hgCopy').onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(HANG):Promise.reject()).then(()=>hgSay('Copied ✓'),()=>hgSay('Copy not allowed here – use the read-aloud page'));};}}
 $('next').onclick=()=>go(i+1);$('back').onclick=()=>go(i-1);$('show').onclick=reveal;$('tbtn').onclick=timer;
 $('snext').onclick=()=>{const st=S[i].steps;if(st&&si<st.length-1){si++;showStep();}};
 $('note').onclick=()=>{const n=$('tn');if(n)n.hidden=!n.hidden;};

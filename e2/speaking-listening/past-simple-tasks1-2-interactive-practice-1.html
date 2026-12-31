@@ -241,7 +241,7 @@ function vShow(){
 }
 function vCheck(){
   if(V.done) return;
-  const ans=$('v-input').value.trim().toLowerCase();if(!ans) return;
+  const ans=$('v-input').value.trim().toLowerCase().replace(/[’‘`]/g,"'").replace(/\s*[.!?]+$/,'');if(!ans) return;
   const right=V.list[V.i][1];
   if(ans===right){V.score++;$('v-fb').textContent='Yes! '+V.list[V.i][0]+' → '+right;$('v-fb').className='feedback ok';vAfter();}
   else{$('v-fb').textContent='Not yet. Try again.';$('v-fb').className='feedback no';}

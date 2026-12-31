@@ -754,7 +754,7 @@
           checkBtn.textContent = "Check";
 
           const handleCheck = () => {
-            const val = input.value.trim().toLowerCase();
+            const val = input.value.trim().toLowerCase().replace(/[’‘`]/g,"'").replace(/\s*[.!?]+$/,'');
             if (!val) {
               st.feedback = "Type the correct word first.";
               st.feedbackType = "err";
@@ -993,7 +993,7 @@
               checkBtn.textContent = "Check";
 
               const handleCheck = () => {
-                const val = input.value.trim().toLowerCase();
+                const val = input.value.trim().toLowerCase().replace(/[’‘`]/g,"'").replace(/\s*[.!?]+$/,'');
                 if (!val) {
                   st.feedback = "Type the fix first.";
                   st.feedbackType = "err";

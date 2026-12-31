@@ -360,7 +360,7 @@ leave → ? | leaved | left | lefted | leaving | B
 find → ? | finded | found | fond | founded | B
 throw → ? | throwed | threw | thrown | throwd | B
 "They ___ any food." | didn't had | didn't have | not had | don't had | B
-"___, they waited in the water." | Finally | First | After that | Then | B
+"___, they waited in the water. Then they got on the boat. After that, a ship found them." | Finally | First | After that | Then | B
 "I ___ ride my bike everywhere when I was a child." | use to | used to | using to | was use | B`,
 "film-vpp":`# Voices Past and Present – first impressions (E2–E3, adjectives)
 Many people in the film call ___ home. | Hackney | Camden | Croydon | Brent | A
@@ -459,13 +459,15 @@ function final(){
   "ABCD".split("").forEach(k => ansEls[k].disabled = true);
   $("walkBtn").disabled = true; ["l50","lAud","lFr"].forEach(id => $(id).disabled = true);
   $("bar").innerHTML = `<p>Let's see…</p>`; FX.lock();
+  const thisQ = Q[i];
   setTimeout(() => {
+    if (Q[i] !== thisQ || !picked) return; // a new game was started
     const c = Q[i].c;
     ansEls[picked].classList.remove("pick");
     ansEls[c].classList.add("right");
     if (picked === c){
       if (i === Q.length - 1) FX.win(); else FX.right();
-      if (i === Q.length - 1){ setTimeout(() => end("win"), 1400); return; }
+      if (i === Q.length - 1){ setTimeout(() => { if (Q[i] === thisQ && picked) end("win"); }, 1400); return; }
       $("bar").innerHTML = `<p>Correct! You have ${fmt(MONEY[i])}.</p><button class="btn" id="nextBtn">Next question</button>`;
       $("nextBtn").onclick = () => { i++; show(); };
       $("nextBtn").focus();

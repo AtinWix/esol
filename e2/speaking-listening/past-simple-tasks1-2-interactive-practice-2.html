@@ -254,7 +254,7 @@ function vStart(){V={list:shuffle(IRR).slice(0,VN),i:0,score:0,end:false};vShow(
 function vShow(){$('v-word').textContent=V.list[V.i][0];$('v-input').value='';$('v-input').disabled=false;$('v-fb').textContent='';$('v-fb').className='feedback';
   $('v-check').hidden=false;$('v-show').hidden=false;$('v-next').hidden=true;$('v-score').textContent=V.score+' / '+VN;bar($('v-bar'),V.i,VN);}
 function vAfter(){$('v-input').disabled=true;$('v-check').hidden=true;$('v-show').hidden=true;$('v-next').hidden=false;$('v-score').textContent=V.score+' / '+VN;bar($('v-bar'),V.i+1,VN);$('v-next').textContent=V.i===VN-1?'Finish':'Next';$('v-next').focus();}
-function vCheck(){const a=$('v-input').value.trim().toLowerCase();if(!a)return;const [w,r]=V.list[V.i];
+function vCheck(){const a=$('v-input').value.trim().toLowerCase().replace(/[’‘`]/g,"'").replace(/\s*[.!?]+$/,'');if(!a)return;const [w,r]=V.list[V.i];
   if(a===r){V.score++;$('v-fb').textContent='Yes! '+w+' → '+r;$('v-fb').className='feedback ok';vAfter();}
   else{$('v-fb').textContent='Not yet. Try again.';$('v-fb').className='feedback no';}}
 $('v-form').addEventListener('submit',e=>{e.preventDefault();vCheck();});
@@ -290,7 +290,7 @@ $('n-next').addEventListener('click',()=>{if(N.i===NN-1){nStart();return;}N.i++;
 nStart();
 
 /* 3 Time words */
-const TW=[["I came to London three years ____.","ago"],["I saw the doctor ____ Tuesday.","last"],["My daughter was born ____ 2018.","in"],["I phoned my mum ____ evening.","yesterday"],["We moved house ____ March.","in"],["I started this course two months ____.","ago"],["I went to the park ____ weekend.","last"],["I didn't go to college ____ morning.","yesterday"],["She left her job a week ____.","ago"],["We had a party ____ night.","last"],["I learned to drive ____ 2015.","in"],["____ I cooked rice and chicken.","yesterday"]];
+const TW=[["I came to London three years ____.","ago"],["I saw the doctor ____ Tuesday.","last"],["My daughter was born ____ 2018.","in"],["I phoned my mum ____ evening.","yesterday"],["We moved house ____ May 2023.","in"],["I started this course two months ____.","ago"],["I went to the park ____ weekend.","last"],["I didn't go to college ____ morning.","yesterday"],["She left her job a week ____.","ago"],["We had a party ____ night.","last"],["I learned to drive ____ 2015.","in"],["____ I cooked rice and chicken.","yesterday"]];
 const TN=10;let T={};
 function tStart(){T={list:shuffle(TW).slice(0,TN),i:0,score:0,lock:false};tShow();$('t-again').hidden=true;document.querySelectorAll('#time .bucket').forEach(b=>b.disabled=false);}
 function tShow(){$('t-q').textContent=T.list[T.i][0];$('t-score').textContent=T.score+' / '+TN;bar($('t-bar'),T.i,TN);$('t-fb').textContent='';}
@@ -326,7 +326,7 @@ bStart();
 /* 5 Mistake hunt — wrong verbs written as {wrong|right} */
 const STORIES=[
  ["Hassan's weekend","Last Saturday I {waked|woke} up early. I {goed|went} to Ridley Road Market and I {buyed|bought} some vegetables. Then I met my friend Kofi. We {drinked|drank} coffee and talked. In the afternoon it {rain|rained}, so we {didn't went|didn't go} to the park. In the evening I cooked soup. It was a good day."],
- ["Amina's bad day","Yesterday was a bad day. My alarm {not rang|didn't ring}, so I got up late. I {runned|ran} to the bus stop, but the bus {leaved|left} without me. I waited twenty minutes. When I arrived at college, I {forgetted|forgot} my book at home! My teacher {were|was} kind. She {gived|gave} me a book. In the evening I slept early."],
+ ["Amina's bad day","Yesterday was a bad day. My alarm {not rang|didn't ring}, so I got up late. I {runned|ran} to the bus stop, but the bus {leaved|left} without me. I waited twenty minutes. When I arrived at college, I {forgetted|forgot} my book at home! My teacher {were|was} kind. She {gived|gave} me a book. In the evening I went to bed early."],
  ["Tomasz's trip","Last summer I {travel|travelled} to Brighton with my brother. We {taked|took} the train from Victoria. The weather {were|was} sunny and hot. First, we {swimmed|swam} in the sea. Then we {eated|ate} fish and chips on the beach. In the evening we {catched|caught} the last train home. We were tired but happy."]];
 let H={s:0};
 function hRender(){

@@ -145,7 +145,7 @@ let questions = [
 ["I has two children.","have"],
 ["He come from Sudan.","comes"],
 ["They lives in Hackney.","live"],
-["I like cook.","cooking"],
+["I like cook.","cooking","to cook"],
 ["My brother live in London.","lives"],
 ["She like football.","likes"],
 ["We goes to college.","go"],
@@ -154,7 +154,7 @@ let questions = [
 ["They is from Poland.","are"],
 ["She work in a shop.","works"],
 ["I am liking coffee.","like"],
-["He don't live in London.","doesn't"],
+["He don't live in London.","doesn't","does not"],
 ["We walks to college.","walk"],
 ["My friend have a phone.","has"],
 ["She study English.","studies"],
@@ -169,6 +169,11 @@ questions.sort(() => Math.random() - 0.5);
 let current=0;
 let score=0;
 let attempts=0;
+let solved=false;
+
+function clean(s){
+return s.toLowerCase().replace(/[’‘`]/g,"'").replace(/[.!?]+\s*$/,"").replace(/\s+/g," ").trim();
+}
 
 function loadQuestion(){
 
@@ -178,6 +183,7 @@ questions[current][0];
 document.getElementById("questionNumber").textContent=
 "Question "+(current+1)+" of "+questions.length;
 
+solved=false;
 document.getElementById("answer").value="";
 document.getElementById("feedback").innerHTML="";
 
@@ -185,19 +191,22 @@ document.getElementById("feedback").innerHTML="";
 
 function checkAnswer(){
 
-let user=
-document.getElementById("answer")
-.value
-.trim()
-.toLowerCase();
+if(solved)return;
 
-let correct=
-questions[current][1].toLowerCase();
+let user=clean(document.getElementById("answer").value);
+
+if(!user){
+document.getElementById("feedback").textContent="Type your answer first.";
+return;
+}
+
+let ok=questions[current].slice(1).some(function(a){return clean(a)===user;});
 
 attempts++;
 
-if(user===correct){
+if(ok){
 
+solved=true;
 score++;
 
 document.getElementById("feedback").innerHTML=
@@ -215,6 +224,8 @@ updateStats();
 
 function showAnswer(){
 
+solved=true;
+
 document.getElementById("feedback").innerHTML=
 "Correct answer: <strong>"+questions[current][1]+"</strong>";
 
@@ -226,11 +237,15 @@ current++;
 
 if(current>=questions.length){
 
-alert("Activity complete!");
-
 current=0;
 
 questions.sort(() => Math.random() - 0.5);
+
+loadQuestion();
+
+document.getElementById("feedback").textContent="Well done! You finished all 20. Here they are again in a new order.";
+
+return;
 
 }
 
